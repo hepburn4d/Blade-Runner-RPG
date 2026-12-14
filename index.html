@@ -28,18 +28,18 @@
           <div><h1 id="pageTitle">The city<br><em>never sleeps.</em></h1><p class="intro" id="welcomeText">Your cases, your crew, and everything in between.</p></div>
           <div class="weather-glyph" aria-hidden="true">雨</div>
         </div>
-        <div class="section-heading"><span>GAME RUNNER DESK</span><span class="muted">FIELD OPERATIONS</span></div>
-        <div class="runner-grid">
+        <div class="player-dashboard" id="playerDashboard"><div class="section-heading"><span>PERSONNEL OVERVIEW</span><span class="muted">ACTIVE CHARACTER</span></div><div class="player-summary"><span class="data-label">CURRENT FILE</span><strong data-dashboard="name">UNNAMED RUNNER</strong><small data-dashboard="type">HUMAN / REPLICANT</small></div><div class="player-vitals"><div><span class="data-label">HEALTH</span><strong data-dashboard="health">— / —</strong></div><div><span class="data-label">RESOLVE</span><strong data-dashboard="resolve">— / —</strong></div></div><div class="runner-grid player-launch-grid"><button class="runner-tile" data-go="player-profile"><span class="data-label">01 / PERSONNEL</span><strong>IDENTITY FILE</strong><small>Memories · relationships · history</small></button><button class="runner-tile" data-go="player-stats"><span class="data-label">02 / PERFORMANCE</span><strong>ATTRIBUTES &amp; SKILLS</strong><small>Ratings · dice · specialties</small></button><button class="runner-tile" data-go="player-gear"><span class="data-label">03 / EQUIPMENT</span><strong>FIELD KIT</strong><small>Gear · armor · weapons</small></button><button class="runner-tile" data-go="player-status"><span class="data-label">04 / CONDITION</span><strong>STATUS REPORT</strong><small>Health · Resolve · advancement</small></button></div></div><div class="section-heading runner-home"><span>GAME RUNNER DESK</span><span class="muted">FIELD OPERATIONS</span></div>
+        <div class="runner-grid runner-home">
           <button class="runner-tile" data-go="cases"><span class="data-label">01 / INVESTIGATION</span><strong>CASE CONTROL</strong><small>Briefing · countdown · clues</small></button>
           <button class="runner-tile" data-go="tools"><span class="data-label">02 / QUICK REFERENCE</span><strong>RULES</strong><small>Dice · combat · stress · chases</small></button>
           <button class="runner-tile" data-go="characters"><span class="data-label">03 / PERSONNEL</span><strong>NPC FILES</strong><small>Stats · motives · contacts</small></button>
           <button class="runner-tile" data-go="campaign"><span class="data-label">04 / TIME & AWARDS</span><strong>CAMPAIGN</strong><small>Shifts · downtime · awards</small></button>
         </div>
-        <section class="shift-console">
+        <section class="shift-console runner-home">
           <div><span class="data-label">CURRENT SHIFT</span><strong id="shiftName">MORNING</strong><small id="shiftDay">DAY 01</small></div>
           <button class="outline-button" id="nextShift" type="button">NEXT SHIFT ↗</button>
         </section>
-        <section class="quick-strip">
+        <section class="quick-strip runner-home">
           <div><span class="data-label">CASE STRUCTURE</span><strong>7 ELEMENTS</strong></div>
           <div><span class="data-label">DAILY SHIFTS</span><strong>4</strong></div>
           <div><span class="data-label">DOWNTIME</span><strong>AFTER 3</strong></div>
