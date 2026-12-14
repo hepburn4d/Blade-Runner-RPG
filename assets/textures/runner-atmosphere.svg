@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19140d"/><stop offset=".48" stop-color="#070706"/><stop offset="1" stop-color="#100d08"/></linearGradient>
+ <radialGradient id="warm" cx="96%" cy="5%" r="72%"><stop stop-color="#c9a66a" stop-opacity=".68"/><stop offset=".28" stop-color="#8b6937" stop-opacity=".28"/><stop offset="1" stop-color="#8b6937" stop-opacity="0"/></radialGradient>
+ <radialGradient id="edge" cx="0%" cy="70%" r="65%"><stop stop-color="#80633b" stop-opacity=".27"/><stop offset="1" stop-color="#80633b" stop-opacity="0"/></radialGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .25"/></feComponentTransfer></filter>
+ <filter id="blur"><feGaussianBlur stdDeviation="75"/></filter>
+</defs>
+<rect width="1600" height="1200" fill="url(#base)"/><rect width="1600" height="1200" fill="url(#warm)"/><rect width="1600" height="1200" fill="url(#edge)"/>
+<path d="M980 0H1600V390Q1430 340 1310 470T1020 620Q1120 390 980 0Z" fill="#d5b779" opacity=".08" filter="url(#blur)"/>
+<path d="M0 800Q250 680 430 880T800 1200H0Z" fill="#9a7745" opacity=".08" filter="url(#blur)"/>
+<rect width="1600" height="1200" filter="url(#grain)" opacity=".42"/>
+<rect x="18" y="18" width="1564" height="1164" fill="none" stroke="#c2aa75" stroke-opacity=".13" stroke-width="2"/>
+</svg>
