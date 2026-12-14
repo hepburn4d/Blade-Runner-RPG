@@ -17,6 +17,9 @@
       : 'Your character, your story, and the city around you.';
     document.querySelectorAll('.bottom-nav > .nav-item').forEach(item => item.hidden = mode !== 'runner');
     if (playerNav) playerNav.hidden = mode !== 'player';
+    document.querySelectorAll('.runner-home').forEach(item => item.hidden = mode !== 'runner');
+    const dashboard = document.getElementById('playerDashboard');
+    if (dashboard) dashboard.hidden = mode !== 'player';
     showView('overview');
   }
   function showView(name) {
@@ -130,6 +133,20 @@
     field.addEventListener('input', saveField);
     field.addEventListener('change', saveField);
   });
+
+  function refreshPlayerDashboard() {
+    const get = key => characterDraft[key] || '';
+    const name = document.querySelector('[data-dashboard="name"]');
+    const type = document.querySelector('[data-dashboard="type"]');
+    const health = document.querySelector('[data-dashboard="health"]');
+    const resolve = document.querySelector('[data-dashboard="resolve"]');
+    if (name) name.textContent = get('name') || 'UNNAMED RUNNER';
+    if (type) type.textContent = get('type') || 'HUMAN / REPLICANT';
+    if (health) health.textContent = (get('healthCurrent') || '—') + ' / ' + (get('healthMax') || '—');
+    if (resolve) resolve.textContent = (get('resolveCurrent') || '—') + ' / ' + (get('resolveMax') || '—');
+  }
+  document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', refreshPlayerDashboard));
+  refreshPlayerDashboard();
 
   setMode(mode);
 })();
