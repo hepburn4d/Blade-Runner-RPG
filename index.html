@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d12">
+  <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
+  <title>Blade Runner // Companion</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Blade Runner Companion home">
+        <span class="brand-mark">BR</span>
+        <span class="brand-copy"><strong>BLADE RUNNER</strong><small>ROLEPLAYING GAME COMPANION</small></span>
+      </a>
+      <button class="mode-switch" id="modeSwitch" type="button" aria-label="Switch between Game Runner and Player mode">
+        <span class="mode-dot"></span><span id="modeLabel">GAME RUNNER</span><span class="switch-arrows">⇄</span>
+      </button>
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+      <section class="view active" id="view-overview" aria-labelledby="pageTitle">
+        <div class="eyebrow"><span class="live-dot"></span> LOS ANGELES · 2049</div>
+        <div class="welcome-row">
+          <div><h1 id="pageTitle">The city<br><em>never sleeps.</em></h1><p class="intro" id="welcomeText">Your cases, your crew, and everything in between.</p></div>
+          <div class="weather-glyph" aria-hidden="true">雨</div>
+        </div>
+        <div class="section-heading"><span>YOUR DESK</span><span class="muted">FIELD OPERATIONS</span></div>
+        <div class="feature-grid">
+          <button class="feature-card case-card" data-go="cases"><span class="card-index">01 / INVESTIGATIONS</span><span class="feature-icon">⌕</span><strong>Case files</strong><small>Follow leads. Find the truth.</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card people-card" data-go="characters"><span class="card-index">02 / PERSONNEL</span><span class="feature-icon">◉</span><strong>People</strong><small>Characters, contacts and suspects.</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card tools-card" data-go="tools"><span class="card-index">03 / FIELD KIT</span><span class="feature-icon">⌁</span><strong>Tools</strong><small>Rolls and quick reference.</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card campaign-card" data-go="campaign"><span class="card-index">04 / ARCHIVES</span><span class="feature-icon">▤</span><strong>Campaign</strong><small>Sessions and continuity.</small><span class="card-arrow">↗</span></button>
+        </div>
+        <section class="briefing-panel">
+          <div class="section-heading"><span>SHIFT BRIEFING</span><span class="status-tag">READY</span></div>
+          <p class="briefing-title">Nothing on the board. Yet.</p>
+          <p class="muted briefing-copy">Your active case and campaign notes will appear here when you add them.</p>
+        </section>
+      </section>
+
+      <section class="view" id="view-cases" aria-labelledby="casesTitle">
+        <div class="eyebrow">FIELD OPERATIONS / 01</div><h1 id="casesTitle">Case <em>files.</em></h1>
+        <p class="intro">Every case leaves a trail. Start by opening a file.</p>
+        <div class="empty-state"><span class="empty-symbol">⌕</span><strong>No active cases</strong><p>Case files, leads, clues and locations will live here.</p><button class="outline-button" type="button" disabled>NEW CASE · COMING SOON</button></div>
+      </section>
+
+      <section class="view" id="view-characters" aria-labelledby="charactersTitle">
+        <div class="eyebrow">PERSONNEL / 02</div><h1 id="charactersTitle">The <em>people.</em></h1>
+        <p class="intro">The faces behind the files. Replicants, humans and everyone in between.</p>
+        <div class="empty-state"><span class="empty-symbol">◉</span><strong>No personnel records</strong><p>Player characters and NPC records will live here.</p><button class="outline-button" type="button" disabled>ADD PERSON · COMING SOON</button></div>
+      </section>
+
+      <section class="view" id="view-tools" aria-labelledby="toolsTitle">
+        <div class="eyebrow">FIELD KIT / 03</div><h1 id="toolsTitle">Tools of the <em>trade.</em></h1>
+        <p class="intro">Quick-access utilities for the table.</p>
+        <div class="tool-list"><div><span>01</span><strong>Dice roller</strong><small>Coming soon</small></div><div><span>02</span><strong>Rules reference</strong><small>Coming soon</small></div><div><span>03</span><strong>Conditions & status</strong><small>Coming soon</small></div></div>
+      </section>
+
+      <section class="view" id="view-campaign" aria-labelledby="campaignTitle">
+        <div class="eyebrow">ARCHIVES / 04</div><h1 id="campaignTitle">The long <em>story.</em></h1>
+        <p class="intro">Keep the threads of your campaign together.</p>
+        <div class="empty-state"><span class="empty-symbol">▤</span><strong>No campaign created</strong><p>Sessions, notes and campaign continuity will live here.</p><button class="outline-button" type="button" disabled>NEW CAMPAIGN · COMING SOON</button></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="overview" aria-current="page"><span>⌂</span><small>HOME</small></button>
+      <button class="nav-item" data-view="cases"><span>⌕</span><small>CASES</small></button>
+      <button class="nav-item" data-view="characters"><span>◉</span><small>PEOPLE</small></button>
+      <button class="nav-item" data-view="tools"><span>⌁</span><small>TOOLS</small></button>
+      <button class="nav-item" data-view="campaign"><span>▤</span><small>CAMPAIGN</small></button>
+    </nav>
+  </div>
+</body>
+</html>
