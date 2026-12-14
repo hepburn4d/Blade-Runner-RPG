@@ -28,84 +28,67 @@
           <div><h1 id="pageTitle">The city<br><em>never sleeps.</em></h1><p class="intro" id="welcomeText">Your cases, your crew, and everything in between.</p></div>
           <div class="weather-glyph" aria-hidden="true">雨</div>
         </div>
-        <div class="section-heading"><span>YOUR DESK</span><span class="muted">FIELD OPERATIONS</span></div>
-        <div class="feature-grid">
-          <button class="feature-card case-card" data-go="cases"><span class="card-index">01 / INVESTIGATIONS</span><span class="feature-icon">⌕</span><strong>Case files</strong><small>Follow leads. Find the truth.</small><span class="card-arrow">↗</span></button>
-          <button class="feature-card people-card" data-go="characters"><span class="card-index">02 / PERSONNEL</span><span class="feature-icon">◉</span><strong>People</strong><small>Characters, contacts and suspects.</small><span class="card-arrow">↗</span></button>
-          <button class="feature-card tools-card" data-go="tools"><span class="card-index">03 / FIELD KIT</span><span class="feature-icon">⌁</span><strong>Tools</strong><small>Rolls and quick reference.</small><span class="card-arrow">↗</span></button>
-          <button class="feature-card campaign-card" data-go="campaign"><span class="card-index">04 / ARCHIVES</span><span class="feature-icon">▤</span><strong>Campaign</strong><small>Sessions and continuity.</small><span class="card-arrow">↗</span></button>
+        <div class="section-heading"><span>GAME RUNNER DESK</span><span class="muted">FIELD OPERATIONS</span></div>
+        <div class="runner-grid">
+          <button class="runner-tile" data-go="cases"><span class="data-label">01 / INVESTIGATION</span><strong>CASE CONTROL</strong><small>Briefing · countdown · clues</small></button>
+          <button class="runner-tile" data-go="tools"><span class="data-label">02 / QUICK REFERENCE</span><strong>RULES</strong><small>Dice · combat · stress · chases</small></button>
+          <button class="runner-tile" data-go="characters"><span class="data-label">03 / PERSONNEL</span><strong>NPC FILES</strong><small>Stats · motives · contacts</small></button>
+          <button class="runner-tile" data-go="campaign"><span class="data-label">04 / TIME & AWARDS</span><strong>CAMPAIGN</strong><small>Shifts · downtime · awards</small></button>
         </div>
-        <section class="briefing-panel">
-          <div class="section-heading"><span>SHIFT BRIEFING</span><span class="status-tag">READY</span></div>
-          <p class="briefing-title">Nothing on the board. Yet.</p>
-          <p class="muted briefing-copy">Your active case and campaign notes will appear here when you add them.</p>
+        <section class="shift-console">
+          <div><span class="data-label">CURRENT SHIFT</span><strong id="shiftName">MORNING</strong><small id="shiftDay">DAY 01</small></div>
+          <button class="outline-button" id="nextShift" type="button">NEXT SHIFT ↗</button>
         </section>
-        <section class="interface-study" aria-labelledby="studyTitle">
-          <div class="section-heading"><span id="studyTitle">INTERFACE STUDY</span><span class="muted">COMPONENT PREVIEW / 01</span></div>
-          <div class="segmented-tabs" role="tablist" aria-label="Interface preview tabs">
-            <button class="segment-tab active" type="button" role="tab" aria-selected="true" data-preview-tab="desk"><span>01</span><small>DESK</small></button>
-            <button class="segment-tab" type="button" role="tab" aria-selected="false" data-preview-tab="case"><span>02</span><small>CASE</small></button>
-            <button class="segment-tab" type="button" role="tab" aria-selected="false" data-preview-tab="people"><span>03</span><small>PEOPLE</small></button>
-            <button class="segment-tab" type="button" role="tab" aria-selected="false" data-preview-tab="archive"><span>04</span><small>ARCHIVE</small></button>
-          </div>
-          <div class="preview-readout" id="previewReadout" aria-live="polite">
-            <span class="data-label">01 / SYSTEM STATUS</span>
-            <strong>All systems nominal.</strong>
-            <p>Segmented tabs use a filled active cell, fine borders and widely tracked numerals.</p>
-          </div>
-          <div class="popup-launch-row">
-            <div><span class="data-label">OVERLAY COMPONENT</span><strong>Framed information panel</strong></div>
-            <button class="outline-button popup-trigger" id="openPreview" type="button">OPEN PANEL ↗</button>
-          </div>
+        <section class="quick-strip">
+          <div><span class="data-label">CASE STRUCTURE</span><strong>7 ELEMENTS</strong></div>
+          <div><span class="data-label">DAILY SHIFTS</span><strong>4</strong></div>
+          <div><span class="data-label">DOWNTIME</span><strong>AFTER 3</strong></div>
         </section>
-        <dialog class="sample-dialog" id="sampleDialog" aria-labelledby="dialogTitle">
-          <div class="dialog-frame">
-            <div class="dialog-topline"><span>REFERENCE / 01</span><button class="dialog-close" id="closePreview" type="button" aria-label="Close panel">×</button></div>
-            <h2 id="dialogTitle">BASE DICE</h2>
-            <div class="dice-table">
-              <div class="dice-row dice-head"><span>LEVEL</span><span>DIE TYPE</span></div>
-              <div class="dice-row"><strong>A</strong><strong>D12</strong></div>
-              <div class="dice-row"><strong>B</strong><strong>D10</strong></div>
-              <div class="dice-row"><strong>C</strong><strong>D8</strong></div>
-              <div class="dice-row"><strong>D</strong><strong>D6</strong></div>
-            </div>
-            <p class="dialog-footnote">VISUAL COMPONENT TEST · NOT AN INTERACTIVE RULE TOOL</p>
-          </div>
-        </dialog>
       </section>
 
       <section class="view" id="view-cases" aria-labelledby="casesTitle">
-        <div class="eyebrow">FIELD OPERATIONS / 01</div><h1 id="casesTitle">Case <em>files.</em></h1>
-        <p class="intro">Every case leaves a trail. Start by opening a file.</p>
-        <div class="empty-state"><span class="empty-symbol">⌕</span><strong>No active cases</strong><p>Case files, leads, clues and locations will live here.</p><button class="outline-button" type="button" disabled>NEW CASE · COMING SOON</button></div>
+        <div class="eyebrow">GAME RUNNER / 01</div><h1 id="casesTitle">Case <em>control.</em></h1>
+        <div class="case-status-row"><span class="data-label">ACTIVE CASE</span><span class="status-tag">NOT SET</span></div>
+        <div class="compact-panel"><span class="data-label">CASE FILE CHECKLIST</span><div class="case-elements"><span>01 · Prelude</span><span>02 · Situation</span><span>03 · Countdown</span><span>04 · Main NPCs</span><span>05 · Locations & clues</span><span>06 · Final confrontation</span><span>07 · Aftermath</span></div></div>
+        <div class="compact-panel"><span class="data-label">RUNNING THE INVESTIGATION</span><p>Offer meaningful location choices. Keep clues discoverable. Never let one clue block progress.</p><p class="source-note">CORE RULEBOOK · PP. 213–216</p></div>
       </section>
 
       <section class="view" id="view-characters" aria-labelledby="charactersTitle">
-        <div class="eyebrow">PERSONNEL / 02</div><h1 id="charactersTitle">The <em>people.</em></h1>
-        <p class="intro">The faces behind the files. Replicants, humans and everyone in between.</p>
-        <div class="empty-state"><span class="empty-symbol">◉</span><strong>No personnel records</strong><p>Player characters and NPC records will live here.</p><button class="outline-button" type="button" disabled>ADD PERSON · COMING SOON</button></div>
+        <div class="eyebrow">GAME RUNNER / 02</div><h1 id="charactersTitle">NPC <em>files.</em></h1>
+        <div class="compact-panel"><span class="data-label">BUILD AN NPC</span><div class="case-elements"><span>NAME</span><span>APPEARANCE / QUIRK</span><span>GOAL</span><span>REACTION TO THE INVESTIGATION</span><span>ONLY THE STATS THEY MAY NEED</span></div><p class="source-note">CORE RULEBOOK · P. 221</p></div>
+        <div class="compact-panel"><span class="data-label">QUICK NPC BASELINE</span><p>Average human: attributes C. Typical Replicant: B in Strength, Agility or both, plus 2 Health.</p><p>Competent skill C · Expert skill B or A.</p><p class="source-note">CORE RULEBOOK · PP. 221–222</p></div>
       </section>
 
       <section class="view" id="view-tools" aria-labelledby="toolsTitle">
-        <div class="eyebrow">FIELD KIT / 03</div><h1 id="toolsTitle">Tools of the <em>trade.</em></h1>
-        <p class="intro">Quick-access utilities for the table.</p>
-        <div class="tool-list"><div><span>01</span><strong>Dice roller</strong><small>Coming soon</small></div><div><span>02</span><strong>Rules reference</strong><small>Coming soon</small></div><div><span>03</span><strong>Conditions & status</strong><small>Coming soon</small></div></div>
+        <div class="eyebrow">GAME RUNNER / 03</div><h1 id="toolsTitle">Rules <em>reference.</em></h1>
+        <div class="rule-controls">
+          <div class="rule-categories" role="tablist" aria-label="Rule categories">
+            <button class="rule-category active" data-rule-category="Core" aria-selected="true" role="tab">CORE</button>
+            <button class="rule-category" data-rule-category="Investigation" aria-selected="false" role="tab">CASEWORK</button>
+            <button class="rule-category" data-rule-category="Combat" aria-selected="false" role="tab">COMBAT</button>
+            <button class="rule-category" data-rule-category="Game Runner" aria-selected="false" role="tab">RUNNER</button>
+          </div>
+          <label class="rule-picker-label" for="rulePicker">REFERENCE TOPIC</label>
+          <select id="rulePicker" class="rule-picker"><option>Loading reference…</option></select>
+        </div>
+        <article class="rule-card" id="ruleCard" aria-live="polite"><span class="data-label">CORE RULEBOOK</span><strong>Loading reference data</strong><p>Quick rules, not a replacement for the book.</p></article>
+        <p class="source-note">SOURCE: BLADE RUNNER RPG CORE RULEBOOK · PAGE REFERENCES INCLUDED</p>
       </section>
 
       <section class="view" id="view-campaign" aria-labelledby="campaignTitle">
-        <div class="eyebrow">ARCHIVES / 04</div><h1 id="campaignTitle">The long <em>story.</em></h1>
-        <p class="intro">Keep the threads of your campaign together.</p>
-        <div class="empty-state"><span class="empty-symbol">▤</span><strong>No campaign created</strong><p>Sessions, notes and campaign continuity will live here.</p><button class="outline-button" type="button" disabled>NEW CAMPAIGN · COMING SOON</button></div>
+        <div class="eyebrow">GAME RUNNER / 04</div><h1 id="campaignTitle">Time & <em>awards.</em></h1>
+        <div class="compact-panel"><span class="data-label">INVESTIGATION CLOCK</span><p>Each character visits one Case File Location per Shift. After three investigation Shifts, each character needs one Shift of Downtime or starts suffering stress.</p><p class="source-note">CORE RULEBOOK · PP. 215, 218</p></div>
+        <div class="compact-panel"><span class="data-label">SESSION END CHECKLIST</span><div class="case-elements"><span>Promotion Points · police work</span><span>Humanity Points · compassion</span><span>Update case fallout & continuity</span></div><p class="source-note">CORE RULEBOOK · P. 220</p></div>
       </section>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
       <button class="nav-item active" data-view="overview" aria-current="page"><span>⌂</span><small>HOME</small></button>
       <button class="nav-item" data-view="cases"><span>⌕</span><small>CASES</small></button>
-      <button class="nav-item" data-view="characters"><span>◉</span><small>PEOPLE</small></button>
-      <button class="nav-item" data-view="tools"><span>⌁</span><small>TOOLS</small></button>
+      <button class="nav-item" data-view="characters"><span>◉</span><small>NPCS</small></button>
+      <button class="nav-item" data-view="tools"><span>⌁</span><small>RULES</small></button>
       <button class="nav-item" data-view="campaign"><span>▤</span><small>CAMPAIGN</small></button>
-      <div class="app-version">BUILD 0.2.1 <span>·</span> ATMOSPHERE</div>
+      <div class="app-version">BUILD 0.3.0 <span>·</span> GAME RUNNER</div>
     </nav>
   </div>
 </body>
