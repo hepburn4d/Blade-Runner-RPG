@@ -40,6 +40,38 @@
           <p class="briefing-title">Nothing on the board. Yet.</p>
           <p class="muted briefing-copy">Your active case and campaign notes will appear here when you add them.</p>
         </section>
+        <section class="interface-study" aria-labelledby="studyTitle">
+          <div class="section-heading"><span id="studyTitle">INTERFACE STUDY</span><span class="muted">COMPONENT PREVIEW / 01</span></div>
+          <div class="segmented-tabs" role="tablist" aria-label="Interface preview tabs">
+            <button class="segment-tab active" type="button" role="tab" aria-selected="true" data-preview-tab="desk"><span>01</span><small>DESK</small></button>
+            <button class="segment-tab" type="button" role="tab" aria-selected="false" data-preview-tab="case"><span>02</span><small>CASE</small></button>
+            <button class="segment-tab" type="button" role="tab" aria-selected="false" data-preview-tab="people"><span>03</span><small>PEOPLE</small></button>
+            <button class="segment-tab" type="button" role="tab" aria-selected="false" data-preview-tab="archive"><span>04</span><small>ARCHIVE</small></button>
+          </div>
+          <div class="preview-readout" id="previewReadout" aria-live="polite">
+            <span class="data-label">01 / SYSTEM STATUS</span>
+            <strong>All systems nominal.</strong>
+            <p>Segmented tabs use a filled active cell, fine borders and widely tracked numerals.</p>
+          </div>
+          <div class="popup-launch-row">
+            <div><span class="data-label">OVERLAY COMPONENT</span><strong>Framed information panel</strong></div>
+            <button class="outline-button popup-trigger" id="openPreview" type="button">OPEN PANEL ↗</button>
+          </div>
+        </section>
+        <dialog class="sample-dialog" id="sampleDialog" aria-labelledby="dialogTitle">
+          <div class="dialog-frame">
+            <div class="dialog-topline"><span>REFERENCE / 01</span><button class="dialog-close" id="closePreview" type="button" aria-label="Close panel">×</button></div>
+            <h2 id="dialogTitle">BASE DICE</h2>
+            <div class="dice-table">
+              <div class="dice-row dice-head"><span>LEVEL</span><span>DIE TYPE</span></div>
+              <div class="dice-row"><strong>A</strong><strong>D12</strong></div>
+              <div class="dice-row"><strong>B</strong><strong>D10</strong></div>
+              <div class="dice-row"><strong>C</strong><strong>D8</strong></div>
+              <div class="dice-row"><strong>D</strong><strong>D6</strong></div>
+            </div>
+            <p class="dialog-footnote">VISUAL COMPONENT TEST · NOT AN INTERACTIVE RULE TOOL</p>
+          </div>
+        </dialog>
       </section>
 
       <section class="view" id="view-cases" aria-labelledby="casesTitle">
@@ -73,7 +105,7 @@
       <button class="nav-item" data-view="characters"><span>◉</span><small>PEOPLE</small></button>
       <button class="nav-item" data-view="tools"><span>⌁</span><small>TOOLS</small></button>
       <button class="nav-item" data-view="campaign"><span>▤</span><small>CAMPAIGN</small></button>
-      <div class="app-version">BUILD 0.1.0 <span>·</span> FOUNDATION</div>
+      <div class="app-version">BUILD 0.2.0 <span>·</span> VISUAL STUDY</div>
     </nav>
   </div>
 </body>
