@@ -116,3 +116,13 @@ h1 em{font-style:normal;color:var(--text);font-weight:300}
 .status-card>span{color:var(--accent)}
 .currency-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 @media(max-width:390px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.currency-grid{grid-template-columns:1fr}.form-pair{grid-template-columns:1fr}}
+
+.player-dashboard{margin-top:28px}.player-dashboard[hidden],.runner-home[hidden]{display:none!important}
+.player-summary{padding:18px;border:1px solid var(--line);background:rgba(5,7,8,.7);display:grid;gap:6px}
+.player-summary strong{font:400 27px 'Barlow Condensed';letter-spacing:2px;color:var(--accent)}
+.player-summary small{font-size:9px;letter-spacing:1.5px;color:var(--muted)}
+.player-vitals{display:grid;grid-template-columns:1fr 1fr;margin-top:9px;border:1px solid var(--line-soft);background:rgba(5,7,8,.5)}
+.player-vitals>div{padding:13px;display:grid;gap:5px;border-right:1px solid var(--line-soft)}
+.player-vitals>div:last-child{border-right:0}
+.player-vitals strong{font:400 23px 'Barlow Condensed';letter-spacing:1px;color:var(--text)}
+.player-launch-grid{margin-top:10px}
