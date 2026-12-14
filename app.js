@@ -1,6 +1,7 @@
 (() => {
   const views = [...document.querySelectorAll('.view')];
   const navItems = [...document.querySelectorAll('.nav-item')];
+  const playerNav = document.getElementById('playerNav');
   const modeSwitch = document.getElementById('modeSwitch');
   const modeLabel = document.getElementById('modeLabel');
   const welcomeText = document.getElementById('welcomeText');
@@ -14,6 +15,9 @@
     welcomeText.textContent = mode === 'runner'
       ? 'Your cases, your crew, and everything in between.'
       : 'Your character, your story, and the city around you.';
+    document.querySelectorAll('.bottom-nav > .nav-item').forEach(item => item.hidden = mode !== 'runner');
+    if (playerNav) playerNav.hidden = mode !== 'player';
+    showView('overview');
   }
   function showView(name) {
     views.forEach(view => view.classList.toggle('active', view.id === 'view-' + name));
@@ -111,6 +115,21 @@
     .catch(()=>{
       if(card){card.innerHTML='<span class="data-label">REFERENCE UNAVAILABLE</span><strong>Could not load rule data</strong><p>Check that the reference CSV is present in the data folder.</p>';}
     });
+
+  // Player character sheet draft is saved locally on this device.
+  const characterKey = 'br-player-character-draft';
+  let characterDraft = {};
+  try { characterDraft = JSON.parse(localStorage.getItem(characterKey) || '{}'); } catch (_) {}
+  document.querySelectorAll('[data-character]').forEach(field => {
+    const key = field.dataset.character;
+    if (Object.prototype.hasOwnProperty.call(characterDraft, key)) field.value = characterDraft[key];
+    const saveField = () => {
+      characterDraft[key] = field.value;
+      localStorage.setItem(characterKey, JSON.stringify(characterDraft));
+    };
+    field.addEventListener('input', saveField);
+    field.addEventListener('change', saveField);
+  });
 
   setMode(mode);
 })();
