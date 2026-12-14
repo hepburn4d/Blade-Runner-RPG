@@ -7,3 +7,5 @@ main{padding-top:30px}.view{display:none;animation:fade .22s ease}.view.active{d
 @media(min-width:650px){.app-shell{padding-left:34px;padding-right:34px}.feature-grid{grid-template-columns:repeat(4,1fr)}.feature-card{min-height:170px}.welcome-row{margin-top:30px;margin-bottom:42px}.bottom-nav{height:82px}.nav-item span{font-size:23px}}
 @media(max-width:360px){.app-shell{padding-left:15px;padding-right:15px}.brand-copy small{font-size:7px}.mode-switch{font-size:8px;padding:8px}.feature-card{padding:12px;min-height:142px}.feature-card strong{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+.app-version{position:absolute;right:12px;bottom:3px;color:#667780;font-size:7px;letter-spacing:1.2px;line-height:1}.app-version span{color:var(--cyan);padding:0 3px}.bottom-nav{height:88px;padding-bottom:17px}.nav-item{padding-bottom:5px}
+@media(min-width:650px){.bottom-nav{height:90px}}
