@@ -98,3 +98,21 @@ h1 em{font-style:normal;color:var(--text);font-weight:300}
 .rule-card p{font:12px/1.55 var(--serif);margin:0;color:#c2c3bc}
 .rule-card .rule-summary{font:500 13px/1.45 Barlow,Arial,sans-serif;color:var(--text)}
 @media(max-width:390px){.runner-tile{min-height:104px;padding:11px}.runner-tile strong{font-size:19px}.case-elements{grid-template-columns:1fr}.rule-category{font-size:9px;letter-spacing:1px}.shift-console{padding:11px}.shift-console .outline-button{font-size:8px;padding:9px}}
+
+/* Player character sheet draft */
+.nav-set{display:contents}.nav-set[hidden]{display:none}
+.bottom-nav>.nav-item[hidden]{display:none}
+.player-view h1{margin:17px 0 22px}
+.player-form{display:grid;gap:12px}
+.player-form label,.status-card label,.stat-grid label,.skill-grid label,.currency-grid label{display:grid;gap:6px;color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.player-form input,.player-form textarea,.player-form select,.status-card input,.stat-grid select,.skill-grid select,.currency-grid input{width:100%;min-width:0;padding:10px 11px;border:1px solid var(--line-soft);border-radius:0;background:rgba(0,0,0,.42);color:var(--text);font:12px Barlow,Arial,sans-serif;letter-spacing:.02em}
+.player-form textarea{resize:vertical;line-height:1.5}
+.player-form input:focus,.player-form textarea:focus,.player-form select:focus,.status-card input:focus,.stat-grid select:focus,.skill-grid select:focus,.currency-grid input:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.form-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+.skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 10px}
+.status-card{padding:14px;border:1px solid var(--line);background:rgba(5,7,8,.65);display:grid;gap:11px}
+.status-card>span{color:var(--accent)}
+.currency-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:390px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.currency-grid{grid-template-columns:1fr}.form-pair{grid-template-columns:1fr}}
