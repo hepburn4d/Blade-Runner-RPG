@@ -1,11 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=Barlow:wght@300;400;500;600&display=swap');
 
-:root{color-scheme:dark;--bg:#080a0c;--panel:#0c1012;--panel-raised:#111719;--line:#617f83;--line-soft:#617f835c;--accent:#9abac1;--accent-rgb:154,186,193;--accent-dim:#607e83;--text:#e7e6df;--muted:#899396;--secondary:#a4a887;--danger:#a94b42;--serif:Georgia,'Times New Roman',serif}
-:root[data-mode="runner"]{--accent:#c2aa75;--accent-rgb:194,170,117;--accent-dim:#8b754c;--line:#8b7958;--line-soft:#8b79585c;--secondary:#b7aa88}
+:root{color-scheme:dark;--bg:#080a0c;--panel:#0c1012;--panel-raised:#111719;--line:#617f83;--line-soft:#617f835c;--accent:#9abac1;--accent-rgb:154,186,193;--accent-dim:#607e83;--background-art:url('./assets/textures/player-atmosphere.svg');--text:#e7e6df;--muted:#899396;--secondary:#a4a887;--danger:#a94b42;--serif:Georgia,'Times New Roman',serif}
+:root[data-mode="runner"]{--accent:#c2aa75;--accent-rgb:194,170,117;--accent-dim:#8b754c;--background-art:url('./assets/textures/runner-atmosphere.svg');--line:#8b7958;--line-soft:#8b79585c;--secondary:#b7aa88}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 88% 5%,rgba(var(--accent-rgb),.22),transparent 31%),radial-gradient(ellipse at 4% 65%,rgba(var(--accent-rgb),.08),transparent 34%),linear-gradient(115deg,#090b0c 0%,#050607 48%,#0a0c0d 100%);color:var(--text);font-family:Barlow,Arial,sans-serif;font-weight:300;letter-spacing:.015em}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url('./assets/textures/grain.svg');background-size:220px 220px;opacity:.19;mix-blend-mode:soft-light}
+body{margin:0;min-height:100vh;background-color:var(--bg);background-image:var(--background-art);background-size:cover;background-position:center top;background-repeat:no-repeat;background-attachment:fixed;color:var(--text);font-family:Barlow,Arial,sans-serif;font-weight:300;letter-spacing:.015em}
 button{font:inherit;color:inherit}
 .app-shell{position:relative;min-height:100vh;max-width:1000px;margin:0 auto;padding:0 22px 112px}
 .app-shell:before{content:"";position:fixed;pointer-events:none;z-index:-1;inset:12px max(calc((100vw - 1000px)/2 + 10px),10px);border:1px solid var(--line-soft);opacity:.45}
