@@ -14,7 +14,7 @@ button{font:inherit;color:inherit}
 .brand-copy{display:grid;gap:3px}.brand-copy strong{font:400 14px 'Barlow Condensed';letter-spacing:3px}.brand-copy small{font-size:8px;letter-spacing:1.7px;color:var(--muted)}
 .mode-switch{border:1px solid var(--line);background:rgba(5,7,8,.72);padding:9px 11px;display:flex;align-items:center;gap:9px;font-size:9px;letter-spacing:1.6px;color:var(--accent);cursor:pointer}
 .mode-dot,.live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px rgba(var(--accent-rgb),.7)}.switch-arrows{color:var(--accent);font-size:14px}
-main{padding-top:30px}.view{display:none;animation:fade .22s ease}.view.active{display:block}@keyframes fade{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+main{padding-top:18px}.view{display:none;animation:fade .22s ease}.view.active{display:block}@keyframes fade{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
 .eyebrow{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:9px;letter-spacing:2.5px;font-weight:400}
 .welcome-row{display:flex;justify-content:space-between;align-items:center;margin:22px 0 34px}
 h1{font:300 clamp(48px,12vw,76px)/.9 'Barlow Condensed';letter-spacing:3px;text-transform:uppercase;margin:0;color:var(--accent)}
