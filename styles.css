@@ -126,3 +126,8 @@ h1 em{font-style:normal;color:var(--text);font-weight:300}
 .player-vitals>div:last-child{border-right:0}
 .player-vitals strong{font:400 23px 'Barlow Condensed';letter-spacing:1px;color:var(--text)}
 .player-launch-grid{margin-top:10px}
+
+
+/* UI principle: outlined boxes are reserved for interactive controls. */
+button{border:1px solid var(--line)}
+.status-tag{border:0;padding:0;background:none}
