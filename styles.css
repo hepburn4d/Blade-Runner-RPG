@@ -131,3 +131,6 @@ h1 em{font-style:normal;color:var(--text);font-weight:300}
 /* UI principle: outlined boxes are reserved for interactive controls. */
 button{border:1px solid var(--line)}
 .status-tag{border:0;padding:0;background:none}
+
+/* Centre the build number and keep it free of extra labels. */
+.app-version{left:0;right:0;text-align:center}
