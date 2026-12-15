@@ -13,7 +13,6 @@
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Blade Runner Companion home">
-        <span class="brand-mark">BR</span>
         <span class="brand-copy"><strong>BLADE RUNNER</strong><small>ROLEPLAYING GAME COMPANION</small></span>
       </a>
       <button class="mode-switch" id="modeSwitch" type="button" aria-label="Switch between Game Runner and Player mode">
@@ -23,11 +22,6 @@
 
     <main id="mainContent" tabindex="-1">
       <section class="view active" id="view-overview" aria-labelledby="pageTitle">
-        <div class="eyebrow"><span class="live-dot"></span> LOS ANGELES · 2049</div>
-        <div class="welcome-row">
-          <div><h1 id="pageTitle">The city<br><em>never sleeps.</em></h1><p class="intro" id="welcomeText">Your cases, your crew, and everything in between.</p></div>
-          <div class="weather-glyph" aria-hidden="true">雨</div>
-        </div>
         <div class="player-dashboard" id="playerDashboard"><div class="section-heading"><span>PERSONNEL OVERVIEW</span><span class="muted">ACTIVE CHARACTER</span></div><div class="player-summary"><span class="data-label">CURRENT FILE</span><strong data-dashboard="name">UNNAMED RUNNER</strong><small data-dashboard="type">HUMAN / REPLICANT</small></div><div class="player-vitals"><div><span class="data-label">HEALTH</span><strong data-dashboard="health">— / —</strong></div><div><span class="data-label">RESOLVE</span><strong data-dashboard="resolve">— / —</strong></div></div><div class="runner-grid player-launch-grid"><button class="runner-tile" data-go="player-profile"><span class="data-label">01 / PERSONNEL</span><strong>IDENTITY FILE</strong><small>Memories · relationships · history</small></button><button class="runner-tile" data-go="player-stats"><span class="data-label">02 / PERFORMANCE</span><strong>ATTRIBUTES &amp; SKILLS</strong><small>Ratings · dice · specialties</small></button><button class="runner-tile" data-go="player-gear"><span class="data-label">03 / EQUIPMENT</span><strong>FIELD KIT</strong><small>Gear · armor · weapons</small></button><button class="runner-tile" data-go="player-status"><span class="data-label">04 / CONDITION</span><strong>STATUS REPORT</strong><small>Health · Resolve · advancement</small></button></div></div><div class="section-heading runner-home"><span>GAME RUNNER DESK</span><span class="muted">FIELD OPERATIONS</span></div>
         <div class="runner-grid runner-home">
           <button class="runner-tile" data-go="cases"><span class="data-label">01 / INVESTIGATION</span><strong>CASE CONTROL</strong><small>Briefing · countdown · clues</small></button>
@@ -93,7 +87,7 @@
       <button class="nav-item" data-view="tools"><span>⌁</span><small>RULES</small></button>
       <button class="nav-item" data-view="campaign"><span>▤</span><small>CAMPAIGN</small></button>
       <div class="nav-set player-nav" id="playerNav" hidden><button class="nav-item active" data-view="overview"><span>⌂</span><small>HOME</small></button><button class="nav-item" data-view="player-profile"><span>◉</span><small>IDENTITY</small></button><button class="nav-item" data-view="player-stats"><span>⌁</span><small>STATS</small></button><button class="nav-item" data-view="player-gear"><span>▣</span><small>GEAR</small></button><button class="nav-item" data-view="player-status"><span>♥</span><small>STATUS</small></button></div>
-      <div class="app-version">BUILD 0.4.0 <span>·</span> PLAYER CHARACTER SHEET</div>
+      <div class="app-version">BUILD 0.4.1 <span>·</span> PLAYER CHARACTER SHEET</div>
     </nav>
   </div>
 </body>
