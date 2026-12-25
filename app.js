@@ -153,6 +153,8 @@
     field.addEventListener('change', saveField);
   });
 
+  refreshArchetypes(); // Re-filter the list after restoring the saved Human/Replicant type.
+
   function refreshPlayerDashboard() {
     const get = key => characterDraft[key] || '';
     const name = document.querySelector('[data-dashboard="name"]');
