@@ -664,6 +664,14 @@
     maximumDialogValue.value=characterDraft[editingMaximumKey+'Max']??'0';
     if(typeof maximumDialog.showModal==='function')maximumDialog.showModal();
   }));
+  document.getElementById('decreaseMaximum')?.addEventListener('click',()=>{
+    const current=Number(maximumDialogValue.value);
+    maximumDialogValue.value=String(Math.max(0,(Number.isFinite(current)?current:0)-1));
+  });
+  document.getElementById('increaseMaximum')?.addEventListener('click',()=>{
+    const current=Number(maximumDialogValue.value);
+    maximumDialogValue.value=String(Math.max(0,(Number.isFinite(current)?current:0)+1));
+  });
   document.getElementById('saveMaximum')?.addEventListener('click',()=>{
     const value=Number(maximumDialogValue.value);
     if(!Number.isInteger(value)||value<0){maximumDialogValue.focus();return;}
