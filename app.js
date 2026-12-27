@@ -633,14 +633,16 @@
     const w=stage.clientWidth,h=stage.clientHeight;svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.replaceChildren();
     const ns='http://www.w3.org/2000/svg';
     const points=[
-      [.48,.17],[.37,.27],[.62,.28],[.5,.38],[.34,.49],[.67,.49],[.43,.64],[.57,.77],[.5,.54],[.28,.37],[.72,.37],[.5,.84]
+      [.36,.17],[.64,.17],
+      [.35,.49],[.65,.49],
+      [.39,.82],[.61,.82]
     ];
     host.querySelectorAll('.inventory-item').forEach((card,index)=>{
       const r=card.getBoundingClientRect(),s=stage.getBoundingClientRect();
       const left=r.left-s.left,top=r.top-s.top;
       const fromX=left+(r.width/2),fromY=top+(r.height/2);
-      const side=fromX<w/2?'left':'right';
-      const [tx,ty]=points[index%points.length];
+      const slot=index%6,side=slot%2===0?'left':'right';
+      const [tx,ty]=points[slot];
       const endX=tx*w,endY=ty*h;
       const startX=side==='left'?left+r.width:left;
       const startY=fromY;
