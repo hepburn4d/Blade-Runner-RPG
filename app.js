@@ -336,11 +336,19 @@
       [['active','Active'],['stabilized','Stabilized'],['healed','Healed'],['permanent','Permanent effect']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;select.append(o)});
       select.value=injury.status||'active';select.addEventListener('change',()=>{injury.status=select.value;saveInjuries()});status.append(select);
       card.append(head,meta,effect,status);
-      if(injury.lethal){const save=document.createElement('p');save.className='source-note';save.textContent='Lethal injury: death save due '+injury.deathSave+'. A successful MEDICAL AID roll extends the death-save interval; follow the Core Rulebook timing.';card.append(save);}
+      if(injury.lethal){const save=document.createElement('p');save.className='source-note';save.textContent='Lethal injury: death save due '+injury.deathSave+'. A successful MEDICAL AID roll extends the death-save interval; follow the Core Rulebook timing.';card.append(save);if(injury.deathSave!=='—'){const deathButton=document.createElement('button');deathButton.type='button';deathButton.className='outline-button';deathButton.textContent='ROLL DEATH SAVE';deathButton.addEventListener('click',()=>rollDeathSave(injury));card.append(deathButton);if(injury.deathSaveResult){const result=document.createElement('p');result.textContent='Last death save: '+injury.deathSaveResult;card.append(result);}}}
       host.append(card);
     });
   }
   function saveInjuries(){localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderInjuries();}
+  function rollDeathSave(injury){
+    const strength=dieByRating[characterDraft.strength||'C']||8,stamina=dieByRating[characterDraft.stamina||'D']||6;
+    const a=dieRoll(strength),b=dieRoll(stamina),success=(a>=6||b>=6);
+    injury.deathSaveResult='D'+strength+' '+a+' / D'+stamina+' '+b+' · '+(success?'SUCCESS — survives; make another save when the listed interval passes.':'FAILURE — character dies.');
+    if(!success)injury.status='dead';
+    saveInjuries();
+    const h=document.getElementById('injuryResult');if(h)h.textContent=injury.deathSaveResult;
+  }
   document.getElementById('rollInjury')?.addEventListener('click',()=>{
     const type=document.getElementById('injuryType').value,die=document.getElementById('injuryDie').value,sides=Number(die.slice(1)),roll=dieRoll(sides),entry=injuryTables[type][Math.min(11,roll-1)];
     const record={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),type,die,roll,name:entry[0],lethal:entry[1],deathSave:entry[2],healing:entry[3],effect:entry[4],status:'active'};
@@ -349,6 +357,7 @@
   });
   document.getElementById('rerollStressEffect')?.addEventListener('click',rerollCriticalStress);
   renderStressEffect();renderInjuries();
+  if(characterDraft.resolveMax!==undefined&&characterDraft.resolveCurrent!==undefined&&Number(characterDraft.resolveCurrent)<=0&&!stressRoll)rollCriticalStress();
   function refreshConditionUI() {
     const health=Number(characterDraft.healthCurrent||0), healthMax=Number(characterDraft.healthMax||0);
     const resolve=Number(characterDraft.resolveCurrent||0), resolveMax=Number(characterDraft.resolveMax||0);
@@ -392,12 +401,23 @@
     const healthGain=characterDraft.type==='Replicant'?2:1;
     characterDraft.healthCurrent=String(Math.min(healthMax,Number(characterDraft.healthCurrent||0)+healthGain));
     const previousResolve=Number(characterDraft.resolveCurrent||0);
-    characterDraft.resolveCurrent=String(Math.min(resolveMax,previousResolve+1));
-    if(previousResolve<=0&&Number(characterDraft.resolveCurrent)>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}
-    if(previousResolve<=0&&Number(characterDraft.resolveCurrent)>0)characterDraft.stressEffects='';
-    const h=document.querySelector('[data-character="healthCurrent"]'),r=document.querySelector('[data-character="resolveCurrent"]');
-    if(h)h.value=characterDraft.healthCurrent;if(r)r.value=characterDraft.resolveCurrent;
+    let resolveRecovery='No Resolve recovered.';
+    if(previousResolve<resolveMax){
+      const empathyDie=dieByRating[characterDraft.empathy||'C']||8,resolveCheck=dieRoll(empathyDie);
+      if(resolveCheck===1){
+        characterDraft.resolveMax=String(Math.max(0,resolveMax-1));
+        characterDraft.resolveCurrent=String(Math.min(previousResolve,Number(characterDraft.resolveMax)));
+        resolveRecovery='Resolve recovery roll: D'+empathyDie+' = 1. The point is permanently lost; maximum Resolve reduced by 1.';
+      }else{
+        characterDraft.resolveCurrent=String(Math.min(resolveMax,previousResolve+1));
+        resolveRecovery='Resolve recovery roll: D'+empathyDie+' = '+resolveCheck+'. Recover 1 Resolve.';
+        if(previousResolve<=0&&Number(characterDraft.resolveCurrent)>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}
+      }
+    }
+    const h=document.querySelector('[data-character="healthCurrent"]'),r=document.querySelector('[data-character="resolveCurrent"]'),rm=document.querySelector('[data-character="resolveMax"]');
+    if(h)h.value=characterDraft.healthCurrent;if(r)r.value=characterDraft.resolveCurrent;if(rm)rm.value=characterDraft.resolveMax;
     const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';
+    const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.textContent=(characterDraft.type==='Replicant'?'Replicant: +2 Health. ':'Human: +1 Health. ')+resolveRecovery;
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
   });
   document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { if(field.dataset.character==='resolveCurrent'){const previous=Number(field.dataset.previousValue??characterDraft.resolveCurrent??0),current=Number(field.value||0);checkStressBreak(previous,current);if(previous<=0&&current>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}} field.dataset.previousValue=field.value; refreshCharacterCalculations(); refreshPlayerDashboard(); }));
