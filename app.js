@@ -273,7 +273,7 @@
         })?1:0;
       }
     }
-    document.getElementById('skillsBasePanel')?.classList.toggle('has-available-upgrade',availableSkills>0);
+    document.getElementById('advancementPanel')?.classList.toggle('has-available-upgrade',availableSkills>0);
     document.getElementById('specialtiesPanel')?.classList.toggle('has-available-upgrade',availableSpecialties>0);
     const total=availableSkills+availableSpecialties;
     tabs.forEach(tab=>{
