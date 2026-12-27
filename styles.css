@@ -830,3 +830,14 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 @media (max-width: 650px) {
   .identity-basics.player-form { gap: 8px; }
 }
+
+
+/* BUILD 0.5.24 — remove excess scroll space beneath the build marker. */
+@media (max-width: 650px) {
+  .app-shell {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .app-version {
+    margin: 18px 0 10px;
+  }
+}
