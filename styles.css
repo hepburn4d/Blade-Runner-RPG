@@ -170,3 +170,12 @@ button{border:1px solid var(--line)}
 .equipment-details{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--muted);font-size:10px;line-height:1.45}
 .equipment-details p{width:100%;margin:0;color:#c0c1ba;font:12px/1.5 var(--serif)}
 .equipment-detail{font-size:8px;letter-spacing:.7px;text-transform:uppercase;color:var(--secondary)}
+
+
+/* Player condition tracking */
+.condition-state{margin:10px 0;padding:11px;border:1px solid var(--line);font-size:9px;letter-spacing:1.5px;color:var(--accent);text-align:center;background:rgba(0,0,0,.35)}
+.condition-state.is-broken{border-color:#a34e4e;color:#e18b82;background:rgba(90,20,20,.16)}
+.condition-value{font:400 26px 'Barlow Condensed';letter-spacing:1px;color:var(--text)}
+.condition-actions{display:flex;gap:7px}
+.condition-actions .outline-button{min-width:40px;padding:7px 12px;font-size:17px;line-height:1}
+#applyDowntime{justify-self:start}
