@@ -628,6 +628,16 @@
     currencyDialogValue.value=String(Number(characterDraft[editingCurrencyKey]||0));
     if(typeof currencyDialog.showModal==='function')currencyDialog.showModal();
   }));
+  document.getElementById('decreaseCurrency')?.addEventListener('click',()=>{
+    const current=Number(currencyDialogValue.value);
+    currencyDialogValue.value=String(Math.max(0,(Number.isFinite(current)?current:0)-1));
+    currencyDialogValue.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  document.getElementById('increaseCurrency')?.addEventListener('click',()=>{
+    const current=Number(currencyDialogValue.value);
+    currencyDialogValue.value=String(Math.max(0,(Number.isFinite(current)?current:0)+1));
+    currencyDialogValue.dispatchEvent(new Event('input',{bubbles:true}));
+  });
   document.getElementById('saveCurrency')?.addEventListener('click',()=>{
     const value=Number(currencyDialogValue.value);
     if(!Number.isInteger(value)||value<0){currencyDialogValue.focus();return;}
