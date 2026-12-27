@@ -152,6 +152,7 @@
     };
     field.addEventListener('input', saveField);
     field.addEventListener('change', saveField);
+    if(key==='resolveCurrent')field.dataset.previousValue=field.value;
   });
 
   refreshArchetypes(); // Re-filter the list after restoring the saved Human/Replicant type.
@@ -236,6 +237,115 @@
     if (status) status.textContent = !rule ? 'Select years on the force to check character creation.' : !completeAttributes || !completeSkills ? 'Complete all ratings to check your starting allocations.' : !replicantBonusValid ? 'A Replicant’s additional attribute increase must be spent on Strength or Agility.' : attributeValid && skillValid ? 'Ratings are within the starting allocation limits.' : 'Check your ratings: one or more starting allocation limits have been exceeded.';
     localStorage.setItem(characterKey, JSON.stringify(characterDraft));
   }
+  const injuryTables={
+    crushing:[
+      ['Teeth knocked out',false,'—','Week','Disadvantage to Manipulation rolls.'],
+      ['Broken nose',false,'—','Week','Disadvantage to Observation rolls.'],
+      ['Broken fingers',false,'—','Week','Disadvantage to Firearms and Close Combat.'],
+      ['Gouged eye',false,'—','Month','Disadvantage to Firearms and Observation.'],
+      ['Cracked ribs',false,'—','Week','Disadvantage to Mobility rolls.'],
+      ['Concussion',false,'—','Week','Disadvantage to Observation and Tech.'],
+      ['Broken leg',false,'—','Month','You cannot stand upright; crawling is the only possible movement.'],
+      ['Broken arm',false,'—','Month','One arm cannot be used.'],
+      ['Internal bleeding',true,'Shift','Week','Disadvantage to Stamina and Mobility.'],
+      ['Broken neck',true,'Shift','Permanent','You cannot move at all.'],
+      ['Shattered pelvis',true,'Round','Month','You cannot stand upright; crawling is the only possible movement.'],
+      ['Crushed skull',true,'—','—','Instant death.']
+    ],
+    piercing:[
+      ['Ear shot off',false,'—','Week','Disadvantage to all Observation rolls.'],
+      ['Hand impaled',false,'—','Week','Disadvantage to Firearms and Close Combat.'],
+      ['Pierced eye',false,'—','Month','Disadvantage to Firearms and Observation.'],
+      ['Shoulder hit',false,'—','Week','Disadvantage to Mobility and Firearms.'],
+      ['Bleeding gut',true,'Shift','Week','Any Mobility roll re-opens the wound.'],
+      ['Cracked skull',true,'Shift','Week','Disadvantage to Observation and Tech.'],
+      ['Punctured lung',true,'Shift','Month','Disadvantage to Stamina and Mobility.'],
+      ['Brains blown out',true,'—','Permanent','Instant death.'],
+      ['Massive internal organ damage',true,'Round','Month','You cannot stand upright; crawling is the only possible movement.'],
+      ['Shot in the heart',true,'—','Permanent','Instant death.'],
+      ['Severed leg',true,'Shift','Permanent','You cannot stand upright; crawling is the only possible movement.'],
+      ['Shattered head',true,'—','Permanent','Instant death.']
+    ]
+  };
+  const stressTables={
+    Human:[
+      ['To Live in Fear','Paralyzed by fear or indecision; cannot force yourself to act.'],
+      ['Too Bad She Won’t Live','Break down in despair; may move to safety but cannot perform skill rolls.'],
+      ['No Choice, Pal','Surrender to the obstacle or adversary; otherwise see result 2.'],
+      ['Tell Him I’m Eating','Lash out against a nearby friendly or neutral character.'],
+      ['Twice as Quit','Leave the scene; cannot actively work on the case or make skill rolls.'],
+      ['Shakes? Me Too','Disadvantage to all skill rolls; no rolls can be pushed.']
+    ],
+    Replicant:[
+      ['Let Me Tell You About My Mother','Immediately attack the nearest person until you or the target is Broken; then result 2.'],
+      ['Time to Die','Collapse and lose the will to live; cannot force yourself to act.'],
+      ['More Human Than Human','Break down in despair; may move to safety but cannot perform skill rolls.'],
+      ['We’re Physical','Perform a non-lethal act of self-harm, typically inflicting one damage.'],
+      ['I’ve Seen Things','Must seek emotional connection; cannot make skill rolls or leave unless life is in danger.'],
+      ['Twice as Bright','Gain an immediate bonus action with advantage; afterwards apply result 2.']
+    ]
+  };
+  let stressRoll=null,controlledRerollAvailable=false;
+  function renderStressEffect(){
+    const host=document.getElementById('stressEffectResult'),button=document.getElementById('rerollStressEffect');
+    if(!host)return;
+    host.replaceChildren();
+    if(!stressRoll){const p=document.createElement('p');p.className='muted';p.textContent='When Resolve reaches zero, the appropriate Human or Replicant effect is rolled automatically.';host.append(p);if(button)button.hidden=true;return;}
+    const label=document.createElement('span');label.className='data-label';label.textContent=stressRoll.type.toUpperCase()+' · D'+stressRoll.sides+' · ROLL '+stressRoll.roll;
+    const title=document.createElement('strong');title.textContent=stressRoll.name;
+    const desc=document.createElement('p');desc.textContent=stressRoll.description;
+    host.append(label,title,desc);
+    if(button)button.hidden=!(characterDraft.specialties||[]).includes('Controlled')||stressRoll.rerolled;
+  }
+  function rollCriticalStress(){
+    const rating=characterDraft.empathy||'C',sides=dieByRating[rating]||8,roll=dieRoll(sides),type=characterDraft.type==='Replicant'?'Replicant':'Human',index=Math.min(5,Math.max(0,roll-1)),entry=stressTables[type][index];
+    stressRoll={type,sides,roll,name:entry[0],description:entry[1],rerolled:false};
+    characterDraft.stressEffects=entry[0]+': '+entry[1];
+    const field=document.querySelector('[data-character="stressEffects"]');if(field)field.value=characterDraft.stressEffects;
+    localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderStressEffect();refreshConditionUI();
+  }
+  function rerollCriticalStress(){
+    if(!stressRoll||stressRoll.rerolled||!(characterDraft.specialties||[]).includes('Controlled'))return;
+    const old=stressRoll,roll=dieRoll(old.sides),entry=stressTables[old.type][Math.min(5,Math.max(0,roll-1))];
+    stressRoll={...old,roll,name:entry[0],description:entry[1],rerolled:true};
+    characterDraft.stressEffects=entry[0]+': '+entry[1]+' (Controlled reroll; original result discarded.)';
+    const field=document.querySelector('[data-character="stressEffects"]');if(field)field.value=characterDraft.stressEffects;
+    localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderStressEffect();
+  }
+  function checkStressBreak(previous,current){
+    if(previous>0&&current<=0)rollCriticalStress();
+  }
+  const injuryKey='injuryRecords';
+  if(!Array.isArray(characterDraft[injuryKey]))characterDraft[injuryKey]=[];
+  function renderInjuries(){
+    const host=document.getElementById('injuryRecords');if(!host)return;host.replaceChildren();
+    if(!characterDraft[injuryKey].length){const p=document.createElement('p');p.className='muted';p.textContent='No critical injuries recorded.';host.append(p);return;}
+    characterDraft[injuryKey].forEach((injury,index)=>{
+      const card=document.createElement('article');card.className='injury-record';
+      const head=document.createElement('div');head.className='injury-record-head';
+      const title=document.createElement('strong');title.textContent=injury.name;
+      const remove=document.createElement('button');remove.type='button';remove.className='outline-button';remove.textContent='REMOVE';remove.addEventListener('click',()=>{characterDraft[injuryKey].splice(index,1);saveInjuries();});
+      head.append(title,remove);
+      const meta=document.createElement('p');meta.textContent=injury.type.toUpperCase()+' · D'+injury.die+' ROLL '+injury.roll+' · '+(injury.lethal?'LETHAL':'NON-LETHAL')+' · HEALING '+injury.healing;
+      const effect=document.createElement('p');effect.textContent=injury.effect;
+      const status=document.createElement('label');status.textContent='Treatment status';
+      const select=document.createElement('select');
+      [['active','Active'],['stabilized','Stabilized'],['healed','Healed'],['permanent','Permanent effect']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;select.append(o)});
+      select.value=injury.status||'active';select.addEventListener('change',()=>{injury.status=select.value;saveInjuries()});status.append(select);
+      card.append(head,meta,effect,status);
+      if(injury.lethal){const save=document.createElement('p');save.className='source-note';save.textContent='Lethal injury: death save due '+injury.deathSave+'. A successful MEDICAL AID roll extends the death-save interval; follow the Core Rulebook timing.';card.append(save);}
+      host.append(card);
+    });
+  }
+  function saveInjuries(){localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderInjuries();}
+  document.getElementById('rollInjury')?.addEventListener('click',()=>{
+    const type=document.getElementById('injuryType').value,die=document.getElementById('injuryDie').value,sides=Number(die.slice(1)),roll=dieRoll(sides),entry=injuryTables[type][Math.min(11,Math.floor((roll-1)*12/sides))];
+    const record={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),type,die,roll,name:entry[0],lethal:entry[1],deathSave:entry[2],healing:entry[3],effect:entry[4],status:'active'};
+    characterDraft[injuryKey].push(record);saveInjuries();
+    const result=document.getElementById('injuryResult');result.textContent='D'+sides+' · '+roll+' — '+record.name+(record.lethal?' · LETHAL':'');
+  });
+  document.getElementById('rerollStressEffect')?.addEventListener('click',rerollCriticalStress);
+  renderStressEffect();renderInjuries();
   function refreshConditionUI() {
     const health=Number(characterDraft.healthCurrent||0), healthMax=Number(characterDraft.healthMax||0);
     const resolve=Number(characterDraft.resolveCurrent||0), resolveMax=Number(characterDraft.resolveMax||0);
@@ -266,7 +376,9 @@
   document.querySelectorAll('[data-condition-change]').forEach(button=>button.addEventListener('click',()=>{
     const key=button.dataset.conditionChange,delta=Number(button.dataset.delta),max=Number(characterDraft[key==='healthCurrent'?'healthMax':'resolveMax']||0);
     const current=Number(characterDraft[key]||0);
+    const previous=current;
     characterDraft[key]=String(Math.max(0,Math.min(max,current+delta)));
+    if(key==='resolveCurrent')checkStressBreak(previous,Number(characterDraft[key]));
     if(key==='resolveCurrent'&&current<=0&&Number(characterDraft[key])>0)characterDraft.stressEffects='';
     const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
     if(key==='resolveCurrent'&&Number(characterDraft[key])>0){const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';}
@@ -278,13 +390,14 @@
     characterDraft.healthCurrent=String(Math.min(healthMax,Number(characterDraft.healthCurrent||0)+healthGain));
     const previousResolve=Number(characterDraft.resolveCurrent||0);
     characterDraft.resolveCurrent=String(Math.min(resolveMax,previousResolve+1));
+    if(previousResolve<=0&&Number(characterDraft.resolveCurrent)>0){characterDraft.stressEffects='';stressRoll=null;renderStressEffect();}
     if(previousResolve<=0&&Number(characterDraft.resolveCurrent)>0)characterDraft.stressEffects='';
     const h=document.querySelector('[data-character="healthCurrent"]'),r=document.querySelector('[data-character="resolveCurrent"]');
     if(h)h.value=characterDraft.healthCurrent;if(r)r.value=characterDraft.resolveCurrent;
     const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
   });
-  document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { refreshCharacterCalculations(); refreshPlayerDashboard(); }));
+  document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { if(field.dataset.character==='resolveCurrent')checkStressBreak(Number(field.dataset.previousValue??characterDraft.resolveCurrent??0),Number(field.value||0)); field.dataset.previousValue=field.value; refreshCharacterCalculations(); refreshPlayerDashboard(); }));
   document.querySelector('[data-character="type"]')?.addEventListener('change', () => { refreshExperienceOptions(); refreshArchetypes(); refreshCharacterCalculations(); });
   yearSelect?.addEventListener('change', () => { characterDraft.years = yearSelect.value; applyStartingBaselines(); refreshCharacterCalculations(); });
   refreshExperienceOptions();
@@ -498,6 +611,7 @@
       const key=activeRoll.costType==='damage'?'healthCurrent':'resolveCurrent',maxKey=activeRoll.costType==='damage'?'healthMax':'resolveMax';
       const max=Number(characterDraft[maxKey]||0),current=Number(characterDraft[key]||0);
       characterDraft[key]=String(Math.max(0,current-cost));
+      if(key==='resolveCurrent')checkStressBreak(current,Number(characterDraft[key]));
       const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
       localStorage.setItem(characterKey,JSON.stringify(characterDraft));
       refreshPlayerDashboard();
