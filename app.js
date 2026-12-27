@@ -460,7 +460,7 @@
     const dice=document.createElement('div');dice.className='roll-dice';
     activeRoll.dice.forEach(d=>{const chip=document.createElement('span');chip.className='roll-die'+(d.value===1?' is-one':d.value>=6?' is-success':'');chip.textContent='D'+d.sides+' · '+d.value;dice.append(chip)});
     const summary=document.createElement('p');summary.textContent=successes(activeRoll.dice)>=1?(successes(activeRoll.dice)>=2?'Critical success — two or more successes.':'Success.'):'Failure — no successes.';
-    const cost=document.createElement('p');cost.className='roll-cost';cost.textContent=activeRoll.pushes?'Push cost applied: '+activeRoll.cost+' '+activeRoll.costType+'.':'';
+    const cost=document.createElement('p');cost.className='roll-cost';cost.textContent=activeRoll.pushes?(activeRoll.costType==='manual'?'Driving push: resolve vehicle consequences with the Game Runner.':'Push cost applied: '+activeRoll.cost+' '+activeRoll.costType+'.'):'';
     rollResult.append(label,title,dice,summary,cost);
     pushButton.disabled=activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.value!==1&&(d.value<6||((d.sides>=10)&&d.value<10)));
     pushButton.textContent=activeRoll.pushes>=activeRoll.maxPushes?'PUSH LIMIT REACHED':'PUSH ROLL';
@@ -481,7 +481,7 @@
     if(modifier==='advantage')dice.push({sides:Math.min(p.attributeDie,p.skillDie),kind:'advantage'});
     if(modifier==='disadvantage')dice.splice(p.attributeDie<=p.skillDie?0:1,1);
     dice=dice.map(d=>({...d,value:dieRoll(d.sides)}));
-    const type=characterDraft.type==='Replicant'?'stress':(p.attribute==='strength'||p.attribute==='agility'?'damage':'stress');
+    const type=p.skill==='driving'?'manual':characterDraft.type==='Replicant'?'stress':(p.attribute==='strength'||p.attribute==='agility'?'damage':'stress');
     activeRoll={skill:p.skill,dice,pushes:0,maxPushes:characterDraft.type==='Replicant'?2:1,costType:type,cost:0,attribute:p.attribute};
     renderRollResult();saveRollHistory();
   }
@@ -489,7 +489,7 @@
     if(!activeRoll||activeRoll.pushes>=activeRoll.maxPushes)return;
     const ones=activeRoll.dice.filter(d=>d.value===1).length;
     const cost=ones;
-    if(cost){
+    if(cost&&activeRoll.costType!=='manual'){
       const key=activeRoll.costType==='damage'?'healthCurrent':'resolveCurrent',maxKey=activeRoll.costType==='damage'?'healthMax':'resolveMax';
       const max=Number(characterDraft[maxKey]||0),current=Number(characterDraft[key]||0);
       characterDraft[key]=String(Math.max(0,current-cost));
@@ -499,7 +499,7 @@
     }
     activeRoll.dice.forEach(d=>{
       if(d.value===1)return;
-      if(d.value>=6&&!(d.sides>=10&&d.value===6))return;
+      if(d.value>=6&&!(d.sides>=10&&d.value<10))return;
       d.value=dieRoll(d.sides);
     });
     activeRoll.pushes++;activeRoll.cost+=cost;
