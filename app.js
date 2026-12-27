@@ -679,6 +679,12 @@
     ];
     const total=groups.reduce((n,g)=>n+g[1].length,0);
     if(count)count.textContent=total+' '+(total===1?'ITEM':'ITEMS');
+    const stage=document.querySelector('.inventory-stage');
+    const rows=Math.max(3,Math.ceil(total/2));
+    if(stage){
+      stage.style.height=Math.max(500,rows*104+32)+'px';
+      host.style.gridTemplateRows='repeat('+rows+', minmax(88px, 1fr))';
+    }
     groups.forEach(([category,items])=>{
       items.forEach(name=>{
         const card=document.createElement('article');card.className='inventory-item';
@@ -702,18 +708,16 @@
     if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('inventory-connectors');svg.setAttribute('aria-hidden','true');stage.insertBefore(svg,host);}
     const w=stage.clientWidth,h=stage.clientHeight;svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.replaceChildren();
     const ns='http://www.w3.org/2000/svg';
-    const points=[
-      [.47,.17],[.53,.17],
-      [.47,.49],[.53,.49],
-      [.47,.84],[.53,.84]
-    ];
     host.querySelectorAll('.inventory-item').forEach((card,index)=>{
       const r=card.getBoundingClientRect(),s=stage.getBoundingClientRect();
       const left=r.left-s.left,top=r.top-s.top;
-      const slot=index%6,side=slot%2===0?'left':'right';
-      const [tx,ty]=points[slot];
+      const side=index%2===0?'left':'right';
+      const row=Math.floor(index/2);
+      const rows=Math.max(3,Math.ceil(host.querySelectorAll('.inventory-item').length/2));
+      const ty=(row+.5)/rows;
+      const tx=side==='left'?.455:.545;
       const endX=tx*w,endY=ty*h;
-      // Start at the card's inner edge and route through the open central channel.
+      // One crisp elbow from each card to its own point along the silhouette.
       const startX=side==='left'?left+r.width:left;
       const startY=top+(r.height/2);
       const path=document.createElementNS(ns,'path');
