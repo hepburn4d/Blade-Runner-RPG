@@ -232,15 +232,27 @@
     const skillCheck = document.getElementById('skillCheck');
     const specialtyCheck = document.getElementById('specialtyCheck');
     const status = document.getElementById('creationStatus');
-    if (attributeCheck) attributeCheck.textContent = attributeUsed === null ? 'Complete all four attributes' : attributeUsed + ' / ' + attributeBudget + ' increases used';
-    if (skillCheck) skillCheck.textContent = skillUsed === null ? 'Complete all thirteen skills' : skillUsed + ' / ' + skillBudget + ' increases used';
+    if (attributeCheck) attributeCheck.textContent = attributeUsed === null ? '—' : attributeUsed + ' / ' + attributeBudget;
+    if (skillCheck) skillCheck.textContent = skillUsed === null ? '—' : skillUsed + ' / ' + skillBudget;
     const specialtyCount = Array.isArray(characterDraft.specialties) ? characterDraft.specialties.length : 0;
-    if (specialtyCheck) specialtyCheck.textContent = rule ? specialtyCount + ' recorded / ' + rule.specialties + ' starting' : 'Select years on the force';
+    if (specialtyCheck) specialtyCheck.textContent = rule ? specialtyCount + ' / ' + rule.specialties : '—';
     const physicalIncreases = ['strength','agility'].reduce((total,key) => total + ({B:1,A:2}[get(key)] || 0), 0);
     const replicantBonusValid = type !== 'Replicant' || physicalIncreases >= 1;
     const attributeValid = attributeUsed !== null && attributeUsed >= 0 && attributeUsed <= attributeBudget && attributeKeys.filter(key => get(key)==='D').length <= 1 && replicantBonusValid;
     const skillValid = skillUsed !== null && skillUsed >= 0 && skillUsed <= skillBudget;
-    if (status) status.textContent = !rule ? 'Select years on the force to check character creation.' : !completeAttributes || !completeSkills ? 'Complete all ratings to check your starting allocations.' : !replicantBonusValid ? 'A Replicant’s additional attribute increase must be spent on Strength or Agility.' : attributeValid && skillValid ? 'Ratings are within the starting allocation limits.' : 'Check your ratings: one or more starting allocation limits have been exceeded.';
+    const allRatingsComplete = completeAttributes && completeSkills;
+    const allocationValid = !!rule && allRatingsComplete && attributeValid && skillValid && specialtyCount === rule.specialties;
+    const warning = !!rule && allRatingsComplete && (!attributeValid || !skillValid || !replicantBonusValid || specialtyCount > rule.specialties);
+    const badge = document.getElementById('allocationBadge');
+    if (badge) {
+      badge.textContent = allocationValid ? 'VALID' : warning ? 'CHECK REQUIRED' : 'IN PROGRESS';
+      badge.classList.toggle('is-valid', allocationValid);
+      badge.classList.toggle('is-warning', warning);
+    }
+    if (status) {
+      status.hidden = !warning;
+      status.textContent = !replicantBonusValid ? 'Replicant bonus: spend the additional increase on Strength or Agility.' : !attributeValid ? 'Attribute increases exceed the starting allowance or rating limits.' : !skillValid ? 'Skill increases exceed the starting allowance.' : specialtyCount > rule.specialties ? 'Too many starting specialties selected.' : '';
+    }
     localStorage.setItem(characterKey, JSON.stringify(characterDraft));
   }
   const injuryTables={
