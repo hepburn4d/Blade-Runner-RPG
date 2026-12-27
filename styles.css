@@ -1667,3 +1667,35 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 .reference-category-picker{width:100%;min-height:46px;font-size:16px}
 .player-reference-results{max-height:calc(88dvh - 155px);gap:9px}
 @media(max-width:430px){.player-reference-shell{gap:10px;padding:10px 12px 15px}.player-reference-results{max-height:calc(88dvh - 145px)}.player-reference-entry{padding:11px 12px}}
+
+
+/* BUILD 0.5.68 — use an explicit two-column grid for Safari-safe archetype field alignment. */
+.player-form label .field-with-info{
+  display:grid !important;
+  grid-template-columns:34px minmax(0,1fr) !important;
+  align-items:center !important;
+  column-gap:9px !important;
+  width:100% !important;
+  min-width:0 !important;
+}
+.player-form label .field-with-info > .info-link{
+  grid-column:1 !important;
+  grid-row:1 !important;
+  display:inline-flex !important;
+  width:34px !important;
+  min-width:34px !important;
+  max-width:34px !important;
+  height:34px !important;
+  margin:0 !important;
+  justify-self:start !important;
+}
+.player-form label .field-with-info > select{
+  grid-column:2 !important;
+  grid-row:1 !important;
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
