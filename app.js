@@ -190,9 +190,9 @@
     if(completeButton)completeButton.hidden=active||retired;
     if(lifecycleMessage)lifecycleMessage.textContent=active?'CHARACTER ACTIVE · Starting allocations approved.':retired?'CHARACTER RETIRED':'Complete all starting allocations to approve this character.';
     if(advancementPanel)advancementPanel.hidden=!active;
-    document.querySelectorAll('[data-character]').forEach(field=>{const key=field.dataset.character;if(attributeKeys.includes(key)||skillKeys.includes(key))field.disabled=active||retired;});
+    document.querySelectorAll('[data-character]').forEach(field=>{const key=field.dataset.character;if(attributeKeys.includes(key)||skillKeys.includes(key)||key==='type'||key==='years')field.disabled=active||retired;});
     const sp=document.getElementById('specialtyPicker'),ab=document.getElementById('addSpecialty');
-    if(sp)sp.disabled=active||retired;if(ab)ab.disabled=active||retired;
+    if(sp)sp.disabled=retired;if(ab)ab.disabled=retired;
     if(advancementSkill){
       const current=advancementSkill.value;advancementSkill.replaceChildren();
       skillKeys.forEach(key=>{const rating=characterDraft[key]||'D';if(rating==='A')return;const option=document.createElement('option');option.value=key;option.textContent=skillLabels[key]+' · '+rating+' → '+({D:'C',C:'B',B:'A'}[rating]);advancementSkill.append(option);});
