@@ -894,3 +894,56 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   .inventory-item { min-height:48px; padding:6px; }
   .inventory-item-info strong { font-size:13px; }
 }
+
+
+/* BUILD 0.5.26 — irregular equipment callouts and body locator lines. */
+.inventory-stage { min-height: 410px; }
+.inventory-connectors {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  overflow:visible;
+  pointer-events:none;
+}
+.inventory-connector-line {
+  fill:none;
+  stroke:rgba(119,224,218,.78);
+  stroke-width:1.1;
+  vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 3px rgba(92,226,220,.8));
+}
+.inventory-connector-node {
+  fill:#b8fff4;
+  stroke:rgba(92,226,220,.95);
+  stroke-width:1;
+  filter:drop-shadow(0 0 4px rgba(92,226,220,.95));
+}
+.inventory-connector-halo {
+  fill:rgba(92,226,220,.13);
+  stroke:rgba(92,226,220,.55);
+  stroke-width:1;
+  filter:drop-shadow(0 0 5px rgba(92,226,220,.75));
+}
+.inventory-grid {
+  z-index:2;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-content:space-around;
+  gap:9px 12px;
+  padding:12px 0;
+}
+.inventory-item {
+  position:relative;
+  width:calc(100% - 10px);
+  min-height:55px;
+}
+.inventory-item:nth-child(4n+1) { transform:translateX(2px) translateY(-4px); }
+.inventory-item:nth-child(4n+2) { justify-self:end; transform:translateX(-1px) translateY(7px); }
+.inventory-item:nth-child(4n+3) { transform:translateX(-3px) translateY(2px); }
+.inventory-item:nth-child(4n) { justify-self:end; transform:translateX(3px) translateY(-6px); }
+@media (max-width:390px) {
+  .inventory-stage { min-height:390px; }
+  .inventory-grid { gap:8px; }
+  .inventory-item { width:calc(100% - 5px); min-height:50px; }
+}
