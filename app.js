@@ -30,6 +30,12 @@
       if (active) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
     });
+    document.querySelectorAll('.character-subnav button').forEach(item => {
+      const active = item.dataset.characterTab === name;
+      item.classList.toggle('active', active);
+      if (active) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
     document.getElementById('mainContent').focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'smooth'});
   }
@@ -747,5 +753,42 @@
   });
   renderStoryEntries();
 
+  // Keep secondary character-sheet sections accessible without forcing long scrolls.
+  function makeDisclosure(panel, defaultOpen = false) {
+    if (!panel || panel.parentElement?.classList.contains('mobile-disclosure')) return;
+    const label = panel.querySelector(':scope > .data-label');
+    if (!label) return;
+    const details = document.createElement('details');
+    details.className = 'mobile-disclosure';
+    details.open = defaultOpen;
+    const summary = document.createElement('summary');
+    summary.textContent = label.textContent.trim();
+    summary.setAttribute('aria-label', label.textContent.trim() + ' section');
+    const content = document.createElement('div');
+    content.className = 'mobile-disclosure-content';
+    panel.classList.add('mobile-disclosure-panel');
+    panel.parentNode.insertBefore(details, panel);
+    details.append(summary, content);
+    content.append(panel);
+    label.remove();
+  }
+  const personalHistory = document.querySelector('#view-player-profile .compact-panel.player-form:nth-of-type(2)');
+  makeDisclosure(personalHistory, false);
+  const gearView = document.getElementById('view-player-gear');
+  if (gearView) {
+    [...gearView.querySelectorAll('.compact-panel.player-form')].slice(1).forEach(panel => makeDisclosure(panel, false));
+  }
+  const statusView = document.getElementById('view-player-status');
+  if (statusView) {
+    [...statusView.querySelectorAll('.compact-panel.player-form')].filter(panel => {
+      const heading = panel.querySelector(':scope > .data-label')?.textContent || '';
+      return /CRITICAL INJURIES|CRITICAL STRESS EFFECT/.test(heading);
+    }).forEach(panel => makeDisclosure(panel, false));
+    const advancement = [...statusView.querySelectorAll('.compact-panel')].find(panel =>
+      panel.querySelector(':scope > .data-label')?.textContent.includes('ADVANCEMENT & CURRENCY'));
+    makeDisclosure(advancement, false);
+  }
+
   setMode(mode);
+
 })();
