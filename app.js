@@ -236,6 +236,21 @@
     if (status) status.textContent = !rule ? 'Select years on the force to check character creation.' : !completeAttributes || !completeSkills ? 'Complete all ratings to check your starting allocations.' : !replicantBonusValid ? 'A Replicant’s additional attribute increase must be spent on Strength or Agility.' : attributeValid && skillValid ? 'Ratings are within the starting allocation limits.' : 'Check your ratings: one or more starting allocation limits have been exceeded.';
     localStorage.setItem(characterKey, JSON.stringify(characterDraft));
   }
+  function refreshConditionUI() {
+    const health=Number(characterDraft.healthCurrent||0), healthMax=Number(characterDraft.healthMax||0);
+    const resolve=Number(characterDraft.resolveCurrent||0), resolveMax=Number(characterDraft.resolveMax||0);
+    const brokenHealth=health<=0, brokenResolve=resolve<=0;
+    const state=document.getElementById('conditionState');
+    if(state){
+      state.classList.toggle('is-broken',brokenHealth||brokenResolve);
+      state.textContent=brokenHealth&&brokenResolve?'BROKEN · DAMAGE & STRESS':brokenHealth?'BROKEN BY DAMAGE':brokenResolve?'BROKEN BY STRESS':'WITHIN OPERATIONAL LIMITS';
+    }
+    const h=document.getElementById('healthReadout'),r=document.getElementById('resolveReadout');
+    if(h)h.textContent=health+' / '+healthMax;
+    if(r)r.textContent=resolve+' / '+resolveMax;
+    const recovery=document.getElementById('recoverySummary');
+    if(recovery)recovery.textContent=(characterDraft.type==='Replicant'?'Replicant recovery: +2 Health':'Human recovery: +1 Health')+' and +1 Resolve per Shift of Downtime. Critical injuries are not automatically cleared.';
+  }
   function refreshPlayerDashboard() {
     const get = key => characterDraft[key] || '';
     const name = document.querySelector('[data-dashboard="name"]');
@@ -246,7 +261,24 @@
     if (type) type.textContent = get('type') || 'HUMAN / REPLICANT';
     if (health) health.textContent = (get('healthCurrent') || '—') + ' / ' + (get('healthMax') || '—');
     if (resolve) resolve.textContent = (get('resolveCurrent') || '—') + ' / ' + (get('resolveMax') || '—');
+    refreshConditionUI();
   }
+  document.querySelectorAll('[data-condition-change]').forEach(button=>button.addEventListener('click',()=>{
+    const key=button.dataset.conditionChange,delta=Number(button.dataset.delta),max=Number(characterDraft[key==='healthCurrent'?'healthMax':'resolveMax']||0);
+    const current=Number(characterDraft[key]||0);
+    characterDraft[key]=String(Math.max(0,Math.min(max,current+delta)));
+    const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
+    localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
+  }));
+  document.getElementById('applyDowntime')?.addEventListener('click',()=>{
+    const healthMax=Number(characterDraft.healthMax||0),resolveMax=Number(characterDraft.resolveMax||0);
+    const healthGain=characterDraft.type==='Replicant'?2:1;
+    characterDraft.healthCurrent=String(Math.min(healthMax,Number(characterDraft.healthCurrent||0)+healthGain));
+    characterDraft.resolveCurrent=String(Math.min(resolveMax,Number(characterDraft.resolveCurrent||0)+1));
+    const h=document.querySelector('[data-character="healthCurrent"]'),r=document.querySelector('[data-character="resolveCurrent"]');
+    if(h)h.value=characterDraft.healthCurrent;if(r)r.value=characterDraft.resolveCurrent;
+    localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
+  });
   document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { refreshCharacterCalculations(); refreshPlayerDashboard(); }));
   document.querySelector('[data-character="type"]')?.addEventListener('change', () => { refreshExperienceOptions(); refreshArchetypes(); refreshCharacterCalculations(); });
   yearSelect?.addEventListener('change', () => { characterDraft.years = yearSelect.value; applyStartingBaselines(); refreshCharacterCalculations(); });
