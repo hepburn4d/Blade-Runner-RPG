@@ -11,7 +11,7 @@
     mode = next;
     localStorage.setItem('br-companion-mode', mode);
     document.documentElement.dataset.mode = mode;
-    modeLabel.textContent = mode === 'runner' ? 'GAME RUNNER' : 'PLAYER';
+    modeLabel.textContent = mode === 'runner' ? 'GAME RUNNER' : 'BLADE RUNNER';
     if (welcomeText) welcomeText.textContent = mode === 'runner'
       ? 'Your cases, your crew, and everything in between.'
       : 'Your character, your story, and the city around you.';
