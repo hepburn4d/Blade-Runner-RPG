@@ -1470,3 +1470,66 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   .currency-stepper { grid-template-columns:46px minmax(0,1fr) 46px; max-width:240px; gap:8px; }
   .currency-step { width:46px; min-width:46px; }
 }
+
+/* BUILD 0.5.54 — visual Health and Resolve meters with generous touch controls. */
+.status-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.status-card {
+  min-width:0;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  border:1px solid var(--line,rgba(170,210,210,.32));
+  background:rgba(5,12,13,.72);
+}
+.status-card-heading { display:flex; flex-direction:column; align-items:flex-start; gap:7px; }
+.status-card-heading .condition-value {
+  padding:0;
+  min-height:36px;
+  border:0;
+  background:transparent;
+  text-align:left;
+  font-size:25px;
+  line-height:1.1;
+  letter-spacing:.04em;
+}
+.vital-track {
+  width:100%;
+  height:13px;
+  overflow:hidden;
+  position:relative;
+  border:1px solid rgba(160,180,180,.32);
+  background:rgba(100,110,110,.20);
+}
+.vital-fill { display:block; width:0; height:100%; transition:width .22s ease; }
+.health-track .vital-fill {
+  background:linear-gradient(90deg,#7c2025,#d34b50);
+  box-shadow:0 0 10px rgba(220,55,65,.32);
+}
+.resolve-track .vital-fill {
+  background:linear-gradient(90deg,#aeb8ba,#f1f3f0);
+  box-shadow:0 0 9px rgba(235,240,240,.22);
+}
+.status-card-resolve.is-low .resolve-track .vital-fill {
+  background:linear-gradient(90deg,#555b60,#858b8f);
+  box-shadow:none;
+}
+.status-card.is-depleted .vital-track { border-color:rgba(220,90,90,.5); }
+.condition-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.condition-actions .outline-button {
+  width:100%;
+  min-height:48px;
+  padding:8px;
+  font-size:20px;
+  touch-action:manipulation;
+}
+.status-card-health { border-color:rgba(210,90,95,.42); }
+.status-card-resolve { border-color:rgba(185,195,195,.36); }
+@media(max-width:390px) {
+  .status-grid { gap:8px; }
+  .status-card { padding:11px; gap:13px; }
+  .status-card-heading .condition-value { font-size:23px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .vital-fill { transition:none; }
+}
