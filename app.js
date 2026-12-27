@@ -398,9 +398,19 @@
     const health = document.querySelector('[data-dashboard="health"]');
     const resolve = document.querySelector('[data-dashboard="resolve"]');
     if (name) name.textContent = get('name') || 'UNNAMED RUNNER';
-    if (type) type.textContent = get('type') || 'HUMAN / REPLICANT';
+    if (type) type.textContent = (get('type') || 'HUMAN / REPLICANT').toUpperCase() + (get('archetype') ? ' · ' + get('archetype').toUpperCase() : '');
     if (health) health.textContent = (get('healthCurrent') || '—') + ' / ' + (get('healthMax') || '—');
     if (resolve) resolve.textContent = (get('resolveCurrent') || '—') + ' / ' + (get('resolveMax') || '—');
+    ['health','resolve'].forEach(key => {
+      const current = Number(get(key + 'Current'));
+      const maximum = Number(get(key + 'Max'));
+      const bar = document.querySelector('[data-vital-bar="' + key + '"]');
+      const state = document.querySelector('[data-vital-state="' + key + '"]');
+      const label = document.querySelector('[data-vital-label="' + key + '"]');
+      if (bar) bar.style.width = maximum > 0 ? Math.max(0,Math.min(100,current / maximum * 100)) + '%' : '0%';
+      if (state) state.classList.toggle('is-depleted', maximum > 0 && current <= 0);
+      if (label) label.textContent = maximum > 0 && current <= 0 ? 'DEPLETED' : maximum > 0 && current / maximum <= .25 ? 'LOW' : 'OPERATIONAL';
+    });
     refreshConditionUI();
   }
   document.querySelectorAll('[data-condition-change]').forEach(button=>button.addEventListener('click',()=>{
@@ -726,11 +736,27 @@
   const storyTitle = document.getElementById('storyTitle');
   const storyBody = document.getElementById('storyBody');
   const storyList = document.getElementById('storyEntries');
+  function refreshHomeJournal() {
+    const latestButton = document.getElementById('homeLatestEntry');
+    const empty = document.getElementById('homeJournalEmpty');
+    const meta = document.getElementById('homeLatestMeta');
+    const title = document.getElementById('homeLatestTitle');
+    const body = document.getElementById('homeLatestBody');
+    const latest = storyEntries.length ? [...storyEntries].sort((x,y) => new Date(y.createdAt) - new Date(x.createdAt))[0] : null;
+    if (latestButton) latestButton.hidden = !latest;
+    if (empty) empty.hidden = !!latest;
+    if (latest) {
+      if (meta) meta.textContent = (latest.type || 'ENTRY').toUpperCase() + ' · ' + new Date(latest.createdAt).toLocaleDateString();
+      if (title) title.textContent = latest.title || 'Untitled entry';
+      if (body) body.textContent = latest.body || '';
+    }
+  }
   function renderStoryEntries() {
     if (!storyList) return;
     storyList.replaceChildren();
     const count = document.getElementById('storyCount');
     if (count) count.textContent = storyEntries.length + (storyEntries.length === 1 ? ' ENTRY' : ' ENTRIES');
+    refreshHomeJournal();
     if (!storyEntries.length) {
       const empty = document.createElement('p'); empty.className = 'muted'; empty.textContent = 'Your journal is empty. Record your first discovery above.'; storyList.append(empty); return;
     }
