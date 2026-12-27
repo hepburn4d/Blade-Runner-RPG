@@ -12,7 +12,7 @@
     localStorage.setItem('br-companion-mode', mode);
     document.documentElement.dataset.mode = mode;
     modeLabel.textContent = mode === 'runner' ? 'GAME RUNNER' : 'PLAYER';
-    welcomeText.textContent = mode === 'runner'
+    if (welcomeText) welcomeText.textContent = mode === 'runner'
       ? 'Your cases, your crew, and everything in between.'
       : 'Your character, your story, and the city around you.';
     document.querySelectorAll('.bottom-nav > .nav-item').forEach(item => item.hidden = mode !== 'runner');
@@ -25,7 +25,7 @@
   function showView(name) {
     views.forEach(view => view.classList.toggle('active', view.id === 'view-' + name));
     navItems.forEach(item => {
-      const active = item.dataset.view === name;
+      const active = item.dataset.view === name || (mode === 'player' && item.dataset.view === 'player-profile' && ['player-profile','player-stats','player-gear','player-status'].includes(name));
       item.classList.toggle('active', active);
       if (active) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
@@ -34,7 +34,7 @@
     window.scrollTo({top:0,behavior:'smooth'});
   }
   modeSwitch.addEventListener('click', () => setMode(mode === 'runner' ? 'player' : 'runner'));
-  navItems.forEach(item => item.addEventListener('click', () => showView(item.dataset.view)));
+  navItems.forEach(item => item.addEventListener('click', () => showView(item.dataset.view)));\n  document.querySelectorAll('[data-character-tab]').forEach(item => item.addEventListener('click', () => showView(item.dataset.characterTab)));
   document.querySelectorAll('[data-go]').forEach(item => item.addEventListener('click', () => showView(item.dataset.go)));
 
   // Persistent four-Shift clock.
@@ -168,6 +168,41 @@
   }
   document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', refreshPlayerDashboard));
   refreshPlayerDashboard();
+
+  // Player journal: one canonical record for case notes, people, places and personal events.
+  const storyKey = 'br-player-story-journal';
+  let storyEntries = [];
+  try { storyEntries = JSON.parse(localStorage.getItem(storyKey) || '[]'); } catch (_) { storyEntries = []; }
+  const storyType = document.getElementById('storyType');
+  const storyTitle = document.getElementById('storyTitle');
+  const storyBody = document.getElementById('storyBody');
+  const storyList = document.getElementById('storyEntries');
+  function renderStoryEntries() {
+    if (!storyList) return;
+    storyList.replaceChildren();
+    const count = document.getElementById('storyCount');
+    if (count) count.textContent = storyEntries.length + (storyEntries.length === 1 ? ' ENTRY' : ' ENTRIES');
+    if (!storyEntries.length) {
+      const empty = document.createElement('p'); empty.className = 'muted'; empty.textContent = 'Your journal is empty. Record your first discovery above.'; storyList.append(empty); return;
+    }
+    [...storyEntries].reverse().forEach(entry => {
+      const article = document.createElement('article'); article.className = 'story-entry';
+      const meta = document.createElement('div'); meta.className = 'story-entry-meta'; meta.textContent = entry.type + ' · ' + new Date(entry.createdAt).toLocaleString();
+      const title = document.createElement('strong'); title.textContent = entry.title;
+      const body = document.createElement('p'); body.textContent = entry.body;
+      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'outline-button'; remove.textContent = 'DELETE ENTRY';
+      remove.addEventListener('click', () => { storyEntries = storyEntries.filter(item => item.id !== entry.id); localStorage.setItem(storyKey, JSON.stringify(storyEntries)); renderStoryEntries(); });
+      article.append(meta,title,body,remove); storyList.append(article);
+    });
+  }
+  document.getElementById('saveStoryEntry')?.addEventListener('click', () => {
+    const title = storyTitle?.value.trim(), body = storyBody?.value.trim();
+    if (!title || !body) { ( !title ? storyTitle : storyBody )?.focus(); return; }
+    storyEntries.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), type: storyType.value, title, body, createdAt: new Date().toISOString()});
+    localStorage.setItem(storyKey, JSON.stringify(storyEntries));
+    storyTitle.value = ''; storyBody.value = ''; renderStoryEntries();
+  });
+  renderStoryEntries();
 
   setMode(mode);
 })();
