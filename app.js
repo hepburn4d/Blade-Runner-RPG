@@ -204,12 +204,16 @@
     const rule = experienceRules[years];
     let healthMax = '', resolveMax = '';
     if (completeAttributes) {
+      const previousHealthMax = Number(characterDraft.healthMax);
+      const previousResolveMax = Number(characterDraft.resolveMax);
       healthMax = Math.ceil((dieSizes[get('strength')] + dieSizes[get('agility')]) / 4) + (type === 'Replicant' ? 2 : 0);
       resolveMax = Math.ceil((dieSizes[get('intelligence')] + dieSizes[get('empathy')]) / 4) - (type === 'Replicant' ? 2 : 0);
       const h = document.querySelector('[data-character="healthMax"]');
       const r = document.querySelector('[data-character="resolveMax"]');
       if (h) h.value = healthMax;
       if (r) r.value = resolveMax;
+      if (!get('healthCurrent') || Number(get('healthCurrent')) === previousHealthMax) characterDraft.healthCurrent = String(healthMax);
+      if (!get('resolveCurrent') || Number(get('resolveCurrent')) === previousResolveMax) characterDraft.resolveCurrent = String(resolveMax);
       characterDraft.healthMax = String(healthMax);
       characterDraft.resolveMax = String(resolveMax);
     }
@@ -225,7 +229,7 @@
     if (skillCheck) skillCheck.textContent = skillUsed === null ? 'Complete all thirteen skills' : skillUsed + ' / ' + skillBudget + ' increases used';
     const specialtyCount = (get('specialties').split(/[;,\n]/).map(x=>x.trim()).filter(Boolean)).length;
     if (specialtyCheck) specialtyCheck.textContent = rule ? specialtyCount + ' recorded / ' + rule.specialties + ' starting' : 'Select years on the force';
-    const physicalIncreases = ['strength','agility'].reduce((total,key) => total + ({D:-1,C:0,B:1,A:2}[get(key)] || 0), 0);
+    const physicalIncreases = ['strength','agility'].reduce((total,key) => total + ({B:1,A:2}[get(key)] || 0), 0);
     const replicantBonusValid = type !== 'Replicant' || physicalIncreases >= 1;
     const attributeValid = attributeUsed !== null && attributeUsed >= 0 && attributeUsed <= attributeBudget && attributeKeys.filter(key => get(key)==='D').length <= 1 && replicantBonusValid;
     const skillValid = skillUsed !== null && skillUsed >= 0 && skillUsed <= skillBudget;
