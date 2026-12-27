@@ -193,3 +193,12 @@ button{border:1px solid var(--line)}
 .roll-history{display:grid;gap:7px}
 .roll-history-row{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid var(--line-soft);font-size:10px;color:var(--muted)}
 .roll-history-row strong{color:var(--accent);white-space:nowrap}
+
+/* Critical injury and stress tracking */
+.injury-result,.stress-effect-result{display:grid;gap:7px;padding:10px;border:1px solid var(--line-soft);font-size:11px}
+.injury-records{display:grid;gap:9px;margin-top:10px}
+.injury-record{display:grid;gap:7px;padding:11px;border:1px solid var(--line-soft)}
+.injury-record-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.injury-record-head strong,.stress-effect-result strong{font:400 17px 'Barlow Condensed';letter-spacing:.6px;color:var(--text)}
+.injury-record p,.stress-effect-result p{margin:0;font-size:11px;color:var(--muted)}
+.injury-record label{display:grid;gap:5px;font-size:9px;letter-spacing:1px;color:var(--muted)}
