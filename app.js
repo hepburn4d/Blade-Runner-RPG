@@ -1202,16 +1202,7 @@
   if (gearView) {
     [...gearView.querySelectorAll('.compact-panel.player-form')].forEach(panel => makeDisclosure(panel, false));
   }
-  const statusView = document.getElementById('view-player-status');
-  if (statusView) {
-    [...statusView.querySelectorAll('.compact-panel.player-form')].filter(panel => {
-      const heading = panel.querySelector(':scope > .data-label')?.textContent || '';
-      return /DOWNTIME & RECOVERY|CRITICAL INJURIES|CRITICAL STRESS EFFECT/.test(heading);
-    }).forEach(panel => makeDisclosure(panel, false));
-    const advancement = [...statusView.querySelectorAll('.compact-panel')].find(panel =>
-      panel.querySelector(':scope > .data-label')?.textContent.includes('ADVANCEMENT & CURRENCY'));
-    makeDisclosure(advancement, false);
-  }
+  // Status tools stay permanently visible for quick access; only their order is managed in the markup.
 
   setMode(mode);
 
