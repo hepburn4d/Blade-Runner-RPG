@@ -215,7 +215,7 @@
     characterDraft.advancementHistory.push({type:'skill',skill:key,from:rating,to:next,cost,date:new Date().toISOString()});
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));
     const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=next;
-    const hp=document.querySelector('[data-character="humanity points"]');if(hp)hp.value=characterDraft['humanity points'];
+    refreshCurrencyValues();
     if(advancementMessage)advancementMessage.textContent=skillLabels[key]+' improved '+rating+' → '+next+'. '+cost+' Humanity Points spent.';
     refreshLifecycleUI();refreshCharacterCalculations();
   });
@@ -513,6 +513,27 @@
     const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.textContent=(characterDraft.type==='Replicant'?'Replicant: +2 Health. ':'Human: +1 Health. ')+resolveRecovery;
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
   });
+  const currencyDialog=document.getElementById('currencyDialog');
+  const currencyDialogValue=document.getElementById('currencyDialogValue');
+  let editingCurrencyKey='';
+  function refreshCurrencyValues(){
+    document.querySelectorAll('[data-edit-currency]').forEach(button=>{const key=button.dataset.editCurrency;button.textContent=String(Number(characterDraft[key]||0));});
+  }
+  document.querySelectorAll('[data-edit-currency]').forEach(button=>button.addEventListener('click',()=>{
+    editingCurrencyKey=button.dataset.editCurrency;
+    document.getElementById('currencyDialogTitle').textContent='Edit '+({'promotion points':'Promotion Points','humanity points':'Humanity Points','chinyen points':'Chinyen Points'}[editingCurrencyKey]||'Currency');
+    currencyDialogValue.value=String(Number(characterDraft[editingCurrencyKey]||0));
+    if(typeof currencyDialog.showModal==='function')currencyDialog.showModal();
+  }));
+  document.getElementById('saveCurrency')?.addEventListener('click',()=>{
+    const value=Number(currencyDialogValue.value);
+    if(!Number.isInteger(value)||value<0){currencyDialogValue.focus();return;}
+    characterDraft[editingCurrencyKey]=String(value);
+    localStorage.setItem(characterKey,JSON.stringify(characterDraft));
+    refreshCurrencyValues();
+    currencyDialog.close();
+  });
+  refreshCurrencyValues();
   const maximumDialog=document.getElementById('maximumDialog');
   const maximumDialogValue=document.getElementById('maximumDialogValue');
   let editingMaximumKey='health';
@@ -730,7 +751,7 @@
       characterDraft.advancementHistory.push({type:'specialty',specialty:value,cost:5,shift:'LAPD Training Grounds',date:new Date().toISOString()});
       localStorage.setItem(characterKey,JSON.stringify(characterDraft));select.value='';
       renderSelectionList('specialtyList','specialties','No specialties selected.');refreshCharacterCalculations();
-      const pp=document.querySelector('[data-character="promotion points"]');if(pp)pp.value=characterDraft['promotion points'];
+      refreshCurrencyValues();
       if(specialtyMessage)specialtyMessage.textContent=value+' learned. 5 Promotion Points spent; record one Shift at the LAPD Training Grounds.';
       return;
     }
