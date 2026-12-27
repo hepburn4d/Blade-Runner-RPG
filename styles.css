@@ -790,3 +790,26 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   #view-player-story > h1 { margin-top: 0; margin-bottom: 14px; }
   .journal-entry-form { gap: 12px; }
 }
+
+
+/* BUILD 0.5.20 — tighten vertical rhythm inside expanded Status disclosures. */
+@media (max-width: 650px) {
+  #view-player-status .mobile-disclosure-content { padding: 0 10px 8px; }
+  #view-player-status .mobile-disclosure-panel {
+    gap: 8px;
+    padding: 5px 2px 2px;
+  }
+  #view-player-status .mobile-disclosure-panel > p:not(.source-note) {
+    margin: 0;
+    line-height: 1.4;
+  }
+  #view-player-status .mobile-disclosure-panel > .outline-button {
+    min-height: 42px;
+    margin: 2px 0;
+  }
+  #view-player-status .mobile-disclosure .source-note {
+    margin-top: 5px !important;
+    padding-top: 7px;
+    line-height: 1.35 !important;
+  }
+}
