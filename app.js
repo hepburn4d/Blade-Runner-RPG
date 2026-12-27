@@ -299,7 +299,7 @@
     if(button)button.hidden=!(characterDraft.specialties||[]).includes('Controlled')||stressRoll.rerolled;
   }
   function rollCriticalStress(){
-    const rating=characterDraft.empathy||'C',sides=dieByRating[rating]||8,roll=dieRoll(sides),type=characterDraft.type==='Replicant'?'Replicant':'Human',index=Math.min(5,Math.max(0,roll-1)),entry=stressTables[type][index];
+    const rating=characterDraft.empathy||'C',sides=({A:12,B:10,C:8,D:6}[rating]||8),roll=dieRoll(sides),type=characterDraft.type==='Replicant'?'Replicant':'Human',index=Math.min(5,Math.max(0,roll-1)),entry=stressTables[type][index];
     stressRoll={type,sides,roll,name:entry[0],description:entry[1],rerolled:false};
     characterDraft.stressEffects=entry[0]+': '+entry[1];
     characterDraft.stressRoll=stressRoll;
@@ -342,26 +342,27 @@
   }
   function saveInjuries(){localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderInjuries();}
   function rollDeathSave(injury,push=false){
-    const strength=dieByRating[characterDraft.strength||'C']||8,stamina=dieByRating[characterDraft.stamina||'D']||6;
-    if(!push)injury.deathSaveDice=[{sides:strength,value:dieRoll(strength)},{sides:stamina,value:dieRoll(stamina)}];
+    const strength=dieByRating[characterDraft.strength||'C']||8,stamina=dieByRating[characterDraft.stamina||'D']||6,maxPushes=characterDraft.type==='Replicant'?2:1;
+    if(!push){injury.deathSaveDice=[{sides:strength,value:dieRoll(strength)},{sides:stamina,value:dieRoll(stamina)}];injury.deathSavePushes=0;}
     else{
-      if(Number(characterDraft.healthCurrent||0)<=0||Number(characterDraft.resolveCurrent||0)<=0)return;
-      const ones=injury.deathSaveDice.filter(d=>d.value===1).length;
-      const costKey=characterDraft.type==='Replicant'?'resolveCurrent':'healthCurrent';
+      if(Number(characterDraft.healthCurrent||0)<=0||Number(characterDraft.resolveCurrent||0)<=0||(injury.deathSavePushes||0)>=maxPushes)return;
+      const ones=injury.deathSaveDice.filter(d=>d.value===1).length,costKey=characterDraft.type==='Replicant'?'resolveCurrent':'healthCurrent';
       characterDraft[costKey]=String(Math.max(0,Number(characterDraft[costKey]||0)-ones));
       injury.deathSaveDice.forEach(d=>{if(d.value!==1&&(d.value<6||(d.sides>=10&&d.value<10)))d.value=dieRoll(d.sides)});
+      injury.deathSavePushes=(injury.deathSavePushes||0)+1;
+      if(costKey==='resolveCurrent')checkStressBreak(Number(characterDraft.resolveCurrent||0)+ones,Number(characterDraft.resolveCurrent||0));
       localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
     }
     const success=injury.deathSaveDice.some(d=>d.value>=6),diceText=injury.deathSaveDice.map(d=>'D'+d.sides+' '+d.value).join(' / ');
-    injury.deathSaveResult=diceText+' · '+(success?'SUCCESS — survives; make another save when the listed interval passes.':'FAILURE — '+(push?'push exhausted; ':'')+'death save failed.');
+    injury.deathSaveResult=diceText+' · '+(success?'SUCCESS — survives; make another save when the listed interval passes.':'FAILURE — '+(injury.deathSavePushes>=maxPushes?'no pushes remain; character dies.':'may push if not Broken.'));
     injury.deathSaveFailed=!success;
-    if(!success&&Number(characterDraft.healthCurrent||0)<=0&&Number(characterDraft.resolveCurrent||0)<=0)injury.status='dead';
+    if(!success&&injury.deathSavePushes>=maxPushes)injury.status='dead';
     saveInjuries();
     const h=document.getElementById('injuryResult');if(h)h.textContent=injury.deathSaveResult;
   }
   document.getElementById('rollInjury')?.addEventListener('click',()=>{
     const type=document.getElementById('injuryType').value,die=document.getElementById('injuryDie').value,sides=Number(die.slice(1)),roll=dieRoll(sides),entry=injuryTables[type][Math.min(11,roll-1)];
-    const record={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),type,die,roll,name:entry[0],lethal:entry[1],deathSave:entry[2],healing:entry[3],effect:entry[4],status:'active'};
+    const instantDeath=entry[1]&&entry[2]==='—'&&entry[3]==='—';const record={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),type,die,roll,name:entry[0],lethal:entry[1],deathSave:entry[2],healing:entry[3],effect:entry[4],status:instantDeath?'dead':'active'};
     characterDraft[injuryKey].push(record);saveInjuries();
     const result=document.getElementById('injuryResult');result.textContent='D'+sides+' · '+roll+' — '+record.name+(record.lethal?' · LETHAL':'');
   });
