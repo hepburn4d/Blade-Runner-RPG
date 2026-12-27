@@ -179,6 +179,7 @@
   const advancementSkill=document.getElementById('advancementSkill');
   const advancementCost=document.getElementById('advancementCost');
   const advancementMessage=document.getElementById('advancementMessage');
+  const specialtyMessage=document.getElementById('specialtyMessage');
   function skillUpgradeCost(rating){return ({D:5,C:10,B:15})[rating]||null;}
   function updateAdvancementCost(){
     if(!advancementSkill||!advancementCost)return;
@@ -722,18 +723,19 @@
     if(characterDraft.lifecycle==='active'){
       const select=document.getElementById('specialtyPicker'),value=select?.value,points=Number(characterDraft['promotion points']||0);
       if(!value)return;
-      if(points<5){if(advancementMessage)advancementMessage.textContent='A new specialty costs 5 Promotion Points and one Shift at the LAPD Training Grounds.';return;}
+      if(points<5){if(specialtyMessage)specialtyMessage.textContent='A new specialty costs 5 Promotion Points and one Shift at the LAPD Training Grounds.';return;}
       const count=(characterDraft.specialties||[]).filter(item=>item===value).length;
-      if(count>0&&!['Hardened','Tough'].includes(value))return;if(count>=3)return;
+      if(count>0&&!['Hardened','Tough'].includes(value)){if(specialtyMessage)specialtyMessage.textContent='This specialty can only be selected once.';return;}if(count>=3){if(specialtyMessage)specialtyMessage.textContent='This specialty has reached its maximum of three selections.';return;}
       characterDraft.specialties.push(value);characterDraft['promotion points']=String(points-5);
       characterDraft.advancementHistory=Array.isArray(characterDraft.advancementHistory)?characterDraft.advancementHistory:[];
       characterDraft.advancementHistory.push({type:'specialty',specialty:value,cost:5,shift:'LAPD Training Grounds',date:new Date().toISOString()});
       localStorage.setItem(characterKey,JSON.stringify(characterDraft));select.value='';
       renderSelectionList('specialtyList','specialties','No specialties selected.');refreshCharacterCalculations();
       const pp=document.querySelector('[data-character="promotion points"]');if(pp)pp.value=characterDraft['promotion points'];
-      if(advancementMessage)advancementMessage.textContent=value+' learned. 5 Promotion Points spent; record one Shift at the LAPD Training Grounds.';
+      if(specialtyMessage)specialtyMessage.textContent=value+' learned. 5 Promotion Points spent; record one Shift at the LAPD Training Grounds.';
       return;
     }
+    if(specialtyMessage)specialtyMessage.textContent='';
     addSelected('specialtyPicker','specialties','specialtyList','No specialties selected.');
   });
   document.getElementById('addGear')?.addEventListener('click',()=>addSelected('gearPicker','additionalGear','gearList','No additional gear recorded.'));
