@@ -1215,4 +1215,89 @@
 
   setMode(mode);
 
+
+  // BUILD 0.5.65 — player-facing, searchable Core Rulebook reference.
+  const playerReferenceEntries = [
+    {category:'Archetypes',topic:'Analyst',page:'039',summary:'Forensics and crime-lab specialist focused on evidence, research and technical analysis.',detail:'Key attribute: Intelligence. Key skills: Observation, Medical Aid and Tech. Favored gear: Surgeon’s Field Kit. Available to Humans and Replicants.',tags:'forensics crime lab science'},
+    {category:'Archetypes',topic:'Cityspeaker',page:'041',summary:'Undercover street operator with deep knowledge of Los Angeles communities and networks.',detail:'Key attribute: Empathy. Key skills: Mobility, Connections and Insight. Favored gear: Soviet Happy. Human and Replicant options are available.',tags:'undercover street vice'},
+    {category:'Archetypes',topic:'Doxie',page:'042',summary:'Replicant specialist combining physical precision, social manipulation and close-combat capability.',detail:'Key attribute: Agility. Key skills: Close Combat, Mobility and Manipulation. Favored gear: .357 Subcompact. Reserved for Replicant characters.',tags:'replicant physical social'},
+    {category:'Archetypes',topic:'Enforcer',page:'045',summary:'Combat-hardened operator experienced in dangerous, hostile situations.',detail:'Key attribute: Strength. Key skills: Close Combat, Stamina and Firearms. Favored gear: Ender Assault Rifle. Available to Humans and Replicants.',tags:'combat military weapons'},
+    {category:'Archetypes',topic:'Fixer',page:'047',summary:'Political operator who works relationships, influence and institutional leverage.',detail:'Key attribute: Empathy. Key skills: Connections, Manipulation and Insight. Favored gear: Premium clothes. Available to Humans and Replicants.',tags:'politics influence connections'},
+    {category:'Archetypes',topic:'Inspector',page:'049',summary:'Traditional detective who pushes into difficult situations and reads people.',detail:'Key attribute: Agility. Key skills: Firearms, Observation and Connections. Favored gear: PK-D M1887 20 Gauge. Available to Humans and Replicants.',tags:'detective investigation'},
+    {category:'Archetypes',topic:'Skimmer',page:'051',summary:'A human Blade Runner with a specialist role in driving and vehicle work.',detail:'Human characters only. The archetype’s full profile and starting options are described on page 051. The Core Rulebook does not list a suggested favored gear item for Skimmer.',tags:'human vehicle driving'},
+    {category:'Specialties',topic:'Bodyguard',page:'061',summary:'Protect someone close to you from an attack.',detail:'When someone within Short range is hit, you may dive in and roll Mobility to take the hit instead. This does not count as an action in combat; you can push the roll.',tags:'protect defend mobility'},
+    {category:'Specialties',topic:'Cashflow',page:'061',summary:'Maintain an off-the-books source of cash.',detail:'Gain one Chinyen Point at the start of every Case File.',tags:'money chinyen'},
+    {category:'Specialties',topic:'Controlled',page:'061',summary:'Keep control when a critical stress effect occurs.',detail:'When rolling for a critical stress effect, you may reroll once. If you do, you must keep the new result.',tags:'stress reroll'},
+    {category:'Specialties',topic:'Counselor',page:'061',summary:'Help another character recover from stress through conversation.',detail:'Once per Shift, heal one point of stress from another character by talking to them for a few minutes. You cannot use this on yourself.',tags:'stress healing support'},
+    {category:'Specialties',topic:'Fast Reflexes',page:'061',summary:'React quickly when combat begins.',detail:'Draw one additional initiative card at the start of combat, then choose which card to use.',tags:'initiative combat'},
+    {category:'Specialties',topic:'Gearhead',page:'061',summary:'Maintain a second type of favored gear.',detail:'You may choose a second type of favored gear.',tags:'equipment favored gear'},
+    {category:'Specialties',topic:'Gutter Rat',page:'061',summary:'Navigate Los Angeles on foot using local knowledge.',detail:'Move to a new location in LA on foot without rolling Connections.',tags:'movement los angeles'},
+    {category:'Specialties',topic:'Hardened',page:'061',summary:'Increase your maximum Resolve.',detail:'Maximum Resolve increases by 1. You may take this specialty up to three times.',tags:'resolve maximum'},
+    {category:'Specialties',topic:'Hip Flask',page:'061',summary:'Use a drink to steady yourself.',detail:'Once per Shift, take a swig to heal one point of stress.',tags:'stress healing'},
+    {category:'Specialties',topic:'Insider',page:'061',summary:'Use LAPD contacts to obtain resources.',detail:'Gain an advantage on Connections rolls to acquire gear or other resources from the LAPD.',tags:'connections lapd gear'},
+    {category:'Specialties',topic:'Interrogator',page:'061',summary:'Extract information from prisoners or witnesses.',detail:'Gain an advantage on Manipulation rolls to extract information from a prisoner or a witness in court.',tags:'manipulation interrogation'},
+    {category:'Specialties',topic:'Kickbacks',page:'061',summary:'Work the black market.',detail:'Gain an advantage on Connections rolls to buy or sell things on the black market.',tags:'connections black market'},
+    {category:'Specialties',topic:'Killer',page:'061',summary:'Choose between critical injury results when inflicting a critical hit.',detail:'You may roll an extra Critical Die when inflicting a critical hit and choose the result you prefer.',tags:'critical combat'},
+    {category:'Specialties',topic:'Married to the Job',page:'061',summary:'Work longer before needing downtime.',detail:'You can go for four Shifts without Downtime before suffering stress, instead of the normal three.',tags:'downtime stress shifts'},
+    {category:'Specialties',topic:'Martial Arts',page:'061',summary:'Improve unarmed close-combat technique.',detail:'Gain an advantage on all Close Combat rolls when fighting unarmed.',tags:'close combat unarmed'},
+    {category:'Specialties',topic:'Merciful',page:'061',summary:'Make your critical injuries less lethal.',detail:'When you inflict a critical injury, you may reduce the Critical Die rolled if you wish.',tags:'critical injury'},
+    {category:'Specialties',topic:'Musician',page:'061',summary:'Use music to support persuasion.',detail:'Gain an advantage on Manipulation rolls when singing or playing an instrument is helpful. The Game Runner has final say.',tags:'manipulation music'},
+    {category:'Specialties',topic:'Origami',page:'061',summary:'Use origami as a way to recover stress.',detail:'Folding an origami figure takes a few minutes and heals one point of stress. Usable once per Shift.',tags:'stress healing'},
+    {category:'Specialties',topic:'People Person',page:'061',summary:'Build a second key relationship.',detail:'You gain a second key relationship, with the same rules effects as your first.',tags:'relationship'},
+    {category:'Specialties',topic:'Protected',page:'061',summary:'Call on connections to limit losses in Promotion Points.',detail:'When you lose Promotion Points due to failures in your duties, roll Connections. Each success reduces the points lost by one, to a minimum of zero.',tags:'promotion points connections'},
+    {category:'Specialties',topic:'Scientist',page:'061',summary:'Apply scientific expertise to assessments.',detail:'Gain an advantage on Tech or Medical Aid rolls for assessments requiring knowledge of physics, biology, geology, forensics or another natural science.',tags:'tech medical aid science'},
+    {category:'Specialties',topic:'Smokes',page:'061',summary:'Use a cigarette break to recover stress.',detail:'Once per Shift, light up to heal one point of stress.',tags:'stress healing'},
+    {category:'Specialties',topic:'Sniper',page:'061',summary:'Improve a carefully prepared long-range shot.',detail:'Gain an advantage on Firearms rolls when firing a single shot (not full auto) at Long range or more, from a hidden position.',tags:'firearms long range'},
+    {category:'Specialties',topic:'Sycophant',page:'061',summary:'Gain influence with your superiors.',detail:'Gain one additional Promotion Point at the end of each session.',tags:'promotion points'},
+    {category:'Specialties',topic:'Tough',page:'061',summary:'Increase your maximum Health.',detail:'Maximum Health increases by 1. You may take this specialty up to three times.',tags:'health maximum'},
+    {category:'Equipment',topic:'Favored gear',page:'034',summary:'A non-standard-issue item you favor and use regularly.',detail:'When requesting or purchasing your favored gear, you gain an advantage on the Connections roll. Choose freely from Chapter 8 or use the suggestion for your archetype. Gearhead allows a second favored gear type.',tags:'archetype gear connections'},
+    {category:'Equipment',topic:'Signature item',page:'034',summary:'A personal item with sentimental value rather than practical use.',detail:'It is usually connected to your key memory, key relationship or both. By interacting with it, once per game session you can immediately recover one point of stress.',tags:'memory relationship stress'},
+    {category:'Equipment',topic:'Standard issue',page:'035, 174',summary:'Equipment supplied cost-free to LAPD Rep-Detect Blade Runners.',detail:'Badge; PK-D Blaster or .357 Subcompact; Knowledge Integration Assistant (KIA); Detective Special Spinner. Standard issue is replaced cost-free if lost, but losing it also costs Promotion Points and may cause disciplinary action.',tags:'badge blaster kia spinner'},
+    {category:'Equipment',topic:'Requesting RDU gear',page:'162, 174',summary:'Specialized LAPD equipment is requested through official channels.',detail:'File an official request with the appropriate source. Requests cost Promotion Points and require a Connections roll. Specialized gear is normally loaned for a defined use and must be returned.',tags:'lapd promotion points connections'},
+    {category:'Equipment',topic:'Black-market purchases',page:'204',summary:'Acquire equipment privately rather than through the LAPD.',detail:'Black-market purchases use Chinyen Points and a Connections roll. The relevant item’s availability and cost are listed in the equipment tables.',tags:'black market chinyen'},
+    {category:'Equipment',topic:'Weapons & range',page:'178–185',summary:'Weapon entries list damage, Critical Die, damage type and effective range.',detail:'Weapon damage and Critical Die are applied in combat; the weapon’s range can affect the roll. Weapon availability and cost are listed in the Armory tables. See Chapter 4 for ranged and close combat rules.',tags:'damage critical die range'},
+    {category:'Equipment',topic:'Protective gear',page:'184',summary:'Armor provides protection but can impose disadvantages.',detail:'Police Heavy Duty Street Gear: Armor B; disadvantage to Mobility, Stealth, Observation, Connections and Manipulation. Police Undershirt Armor: Armor C; disadvantage to Mobility and Stealth. Police Multi-Tool Bracer: Armor D; includes tools and folding knife; disadvantage to Stealth. Police Shield: no armor rating; disadvantages to close combat and ranged attacks from the front, and to Mobility, Stealth, Connections and Manipulation.',tags:'armor disadvantage'},
+    {category:'Equipment',topic:'Medical supplies & stimulants',page:'186',summary:'Consumables and medical services can restore Health or Resolve or assist treatment.',detail:'Glue Medical Adhesive gives advantage to Medical Aid for first aid on a Broken individual. MedChecker Kiosk heals one Health and one Resolve (once per Shift). Surgeon’s Field Kit gives advantage to Medical Aid to stabilize a lethal critical injury. Instant Fix heals one Health; Soviet Happy heals one Resolve (each once per Shift).',tags:'medical aid health resolve'},
+    {category:'Attributes & Skills',topic:'Attribute dice',page:'028–029',summary:'Attributes define the base dice used for skill rolls.',detail:'Attribute ratings map to dice: A = D12, B = D10, C = D8, D = D6. Health and Resolve are calculated from the relevant attributes, with character-type modifiers.',tags:'strength agility intelligence empathy dice'},
+    {category:'Attributes & Skills',topic:'Skills',page:'054–060',summary:'Skills describe trained actions and are paired with an attribute.',detail:'The Core Rulebook lists 13 skills. A skill roll combines the relevant attribute die and skill die; the skill descriptions explain when each is used.',tags:'skill roll attribute'},
+    {category:'Recovery',topic:'Downtime',page:'071, 218',summary:'Downtime is a Shift used to recover and manage the demands of the job.',detail:'After three investigation Shifts, a character needs one Shift of Downtime or starts suffering stress. Married to the Job changes this to four Shifts.',tags:'stress shift recovery'},
+    {category:'Recovery',topic:'Recovering Health & Resolve',page:'071',summary:'Health and Resolve can be recovered through downtime and specific gear or specialties.',detail:'During Downtime, humans recover one Health and Replicants recover two Health; both recover one Resolve. Other items and specialties have their own limits and effects.',tags:'health resolve recovery'},
+    {category:'Recovery',topic:'Stress & critical stress',page:'074–077',summary:'Stress accumulates and can trigger a critical stress effect.',detail:'When Resolve reaches zero, roll on the relevant critical stress table. Controlled allows one reroll, and the new result must be kept.',tags:'stress resolve critical'}
+  ];
+  const referenceDialog=document.getElementById('playerReferenceDialog');
+  const referenceResults=document.getElementById('playerReferenceResults');
+  const referenceSearch=document.getElementById('playerReferenceSearch');
+  const referenceCategoryButtons=[...document.querySelectorAll('[data-player-reference-category]')];
+  let playerReferenceCategory='Archetypes';
+  function renderPlayerReference(){
+    if(!referenceResults)return;
+    const query=(referenceSearch?.value||'').trim().toLowerCase();
+    const entries=playerReferenceEntries.filter(entry=>(playerReferenceCategory==='All'||entry.category===playerReferenceCategory)&&(!query||[entry.topic,entry.summary,entry.detail,entry.tags,entry.page].join(' ').toLowerCase().includes(query)));
+    referenceResults.replaceChildren();
+    if(!entries.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No matching entries. Try another search or category.';referenceResults.append(empty);return;}
+    entries.forEach(entry=>{
+      const article=document.createElement('article');article.className='player-reference-entry';
+      const meta=document.createElement('span');meta.className='data-label';meta.textContent=entry.category.toUpperCase()+' · CORE RULEBOOK P. '+entry.page;
+      const title=document.createElement('h3');title.textContent=entry.topic;
+      const summary=document.createElement('p');summary.className='reference-entry-summary';summary.textContent=entry.summary;
+      const detail=document.createElement('p');detail.textContent=entry.detail;
+      article.append(meta,title,summary,detail);referenceResults.append(article);
+    });
+  }
+  function openPlayerReference(category,query){
+    if(!referenceDialog)return;
+    if(category&&referenceCategoryButtons.some(button=>button.dataset.playerReferenceCategory===category)){
+      playerReferenceCategory=category;
+      referenceCategoryButtons.forEach(button=>{const active=button.dataset.playerReferenceCategory===category;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});
+    }
+    if(referenceSearch)referenceSearch.value=query||'';
+    renderPlayerReference();
+    if(!referenceDialog.open)referenceDialog.showModal();
+  }
+  document.getElementById('openPlayerReference')?.addEventListener('click',()=>openPlayerReference('Archetypes',''));
+  document.getElementById('closePlayerReference')?.addEventListener('click',()=>referenceDialog?.close());
+  referenceCategoryButtons.forEach(button=>button.addEventListener('click',()=>openPlayerReference(button.dataset.playerReferenceCategory,'')));
+  referenceSearch?.addEventListener('input',renderPlayerReference);
+  document.querySelectorAll('[data-reference-open]').forEach(button=>button.addEventListener('click',()=>openPlayerReference(button.dataset.referenceOpen,'')));
+
 })();
