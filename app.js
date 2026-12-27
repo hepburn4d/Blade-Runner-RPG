@@ -252,8 +252,15 @@
   function skillUpgradeCost(rating){return ({D:5,C:10,B:15})[rating]||null;}
   function updateAdvancementCost(){
     if(!advancementSkill||!advancementCost)return;
+    const points=Number(characterDraft['humanity points']||0);
+    [...advancementSkill.options].forEach(option=>{
+      const rating=characterDraft[option.value]||'D',cost=skillUpgradeCost(rating);
+      const unaffordable=cost!==null&&cost>points;
+      option.classList.toggle('upgrade-unaffordable',unaffordable);
+      option.dataset.affordable=String(!unaffordable);
+    });
     const rating=characterDraft[advancementSkill.value]||'D',cost=skillUpgradeCost(rating);
-    advancementCost.textContent=cost===null?'This skill is already at A.':cost+' HUMANITY POINTS · ONE SHIFT OF DOWNTIME';
+    advancementCost.textContent=cost===null?'This skill is already at A.':cost+' HUMANITY POINTS · '+(cost<=points?'AVAILABLE':'NEEDED · '+points+' AVAILABLE')+' · ONE SHIFT OF DOWNTIME';
   }
   function refreshUpgradeBadge(){
     const tabs=document.querySelectorAll('[data-character-tab="player-stats"]');
