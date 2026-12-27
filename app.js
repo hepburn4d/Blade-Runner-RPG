@@ -186,6 +186,15 @@
       return total + ({D:-1,C:0,B:1,A:2}[rating] - baseline);
     }, 0);
   }
+  function applyStartingBaselines() {
+    if (!experienceRules[characterDraft.type === 'Replicant' ? 'Rookie · 0–1 years' : characterDraft.years]) return;
+    [...attributeKeys].forEach(key => { if (!characterDraft[key]) characterDraft[key] = 'C'; });
+    [...skillKeys].forEach(key => { if (!characterDraft[key]) characterDraft[key] = 'D'; });
+    document.querySelectorAll('[data-character]').forEach(field => {
+      if (Object.prototype.hasOwnProperty.call(characterDraft, field.dataset.character)) field.value = characterDraft[field.dataset.character];
+    });
+    localStorage.setItem(characterKey, JSON.stringify(characterDraft));
+  }
   function refreshCharacterCalculations() {
     const get = key => characterDraft[key] || '';
     const completeAttributes = attributeKeys.every(key => dieSizes[get(key)]);
@@ -216,9 +225,11 @@
     if (skillCheck) skillCheck.textContent = skillUsed === null ? 'Complete all thirteen skills' : skillUsed + ' / ' + skillBudget + ' increases used';
     const specialtyCount = (get('specialties').split(/[;,\n]/).map(x=>x.trim()).filter(Boolean)).length;
     if (specialtyCheck) specialtyCheck.textContent = rule ? specialtyCount + ' recorded / ' + rule.specialties + ' starting' : 'Select years on the force';
-    const attributeValid = attributeUsed !== null && attributeUsed >= 0 && attributeUsed <= attributeBudget && attributeKeys.filter(key => get(key)==='D').length <= 1;
+    const physicalIncreases = ['strength','agility'].reduce((total,key) => total + ({D:-1,C:0,B:1,A:2}[get(key)] || 0), 0);
+    const replicantBonusValid = type !== 'Replicant' || physicalIncreases >= 1;
+    const attributeValid = attributeUsed !== null && attributeUsed >= 0 && attributeUsed <= attributeBudget && attributeKeys.filter(key => get(key)==='D').length <= 1 && replicantBonusValid;
     const skillValid = skillUsed !== null && skillUsed >= 0 && skillUsed <= skillBudget;
-    if (status) status.textContent = !rule ? 'Select years on the force to check character creation.' : !completeAttributes || !completeSkills ? 'Complete all ratings to check your starting allocations.' : attributeValid && skillValid ? 'Ratings are within the starting allocation limits.' : 'Check your ratings: one or more starting allocation limits have been exceeded.';
+    if (status) status.textContent = !rule ? 'Select years on the force to check character creation.' : !completeAttributes || !completeSkills ? 'Complete all ratings to check your starting allocations.' : !replicantBonusValid ? 'A Replicant’s additional attribute increase must be spent on Strength or Agility.' : attributeValid && skillValid ? 'Ratings are within the starting allocation limits.' : 'Check your ratings: one or more starting allocation limits have been exceeded.';
     localStorage.setItem(characterKey, JSON.stringify(characterDraft));
   }
   function refreshPlayerDashboard() {
@@ -234,8 +245,9 @@
   }
   document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { refreshCharacterCalculations(); refreshPlayerDashboard(); }));
   document.querySelector('[data-character="type"]')?.addEventListener('change', () => { refreshExperienceOptions(); refreshArchetypes(); refreshCharacterCalculations(); });
-  yearSelect?.addEventListener('change', refreshCharacterCalculations);
+  yearSelect?.addEventListener('change', () => { characterDraft.years = yearSelect.value; applyStartingBaselines(); refreshCharacterCalculations(); });
   refreshExperienceOptions();
+  applyStartingBaselines();
   refreshCharacterCalculations();
   refreshPlayerDashboard();
 
