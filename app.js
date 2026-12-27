@@ -617,7 +617,7 @@
     const summary=document.createElement('p');summary.textContent=successes(activeRoll.dice)>=1?(successes(activeRoll.dice)>=2?'Critical success — two or more successes.':'Success.'):'Failure — no successes.';
     const cost=document.createElement('p');cost.className='roll-cost';cost.textContent=activeRoll.pushes?(activeRoll.costType==='manual'?'Driving push: resolve vehicle consequences with the Game Runner.':'Push cost applied: '+activeRoll.cost+' '+activeRoll.costType+'.'):'';
     rollResult.append(label,title,dice,summary,cost);
-    pushButton.disabled=activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.value!==1&&(d.value<6||((d.sides>=10)&&d.value<10)));
+    pushButton.disabled=!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.value!==1&&(d.value<6||((d.sides>=10)&&d.value<10)));
     pushButton.textContent=activeRoll.pushes>=activeRoll.maxPushes?'PUSH LIMIT REACHED':'PUSH ROLL';
   }
   function renderRollHistory(){
@@ -630,15 +630,31 @@
     rollHistory.unshift({skill:rollName(activeRoll.skill),dice:activeRoll.dice.map(d=>'D'+d.sides+':'+d.value).join(' / '),successes:successes(activeRoll.dice),at:Date.now()});
     rollHistory=rollHistory.slice(0,10);localStorage.setItem(rollKey,JSON.stringify(rollHistory));renderRollHistory();
   }
+  function rollCondition(){
+    const activeInjuries=(characterDraft.injuryRecords||[]).filter(item=>item.status!=='healed'&&item.status!=='dead');
+    const skill=(rollSkill?.value||'close combat').toLowerCase();
+    const skillNames={'close combat':'close combat','medical aid':'medical aid','firearms':'firearms','observation':'observation','mobility':'mobility','stamina':'stamina','tech':'tech','manipulation':'manipulation'};
+    const injuryPenalty=activeInjuries.some(injury=>{
+      const effect=(injury.effect||'').toLowerCase();
+      return effect.includes('disadvantage to all '+skill+' rolls')||effect.includes('disadvantage to '+skillNames[skill])||(effect.includes('disadvantage to ')&&effect.includes(skillNames[skill]));
+    });
+    const stressName=(stressRoll?.name||'').toLowerCase();
+    const blocked=['to live in fear','too bad she won’t live','no choice, pal','twice as quit','time to die','more human than human','i’ve seen things'];
+    const stressBlocked=blocked.includes(stressName);
+    const shakes=stressName==='shakes? me too';
+    return {injuryPenalty,stressBlocked,shakes};
+  }
   function rollInitial(){
-    const p=poolRatings();let modifier=rollModifier.value;
-    if(specialtySelect?.value&&modifier==='disadvantage')modifier='normal';else if(specialtySelect?.value)modifier='advantage';
+    const p=poolRatings(),conditions=rollCondition();
+    let advantages=(rollModifier.value==='advantage'?1:0)+(specialtySelect?.value?1:0);
+    let disadvantages=(rollModifier.value==='disadvantage'?1:0)+(conditions.injuryPenalty||conditions.shakes?1:0);
+    const modifier=advantages>disadvantages?'advantage':disadvantages>advantages?'disadvantage':'normal';
     let dice=[{sides:p.attributeDie,kind:'attribute'},{sides:p.skillDie,kind:'skill'}];
     if(modifier==='advantage')dice.push({sides:Math.min(p.attributeDie,p.skillDie),kind:'advantage'});
     if(modifier==='disadvantage')dice.splice(p.attributeDie<=p.skillDie?0:1,1);
     dice=dice.map(d=>({...d,value:dieRoll(d.sides)}));
     const type=p.skill==='driving'?'manual':characterDraft.type==='Replicant'?'stress':(p.attribute==='strength'||p.attribute==='agility'?'damage':'stress');
-    activeRoll={skill:p.skill,dice,pushes:0,maxPushes:characterDraft.type==='Replicant'?2:1,costType:type,cost:0,attribute:p.attribute};
+    activeRoll={skill:p.skill,dice,pushes:0,maxPushes:conditions.shakes?0:(characterDraft.type==='Replicant'?2:1),costType:type,cost:0,attribute:p.attribute,canPush:!conditions.shakes};
     renderRollResult();saveRollHistory();
   }
   function pushActiveRoll(){
@@ -686,6 +702,7 @@
     if(Number(characterDraft.healthCurrent||0)<=0||Number(characterDraft.resolveCurrent||0)<=0){
       rollResult.replaceChildren();const p=document.createElement('p');p.textContent='You are Broken and cannot make skill rolls until you recover.';rollResult.append(p);return;
     }
+    if(rollCondition().stressBlocked){rollResult.replaceChildren();const p=document.createElement('p');p.textContent='Your current critical stress effect prevents skill rolls. Recover Resolve to clear the effect.';rollResult.append(p);return;}
     rollInitial();
   });
   pushButton?.addEventListener('click',pushActiveRoll);
