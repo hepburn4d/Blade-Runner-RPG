@@ -186,7 +186,8 @@
   document.getElementById('addCharacterFile')?.addEventListener('click',()=>{
     persistCharacterDraft();
     const id='file-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
-    const fresh={lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],additionalGear:[],weaponsList:[]};
+    const fresh=Object.fromEntries([...document.querySelectorAll('[data-character]')].map(field=>[field.dataset.character,'']));
+    Object.assign(fresh,{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],additionalGear:[],weaponsList:[],injuryRecords:[],stressEffects:[],advancementHistory:[]});
     characterFiles.push({id,name:'Untitled file',data:fresh});
     localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
     localStorage.setItem('br-player-active-file',id);
