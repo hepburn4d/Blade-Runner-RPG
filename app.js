@@ -213,8 +213,10 @@
       const previousHealthMax = Number(characterDraft.healthMax);
       const previousResolveMax = Number(characterDraft.resolveMax);
       const specialties=Array.isArray(characterDraft.specialties)?characterDraft.specialties:[];
-      healthMax = Math.ceil((dieSizes[get('strength')] + dieSizes[get('agility')]) / 4) + (type === 'Replicant' ? 2 : 0) + specialties.filter(item=>item==='Tough').length;
-      resolveMax = Math.max(0,Math.ceil((dieSizes[get('intelligence')] + dieSizes[get('empathy')]) / 4) - (type === 'Replicant' ? 2 : 0) + specialties.filter(item=>item==='Hardened').length - characterDraft.permanentResolveLoss);
+      const calculatedHealthMax = Math.ceil((dieSizes[get('strength')] + dieSizes[get('agility')]) / 4) + (type === 'Replicant' ? 2 : 0) + specialties.filter(item=>item==='Tough').length;
+      const calculatedResolveMax = Math.max(0,Math.ceil((dieSizes[get('intelligence')] + dieSizes[get('empathy')]) / 4) - (type === 'Replicant' ? 2 : 0) + specialties.filter(item=>item==='Hardened').length - characterDraft.permanentResolveLoss);
+      healthMax = characterDraft.healthMaxOverride !== undefined ? Number(characterDraft.healthMaxOverride) : calculatedHealthMax;
+      resolveMax = characterDraft.resolveMaxOverride !== undefined ? Number(characterDraft.resolveMaxOverride) : calculatedResolveMax;
       const h = document.querySelector('[data-character="healthMax"]');
       const r = document.querySelector('[data-character="resolveMax"]');
       if (h) h.value = healthMax;
@@ -462,6 +464,28 @@
     const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';
     const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.textContent=(characterDraft.type==='Replicant'?'Replicant: +2 Health. ':'Human: +1 Health. ')+resolveRecovery;
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
+  });
+  const maximumDialog=document.getElementById('maximumDialog');
+  const maximumDialogValue=document.getElementById('maximumDialogValue');
+  let editingMaximumKey='health';
+  document.querySelectorAll('[data-edit-maximum]').forEach(button=>button.addEventListener('click',()=>{
+    editingMaximumKey=button.dataset.editMaximum;
+    const label=editingMaximumKey==='health'?'Health':'Resolve';
+    document.getElementById('maximumDialogTitle').textContent='Maximum '+label;
+    maximumDialogValue.value=characterDraft[editingMaximumKey+'Max']??'0';
+    if(typeof maximumDialog.showModal==='function')maximumDialog.showModal();
+  }));
+  document.getElementById('saveMaximum')?.addEventListener('click',()=>{
+    const value=Number(maximumDialogValue.value);
+    if(!Number.isInteger(value)||value<0){maximumDialogValue.focus();return;}
+    const key=editingMaximumKey+'Max';
+    characterDraft[key+'Override']=value;
+    characterDraft[key]=String(value);
+    characterDraft[editingMaximumKey+'Current']=String(Math.min(Number(characterDraft[editingMaximumKey+'Current']||0),value));
+    localStorage.setItem(characterKey,JSON.stringify(characterDraft));
+    refreshConditionUI();
+    refreshPlayerDashboard();
+    maximumDialog.close();
   });
   document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { if(field.dataset.character==='resolveCurrent'){const previous=Number(field.dataset.previousValue??characterDraft.resolveCurrent??0),current=Number(field.value||0);checkStressBreak(previous,current);if(previous<=0&&current>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}} field.dataset.previousValue=field.value; refreshCharacterCalculations(); refreshPlayerDashboard(); }));
   document.querySelector('[data-character="type"]')?.addEventListener('change', () => { refreshExperienceOptions(); refreshArchetypes(); refreshCharacterCalculations(); });
