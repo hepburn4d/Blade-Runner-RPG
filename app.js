@@ -772,8 +772,8 @@
     content.append(panel);
     label.remove();
   }
-  const personalHistory = document.querySelector('#view-player-profile .compact-panel.player-form:nth-of-type(2)');
-  makeDisclosure(personalHistory, false);
+  const profilePanels = document.querySelectorAll('#view-player-profile .compact-panel.player-form');
+  makeDisclosure(profilePanels[1], false);
   const gearView = document.getElementById('view-player-gear');
   if (gearView) {
     [...gearView.querySelectorAll('.compact-panel.player-form')].slice(1).forEach(panel => makeDisclosure(panel, false));
