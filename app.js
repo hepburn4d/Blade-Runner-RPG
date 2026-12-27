@@ -757,7 +757,7 @@
       const head=document.createElement('div');head.className='selection-row';
       const label=document.createElement('strong');label.textContent=value;
       const remove=document.createElement('button');remove.type='button';remove.className='outline-button';remove.textContent='REMOVE';
-      remove.addEventListener('click',()=>{characterDraft[key].splice(index,1);localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderSelectionList(id,key,emptyText);refreshCharacterCalculations();});
+      remove.addEventListener('click',()=>{characterDraft[key].splice(index,1);persistCharacterDraft();renderSelectionList(id,key,emptyText);refreshCharacterCalculations();refreshInventorySummary();});
       head.append(label,remove);card.append(head);
       const details=document.createElement('div');details.className='equipment-details';
       if(key==='weaponsList'&&weaponData[value]){
