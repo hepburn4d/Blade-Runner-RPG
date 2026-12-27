@@ -34,7 +34,8 @@
     window.scrollTo({top:0,behavior:'smooth'});
   }
   modeSwitch.addEventListener('click', () => setMode(mode === 'runner' ? 'player' : 'runner'));
-  navItems.forEach(item => item.addEventListener('click', () => showView(item.dataset.view)));\n  document.querySelectorAll('[data-character-tab]').forEach(item => item.addEventListener('click', () => showView(item.dataset.characterTab)));
+  navItems.forEach(item => item.addEventListener('click', () => showView(item.dataset.view)));
+  document.querySelectorAll('[data-character-tab]').forEach(item => item.addEventListener('click', () => showView(item.dataset.characterTab)));
   document.querySelectorAll('[data-go]').forEach(item => item.addEventListener('click', () => showView(item.dataset.go)));
 
   // Persistent four-Shift clock.
