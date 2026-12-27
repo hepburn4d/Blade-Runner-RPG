@@ -1565,3 +1565,17 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   .maximum-stepper { grid-template-columns:46px minmax(0,1fr) 46px; max-width:240px; gap:8px; }
   .maximum-step { width:46px; min-width:46px; }
 }
+
+/* BUILD 0.5.56 — present critical stress result and notes as one unified panel. */
+#stressEffectResult {
+  border:0 !important;
+  background:transparent !important;
+  padding:0 !important;
+  margin:0 0 10px !important;
+  box-shadow:none !important;
+}
+#stressEffectResult + #rerollStressEffect { margin:0 0 10px; }
+#stressEffectResult ~ label textarea[data-character="stressEffects"] {
+  border-color:rgba(150,185,185,.28);
+  background:rgba(0,0,0,.18);
+}
