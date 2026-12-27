@@ -934,11 +934,41 @@
     const attribute=skillAttribute[skill],attributeRating=skill==='driving'?(document.getElementById('vehicleDie')?.value||'C'):(characterDraft[attribute]||'C');
     return {skill,skillRating,attribute,attributeRating,skillDie:dieByRating[skillRating]||6,attributeDie:dieByRating[attributeRating]||8};
   }
+  const rollWeaponControls=document.getElementById('rollWeaponControls');
+  const rollWeaponSelect=document.getElementById('rollWeapon');
+  const rollWeaponRange=document.getElementById('rollWeaponRange');
+  const rollWeaponStats=document.getElementById('rollWeaponStats');
+  const rangeOrder=['Engaged','Short','Medium','Long','Extreme'];
+  function equippedWeaponChoices(skill){
+    const names=[...(characterDraft.standardGear||[]).filter(name=>['PK-D Blaster','.357 Subcompact'].includes(name)),...(characterDraft.weaponsList||[])].filter(name=>(characterDraft.equippedWeapons||[]).includes(name)&&weaponData[name]&&weaponData[name].damage!=='—');
+    return names.filter(name=>skill==='firearms'?weaponData[name].max!=='—':weaponData[name].max==='—');
+  }
+  function refreshRollWeapon(){
+    if(!rollWeaponControls||!rollWeaponSelect)return;
+    const skill=rollSkill?.value||'close combat';
+    const choices=['firearms','close combat'].includes(skill)?equippedWeaponChoices(skill):[];
+    rollWeaponControls.hidden=!choices.length;
+    rollWeaponSelect.replaceChildren();
+    choices.forEach(name=>rollWeaponSelect.append(new Option(name,name)));
+    if(choices.includes(characterDraft.lastRollWeapon))rollWeaponSelect.value=characterDraft.lastRollWeapon;
+    else if(choices.length)rollWeaponSelect.value=choices[0];
+    refreshRollWeaponStats();
+  }
+  function refreshRollWeaponStats(){
+    if(!rollWeaponStats||!rollWeaponSelect)return;
+    const name=rollWeaponSelect.value,d=weaponData[name];
+    rollWeaponStats.replaceChildren();
+    if(!d)return;
+    [['DAMAGE',d.damage],['CRIT DIE',d.crit],['TYPE',d.type],['RANGE',d.min+'–'+d.max]].forEach(([label,value])=>{
+      const item=document.createElement('span');item.textContent=label+' · '+value;rollWeaponStats.append(item);
+    });
+  }
   function refreshRollPreview(){
     if(!rollPreview)return;
     const p=poolRatings(),vehicle= p.skill==='driving';
     const wrap=document.getElementById('vehicleDieWrap');if(wrap)wrap.hidden=!vehicle;
     rollPreview.textContent=(vehicle?'VEHICLE MANEUVERABILITY':'ATTRIBUTE '+p.attribute.toUpperCase())+' D'+p.attributeDie+'  +  '+rollName(p.skill)+' D'+p.skillDie;
+    refreshRollWeapon();
   }
   function dieRoll(sides){return Math.floor(Math.random()*sides)+1}
   function successes(dice){return dice.reduce((n,d)=>n+(d.value>=10?2:d.value>=6?1:0),0)}
@@ -952,6 +982,7 @@
     const summary=document.createElement('p');summary.textContent=successes(activeRoll.dice)>=1?(successes(activeRoll.dice)>=2?'Critical success — two or more successes.':'Success.'):'Failure — no successes.';
     const cost=document.createElement('p');cost.className='roll-cost';cost.textContent=activeRoll.pushes?(activeRoll.costType==='manual'?'Driving push: resolve vehicle consequences with the Game Runner.':'Push cost applied: '+activeRoll.cost+' '+activeRoll.costType+'.'):'';
     rollResult.append(label,title,dice,summary,cost);
+    if(activeRoll.weapon){const weapon=document.createElement('p');weapon.className='roll-weapon-outcome';weapon.textContent=activeRoll.weapon.name+' · DAMAGE '+activeRoll.weapon.damage+' · CRIT '+activeRoll.weapon.crit+' · '+activeRoll.weapon.type+' · '+activeRoll.weapon.range+' RANGE'+(activeRoll.weapon.outOfRange?' · DISADVANTAGE: BEYOND MAX RANGE':'');rollResult.append(weapon);}
     pushButton.disabled=!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.value!==1&&(d.value<6||((d.sides>=10)&&d.value<10)));
     pushButton.textContent=activeRoll.pushes>=activeRoll.maxPushes?'PUSH LIMIT REACHED':'PUSH ROLL';
   }
@@ -983,13 +1014,18 @@
     const p=poolRatings(),conditions=rollCondition();
     let advantages=(rollModifier.value==='advantage'?1:0)+(specialtySelect?.value?1:0);
     let disadvantages=(rollModifier.value==='disadvantage'?1:0)+(conditions.injuryPenalty||conditions.shakes?1:0);
+    const selectedWeapon=rollWeaponControls&&!rollWeaponControls.hidden?weaponData[rollWeaponSelect?.value]:null;
+    const selectedWeaponName=rollWeaponSelect?.value||'';
+    const selectedRange=rollWeaponRange?.value||'Engaged';
+    const outOfRange=!!selectedWeapon&&rangeOrder.indexOf(selectedRange)>rangeOrder.indexOf(selectedWeapon.max);
+    if(outOfRange)disadvantages++;
     const modifier=advantages>disadvantages?'advantage':disadvantages>advantages?'disadvantage':'normal';
     let dice=[{sides:p.attributeDie,kind:'attribute'},{sides:p.skillDie,kind:'skill'}];
     if(modifier==='advantage')dice.push({sides:Math.min(p.attributeDie,p.skillDie),kind:'advantage'});
     if(modifier==='disadvantage')dice.splice(p.attributeDie<=p.skillDie?0:1,1);
     dice=dice.map(d=>({...d,value:dieRoll(d.sides)}));
     const type=p.skill==='driving'?'manual':characterDraft.type==='Replicant'?'stress':(p.attribute==='strength'||p.attribute==='agility'?'damage':'stress');
-    activeRoll={skill:p.skill,dice,pushes:0,maxPushes:conditions.shakes?0:(characterDraft.type==='Replicant'?2:1),costType:type,cost:0,attribute:p.attribute,canPush:!conditions.shakes};
+    activeRoll={skill:p.skill,dice,pushes:0,maxPushes:conditions.shakes?0:(characterDraft.type==='Replicant'?2:1),costType:type,cost:0,attribute:p.attribute,canPush:!conditions.shakes,weapon:selectedWeapon?{name:selectedWeaponName,...selectedWeapon,range:selectedRange,outOfRange}:null};
     renderRollResult();saveRollHistory();
   }
   function pushActiveRoll(){
@@ -1034,6 +1070,8 @@
     if([...specialtySelect.options].some(o=>o.value===current))specialtySelect.value=current;
   }
   rollSkill?.addEventListener('change',()=>{refreshRollPreview();refreshSpecialtyOptions();});
+  rollWeaponSelect?.addEventListener('change',()=>{characterDraft.lastRollWeapon=rollWeaponSelect.value;persistCharacterDraft();refreshRollWeaponStats();});
+  rollWeaponRange?.addEventListener('change',refreshRollWeaponStats);
   rollModifier?.addEventListener('change',refreshRollPreview);
   document.getElementById('vehicleDie')?.addEventListener('change',refreshRollPreview);
   document.getElementById('rollDice')?.addEventListener('click',()=>{
