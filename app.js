@@ -333,7 +333,7 @@
       const effect=document.createElement('p');effect.textContent=injury.effect;
       const status=document.createElement('label');status.textContent='Treatment status';
       const select=document.createElement('select');
-      [['active','Active'],['stabilized','Stabilized'],['healed','Healed'],['permanent','Permanent effect']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;select.append(o)});
+      [['active','Active'],['stabilized','Stabilized'],['healed','Healed'],['permanent','Permanent effect'],['dead','Dead']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;select.append(o)});
       select.value=injury.status||'active';select.addEventListener('change',()=>{injury.status=select.value;saveInjuries()});status.append(select);
       card.append(head,meta,effect,status);
       if(injury.lethal){const save=document.createElement('p');save.className='source-note';save.textContent='Lethal injury: death save due '+injury.deathSave+'. A successful MEDICAL AID roll extends the death-save interval; follow the Core Rulebook timing.';card.append(save);if(injury.deathSave!=='—'){const deathButton=document.createElement('button');deathButton.type='button';deathButton.className='outline-button';deathButton.textContent='ROLL DEATH SAVE';deathButton.addEventListener('click',()=>rollDeathSave(injury));card.append(deathButton);if(injury.deathSaveFailed&&Number(characterDraft.healthCurrent||0)>0&&Number(characterDraft.resolveCurrent||0)>0){const pushDeath=document.createElement('button');pushDeath.type='button';pushDeath.className='outline-button';pushDeath.textContent='PUSH DEATH SAVE';pushDeath.addEventListener('click',()=>rollDeathSave(injury,true));card.append(pushDeath);}if(injury.deathSaveResult){const result=document.createElement('p');result.textContent='Last death save: '+injury.deathSaveResult;card.append(result);}}}
@@ -346,11 +346,11 @@
     if(!push){injury.deathSaveDice=[{sides:strength,value:dieRoll(strength)},{sides:stamina,value:dieRoll(stamina)}];injury.deathSavePushes=0;}
     else{
       if(Number(characterDraft.healthCurrent||0)<=0||Number(characterDraft.resolveCurrent||0)<=0||(injury.deathSavePushes||0)>=maxPushes)return;
-      const ones=injury.deathSaveDice.filter(d=>d.value===1).length,costKey=characterDraft.type==='Replicant'?'resolveCurrent':'healthCurrent';
-      characterDraft[costKey]=String(Math.max(0,Number(characterDraft[costKey]||0)-ones));
+      const ones=injury.deathSaveDice.filter(d=>d.value===1).length,costKey=characterDraft.type==='Replicant'?'resolveCurrent':'healthCurrent',beforeCost=Number(characterDraft[costKey]||0);
+      characterDraft[costKey]=String(Math.max(0,beforeCost-ones));
       injury.deathSaveDice.forEach(d=>{if(d.value!==1&&(d.value<6||(d.sides>=10&&d.value<10)))d.value=dieRoll(d.sides)});
       injury.deathSavePushes=(injury.deathSavePushes||0)+1;
-      if(costKey==='resolveCurrent')checkStressBreak(Number(characterDraft.resolveCurrent||0)+ones,Number(characterDraft.resolveCurrent||0));
+      if(costKey==='resolveCurrent')checkStressBreak(beforeCost,Number(characterDraft.resolveCurrent||0));
       localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
     }
     const success=injury.deathSaveDice.some(d=>d.value>=6),diceText=injury.deathSaveDice.map(d=>'D'+d.sides+' '+d.value).join(' / ');
