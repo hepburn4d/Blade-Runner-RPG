@@ -1436,3 +1436,6 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   font-size:14px;
   line-height:1.45;
 }
+
+/* BUILD 0.5.52 — ensure unavailable optional Dice controls are fully hidden. */
+#rollSpecialtyField[hidden] { display:none !important; }
