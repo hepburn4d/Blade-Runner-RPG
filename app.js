@@ -207,8 +207,9 @@
     if (completeAttributes) {
       const previousHealthMax = Number(characterDraft.healthMax);
       const previousResolveMax = Number(characterDraft.resolveMax);
-      healthMax = Math.ceil((dieSizes[get('strength')] + dieSizes[get('agility')]) / 4) + (type === 'Replicant' ? 2 : 0);
-      resolveMax = Math.ceil((dieSizes[get('intelligence')] + dieSizes[get('empathy')]) / 4) - (type === 'Replicant' ? 2 : 0);
+      const specialties=Array.isArray(characterDraft.specialties)?characterDraft.specialties:[];
+      healthMax = Math.ceil((dieSizes[get('strength')] + dieSizes[get('agility')]) / 4) + (type === 'Replicant' ? 2 : 0) + specialties.filter(item=>item==='Tough').length;
+      resolveMax = Math.ceil((dieSizes[get('intelligence')] + dieSizes[get('empathy')]) / 4) - (type === 'Replicant' ? 2 : 0) + specialties.filter(item=>item==='Hardened').length;
       const h = document.querySelector('[data-character="healthMax"]');
       const r = document.querySelector('[data-character="resolveMax"]');
       if (h) h.value = healthMax;
@@ -285,7 +286,7 @@
       ['Twice as Bright','Gain an immediate bonus action with advantage; afterwards apply result 2.']
     ]
   };
-  let stressRoll=null,controlledRerollAvailable=false;
+  let stressRoll=characterDraft.stressRoll||null;
   function renderStressEffect(){
     const host=document.getElementById('stressEffectResult'),button=document.getElementById('rerollStressEffect');
     if(!host)return;
@@ -301,6 +302,7 @@
     const rating=characterDraft.empathy||'C',sides=dieByRating[rating]||8,roll=dieRoll(sides),type=characterDraft.type==='Replicant'?'Replicant':'Human',index=Math.min(5,Math.max(0,roll-1)),entry=stressTables[type][index];
     stressRoll={type,sides,roll,name:entry[0],description:entry[1],rerolled:false};
     characterDraft.stressEffects=entry[0]+': '+entry[1];
+    characterDraft.stressRoll=stressRoll;
     const field=document.querySelector('[data-character="stressEffects"]');if(field)field.value=characterDraft.stressEffects;
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderStressEffect();refreshConditionUI();
   }
@@ -309,6 +311,7 @@
     const old=stressRoll,roll=dieRoll(old.sides),entry=stressTables[old.type][Math.min(5,Math.max(0,roll-1))];
     stressRoll={...old,roll,name:entry[0],description:entry[1],rerolled:true};
     characterDraft.stressEffects=entry[0]+': '+entry[1]+' (Controlled reroll; original result discarded.)';
+    characterDraft.stressRoll=stressRoll;
     const field=document.querySelector('[data-character="stressEffects"]');if(field)field.value=characterDraft.stressEffects;
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderStressEffect();
   }
@@ -339,7 +342,7 @@
   }
   function saveInjuries(){localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderInjuries();}
   document.getElementById('rollInjury')?.addEventListener('click',()=>{
-    const type=document.getElementById('injuryType').value,die=document.getElementById('injuryDie').value,sides=Number(die.slice(1)),roll=dieRoll(sides),entry=injuryTables[type][Math.min(11,Math.floor((roll-1)*12/sides))];
+    const type=document.getElementById('injuryType').value,die=document.getElementById('injuryDie').value,sides=Number(die.slice(1)),roll=dieRoll(sides),entry=injuryTables[type][Math.min(11,roll-1)];
     const record={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),type,die,roll,name:entry[0],lethal:entry[1],deathSave:entry[2],healing:entry[3],effect:entry[4],status:'active'};
     characterDraft[injuryKey].push(record);saveInjuries();
     const result=document.getElementById('injuryResult');result.textContent='D'+sides+' · '+roll+' — '+record.name+(record.lethal?' · LETHAL':'');
@@ -379,7 +382,7 @@
     const previous=current;
     characterDraft[key]=String(Math.max(0,Math.min(max,current+delta)));
     if(key==='resolveCurrent')checkStressBreak(previous,Number(characterDraft[key]));
-    if(key==='resolveCurrent'&&current<=0&&Number(characterDraft[key])>0)characterDraft.stressEffects='';
+    if(key==='resolveCurrent'&&current<=0&&Number(characterDraft[key])>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}
     const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
     if(key==='resolveCurrent'&&Number(characterDraft[key])>0){const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';}
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
@@ -390,14 +393,14 @@
     characterDraft.healthCurrent=String(Math.min(healthMax,Number(characterDraft.healthCurrent||0)+healthGain));
     const previousResolve=Number(characterDraft.resolveCurrent||0);
     characterDraft.resolveCurrent=String(Math.min(resolveMax,previousResolve+1));
-    if(previousResolve<=0&&Number(characterDraft.resolveCurrent)>0){characterDraft.stressEffects='';stressRoll=null;renderStressEffect();}
+    if(previousResolve<=0&&Number(characterDraft.resolveCurrent)>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}
     if(previousResolve<=0&&Number(characterDraft.resolveCurrent)>0)characterDraft.stressEffects='';
     const h=document.querySelector('[data-character="healthCurrent"]'),r=document.querySelector('[data-character="resolveCurrent"]');
     if(h)h.value=characterDraft.healthCurrent;if(r)r.value=characterDraft.resolveCurrent;
     const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
   });
-  document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { if(field.dataset.character==='resolveCurrent')checkStressBreak(Number(field.dataset.previousValue??characterDraft.resolveCurrent??0),Number(field.value||0)); field.dataset.previousValue=field.value; refreshCharacterCalculations(); refreshPlayerDashboard(); }));
+  document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { if(field.dataset.character==='resolveCurrent'){const previous=Number(field.dataset.previousValue??characterDraft.resolveCurrent??0),current=Number(field.value||0);checkStressBreak(previous,current);if(previous<=0&&current>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}} field.dataset.previousValue=field.value; refreshCharacterCalculations(); refreshPlayerDashboard(); }));
   document.querySelector('[data-character="type"]')?.addEventListener('change', () => { refreshExperienceOptions(); refreshArchetypes(); refreshCharacterCalculations(); });
   yearSelect?.addEventListener('change', () => { characterDraft.years = yearSelect.value; applyStartingBaselines(); refreshCharacterCalculations(); });
   refreshExperienceOptions();
@@ -594,7 +597,8 @@
     rollHistory=rollHistory.slice(0,10);localStorage.setItem(rollKey,JSON.stringify(rollHistory));renderRollHistory();
   }
   function rollInitial(){
-    const p=poolRatings(),modifier=rollModifier.value;
+    const p=poolRatings();let modifier=rollModifier.value;
+    if(specialtySelect?.value&&modifier==='disadvantage')modifier='normal';else if(specialtySelect?.value)modifier='advantage';
     let dice=[{sides:p.attributeDie,kind:'attribute'},{sides:p.skillDie,kind:'skill'}];
     if(modifier==='advantage')dice.push({sides:Math.min(p.attributeDie,p.skillDie),kind:'advantage'});
     if(modifier==='disadvantage')dice.splice(p.attributeDie<=p.skillDie?0:1,1);
@@ -624,7 +628,24 @@
     activeRoll.pushes++;activeRoll.cost+=cost;
     renderRollResult();saveRollHistory();
   }
-  rollSkill?.addEventListener('change',refreshRollPreview);
+  const specialtyAdvantages={
+    'Martial Arts':{skills:['close combat'],description:'Unarmed close combat'},
+    'Musician':{skills:['manipulation'],description:'Singing or playing an instrument'},
+    'Scientist':{skills:['tech','medical aid'],description:'Natural-science assessment'},
+    'Sniper':{skills:['firearms'],description:'Single shot at Long range or more from a hidden position'},
+    'Interrogator':{skills:['manipulation'],description:'Extracting information from a prisoner or court witness'},
+    'Insider':{skills:['connections'],description:'Acquiring LAPD gear or resources'},
+    'Kickbacks':{skills:['connections'],description:'Buying or selling on the black market'}
+  };
+  const specialtySelect=document.getElementById('rollSpecialty');
+  function refreshSpecialtyOptions(){
+    if(!specialtySelect)return;
+    const skill=rollSkill?.value||'close combat',current=specialtySelect.value;
+    specialtySelect.replaceChildren(new Option('None',''));
+    (characterDraft.specialties||[]).filter(name=>specialtyAdvantages[name]?.skills.includes(skill)).forEach(name=>specialtySelect.append(new Option(name+' · '+specialtyAdvantages[name].description,name)));
+    if([...specialtySelect.options].some(o=>o.value===current))specialtySelect.value=current;
+  }
+  rollSkill?.addEventListener('change',()=>{refreshRollPreview();refreshSpecialtyOptions();});
   rollModifier?.addEventListener('change',refreshRollPreview);
   document.getElementById('vehicleDie')?.addEventListener('change',refreshRollPreview);
   document.getElementById('rollDice')?.addEventListener('click',()=>{
@@ -635,7 +656,7 @@
   });
   pushButton?.addEventListener('click',pushActiveRoll);
   document.getElementById('clearRollHistory')?.addEventListener('click',()=>{rollHistory=[];localStorage.removeItem(rollKey);renderRollHistory()});
-  refreshRollPreview();renderRollHistory();
+  refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();
   // Player journal: one canonical record for case notes, people, places and personal events.
   const storyKey = 'br-player-story-journal';
   let storyEntries = [];
