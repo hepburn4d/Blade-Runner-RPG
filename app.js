@@ -885,10 +885,22 @@
   });
   document.getElementById('addGear')?.addEventListener('click',()=>addSelected('gearPicker','additionalGear','gearList','No additional gear recorded.'));
   document.getElementById('addWeapon')?.addEventListener('click',()=>addSelected('weaponPicker','weaponsList','weaponList','No additional weapons recorded.'));
-  document.querySelectorAll('[data-standard-gear]').forEach(field=>{field.checked=characterDraft.standardGear.includes(field.dataset.standardGear);field.addEventListener('change',()=>{const value=field.dataset.standardGear;if(field.checked&&['PK-D Blaster','.357 Subcompact'].includes(value)){document.querySelectorAll('[data-standard-gear="PK-D Blaster"],[data-standard-gear=".357 Subcompact"]').forEach(other=>{if(other!==field)other.checked=false;});characterDraft.standardGear=characterDraft.standardGear.filter(item=>!['PK-D Blaster','.357 Subcompact'].includes(item));}if(field.checked&&!characterDraft.standardGear.includes(value))characterDraft.standardGear.push(value);if(!field.checked)characterDraft.standardGear=characterDraft.standardGear.filter(item=>item!==value);localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshInventorySummary();});});
+  document.querySelectorAll('[data-standard-gear]').forEach(field=>{field.checked=characterDraft.standardGear.includes(field.dataset.standardGear);field.addEventListener('change',()=>{const value=field.dataset.standardGear;if(field.checked&&!characterDraft.standardGear.includes(value))characterDraft.standardGear.push(value);if(!field.checked)characterDraft.standardGear=characterDraft.standardGear.filter(item=>item!==value);persistCharacterDraft();refreshInventorySummary();});});
+  const standardSidearmPicker=document.getElementById('standardSidearmPicker');
+  if(standardSidearmPicker){
+    const existingSidearm=characterDraft.standardGear.find(item=>['PK-D Blaster','.357 Subcompact'].includes(item))||'';
+    standardSidearmPicker.value=existingSidearm;
+    standardSidearmPicker.addEventListener('change',()=>{
+      const previous=characterDraft.standardGear.find(item=>['PK-D Blaster','.357 Subcompact'].includes(item))||'';
+      characterDraft.standardGear=characterDraft.standardGear.filter(item=>!['PK-D Blaster','.357 Subcompact'].includes(item));
+      if(standardSidearmPicker.value)characterDraft.standardGear.push(standardSidearmPicker.value);
+      if(previous&&previous!==standardSidearmPicker.value)characterDraft.equippedWeapons=(characterDraft.equippedWeapons||[]).filter(item=>item!==previous);
+      persistCharacterDraft();refreshStandardGearDetails();refreshInventorySummary();
+    });
+  }
   function refreshStandardGearDetails(){
     const host=document.getElementById('standardGearDetails');if(!host)return;host.replaceChildren();
-    const sidearm=characterDraft.standardGear.includes('PK-D Blaster')?'PK-D Blaster':characterDraft.standardGear.includes('.357 Subcompact')?'.357 Subcompact':'';
+    const sidearm=document.getElementById('standardSidearmPicker')?.value||characterDraft.standardGear.find(item=>['PK-D Blaster','.357 Subcompact'].includes(item))||'';
     if(sidearm){
       const title=document.createElement('strong');title.textContent=sidearm;host.append(title);
       const equip=document.createElement('button');equip.type='button';equip.className='outline-button equip-toggle';equip.textContent=characterDraft.equippedWeapons.includes(sidearm)?'UNEQUIP':'EQUIP';
