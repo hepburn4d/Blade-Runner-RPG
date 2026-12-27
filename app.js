@@ -1075,11 +1075,14 @@
   function refreshSpecialtyOptions(){
     if(!specialtySelect)return;
     const skill=rollSkill?.value||'close combat',current=specialtySelect.value;
-    specialtySelect.replaceChildren(new Option('None',''));
     const applicable=(characterDraft.specialties||[]).filter(name=>specialtyAdvantages[name]?.skills.includes(skill));
-    applicable.forEach(name=>specialtySelect.append(new Option(name+' · '+specialtyAdvantages[name].description,name)));
+    specialtySelect.replaceChildren();
     const specialtyField=document.getElementById('rollSpecialtyField');
     if(specialtyField)specialtyField.hidden=applicable.length===0;
+    if(applicable.length){
+      specialtySelect.append(new Option('None',''));
+      applicable.forEach(name=>specialtySelect.append(new Option(name+' · '+specialtyAdvantages[name].description,name)));
+    }
     if([...specialtySelect.options].some(o=>o.value===current))specialtySelect.value=current;
   }
   rollSkill?.addEventListener('change',()=>{refreshRollPreview();refreshSpecialtyOptions();});
