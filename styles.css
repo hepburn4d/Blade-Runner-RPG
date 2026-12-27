@@ -1614,3 +1614,12 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 .status-card-health {
   border-color:var(--line,rgba(170,210,210,.32)) !important;
 }
+
+/* BUILD 0.5.64 — unaffordable skill upgrades remain selectable but are muted. */
+#advancementSkill option.upgrade-unaffordable {
+  color:#777f80 !important;
+  background:#101718 !important;
+}
+#advancementSkill option:not(.upgrade-unaffordable) {
+  color:#e2e9e8;
+}
