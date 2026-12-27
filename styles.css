@@ -947,3 +947,35 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   .inventory-grid { gap:8px; }
   .inventory-item { width:calc(100% - 5px); min-height:50px; }
 }
+
+
+/* BUILD 0.5.27 — make locator lines prominent and callouts less grid-like. */
+.inventory-connectors { z-index:3; }
+.inventory-grid { position:relative; z-index:4; gap:12px 10px; }
+.inventory-connector-line {
+  stroke:rgba(135,255,245,.98);
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 4px rgba(82,255,239,.95)) drop-shadow(0 0 8px rgba(82,255,239,.6));
+}
+.inventory-connector-node {
+  fill:#e4fffc;
+  stroke:#65fff2;
+  stroke-width:1.5;
+  filter:drop-shadow(0 0 5px #55fff0) drop-shadow(0 0 10px rgba(85,255,240,.85));
+}
+.inventory-connector-halo {
+  fill:rgba(74,255,239,.18);
+  stroke:rgba(105,255,245,.9);
+  stroke-width:1.2;
+  filter:drop-shadow(0 0 8px rgba(85,255,240,.9));
+}
+.inventory-item { width:86%; min-height:54px; }
+.inventory-item:nth-child(4n+1) { justify-self:start; transform:translate(-2px,-8px); }
+.inventory-item:nth-child(4n+2) { justify-self:end; transform:translate(4px,10px); }
+.inventory-item:nth-child(4n+3) { justify-self:start; transform:translate(8px,5px); }
+.inventory-item:nth-child(4n) { justify-self:end; transform:translate(-5px,-9px); }
+@media(max-width:390px) {
+  .inventory-item { width:90%; }
+}
