@@ -1133,3 +1133,23 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 @media(max-width:390px) {
   .inventory-item { width:80% !important; min-height:56px; }
 }
+
+/* BUILD 0.5.36 — available advancement badge on Attributes navigation. */
+.character-subnav button { position:relative; }
+.upgrade-notification {
+  position:absolute;
+  top:5px;
+  right:7px;
+  min-width:19px;
+  height:19px;
+  padding:0 5px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:999px;
+  background:#b8f4e9;
+  color:#071011;
+  font:700 11px/1 Arial,sans-serif;
+  box-shadow:0 0 10px rgba(110,255,235,.45);
+}
+.upgrade-notification[hidden] { display:none !important; }
