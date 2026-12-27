@@ -1110,3 +1110,26 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   .inventory-stage { min-height:490px; }
   .inventory-item { width:80% !important; min-height:56px; }
 }
+
+/* BUILD 0.5.34 — expandable loadout: every item gets its own row and locator. */
+.inventory-stage { min-height:500px; height:auto; }
+.inventory-grid {
+  height:100%;
+  grid-template-rows:repeat(3,minmax(88px,1fr));
+  align-content:stretch;
+  gap:0 18px;
+  padding:0;
+}
+.inventory-item {
+  width:82% !important;
+  min-height:60px;
+  align-self:center !important;
+  transform:none !important;
+}
+.inventory-item:nth-child(odd) { grid-column:1; justify-self:start; }
+.inventory-item:nth-child(even) { grid-column:2; justify-self:end; }
+.inventory-connectors { z-index:5 !important; }
+.inventory-grid { z-index:6 !important; }
+@media(max-width:390px) {
+  .inventory-item { width:80% !important; min-height:56px; }
+}
