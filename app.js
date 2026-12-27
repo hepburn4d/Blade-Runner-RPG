@@ -262,17 +262,19 @@
     const promotion=Number(characterDraft['promotion points']||0);
     let availableSkills=0,availableSpecialties=0;
     if(active){
-      availableSkills=skillKeys.filter(key=>skillUpgradeCost(characterDraft[key]||'D')!==null&&skillUpgradeCost(characterDraft[key]||'D')<=humanity).length;
+      availableSkills=skillKeys.some(key=>skillUpgradeCost(characterDraft[key]||'D')!==null&&skillUpgradeCost(characterDraft[key]||'D')<=humanity)?1:0;
       const picker=document.getElementById('specialtyPicker');
       if(promotion>=5&&picker){
         const owned=Array.isArray(characterDraft.specialties)?characterDraft.specialties:[];
-        availableSpecialties=[...picker.options].filter(option=>{
+        availableSpecialties=[...picker.options].some(option=>{
           const name=option.value;if(!name)return false;
           const count=owned.filter(item=>item===name).length;
           return count===0||(['Hardened','Tough'].includes(name)&&count<3);
-        }).length;
+        })?1:0;
       }
     }
+    document.getElementById('skillsBasePanel')?.classList.toggle('has-available-upgrade',availableSkills>0);
+    document.getElementById('specialtiesPanel')?.classList.toggle('has-available-upgrade',availableSpecialties>0);
     const total=availableSkills+availableSpecialties;
     tabs.forEach(tab=>{
       let badge=tab.querySelector('.upgrade-notification');
