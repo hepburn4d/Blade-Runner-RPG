@@ -377,7 +377,7 @@
     const state=document.getElementById('conditionState');
     if(state){
       state.classList.toggle('is-broken',brokenHealth||brokenResolve);
-      state.textContent=characterDraft.permanentResolveLoss>=Number(characterDraft.resolveMax||0)&&Number(characterDraft.resolveMax||0)===0?'RETIRED · PERMANENT LOSS OF RESOLVE':brokenHealth&&brokenResolve?'BROKEN · DAMAGE & STRESS':brokenHealth?'BROKEN BY DAMAGE':brokenResolve?'BROKEN BY STRESS':'WITHIN OPERATIONAL LIMITS';
+      state.textContent=characterDraft.permanentStress?'RETIRED · PERMANENT LOSS OF RESOLVE':brokenHealth&&brokenResolve?'BROKEN · DAMAGE & STRESS':brokenHealth?'BROKEN BY DAMAGE':brokenResolve?'BROKEN BY STRESS':'WITHIN OPERATIONAL LIMITS';
     }
     const h=document.getElementById('healthReadout'),r=document.getElementById('resolveReadout');
     if(h)h.textContent=health+' / '+healthMax;
