@@ -602,3 +602,13 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 
 /* BUILD 0.5.10 — Player Identity is the safe initial view after Home removal. */
 #view-player-profile.active { display: block; }
+
+
+/* BUILD 0.5.11 — the main content receives programmatic focus on navigation.
+   Keep that accessibility focus target invisible; interactive controls retain
+   their normal keyboard focus indicators. */
+#mainContent:focus,
+#mainContent:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
