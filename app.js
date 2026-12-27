@@ -1266,15 +1266,13 @@
   ];
   const referenceDialog=document.getElementById('playerReferenceDialog');
   const referenceResults=document.getElementById('playerReferenceResults');
-  const referenceSearch=document.getElementById('playerReferenceSearch');
-  const referenceCategoryButtons=[...document.querySelectorAll('[data-player-reference-category]')];
+  const referenceCategoryPicker=document.getElementById('playerReferenceCategoryPicker');
   let playerReferenceCategory='Archetypes';
   function renderPlayerReference(){
     if(!referenceResults)return;
-    const query=(referenceSearch?.value||'').trim().toLowerCase();
-    const entries=playerReferenceEntries.filter(entry=>(playerReferenceCategory==='All'||entry.category===playerReferenceCategory)&&(!query||[entry.topic,entry.summary,entry.detail,entry.tags,entry.page].join(' ').toLowerCase().includes(query)));
+    const entries=playerReferenceEntries.filter(entry=>entry.category===playerReferenceCategory);
     referenceResults.replaceChildren();
-    if(!entries.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No matching entries. Try another search or category.';referenceResults.append(empty);return;}
+    if(!entries.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No reference entries in this category.';referenceResults.append(empty);return;}
     entries.forEach(entry=>{
       const article=document.createElement('article');article.className='player-reference-entry';
       const meta=document.createElement('span');meta.className='data-label';meta.textContent=entry.category.toUpperCase()+' · CORE RULEBOOK P. '+entry.page;
@@ -1284,20 +1282,18 @@
       article.append(meta,title,summary,detail);referenceResults.append(article);
     });
   }
-  function openPlayerReference(category,query){
+  function openPlayerReference(category){
     if(!referenceDialog)return;
-    if(category&&referenceCategoryButtons.some(button=>button.dataset.playerReferenceCategory===category)){
+    if(category&&[...referenceCategoryPicker.options].some(option=>option.value===category)){
       playerReferenceCategory=category;
-      referenceCategoryButtons.forEach(button=>{const active=button.dataset.playerReferenceCategory===category;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});
+      referenceCategoryPicker.value=category;
     }
-    if(referenceSearch)referenceSearch.value=query||'';
     renderPlayerReference();
     if(!referenceDialog.open)referenceDialog.showModal();
   }
-  document.getElementById('openPlayerReference')?.addEventListener('click',()=>openPlayerReference('Archetypes',''));
+  document.getElementById('openPlayerReference')?.addEventListener('click',()=>openPlayerReference('Archetypes'));
   document.getElementById('closePlayerReference')?.addEventListener('click',()=>referenceDialog?.close());
-  referenceCategoryButtons.forEach(button=>button.addEventListener('click',()=>openPlayerReference(button.dataset.playerReferenceCategory,'')));
-  referenceSearch?.addEventListener('input',renderPlayerReference);
-  document.querySelectorAll('[data-reference-open]').forEach(button=>button.addEventListener('click',()=>openPlayerReference(button.dataset.referenceOpen,'')));
+  referenceCategoryPicker?.addEventListener('change',()=>{playerReferenceCategory=referenceCategoryPicker.value;renderPlayerReference();});
+  document.querySelectorAll('[data-reference-open]').forEach(button=>button.addEventListener('click',()=>openPlayerReference(button.dataset.referenceOpen)));
 
 })();
