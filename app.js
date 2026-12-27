@@ -258,8 +258,63 @@
   // Rulebook-backed specialties, archetype gear suggestions and equipment lists.
   const specialtyOptions = ['Bodyguard','Cashflow','Controlled','Counselor','Fast Reflexes','Gearhead','Gutter Rat','Hardened','Hip Flask','Insider','Interrogator','Kickbacks','Killer','Married to the Job','Martial Arts','Merciful','Musician','Origami','People Person','Protected','Scientist','Smokes','Sniper','Sycophant','Tough'];
   const archetypeGear = { Analyst:"Surgeon's Field Kit", Cityspeaker:"Soviet Happy", Doxie:".357 Subcompact", Enforcer:"Ender Assault Rifle", Fixer:"Premium clothes", Inspector:"PK-D M1887 20 Gauge", Skimmer:"" };
-  const weaponOptions = ['PK-D 5223 Blaster','.357 Subcompact','.357 Magnum','PK-D M1887 20 Gauge','Ender Scope Rifle','Ender Assault Rifle'];
-  const additionalGearOptions = ['Voight-Kampff Machine','Baseline Test Machine','Surgeon’s Field Kit','Soviet Happy','Premium clothes','Ender Scope Rifle','Ender Assault Rifle','.357 Magnum','PK-D M1887 20 Gauge'];
+  const weaponData = {
+    '.357 Subcompact': {damage:'1',crit:'D8',type:'Piercing',min:'Engaged',max:'Short',availability:'Standard',cost:'1',notes:'Four-shot capacity. Requires an OBSERVATION roll to spot.'},
+    '.357 Magnum': {damage:'2',crit:'D10',type:'Piercing',min:'Short',max:'Medium',availability:'Standard',cost:'1'},
+    'PK-D M1887 20 Gauge': {damage:'3',crit:'D10',type:'Piercing',min:'Short',max:'Medium',availability:'Standard',cost:'2',notes:'Lever-action shotgun; 5 + 1 round capacity.'},
+    'Ender Scope Rifle': {damage:'2',crit:'D12',type:'Piercing',min:'Medium',max:'Extreme',availability:'Premium',cost:'2',notes:'Lever-action rifle; optional detachable silencer.'},
+    'Ender Assault Rifle': {damage:'2',crit:'D10',type:'Piercing',min:'Medium',max:'Long',availability:'Premium',cost:'3',notes:'30-round magazine; capable of fully automatic fire.'},
+    'PK-D 5223 Blaster · .44 Caseless': {damage:'2',crit:'D12',type:'Piercing',min:'Short',max:'Medium',availability:'Standard',cost:'1',notes:'Standard five-shot cylinder ammunition.'},
+    'PK-D 5223 Blaster · Sonic Round': {damage:'1',crit:'D6',type:'Crushing',min:'Short',max:'Medium',availability:'Standard',cost:'1',notes:'Non-lethal sonic ammunition.'},
+    'PK-D 5223 Blaster · .222 Rifle Round': {damage:'2',crit:'D10',type:'Piercing',min:'Medium',max:'Long',availability:'Standard',cost:'1',notes:'Requires the PK-D long-range barrel.'},
+    'PK-D FKM890 · Sonic Round': {damage:'1',crit:'D6',type:'Crushing',min:'Short',max:'Long',availability:'Standard',cost:'2',notes:'Rechargeable sonic ammunition.'},
+    'PK-D FKM890 · Sonic Blast': {damage:'2',crit:'D10',type:'Crushing',min:'Short',max:'Medium',availability:'Standard',cost:'2',notes:'Fires both barrels with stopping force.'},
+    'Unarmed': {damage:'1',crit:'Strength*',type:'Crushing',min:'—',max:'—',availability:'—',cost:'—'},
+    'Blunt Object': {damage:'2',crit:'Strength*',type:'Crushing',min:'—',max:'—',availability:'Incidental',cost:'—',notes:'One use only.'},
+    'Police Truncheon': {damage:'2',crit:'Strength*',type:'Crushing',min:'—',max:'—',availability:'Standard',cost:'1'},
+    'Folding Knife': {damage:'1',crit:'D8',type:'Piercing',min:'—',max:'—',availability:'Incidental',cost:'—',notes:'Requires an OBSERVATION roll to spot.'},
+    'Survival Knife': {damage:'1',crit:'D10',type:'Piercing',min:'—',max:'—',availability:'Standard',cost:'1'},
+    'Brass Knuckles': {damage:'2',crit:'Strength*',type:'Crushing',min:'—',max:'—',availability:'Standard',cost:'1',notes:'Requires an OBSERVATION roll to spot.'},
+    'Pepper Spray': {damage:'1',crit:'—',type:'—',min:'—',max:'—',availability:'Standard',cost:'1',notes:'Cannot inflict a critical injury.'}
+  };
+  const weaponOptions = Object.keys(weaponData);
+  const armorData = {
+    'Police Heavy Duty Street Gear': {rating:'B',effect:'Disadvantage to wearer’s MOBILITY, STEALTH, OBSERVATION, CONNECTIONS and MANIPULATION.',availability:'Premium',cost:'2'},
+    'Police Undershirt Armor': {rating:'C',effect:'Disadvantage to wearer’s MOBILITY and STEALTH.',availability:'Standard',cost:'1'},
+    'Police Multi-Tool Bracer': {rating:'D',effect:'Includes tools and folding knife. Disadvantage to wearer’s STEALTH.',availability:'Standard',cost:'1'},
+    'Police Shield': {rating:'—',effect:'Disadvantage to close combat and ranged attacks from the front. Disadvantage to wearer’s MOBILITY, STEALTH, CONNECTIONS and MANIPULATION.',availability:'Standard',cost:'2'}
+  };
+  const gearData = {
+    'Badge': 'Individualized, scannable identification. Blade Runners must carry and present it when interacting with the public in service of the law.',
+    'Knowledge Integration Assistant': 'Personal data manager linked to the LAPD Mainframe; includes bioscanner, Esper-enabled audio/video recorder and encrypted precinct communications.',
+    'Detective Special Spinner': 'Police vehicle assigned as standard issue equipment.',
+    'Voight-Kampff Machine': 'Portable device used to administer an Empathy Test by monitoring involuntary biological responses.',
+    'Baseline Test Machine': 'Machine used for the Post-Traumatic Baseline Test required of Replicant Blade Runners.',
+    'Police Heavy Duty Street Gear': 'Heavy protective street gear. Armor rating B.',
+    'Police Undershirt Armor': 'Concealable protective layer. Armor rating C.',
+    'Police Multi-Tool Bracer': 'Protective bracer with tools and folding knife. Armor rating D.',
+    'Police Shield': 'Protective shield; imposes the listed movement, stealth, social and attack disadvantages.',
+    'Zip Ties': 'One action to apply. A FORCE roll is required to break free.',
+    'Standard Handcuffs': 'One action to apply. A FORCE roll with disadvantage is required to break free.',
+    'Grenade': 'Blast effect C. Can be thrown up to MEDIUM range; explosion causes piercing damage.',
+    'Explosive': 'Blast effect A–C. Cannot be thrown; explosion causes piercing damage.',
+    'Tear Gas Grenade': 'Can be thrown up to MEDIUM range. Everyone in the zone rolls STAMINA (no action) or loses their action. Lingers D6 Rounds.',
+    'Flash-Bang Grenade': 'Can be thrown up to MEDIUM range. Everyone in the zone rolls OBSERVATION (no action) or loses their next turn.',
+    'Sonic Grenade': 'Blast effect C. Can be thrown up to MEDIUM range; explosion causes crushing damage.',
+    'Sonic Charge': 'Blast effect B. Cannot be thrown; explosion causes crushing damage.',
+    'Glue Medical Adhesive': 'Gives advantage to a MEDICAL AID roll for first aid on a Broken individual.',
+    'MedChecker Kiosk': 'Heals one point of Health and Resolve, even outside Downtime. One use per Shift.',
+    'Surgeon’s Field Kit': 'Gives advantage to a MEDICAL AID roll to stabilize a lethal critical injury.',
+    'Regular Medical Procedure': 'MEDICAL AID roll with attribute and skill level B, with advantage, to stabilize a lethal critical injury.',
+    'Emergency Medical Procedure': 'MEDICAL AID roll with attribute and skill level A, with advantage, to stabilize a lethal critical injury.',
+    'Instant Fix': 'Health pill, decontamination pill and painkiller. Immediately heals one point of Health; one use per Shift.',
+    'Soviet Happy': 'Happy pills. Immediately heals one point of Resolve; one use per Shift.',
+    'Ko-Kuma': 'Energy drink.',
+    'Experience': 'Light narcotic.',
+    'ZLLSH': 'Hard narcotic. No skill rolls can be made for a Shift after use.',
+    'Premium clothes': 'Non-standard clothing selected as favored gear; no additional mechanical effect is specified in the equipment table.'
+  };
+  const additionalGearOptions = Object.keys(gearData);
   function populatePicker(id, values) {
     const select=document.getElementById(id); if(!select)return;
     const first=select.options[0];select.replaceChildren(first);
@@ -272,17 +327,37 @@
   if(typeof characterDraft.weaponsList==='string')characterDraft.weaponsList=characterDraft.weaponsList.split(/[;,\n]/).map(x=>x.trim()).filter(Boolean);
   if(!Array.isArray(characterDraft.weaponsList))characterDraft.weaponsList=[];
   if(!Array.isArray(characterDraft.standardGear))characterDraft.standardGear=['Badge','PK-D Blaster','Knowledge Integration Assistant','Detective Special Spinner'];
-  populatePicker('specialtyPicker',specialtyOptions);populatePicker('gearPicker',additionalGearOptions);populatePicker('weaponPicker',weaponOptions);
+  populatePicker('specialtyPicker',specialtyOptions);populatePicker('gearPicker',additionalGearOptions);populatePicker('weaponPicker',weaponOptions);populatePicker('armorPicker',Object.keys(armorData));
   function refreshFavoredGear(){
     const archetype=characterDraft.archetype||'',suggestion=archetypeGear[archetype]||'',select=document.getElementById('favoredGearSelect');if(!select)return;
     populatePicker('favoredGearSelect',[...new Set([suggestion,'Surgeon’s Field Kit','Soviet Happy','.357 Subcompact','Ender Assault Rifle','Premium clothes','PK-D M1887 20 Gauge'].filter(Boolean))]);
     if(characterDraft.favoredGear&&!([...select.options].some(o=>o.value===characterDraft.favoredGear))){const option=document.createElement('option');option.value=characterDraft.favoredGear;option.textContent=characterDraft.favoredGear;select.append(option);}
     select.value=characterDraft.favoredGear||'';
   }
+  function detailLine(label,value){const span=document.createElement('span');span.className='equipment-detail';span.textContent=label+' · '+value;return span;}
   function renderSelectionList(id,key,emptyText){
     const list=document.getElementById(id);if(!list)return;list.replaceChildren();const values=characterDraft[key]||[];
     if(!values.length){const p=document.createElement('p');p.className='muted';p.textContent=emptyText;list.append(p);return;}
-    values.forEach((value,index)=>{const row=document.createElement('div');row.className='selection-row';const label=document.createElement('span');label.textContent=value;const remove=document.createElement('button');remove.type='button';remove.className='outline-button';remove.textContent='REMOVE';remove.addEventListener('click',()=>{characterDraft[key].splice(index,1);localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderSelectionList(id,key,emptyText);refreshCharacterCalculations();});row.append(label,remove);list.append(row);});
+    values.forEach((value,index)=>{
+      const card=document.createElement('article');card.className='equipment-entry';
+      const head=document.createElement('div');head.className='selection-row';
+      const label=document.createElement('strong');label.textContent=value;
+      const remove=document.createElement('button');remove.type='button';remove.className='outline-button';remove.textContent='REMOVE';
+      remove.addEventListener('click',()=>{characterDraft[key].splice(index,1);localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderSelectionList(id,key,emptyText);refreshCharacterCalculations();});
+      head.append(label,remove);card.append(head);
+      const details=document.createElement('div');details.className='equipment-details';
+      if(key==='weaponsList'&&weaponData[value]){
+        const d=weaponData[value];
+        [['DAMAGE',d.damage],['CRIT DIE',d.crit],['TYPE',d.type],['MIN RANGE',d.min],['MAX RANGE',d.max],['AVAILABILITY',d.availability],['COST',d.cost]].forEach(([k,v])=>details.append(detailLine(k,v)));
+        if(d.notes)details.append(detailLine('NOTES',d.notes));
+      } else if(key==='additionalGear'&&gearData[value]) details.textContent=gearData[value];
+      card.append(details);list.append(card);
+    });
+  }
+  function refreshArmorDetails(){
+    const name=characterDraft.armor||'',data=armorData[name],rating=document.querySelector('[data-character="armorRating"]'),details=document.getElementById('armorDetails');
+    if(rating)rating.value=data?.rating||'';
+    if(details){details.textContent='';if(data){const p=document.createElement('p');p.textContent=data.effect;details.append(p);const meta=document.createElement('p');meta.className='equipment-detail';meta.textContent='AVAILABILITY · '+data.availability+'  /  COST · '+data.cost;details.append(meta);}}
   }
   function addSelected(id,key,listId,emptyText){
     const select=document.getElementById(id),value=select?.value;if(!value)return;
@@ -301,7 +376,8 @@
   document.querySelector('[data-character="archetype"]')?.addEventListener('change',()=>{characterDraft.archetype=document.querySelector('[data-character="archetype"]').value;refreshFavoredGear();});
   document.querySelector('[data-character="type"]')?.addEventListener('change',refreshFavoredGear);
   document.querySelector('[data-character="favoredGear"]')?.addEventListener('change',()=>{characterDraft.favoredGear=document.querySelector('[data-character="favoredGear"]').value;localStorage.setItem(characterKey,JSON.stringify(characterDraft));});
-  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshFavoredGear();refreshCharacterCalculations();
+  document.querySelector('[data-character="armor"]')?.addEventListener('change',()=>{characterDraft.armor=document.querySelector('[data-character="armor"]').value;refreshArmorDetails();});
+  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshFavoredGear();refreshArmorDetails();refreshCharacterCalculations();
 
   // Player journal: one canonical record for case notes, people, places and personal events.
   const storyKey = 'br-player-story-journal';
