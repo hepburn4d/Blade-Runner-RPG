@@ -146,3 +146,9 @@ button{border:1px solid var(--line)}
 .story-entry strong{font:400 22px 'Barlow Condensed';letter-spacing:1px;color:var(--accent);text-transform:uppercase}
 .story-entry p{font:12px/1.55 var(--serif);color:#c0c1ba;margin:0;white-space:pre-wrap}
 .story-entry .outline-button{justify-self:start;margin:2px 0 0}
+
+
+/* Character creation calculations and validation */
+.status-card input[readonly]{color:var(--accent);border-color:var(--line);background:rgba(var(--accent-rgb),.07)}
+#yearSelect:disabled{opacity:.75;color:var(--accent)}
+#creationStatus{margin-top:12px!important}
