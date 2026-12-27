@@ -336,16 +336,26 @@
       [['active','Active'],['stabilized','Stabilized'],['healed','Healed'],['permanent','Permanent effect']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;select.append(o)});
       select.value=injury.status||'active';select.addEventListener('change',()=>{injury.status=select.value;saveInjuries()});status.append(select);
       card.append(head,meta,effect,status);
-      if(injury.lethal){const save=document.createElement('p');save.className='source-note';save.textContent='Lethal injury: death save due '+injury.deathSave+'. A successful MEDICAL AID roll extends the death-save interval; follow the Core Rulebook timing.';card.append(save);if(injury.deathSave!=='—'){const deathButton=document.createElement('button');deathButton.type='button';deathButton.className='outline-button';deathButton.textContent='ROLL DEATH SAVE';deathButton.addEventListener('click',()=>rollDeathSave(injury));card.append(deathButton);if(injury.deathSaveResult){const result=document.createElement('p');result.textContent='Last death save: '+injury.deathSaveResult;card.append(result);}}}
+      if(injury.lethal){const save=document.createElement('p');save.className='source-note';save.textContent='Lethal injury: death save due '+injury.deathSave+'. A successful MEDICAL AID roll extends the death-save interval; follow the Core Rulebook timing.';card.append(save);if(injury.deathSave!=='—'){const deathButton=document.createElement('button');deathButton.type='button';deathButton.className='outline-button';deathButton.textContent='ROLL DEATH SAVE';deathButton.addEventListener('click',()=>rollDeathSave(injury));card.append(deathButton);if(injury.deathSaveFailed&&Number(characterDraft.healthCurrent||0)>0&&Number(characterDraft.resolveCurrent||0)>0){const pushDeath=document.createElement('button');pushDeath.type='button';pushDeath.className='outline-button';pushDeath.textContent='PUSH DEATH SAVE';pushDeath.addEventListener('click',()=>rollDeathSave(injury,true));card.append(pushDeath);}if(injury.deathSaveResult){const result=document.createElement('p');result.textContent='Last death save: '+injury.deathSaveResult;card.append(result);}}}
       host.append(card);
     });
   }
   function saveInjuries(){localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderInjuries();}
-  function rollDeathSave(injury){
+  function rollDeathSave(injury,push=false){
     const strength=dieByRating[characterDraft.strength||'C']||8,stamina=dieByRating[characterDraft.stamina||'D']||6;
-    const a=dieRoll(strength),b=dieRoll(stamina),success=(a>=6||b>=6);
-    injury.deathSaveResult='D'+strength+' '+a+' / D'+stamina+' '+b+' · '+(success?'SUCCESS — survives; make another save when the listed interval passes.':'FAILURE — character dies.');
-    if(!success)injury.status='dead';
+    if(!push)injury.deathSaveDice=[{sides:strength,value:dieRoll(strength)},{sides:stamina,value:dieRoll(stamina)}];
+    else{
+      if(Number(characterDraft.healthCurrent||0)<=0||Number(characterDraft.resolveCurrent||0)<=0)return;
+      const ones=injury.deathSaveDice.filter(d=>d.value===1).length;
+      const costKey=characterDraft.type==='Replicant'?'resolveCurrent':'healthCurrent';
+      characterDraft[costKey]=String(Math.max(0,Number(characterDraft[costKey]||0)-ones));
+      injury.deathSaveDice.forEach(d=>{if(d.value!==1&&(d.value<6||(d.sides>=10&&d.value<10)))d.value=dieRoll(d.sides)});
+      localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
+    }
+    const success=injury.deathSaveDice.some(d=>d.value>=6),diceText=injury.deathSaveDice.map(d=>'D'+d.sides+' '+d.value).join(' / ');
+    injury.deathSaveResult=diceText+' · '+(success?'SUCCESS — survives; make another save when the listed interval passes.':'FAILURE — '+(push?'push exhausted; ':'')+'death save failed.');
+    injury.deathSaveFailed=!success;
+    if(!success&&Number(characterDraft.healthCurrent||0)<=0&&Number(characterDraft.resolveCurrent||0)<=0)injury.status='dead';
     saveInjuries();
     const h=document.getElementById('injuryResult');if(h)h.textContent=injury.deathSaveResult;
   }
@@ -389,9 +399,12 @@
     const key=button.dataset.conditionChange,delta=Number(button.dataset.delta),max=Number(characterDraft[key==='healthCurrent'?'healthMax':'resolveMax']||0);
     const current=Number(characterDraft[key]||0);
     const previous=current;
-    characterDraft[key]=String(Math.max(0,Math.min(max,current+delta)));
+    if(key==='resolveCurrent'&&delta>0&&current<max){
+      const empathyDie=dieByRating[characterDraft.empathy||'C']||8,check=dieRoll(empathyDie),note=document.getElementById('recoverySummary');
+      if(check===1){characterDraft.resolveMax=String(Math.max(0,max-1));characterDraft.resolveCurrent=String(Math.min(current,Number(characterDraft.resolveMax)));const maxField=document.querySelector('[data-character="resolveMax"]');if(maxField)maxField.value=characterDraft.resolveMax;if(note)note.textContent='Resolve recovery roll: D'+empathyDie+' = 1. The point is permanently lost; maximum Resolve reduced by 1.';}
+      else{characterDraft[key]=String(Math.min(max,current+1));if(note)note.textContent='Resolve recovery roll: D'+empathyDie+' = '+check+'. Recover 1 Resolve.';if(current<=0&&Number(characterDraft[key])>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}}
+    }else characterDraft[key]=String(Math.max(0,Math.min(max,current+delta)));
     if(key==='resolveCurrent')checkStressBreak(previous,Number(characterDraft[key]));
-    if(key==='resolveCurrent'&&current<=0&&Number(characterDraft[key])>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}
     const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
     if(key==='resolveCurrent'&&Number(characterDraft[key])>0){const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';}
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
