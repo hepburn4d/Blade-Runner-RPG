@@ -817,3 +817,16 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 
 /* BUILD 0.5.21 — ensure the Driving-only vehicle die respects the hidden state. */
 #vehicleDieWrap[hidden] { display: none !important; }
+
+
+/* BUILD 0.5.23 — streamline the Identity basics form. */
+.identity-basics {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.identity-basics.player-form { gap: 10px; }
+@media (max-width: 650px) {
+  .identity-basics.player-form { gap: 8px; }
+}
