@@ -705,3 +705,40 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   .journal-entry-form { gap: 10px; margin-bottom: 14px; }
   .journal-entry-form textarea { min-height: 84px; }
 }
+
+
+/* BUILD 0.5.16 — tap-to-edit maximum condition values. */
+.condition-max-trigger {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.condition-max-trigger::after {
+  content: "✎";
+  margin-left: 8px;
+  color: var(--muted);
+  font: 13px sans-serif;
+  opacity: .75;
+}
+.condition-max-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.maximum-dialog {
+  width: min(340px,calc(100% - 36px));
+  padding: 0;
+  border: 1px solid var(--line);
+  background: #101719;
+  color: var(--text);
+}
+.maximum-dialog::backdrop { background: rgba(0,0,0,.72); }
+.maximum-dialog-form { display:grid; gap:13px; padding:20px; }
+.maximum-dialog-form h2 { margin:0; color:var(--accent); font:400 27px 'Barlow Condensed'; text-transform:uppercase; }
+.maximum-dialog-form p { margin:0; color:var(--muted); font-size:13px; }
+.maximum-dialog-form label { display:grid; gap:7px; }
+.maximum-dialog-form input { width:100%; min-height:48px; }
+.maximum-dialog-actions { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:4px; }
+.inventory-item-icon { display:none !important; }
+.inventory-item { padding-left:12px; }
