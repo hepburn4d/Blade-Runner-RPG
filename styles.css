@@ -635,3 +635,17 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   .character-subnav { margin-top: 0; margin-bottom: 10px; }
   .player-view > .eyebrow { margin-top: 10px; }
 }
+
+
+/* BUILD 0.5.13 — compact, live character creation allocation summary. */
+.allocation-summary { padding: 12px 14px; }
+.allocation-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.allocation-state { color:var(--muted); font-size:10px; letter-spacing:1px; }
+.allocation-state.is-valid { color:#91c9b2; }
+.allocation-state.is-warning { color:#e5a08e; }
+.allocation-rows { display:grid; gap:7px; margin-top:11px; }
+.allocation-rows > div { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:12px; color:var(--muted); }
+.allocation-rows strong { color:var(--text); font-size:13px; font-weight:500; font-variant-numeric:tabular-nums; }
+.allocation-warning { margin:10px 0 0; padding-top:9px; border-top:1px solid rgba(229,160,142,.35); color:#e5a08e; font-size:12px; line-height:1.45; }
+.allocation-warning[hidden] { display:none; }
+.allocation-summary .source-note { margin-top:9px; }
