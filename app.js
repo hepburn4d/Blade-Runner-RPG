@@ -267,16 +267,21 @@
     const key=button.dataset.conditionChange,delta=Number(button.dataset.delta),max=Number(characterDraft[key==='healthCurrent'?'healthMax':'resolveMax']||0);
     const current=Number(characterDraft[key]||0);
     characterDraft[key]=String(Math.max(0,Math.min(max,current+delta)));
+    if(key==='resolveCurrent'&&current<=0&&Number(characterDraft[key])>0)characterDraft.stressEffects='';
     const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
+    if(key==='resolveCurrent'&&Number(characterDraft[key])>0){const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';}
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
   }));
   document.getElementById('applyDowntime')?.addEventListener('click',()=>{
     const healthMax=Number(characterDraft.healthMax||0),resolveMax=Number(characterDraft.resolveMax||0);
     const healthGain=characterDraft.type==='Replicant'?2:1;
     characterDraft.healthCurrent=String(Math.min(healthMax,Number(characterDraft.healthCurrent||0)+healthGain));
-    characterDraft.resolveCurrent=String(Math.min(resolveMax,Number(characterDraft.resolveCurrent||0)+1));
+    const previousResolve=Number(characterDraft.resolveCurrent||0);
+    characterDraft.resolveCurrent=String(Math.min(resolveMax,previousResolve+1));
+    if(previousResolve<=0&&Number(characterDraft.resolveCurrent)>0)characterDraft.stressEffects='';
     const h=document.querySelector('[data-character="healthCurrent"]'),r=document.querySelector('[data-character="resolveCurrent"]');
     if(h)h.value=characterDraft.healthCurrent;if(r)r.value=characterDraft.resolveCurrent;
+    const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshPlayerDashboard();
   });
   document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { refreshCharacterCalculations(); refreshPlayerDashboard(); }));
