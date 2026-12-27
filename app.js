@@ -300,7 +300,7 @@
     if(button)button.hidden=!(characterDraft.specialties||[]).includes('Controlled')||stressRoll.rerolled;
   }
   function rollCriticalStress(){
-    const rating=characterDraft.empathy||'C',sides=({A:12,B:10,C:8,D:6}[rating]||8),roll=dieRoll(sides),type=characterDraft.type==='Replicant'?'Replicant':'Human',index=Math.min(5,Math.max(0,roll-1)),entry=stressTables[type][index];
+    const rating=characterDraft.empathy||'C',sides=({A:12,B:10,C:8,D:6}[rating]||8),roll=Math.floor(Math.random()*sides)+1,type=characterDraft.type==='Replicant'?'Replicant':'Human',index=Math.min(5,Math.max(0,roll-1)),entry=stressTables[type][index];
     stressRoll={type,sides,roll,name:entry[0],description:entry[1],rerolled:false};
     characterDraft.stressEffects=entry[0]+': '+entry[1];
     characterDraft.stressRoll=stressRoll;
