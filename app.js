@@ -156,6 +156,71 @@
 
   refreshArchetypes(); // Re-filter the list after restoring the saved Human/Replicant type.
 
+  const dieSizes = { A: 12, B: 10, C: 8, D: 6 };
+  const experienceRules = {
+    'Rookie · 0–1 years': { attributes: 4, skills: 8, specialties: 0 },
+    'Seasoned · 2–7 years': { attributes: 3, skills: 10, specialties: 1 },
+    'Veteran · 8–15 years': { attributes: 2, skills: 12, specialties: 2 },
+    'Old-Timer · 16+ years': { attributes: 1, skills: 14, specialties: 3 }
+  };
+  const attributeKeys = ['strength','agility','intelligence','empathy'];
+  const skillKeys = ['close combat','firearms','force','mobility','stamina','stealth','medical aid','observation','tech','connections','insight','manipulation','driving'];
+  const yearSelect = document.getElementById('yearSelect');
+  const yearOptions = yearSelect ? [...yearSelect.options].map(option => ({value:option.value,text:option.textContent})) : [];
+  function refreshExperienceOptions() {
+    if (!yearSelect) return;
+    const replicant = characterDraft.type === 'Replicant';
+    const current = replicant ? 'Rookie · 0–1 years' : (characterDraft.years || yearSelect.value);
+    yearSelect.replaceChildren();
+    yearOptions.filter((option,index) => index === 0 || !replicant || option.text === 'Rookie · 0–1 years').forEach(option => {
+      const node = document.createElement('option'); node.value = option.value; node.textContent = option.text; yearSelect.append(node);
+    });
+    yearSelect.value = current;
+    yearSelect.disabled = replicant;
+    if (replicant) { characterDraft.years = current; localStorage.setItem(characterKey, JSON.stringify(characterDraft)); }
+  }
+  function increasesUsed(keys, baseline) {
+    return keys.reduce((total,key) => {
+      const rating = characterDraft[key];
+      if (!dieSizes[rating]) return null;
+      return total + ({D:-1,C:0,B:1,A:2}[rating] - baseline);
+    }, 0);
+  }
+  function refreshCharacterCalculations() {
+    const get = key => characterDraft[key] || '';
+    const completeAttributes = attributeKeys.every(key => dieSizes[get(key)]);
+    const completeSkills = skillKeys.every(key => dieSizes[get(key)]);
+    const type = get('type') || 'Human';
+    const years = type === 'Replicant' ? 'Rookie · 0–1 years' : get('years');
+    const rule = experienceRules[years];
+    let healthMax = '', resolveMax = '';
+    if (completeAttributes) {
+      healthMax = Math.ceil((dieSizes[get('strength')] + dieSizes[get('agility')]) / 4) + (type === 'Replicant' ? 2 : 0);
+      resolveMax = Math.ceil((dieSizes[get('intelligence')] + dieSizes[get('empathy')]) / 4) - (type === 'Replicant' ? 2 : 0);
+      const h = document.querySelector('[data-character="healthMax"]');
+      const r = document.querySelector('[data-character="resolveMax"]');
+      if (h) h.value = healthMax;
+      if (r) r.value = resolveMax;
+      characterDraft.healthMax = String(healthMax);
+      characterDraft.resolveMax = String(resolveMax);
+    }
+    const attributeUsed = completeAttributes && rule ? increasesUsed(attributeKeys, 0) : null;
+    const skillUsed = completeSkills && rule ? increasesUsed(skillKeys, -1) : null;
+    const attributeBudget = rule ? rule.attributes + (type === 'Replicant' ? 1 : 0) : null;
+    const skillBudget = rule ? rule.skills : null;
+    const attributeCheck = document.getElementById('attributeCheck');
+    const skillCheck = document.getElementById('skillCheck');
+    const specialtyCheck = document.getElementById('specialtyCheck');
+    const status = document.getElementById('creationStatus');
+    if (attributeCheck) attributeCheck.textContent = attributeUsed === null ? 'Complete all four attributes' : attributeUsed + ' / ' + attributeBudget + ' increases used';
+    if (skillCheck) skillCheck.textContent = skillUsed === null ? 'Complete all thirteen skills' : skillUsed + ' / ' + skillBudget + ' increases used';
+    const specialtyCount = (get('specialties').split(/[;,\n]/).map(x=>x.trim()).filter(Boolean)).length;
+    if (specialtyCheck) specialtyCheck.textContent = rule ? specialtyCount + ' recorded / ' + rule.specialties + ' starting' : 'Select years on the force';
+    const attributeValid = attributeUsed !== null && attributeUsed >= 0 && attributeUsed <= attributeBudget && attributeKeys.filter(key => get(key)==='D').length <= 1;
+    const skillValid = skillUsed !== null && skillUsed >= 0 && skillUsed <= skillBudget;
+    if (status) status.textContent = !rule ? 'Select years on the force to check character creation.' : !completeAttributes || !completeSkills ? 'Complete all ratings to check your starting allocations.' : attributeValid && skillValid ? 'Ratings are within the starting allocation limits.' : 'Check your ratings: one or more starting allocation limits have been exceeded.';
+    localStorage.setItem(characterKey, JSON.stringify(characterDraft));
+  }
   function refreshPlayerDashboard() {
     const get = key => characterDraft[key] || '';
     const name = document.querySelector('[data-dashboard="name"]');
@@ -167,7 +232,11 @@
     if (health) health.textContent = (get('healthCurrent') || '—') + ' / ' + (get('healthMax') || '—');
     if (resolve) resolve.textContent = (get('resolveCurrent') || '—') + ' / ' + (get('resolveMax') || '—');
   }
-  document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', refreshPlayerDashboard));
+  document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { refreshCharacterCalculations(); refreshPlayerDashboard(); }));
+  document.querySelector('[data-character="type"]')?.addEventListener('change', () => { refreshExperienceOptions(); refreshArchetypes(); refreshCharacterCalculations(); });
+  yearSelect?.addEventListener('change', refreshCharacterCalculations);
+  refreshExperienceOptions();
+  refreshCharacterCalculations();
   refreshPlayerDashboard();
 
   // Player journal: one canonical record for case notes, people, places and personal events.
