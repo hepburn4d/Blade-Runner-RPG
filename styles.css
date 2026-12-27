@@ -536,3 +536,42 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   .player-home-actions .outline-button { padding: 10px 7px; font-size: 11px; }
   .player-home-journal { margin-top: 22px; }
 }
+
+
+/* BUILD 0.5.6 — separate version footer and stronger active navigation state. */
+.app-version {
+  position: static;
+  width: 100%;
+  margin: 22px 0 112px;
+  padding: 0 0 8px;
+  color: #899496;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  line-height: 1.4;
+  text-align: center;
+}
+.bottom-nav .nav-item {
+  position: relative;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition: color .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.bottom-nav .nav-item.active {
+  color: var(--accent);
+  border-color: rgba(var(--accent-rgb), .42);
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(var(--accent-rgb), .22) 0%, rgba(var(--accent-rgb), .09) 48%, rgba(var(--accent-rgb), .025) 100%);
+  box-shadow: inset 0 0 16px rgba(var(--accent-rgb), .13), 0 0 12px rgba(var(--accent-rgb), .10);
+}
+.bottom-nav .nav-item.active span {
+  filter: drop-shadow(0 0 7px rgba(var(--accent-rgb), .85));
+}
+.bottom-nav .nav-item.active small {
+  color: #f1f0df;
+  text-shadow: 0 0 8px rgba(var(--accent-rgb), .55);
+}
+@media (max-width: 650px) {
+  .app-version { margin: 20px 0 calc(104px + env(safe-area-inset-bottom)); }
+  .bottom-nav .nav-item { min-height: 54px; }
+}
