@@ -688,3 +688,20 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 @media (max-width:390px) {
   .inventory-grid { grid-template-columns:1fr; }
 }
+
+
+/* BUILD 0.5.15 — reclaim vertical space in Player tabs and journal form. */
+.journal-entry-form {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.journal-entry-form > label { margin: 0; }
+.journal-entry-form textarea { min-height: 96px; }
+@media (max-width: 650px) {
+  .journal-entry-form { gap: 10px; margin-bottom: 14px; }
+  .journal-entry-form textarea { min-height: 84px; }
+}
