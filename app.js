@@ -18,9 +18,7 @@
     document.querySelectorAll('.bottom-nav > .nav-item').forEach(item => item.hidden = mode !== 'runner');
     if (playerNav) playerNav.hidden = mode !== 'player';
     document.querySelectorAll('.runner-home').forEach(item => item.hidden = mode !== 'runner');
-    const dashboard = document.getElementById('playerDashboard');
-    if (dashboard) dashboard.hidden = mode !== 'player';
-    showView('overview');
+    showView(mode === 'player' ? 'player-profile' : 'overview');
   }
   function showView(name) {
     views.forEach(view => view.classList.toggle('active', view.id === 'view-' + name));
