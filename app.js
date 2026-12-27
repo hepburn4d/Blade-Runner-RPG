@@ -126,9 +126,30 @@
 
   // Player character sheet draft is saved locally on this device.
   const characterKey = 'br-player-character-draft';
+  const characterFilesKey = 'br-player-character-files';
   let characterDraft = {};
   try { characterDraft = JSON.parse(localStorage.getItem(characterKey) || '{}'); } catch (_) {}
+  let characterFiles=[];
+  try { characterFiles=JSON.parse(localStorage.getItem(characterFilesKey)||'[]'); } catch (_) { characterFiles=[]; }
+  if(!Array.isArray(characterFiles))characterFiles=[];
+  if(!characterFiles.length){
+    const initialId='file-'+Date.now();
+    characterFiles=[{id:initialId,name:characterDraft.name||'Untitled file',data:characterDraft}];
+    localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
+    localStorage.setItem('br-player-active-file',initialId);
+  }
+  let activeCharacterFileId=localStorage.getItem('br-player-active-file')||characterFiles[0].id;
+  let activeCharacterFile=characterFiles.find(file=>file.id===activeCharacterFileId)||characterFiles[0];
+  activeCharacterFileId=activeCharacterFile.id;
+  characterDraft=activeCharacterFile.data||characterDraft;
   characterDraft.permanentResolveLoss=Number(characterDraft.permanentResolveLoss||0);
+  localStorage.setItem(characterKey,JSON.stringify(characterDraft));
+  function persistCharacterDraft(){
+    localStorage.setItem(characterKey,JSON.stringify(characterDraft));
+    const file=characterFiles.find(item=>item.id===activeCharacterFileId);
+    if(file){file.data=characterDraft;file.name=(characterDraft.name||'Untitled file').trim()||'Untitled file';}
+    localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
+  }
 
   // Core Rulebook character creation picklists; narrative fields stay editable.
   const characterOptions = {"archetypes":{"Human":["Analyst","Cityspeaker","Enforcer","Fixer","Inspector","Skimmer"],"Replicant":["Analyst","Doxie","Enforcer","Fixer","Inspector"]},"memoryWhen":["When you were a small child — now a fleeting vision","During childhood — you remember it like yesterday","When you were a young teen — it defined your view of adulthood","When you were an older teenager, turning into a young adult","Some years back","Just a few weeks ago"],"memoryWhere":["Standing in the rain on a city street corner in downtown LA","In a lavish penthouse suite overlooking the Fashion District","While ogling the synthetic fish tanks on Animoid Row","Lost in a seething crowd in a loud, dimly lit nightclub","In a serene, exclusive corporate headquarters","In the derelict housing projects of Los Angeles Hills","Off the grid in the Kibble wastelands","On a protein farm deep within the Energy Empire","On a distant farmstead, in the stillness of the rural countryside","In a wintry landscape, covered by snow","In a foreign land, surrounded by crowds speaking a language you didn’t understand","Somewhere in the off-world colonies"],"memoryWho":["Your parent(s)","Your sibling","A superior or authority figure","Your romantic partner","A trusted friend","An LAPD cop","A Blade Runner","A throng of faceless people","Masked killers","A perfect stranger","A hunted Replicant","No one but you"],"memoryWhat":["You saw something extraordinary that you cannot explain","You took part in a violent crime, or witnessed one","You witnessed a natural phenomenon","You took part in a battle or a massacre","You were physically attacked or abused","You were psychologically abused","You suffered a breach of trust or betrayal","You made an unforgivable compromise","You suffered or witnessed a horrible accident","You made or witnessed a selfless sacrifice","You suffered a moment of weakness","You witnessed a miracle"],"memoryFeeling":["Hopeful","Lost","Vulnerable","Jaded","Haunted","Blessed","Loved","Bold","Disgusted","Shameful","Terrified","Tempted"],"relationshipWho":["Parent","Sibling","Child","Spouse","Romantic partner","Old friend","Colleague","Superior","Suspect","Neighbor","Doxie","DiJi"],"relationshipNature":["Friendly","Loving","Passionate","Trusting","Protective","Estranged","Violent","Deceitful","One-sided","Hateful","Distant","Only in your head"],"relationshipSituation":["You’re in a fight about something","They have gone missing","They want something from you","They want you to quit your job","You think they are hiding something","They constantly disappoint you","You constantly disappoint them","They need help with something","Their life is in danger","They are suspected of a crime","They know your deepest secret","They threaten you with something"],"signatureItem":["A photograph","A book","A ring","A necklace","A musical instrument","An old coat","A dog tag","An origami bird","A cheap souvenir","A second-hand animoid pet","An open stool at your favorite bar","A tombstone"],"home":["A sparsely furnished LAPD housing apartment in Sector 5","A condo filled with old mementos and a balcony overlooking the neon-lit streets of Little Tokyo","A cheap run-down hotel room by Hawker’s Circle","A huge but dilapidated old apartment in an abandoned building on Retirement Row","A dingy flat on top of a seedy bar off Nightclub Row","A cluttered warehouse off Animoid Row, hidden from prying eyes","A serene luxury penthouse hotel suite in the Financial District","No home — drifting around and spending every night in a different place","With your Key Relationship"]};
@@ -148,12 +169,59 @@
   document.querySelector('[data-character="type"]')?.addEventListener('change', refreshArchetypes);
   refreshArchetypes();
 
+  function refreshCharacterFileControls(){
+    const label=document.getElementById('selectCharacterFileLabel');
+    const select=document.getElementById('selectCharacterFile');
+    const del=document.getElementById('deleteCharacterFile');
+    if(label)label.hidden=characterFiles.length<2;
+    if(select){
+      select.replaceChildren();
+      characterFiles.forEach(file=>{
+        const option=document.createElement('option');option.value=file.id;option.textContent=file.name||'Untitled file';select.append(option);
+      });
+      select.value=activeCharacterFileId;
+    }
+    if(del)del.disabled=characterFiles.length<1;
+  }
+  document.getElementById('addCharacterFile')?.addEventListener('click',()=>{
+    persistCharacterDraft();
+    const id='file-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+    const fresh={lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],additionalGear:[],weaponsList:[]};
+    characterFiles.push({id,name:'Untitled file',data:fresh});
+    localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
+    localStorage.setItem('br-player-active-file',id);
+    localStorage.setItem(characterKey,JSON.stringify(fresh));
+    location.reload();
+  });
+  document.getElementById('deleteCharacterFile')?.addEventListener('click',()=>{
+    if(!confirm('Delete this character file? This cannot be undone.'))return;
+    characterFiles=characterFiles.filter(file=>file.id!==activeCharacterFileId);
+    if(!characterFiles.length){
+      const id='file-'+Date.now();
+      characterFiles=[{id,name:'Untitled file',data:{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],additionalGear:[],weaponsList:[]}}];
+    }
+    const next=characterFiles[0];
+    localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
+    localStorage.setItem('br-player-active-file',next.id);
+    localStorage.setItem(characterKey,JSON.stringify(next.data||{}));
+    location.reload();
+  });
+  document.getElementById('selectCharacterFile')?.addEventListener('change',event=>{
+    persistCharacterDraft();
+    const selected=characterFiles.find(file=>file.id===event.target.value);
+    if(!selected)return;
+    localStorage.setItem('br-player-active-file',selected.id);
+    localStorage.setItem(characterKey,JSON.stringify(selected.data||{}));
+    location.reload();
+  });
+  refreshCharacterFileControls();
+
   document.querySelectorAll('[data-character]').forEach(field => {
     const key = field.dataset.character;
     if (Object.prototype.hasOwnProperty.call(characterDraft, key)) { const saved = characterDraft[key]; if (field.tagName === 'SELECT' && saved && ![...field.options].some(option => option.value === saved)) { const option = document.createElement('option'); option.value = saved; option.textContent = saved; field.append(option); } field.value = saved; }
     const saveField = () => {
       characterDraft[key] = field.value;
-      localStorage.setItem(characterKey, JSON.stringify(characterDraft));
+      persistCharacterDraft();
     };
     field.addEventListener('input', saveField);
     field.addEventListener('change', saveField);
@@ -258,7 +326,7 @@
     });
     yearSelect.value = current;
     yearSelect.disabled = replicant;
-    if (replicant) { characterDraft.years = current; localStorage.setItem(characterKey, JSON.stringify(characterDraft)); }
+    if (replicant) { characterDraft.years = current; persistCharacterDraft(); }
   }
   function increasesUsed(keys, baseline) {
     return keys.reduce((total,key) => {
@@ -274,7 +342,7 @@
     document.querySelectorAll('[data-character]').forEach(field => {
       if (Object.prototype.hasOwnProperty.call(characterDraft, field.dataset.character)) field.value = characterDraft[field.dataset.character];
     });
-    localStorage.setItem(characterKey, JSON.stringify(characterDraft));
+    persistCharacterDraft();
   }
   function refreshCharacterCalculations() {
     const get = key => characterDraft[key] || '';
@@ -336,7 +404,7 @@
       if (skillCheck) skillCheck.textContent = 'LOCKED';
       if (specialtyCheck) specialtyCheck.textContent = 'ADVANCEMENT';
     }
-    localStorage.setItem(characterKey, JSON.stringify(characterDraft));
+    persistCharacterDraft();
   }
   const injuryTables={
     crushing:[
