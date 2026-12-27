@@ -1533,3 +1533,35 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 @media(prefers-reduced-motion:reduce) {
   .vital-fill { transition:none; }
 }
+
+/* BUILD 0.5.55 — remove edit glyph and add mobile maximum-value stepper. */
+.condition-max-trigger::after,
+.condition-max-trigger::before { content:none !important; display:none !important; }
+.maximum-stepper {
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr) 48px;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  max-width:260px;
+}
+.maximum-stepper input {
+  width:100%;
+  min-width:0;
+  min-height:48px;
+  text-align:center;
+  font-size:18px;
+  font-variant-numeric:tabular-nums;
+}
+.maximum-step {
+  width:48px;
+  min-width:48px;
+  min-height:48px;
+  padding:0;
+  font-size:22px;
+  line-height:1;
+}
+@media(max-width:420px) {
+  .maximum-stepper { grid-template-columns:46px minmax(0,1fr) 46px; max-width:240px; gap:8px; }
+  .maximum-step { width:46px; min-width:46px; }
+}
