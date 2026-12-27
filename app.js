@@ -798,17 +798,21 @@
     if(!stage||!host)return;
     const cards=[...host.querySelectorAll('.inventory-item')];
     const rows=Math.max(3,Math.ceil(cards.length/2));
-    const stageHeight=Math.max(500,rows*100+28);
+    const rowHeight=94;
+    const stageHeight=Math.max(500,rows*rowHeight+24);
     stage.style.height=stageHeight+'px';
-    host.style.height=stageHeight+'px';
-    host.style.gridTemplateRows='repeat('+rows+', minmax(0, 1fr))';
+    host.style.height='auto';
+    host.style.minHeight='100%';
+    host.style.gridTemplateRows='none';
+    host.style.gridAutoRows=rowHeight+'px';
+    host.style.alignContent='start';
     let svg=stage.querySelector('.inventory-connectors');
     if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('inventory-connectors');svg.setAttribute('aria-hidden','true');stage.insertBefore(svg,host);}
     const w=stage.clientWidth,h=stage.clientHeight;
+    if(!w||!h)return;
     svg.setAttribute('viewBox','0 0 '+w+' '+h);
     svg.setAttribute('width',w);svg.setAttribute('height',h);svg.replaceChildren();
     const ns='http://www.w3.org/2000/svg';
-    // Varied attachment points on the silhouette, cycling down the body as inventory grows.
     const bodyPoints=[
       [.43,.16],[.57,.16],[.36,.29],[.64,.29],
       [.42,.40],[.58,.40],[.39,.53],[.61,.53],
@@ -823,7 +827,6 @@
       const startY=yCard+rect.height/2;
       const [px,py]=bodyPoints[index%bodyPoints.length];
       const endX=px*w,endY=py*h;
-      // A single clean elbow from the aligned card edge to its body marker.
       const bendX=side==='left'?Math.min(startX+Math.max(12,(endX-startX)*.52),endX):Math.max(startX-Math.max(12,(startX-endX)*.52),endX);
       const path=document.createElementNS(ns,'path');
       path.setAttribute('d',`M ${startX} ${startY} L ${bendX} ${startY} L ${endX} ${endY}`);
@@ -833,6 +836,8 @@
       dot.setAttribute('class','inventory-connector-node');svg.append(dot);
     });
   }
+  window.addEventListener('resize',()=>requestAnimationFrame(drawInventoryConnectors));
+  document.querySelectorAll('[data-character-tab="player-gear"]').forEach(tab=>tab.addEventListener('click',()=>requestAnimationFrame(()=>requestAnimationFrame(drawInventoryConnectors))));
   function refreshArmorDetails(){
     const name=characterDraft.armor||'',data=armorData[name],rating=document.querySelector('[data-character="armorRating"]'),details=document.getElementById('armorDetails');
     if(rating)rating.value=data?.rating||'';
