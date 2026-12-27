@@ -703,9 +703,9 @@
     const w=stage.clientWidth,h=stage.clientHeight;svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.replaceChildren();
     const ns='http://www.w3.org/2000/svg';
     const points=[
-      [.39,.30],[.61,.30],
-      [.39,.55],[.61,.55],
-      [.43,.88],[.57,.88]
+      [.47,.17],[.53,.17],
+      [.47,.49],[.53,.49],
+      [.47,.84],[.53,.84]
     ];
     host.querySelectorAll('.inventory-item').forEach((card,index)=>{
       const r=card.getBoundingClientRect(),s=stage.getBoundingClientRect();
@@ -713,9 +713,9 @@
       const slot=index%6,side=slot%2===0?'left':'right';
       const [tx,ty]=points[slot];
       const endX=tx*w,endY=ty*h;
+      // Start at the card's inner edge and route through the open central channel.
       const startX=side==='left'?left+r.width:left;
       const startY=top+(r.height/2);
-      // A clean, single-elbow callout: horizontal from the card, then vertical to the body marker.
       const path=document.createElementNS(ns,'path');
       path.setAttribute('d',`M ${startX} ${startY} L ${endX} ${startY} L ${endX} ${endY}`);
       path.setAttribute('class','inventory-connector-line');
