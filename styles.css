@@ -1656,3 +1656,14 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 .reference-heading-row{display:flex;align-items:center;gap:9px;margin-bottom:10px}
 .reference-heading-row .data-label{margin:0;min-width:0}
 .reference-heading-row .info-link{flex:0 0 28px;width:28px;height:28px;min-width:28px;margin:0}
+
+
+/* BUILD 0.5.67 — compact reference dialog with a category dropdown. */
+.player-reference-shell{gap:12px;padding:12px clamp(14px,3vw,22px) 18px}
+.player-reference-top{display:flex;justify-content:flex-end;align-items:flex-start;min-height:22px}
+.reference-close{width:30px;height:30px;min-width:30px;min-height:30px;padding:0;font-size:19px;line-height:1;border-color:rgba(150,190,190,.32);background:rgba(120,150,150,.06)}
+.reference-close:hover{border-color:var(--accent);color:#d8fffa}
+.reference-category-label{display:grid;gap:6px;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.reference-category-picker{width:100%;min-height:46px;font-size:16px}
+.player-reference-results{max-height:calc(88dvh - 155px);gap:9px}
+@media(max-width:430px){.player-reference-shell{gap:10px;padding:10px 12px 15px}.player-reference-results{max-height:calc(88dvh - 145px)}.player-reference-entry{padding:11px 12px}}
