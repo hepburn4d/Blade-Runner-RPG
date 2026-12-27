@@ -588,3 +588,13 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 @media (max-width: 650px) {
   .player-home-identity { padding: 0; }
 }
+
+
+/* BUILD 0.5.9 — four-section Player navigation. */
+.player-nav {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+}
+.player-nav[hidden] { display: none !important; }
