@@ -1609,3 +1609,8 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 #view-player-gear .mobile-disclosure:has(#armorPicker) > summary {
   color:rgba(165,225,175,.96);
 }
+
+/* BUILD 0.5.62 — Health card uses the standard panel outline. */
+.status-card-health {
+  border-color:var(--line,rgba(170,210,210,.32)) !important;
+}
