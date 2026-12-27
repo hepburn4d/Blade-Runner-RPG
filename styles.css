@@ -1271,3 +1271,13 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   .inventory-grid { gap:0 10px; }
   .inventory-item { width:80% !important; min-height:54px; }
 }
+
+/* BUILD 0.5.39 — local character file management controls. */
+.character-file-controls { margin-top:16px; display:grid; gap:12px; }
+.character-file-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.character-file-actions .outline-button { min-height:46px; }
+#selectCharacterFileLabel { display:grid; gap:7px; }
+#selectCharacterFileLabel[hidden] { display:none !important; }
+#selectCharacterFile { width:100%; min-height:48px; }
+#deleteCharacterFile:disabled { opacity:.45; }
+#characterFileMessage { min-height:0; margin:0; }
