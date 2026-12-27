@@ -286,7 +286,12 @@
   }
   function addSelected(id,key,listId,emptyText){
     const select=document.getElementById(id),value=select?.value;if(!value)return;
-    if(!characterDraft[key].includes(value))characterDraft[key].push(value);
+    if(key==='specialties'){
+      const count=characterDraft.specialties.filter(item=>item===value).length;
+      if(count>0&&!['Hardened','Tough'].includes(value))return;
+      if(count>=3)return;
+    } else if(characterDraft[key].includes(value))return;
+    characterDraft[key].push(value);
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));select.value='';renderSelectionList(listId,key,emptyText);refreshCharacterCalculations();
   }
   document.getElementById('addSpecialty')?.addEventListener('click',()=>addSelected('specialtyPicker','specialties','specialtyList','No specialties selected.'));
@@ -296,7 +301,7 @@
   document.querySelector('[data-character="archetype"]')?.addEventListener('change',()=>{characterDraft.archetype=document.querySelector('[data-character="archetype"]').value;refreshFavoredGear();});
   document.querySelector('[data-character="type"]')?.addEventListener('change',refreshFavoredGear);
   document.querySelector('[data-character="favoredGear"]')?.addEventListener('change',()=>{characterDraft.favoredGear=document.querySelector('[data-character="favoredGear"]').value;localStorage.setItem(characterKey,JSON.stringify(characterDraft));});
-  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshFavoredGear();
+  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshFavoredGear();refreshCharacterCalculations();
 
   // Player journal: one canonical record for case notes, people, places and personal events.
   const storyKey = 'br-player-story-journal';
