@@ -431,6 +431,92 @@
   document.querySelector('[data-character="armor"]')?.addEventListener('change',()=>{characterDraft.armor=document.querySelector('[data-character="armor"]').value;refreshArmorDetails();});
   renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshFavoredGear();refreshArmorDetails();refreshStandardGearDetails();refreshCharacterCalculations();
 
+  // Player skill roller, following Core Rulebook Base Dice and pushing rules.
+  const dieByRating={A:12,B:10,C:8,D:6};
+  const skillAttribute={'close combat':'strength','force':'strength','stamina':'strength','firearms':'agility','mobility':'agility','stealth':'agility','medical aid':'intelligence','observation':'intelligence','tech':'intelligence','connections':'empathy','manipulation':'empathy','insight':'empathy'};
+  const rollKey='br-player-roll-history';
+  let rollHistory=[];try{rollHistory=JSON.parse(localStorage.getItem(rollKey)||'[]')}catch(_){rollHistory=[]}
+  let activeRoll=null;
+  const rollSkill=document.getElementById('rollSkill'),rollModifier=document.getElementById('rollModifier'),rollPreview=document.getElementById('rollPoolPreview'),rollResult=document.getElementById('rollResult'),pushButton=document.getElementById('pushDice');
+  const rollName=s=>s.replace(/\b\w/g,c=>c.toUpperCase());
+  function poolRatings(){
+    const skill=rollSkill?.value||'close combat',skillRating=characterDraft[skill]||'D';
+    const attribute=skillAttribute[skill],attributeRating=skill==='driving'?(document.getElementById('vehicleDie')?.value||'C'):(characterDraft[attribute]||'C');
+    return {skill,skillRating,attribute,attributeRating,skillDie:dieByRating[skillRating]||6,attributeDie:dieByRating[attributeRating]||8};
+  }
+  function refreshRollPreview(){
+    if(!rollPreview)return;
+    const p=poolRatings(),vehicle= p.skill==='driving';
+    const wrap=document.getElementById('vehicleDieWrap');if(wrap)wrap.hidden=!vehicle;
+    rollPreview.textContent=(vehicle?'VEHICLE MANEUVERABILITY':'ATTRIBUTE '+p.attribute.toUpperCase())+' D'+p.attributeDie+'  +  '+rollName(p.skill)+' D'+p.skillDie;
+  }
+  function dieRoll(sides){return Math.floor(Math.random()*sides)+1}
+  function successes(dice){return dice.reduce((n,d)=>n+(d.value>=10?2:d.value>=6?1:0),0)}
+  function renderRollResult(){
+    if(!activeRoll||!rollResult)return;
+    rollResult.replaceChildren();
+    const label=document.createElement('span');label.className='data-label';label.textContent='ROLL '+(activeRoll.pushes?'AFTER PUSH':'RESULT');
+    const title=document.createElement('strong');title.className='roll-total';title.textContent=successes(activeRoll.dice)+' SUCCESS'+(successes(activeRoll.dice)===1?'':'ES');
+    const dice=document.createElement('div');dice.className='roll-dice';
+    activeRoll.dice.forEach(d=>{const chip=document.createElement('span');chip.className='roll-die'+(d.value===1?' is-one':d.value>=6?' is-success':'');chip.textContent='D'+d.sides+' · '+d.value;dice.append(chip)});
+    const summary=document.createElement('p');summary.textContent=successes(activeRoll.dice)>=1?(successes(activeRoll.dice)>=2?'Critical success — two or more successes.':'Success.'):'Failure — no successes.';
+    const cost=document.createElement('p');cost.className='roll-cost';cost.textContent=activeRoll.pushes?'Push cost applied: '+activeRoll.cost+' '+activeRoll.costType+'.':'';
+    rollResult.append(label,title,dice,summary,cost);
+    pushButton.disabled=activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.value!==1&&(d.value<6||((d.sides>=10)&&d.value<10)));
+    pushButton.textContent=activeRoll.pushes>=activeRoll.maxPushes?'PUSH LIMIT REACHED':'PUSH ROLL';
+  }
+  function renderRollHistory(){
+    const host=document.getElementById('rollHistory');if(!host)return;host.replaceChildren();
+    if(!rollHistory.length){const p=document.createElement('p');p.className='muted';p.textContent='No rolls recorded.';host.append(p);return;}
+    rollHistory.slice(0,10).forEach(item=>{const row=document.createElement('div');row.className='roll-history-row';const left=document.createElement('span');left.textContent=item.skill+' · '+item.dice;const right=document.createElement('strong');right.textContent=item.successes+' SUCCESS'+(item.successes===1?'':'ES');row.append(left,right);host.append(row)});
+  }
+  function saveRollHistory(){
+    if(!activeRoll)return;
+    rollHistory.unshift({skill:rollName(activeRoll.skill),dice:activeRoll.dice.map(d=>'D'+d.sides+':'+d.value).join(' / '),successes:successes(activeRoll.dice),at:Date.now()});
+    rollHistory=rollHistory.slice(0,10);localStorage.setItem(rollKey,JSON.stringify(rollHistory));renderRollHistory();
+  }
+  function rollInitial(){
+    const p=poolRatings(),modifier=rollModifier.value;
+    let dice=[{sides:p.attributeDie,kind:'attribute'},{sides:p.skillDie,kind:'skill'}];
+    if(modifier==='advantage')dice.push({sides:Math.min(p.attributeDie,p.skillDie),kind:'advantage'});
+    if(modifier==='disadvantage')dice.splice(p.attributeDie<=p.skillDie?0:1,1);
+    dice=dice.map(d=>({...d,value:dieRoll(d.sides)}));
+    const type=characterDraft.type==='Replicant'?'stress':(p.attribute==='strength'||p.attribute==='agility'?'damage':'stress');
+    activeRoll={skill:p.skill,dice,pushes:0,maxPushes:characterDraft.type==='Replicant'?2:1,costType:type,cost:0,attribute:p.attribute};
+    renderRollResult();saveRollHistory();
+  }
+  function pushActiveRoll(){
+    if(!activeRoll||activeRoll.pushes>=activeRoll.maxPushes)return;
+    const ones=activeRoll.dice.filter(d=>d.value===1).length;
+    const cost=ones;
+    if(cost){
+      const key=activeRoll.costType==='damage'?'healthCurrent':'resolveCurrent',maxKey=activeRoll.costType==='damage'?'healthMax':'resolveMax';
+      const max=Number(characterDraft[maxKey]||0),current=Number(characterDraft[key]||0);
+      characterDraft[key]=String(Math.max(0,current-cost));
+      const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
+      localStorage.setItem(characterKey,JSON.stringify(characterDraft));
+      refreshPlayerDashboard();
+    }
+    activeRoll.dice.forEach(d=>{
+      if(d.value===1)return;
+      if(d.value>=6&&!(d.sides>=10&&d.value===6))return;
+      d.value=dieRoll(d.sides);
+    });
+    activeRoll.pushes++;activeRoll.cost+=cost;
+    renderRollResult();saveRollHistory();
+  }
+  rollSkill?.addEventListener('change',refreshRollPreview);
+  rollModifier?.addEventListener('change',refreshRollPreview);
+  document.getElementById('vehicleDie')?.addEventListener('change',refreshRollPreview);
+  document.getElementById('rollDice')?.addEventListener('click',()=>{
+    if(Number(characterDraft.healthCurrent||0)<=0||Number(characterDraft.resolveCurrent||0)<=0){
+      rollResult.replaceChildren();const p=document.createElement('p');p.textContent='You are Broken and cannot make skill rolls until you recover.';rollResult.append(p);return;
+    }
+    rollInitial();
+  });
+  pushButton?.addEventListener('click',pushActiveRoll);
+  document.getElementById('clearRollHistory')?.addEventListener('click',()=>{rollHistory=[];localStorage.removeItem(rollKey);renderRollHistory()});
+  refreshRollPreview();renderRollHistory();
   // Player journal: one canonical record for case notes, people, places and personal events.
   const storyKey = 'br-player-story-journal';
   let storyEntries = [];
