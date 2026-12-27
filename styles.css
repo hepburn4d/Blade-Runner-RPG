@@ -1439,3 +1439,34 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 
 /* BUILD 0.5.52 — ensure unavailable optional Dice controls are fully hidden. */
 #rollSpecialtyField[hidden] { display:none !important; }
+
+/* BUILD 0.5.53 — compact mobile-friendly currency stepper. */
+.currency-stepper {
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr) 48px;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  max-width:260px;
+}
+.currency-stepper input {
+  width:100%;
+  min-width:0;
+  max-width:none;
+  text-align:center;
+  min-height:48px;
+  font-size:18px;
+  font-variant-numeric:tabular-nums;
+}
+.currency-step {
+  width:48px;
+  min-width:48px;
+  min-height:48px;
+  padding:0;
+  font-size:22px;
+  line-height:1;
+}
+@media(max-width:420px) {
+  .currency-stepper { grid-template-columns:46px minmax(0,1fr) 46px; max-width:240px; gap:8px; }
+  .currency-step { width:46px; min-width:46px; }
+}
