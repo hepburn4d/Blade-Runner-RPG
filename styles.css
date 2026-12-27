@@ -575,3 +575,16 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   .app-version { margin: 20px 0 calc(104px + env(safe-area-inset-bottom)); }
   .bottom-nav .nav-item { min-height: 54px; }
 }
+
+
+/* BUILD 0.5.7 — remove redundant Player Home framing and reclaim vertical space. */
+.player-dashboard { margin-top: 0; }
+.player-home-identity {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.player-home-vitals { margin-top: 14px; }
+@media (max-width: 650px) {
+  .player-home-identity { padding: 0; }
+}
