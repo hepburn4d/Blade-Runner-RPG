@@ -291,17 +291,23 @@
     const attributeValid = attributeUsed !== null && attributeUsed >= 0 && attributeUsed <= attributeBudget && attributeKeys.filter(key => get(key)==='D').length <= 1 && replicantBonusValid;
     const skillValid = skillUsed !== null && skillUsed >= 0 && skillUsed <= skillBudget;
     const allRatingsComplete = completeAttributes && completeSkills;
+    const isActive = characterDraft.lifecycle === 'active';
     const allocationValid = !!rule && allRatingsComplete && attributeValid && skillValid && specialtyCount === rule.specialties;
-    const warning = !!rule && allRatingsComplete && (!attributeValid || !skillValid || !replicantBonusValid || specialtyCount > rule.specialties);
+    const warning = !isActive && !!rule && allRatingsComplete && (!attributeValid || !skillValid || !replicantBonusValid || specialtyCount > rule.specialties);
     const badge = document.getElementById('allocationBadge');
     if (badge) {
-      badge.textContent = allocationValid ? 'VALID' : warning ? 'CHECK REQUIRED' : 'IN PROGRESS';
-      badge.classList.toggle('is-valid', allocationValid);
+      badge.textContent = isActive ? 'ACTIVE' : allocationValid ? 'VALID' : warning ? 'CHECK REQUIRED' : 'IN PROGRESS';
+      badge.classList.toggle('is-valid', isActive || allocationValid);
       badge.classList.toggle('is-warning', warning);
     }
     if (status) {
-      status.hidden = !warning;
-      status.textContent = !replicantBonusValid ? 'Replicant bonus: spend the additional increase on Strength or Agility.' : !attributeValid ? 'Attribute increases exceed the starting allowance or rating limits.' : !skillValid ? 'Skill increases exceed the starting allowance.' : specialtyCount > rule.specialties ? 'Too many starting specialties selected.' : '';
+      status.hidden = isActive || !warning;
+      status.textContent = isActive ? '' : !replicantBonusValid ? 'Replicant bonus: spend the additional increase on Strength or Agility.' : !attributeValid ? 'Attribute increases exceed the starting allowance or rating limits.' : !skillValid ? 'Skill increases exceed the starting allowance.' : specialtyCount > rule.specialties ? 'Too many starting specialties selected.' : '';
+    }
+    if (isActive) {
+      if (attributeCheck) attributeCheck.textContent = 'LOCKED';
+      if (skillCheck) skillCheck.textContent = 'LOCKED';
+      if (specialtyCheck) specialtyCheck.textContent = 'ADVANCEMENT';
     }
     localStorage.setItem(characterKey, JSON.stringify(characterDraft));
   }
