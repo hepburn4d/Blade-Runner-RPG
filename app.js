@@ -282,7 +282,6 @@
     'Police Heavy Duty Street Gear': {rating:'B',effect:'Disadvantage to wearer’s MOBILITY, STEALTH, OBSERVATION, CONNECTIONS and MANIPULATION.',availability:'Premium',cost:'2'},
     'Police Undershirt Armor': {rating:'C',effect:'Disadvantage to wearer’s MOBILITY and STEALTH.',availability:'Standard',cost:'1'},
     'Police Multi-Tool Bracer': {rating:'D',effect:'Includes tools and folding knife. Disadvantage to wearer’s STEALTH.',availability:'Standard',cost:'1'},
-    'Police Shield': {rating:'—',effect:'Disadvantage to close combat and ranged attacks from the front. Disadvantage to wearer’s MOBILITY, STEALTH, CONNECTIONS and MANIPULATION.',availability:'Standard',cost:'2'}
   };
   const gearData = {
     'Badge': 'Individualized, scannable identification. Blade Runners must carry and present it when interacting with the public in service of the law.',
@@ -293,6 +292,7 @@
     'Police Heavy Duty Street Gear': 'Heavy protective street gear. Armor rating B.',
     'Police Undershirt Armor': 'Concealable protective layer. Armor rating C.',
     'Police Multi-Tool Bracer': 'Protective bracer with tools and folding knife. Armor rating D.',
+    'Police Shield': 'Disadvantage to close combat and ranged attacks from the front. Disadvantage to wearer’s MOBILITY, STEALTH, CONNECTIONS and MANIPULATION.',
     'Police Shield': 'Protective shield; imposes the listed movement, stealth, social and attack disadvantages.',
     'Zip Ties': 'One action to apply. A FORCE roll is required to break free.',
     'Standard Handcuffs': 'One action to apply. A FORCE roll with disadvantage is required to break free.',
@@ -373,11 +373,29 @@
   document.getElementById('addGear')?.addEventListener('click',()=>addSelected('gearPicker','additionalGear','gearList','No additional gear recorded.'));
   document.getElementById('addWeapon')?.addEventListener('click',()=>addSelected('weaponPicker','weaponsList','weaponList','No additional weapons recorded.'));
   document.querySelectorAll('[data-standard-gear]').forEach(field=>{field.checked=characterDraft.standardGear.includes(field.dataset.standardGear);field.addEventListener('change',()=>{const value=field.dataset.standardGear;if(field.checked&&['PK-D Blaster','.357 Subcompact'].includes(value)){document.querySelectorAll('[data-standard-gear="PK-D Blaster"],[data-standard-gear=".357 Subcompact"]').forEach(other=>{if(other!==field)other.checked=false;});characterDraft.standardGear=characterDraft.standardGear.filter(item=>!['PK-D Blaster','.357 Subcompact'].includes(item));}if(field.checked&&!characterDraft.standardGear.includes(value))characterDraft.standardGear.push(value);if(!field.checked)characterDraft.standardGear=characterDraft.standardGear.filter(item=>item!==value);localStorage.setItem(characterKey,JSON.stringify(characterDraft));});});
+  function refreshStandardGearDetails(){
+    const host=document.getElementById('standardGearDetails');if(!host)return;host.replaceChildren();
+    const sidearm=characterDraft.standardGear.includes('PK-D Blaster')?'PK-D Blaster':characterDraft.standardGear.includes('.357 Subcompact')?'.357 Subcompact':'';
+    if(sidearm){
+      const title=document.createElement('strong');title.textContent=sidearm;host.append(title);
+      if(sidearm==='.357 Subcompact'){
+        const d=weaponData[sidearm];host.append(detailLine('DAMAGE',d.damage),detailLine('CRIT DIE',d.crit),detailLine('TYPE',d.type),detailLine('RANGE',d.min+'–'+d.max),detailLine('AVAILABILITY',d.availability),detailLine('COST',d.cost));
+        if(d.notes)host.append(detailLine('NOTES',d.notes));
+      } else {
+        host.append(detailLine('PLATFORM','Standard issue blaster; weapon profile depends on ammunition.'));
+        ['PK-D 5223 Blaster · .44 Caseless','PK-D 5223 Blaster · Sonic Round','PK-D 5223 Blaster · .222 Rifle Round'].forEach(name=>{
+          const d=weaponData[name];const line=document.createElement('p');line.textContent=name+' — Damage '+d.damage+' · Crit '+d.crit+' · '+d.type+' · '+d.min+'–'+d.max+' range';host.append(line);
+        });
+      }
+    }
+  }
+  document.querySelectorAll('[data-standard-gear]').forEach(field=>field.addEventListener('change',refreshStandardGearDetails));
+
   document.querySelector('[data-character="archetype"]')?.addEventListener('change',()=>{characterDraft.archetype=document.querySelector('[data-character="archetype"]').value;refreshFavoredGear();});
   document.querySelector('[data-character="type"]')?.addEventListener('change',refreshFavoredGear);
   document.querySelector('[data-character="favoredGear"]')?.addEventListener('change',()=>{characterDraft.favoredGear=document.querySelector('[data-character="favoredGear"]').value;localStorage.setItem(characterKey,JSON.stringify(characterDraft));});
   document.querySelector('[data-character="armor"]')?.addEventListener('change',()=>{characterDraft.armor=document.querySelector('[data-character="armor"]').value;refreshArmorDetails();});
-  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshFavoredGear();refreshArmorDetails();refreshCharacterCalculations();
+  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshFavoredGear();refreshArmorDetails();refreshStandardGearDetails();refreshCharacterCalculations();
 
   // Player journal: one canonical record for case notes, people, places and personal events.
   const storyKey = 'br-player-story-journal';
