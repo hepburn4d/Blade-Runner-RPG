@@ -682,22 +682,21 @@
     const w=stage.clientWidth,h=stage.clientHeight;svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.replaceChildren();
     const ns='http://www.w3.org/2000/svg';
     const points=[
-      [.36,.17],[.64,.17],
-      [.35,.49],[.65,.49],
-      [.39,.82],[.61,.82]
+      [.39,.30],[.61,.30],
+      [.39,.55],[.61,.55],
+      [.43,.88],[.57,.88]
     ];
     host.querySelectorAll('.inventory-item').forEach((card,index)=>{
       const r=card.getBoundingClientRect(),s=stage.getBoundingClientRect();
       const left=r.left-s.left,top=r.top-s.top;
-      const fromX=left+(r.width/2),fromY=top+(r.height/2);
       const slot=index%6,side=slot%2===0?'left':'right';
       const [tx,ty]=points[slot];
       const endX=tx*w,endY=ty*h;
       const startX=side==='left'?left+r.width:left;
-      const startY=fromY;
-      const bendX=side==='left'?Math.min(startX+28,endX-12):Math.max(startX-28,endX+12);
+      const startY=top+(r.height/2);
+      // A clean, single-elbow callout: horizontal from the card, then vertical to the body marker.
       const path=document.createElementNS(ns,'path');
-      path.setAttribute('d',`M ${startX} ${startY} L ${bendX} ${startY} L ${endX} ${endY}`);
+      path.setAttribute('d',`M ${startX} ${startY} L ${endX} ${startY} L ${endX} ${endY}`);
       path.setAttribute('class','inventory-connector-line');
       svg.append(path);
       const halo=document.createElementNS(ns,'circle');halo.setAttribute('cx',endX);halo.setAttribute('cy',endY);halo.setAttribute('r','11');halo.setAttribute('class','inventory-connector-halo');svg.append(halo);
