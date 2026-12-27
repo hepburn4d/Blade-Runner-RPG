@@ -550,6 +550,13 @@
     const h=document.getElementById('healthReadout'),r=document.getElementById('resolveReadout');
     if(h)h.textContent=health+' / '+healthMax;
     if(r)r.textContent=resolve+' / '+resolveMax;
+    [['health',health,healthMax],['resolve',resolve,resolveMax]].forEach(([key,current,maximum])=>{
+      const fill=document.getElementById(key+'Fill'),track=document.getElementById(key+'Track'),card=document.querySelector('.status-card-'+key);
+      const percent=maximum>0?Math.max(0,Math.min(100,current/maximum*100)):0;
+      if(fill)fill.style.width=percent+'%';
+      if(track){track.setAttribute('aria-valuemax',String(maximum));track.setAttribute('aria-valuenow',String(Math.max(0,Math.min(maximum,current))));track.setAttribute('aria-valuetext',current+' of '+maximum);}
+      if(card){card.classList.toggle('is-depleted',maximum>0&&current<=0);card.classList.toggle('is-low',maximum>0&&current/maximum<=.25);}
+    });
     const recovery=document.getElementById('recoverySummary');
     if(recovery)recovery.textContent=(characterDraft.type==='Replicant'?'Replicant recovery: +2 Health':'Human recovery: +1 Health')+' and +1 Resolve per Shift of Downtime. Critical injuries are not automatically cleared.';
   }
