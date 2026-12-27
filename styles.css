@@ -311,3 +311,114 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+
+/* BUILD 0.5.4 — clearer section hierarchy and progressive disclosure. */
+@media (max-width: 650px) {
+  .character-subnav {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    padding: 3px;
+    background: rgba(5, 8, 9, .96);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 18px rgba(0,0,0,.28);
+  }
+  .character-subnav button {
+    min-height: 50px;
+    color: #aab4b4;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .7px;
+  }
+  .character-subnav button.active {
+    color: var(--accent);
+    background: rgba(var(--accent-rgb), .16);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  .player-view > .eyebrow { margin-top: 18px; }
+  .player-view > h1 { margin-top: 10px; margin-bottom: 18px; }
+  .player-view .compact-panel > .data-label {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.25px;
+    line-height: 1.45;
+  }
+  .player-view .source-note {
+    margin-top: 12px !important;
+    padding-top: 9px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .player-form label {
+    color: #c0c9c8;
+    font-weight: 500;
+  }
+  .player-form input::placeholder,
+  .player-form textarea::placeholder { color: #9aa4a5; opacity: 1; }
+  .mobile-disclosure {
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    background: rgba(5,7,8,.62);
+  }
+  .mobile-disclosure > summary {
+    min-height: 54px;
+    padding: 15px 46px 15px 16px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+  }
+  .mobile-disclosure > summary::-webkit-details-marker { display: none; }
+  .mobile-disclosure > summary::after {
+    content: "+";
+    position: absolute;
+    right: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 23px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .mobile-disclosure[open] > summary::after { content: "−"; }
+  .mobile-disclosure > summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+  .mobile-disclosure-content { padding: 0 12px 12px; }
+  .mobile-disclosure-panel {
+    margin: 0;
+    padding: 12px 4px 4px;
+    border: 0;
+    background: transparent;
+  }
+  .mobile-disclosure-panel > .data-label { display: none !important; }
+  .mobile-disclosure .source-note { margin-bottom: 0; }
+  .status-grid .status-card > .data-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+  }
+}
+@media (min-width: 651px) {
+  .mobile-disclosure { margin-top: 12px; border: 1px solid var(--line-soft); }
+  .mobile-disclosure > summary {
+    min-height: 50px;
+    padding: 14px 18px;
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+  }
+  .mobile-disclosure-content { padding: 0 16px 16px; }
+  .mobile-disclosure-panel { margin: 0; }
+}
