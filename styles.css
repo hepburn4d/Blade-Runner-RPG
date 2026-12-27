@@ -598,3 +598,7 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   width: 100%;
 }
 .player-nav[hidden] { display: none !important; }
+
+
+/* BUILD 0.5.10 — Player Identity is the safe initial view after Home removal. */
+#view-player-profile.active { display: block; }
