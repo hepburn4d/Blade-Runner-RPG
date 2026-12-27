@@ -1037,3 +1037,44 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   box-shadow:inset 0 0 14px rgba(110,210,200,.045);
 }
 .rating-locked:disabled { -webkit-text-fill-color:rgba(220,238,234,.76); }
+
+
+/* BUILD 0.5.31 — top/middle/bottom loadout alignment and elbow connectors. */
+.inventory-stage {
+  min-height: 500px;
+  padding: 14px 0;
+}
+.inventory-grid {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:repeat(3,minmax(90px,1fr));
+  align-content:stretch;
+  align-items:stretch;
+  gap:0 18px;
+  padding:0;
+}
+.inventory-item {
+  width:100%;
+  min-height:58px;
+  align-self:center;
+  transform:none !important;
+}
+.inventory-item:nth-child(6n+1),
+.inventory-item:nth-child(6n+2) { align-self:start; }
+.inventory-item:nth-child(6n+3),
+.inventory-item:nth-child(6n+4) { align-self:center; }
+.inventory-item:nth-child(6n+5),
+.inventory-item:nth-child(6n) { align-self:end; }
+.inventory-connectors { z-index:3; }
+.inventory-connector-line {
+  stroke:rgba(132,255,246,.98);
+  stroke-width:1.7;
+  stroke-linecap:square;
+  stroke-linejoin:miter;
+  filter:drop-shadow(0 0 4px rgba(82,255,239,.95)) drop-shadow(0 0 8px rgba(82,255,239,.6));
+}
+.inventory-grid { z-index:4; }
+@media(max-width:390px) {
+  .inventory-stage { min-height:470px; }
+  .inventory-grid { grid-template-rows:repeat(3,minmax(84px,1fr)); gap:0 10px; }
+  .inventory-item { min-height:54px; }
+}
