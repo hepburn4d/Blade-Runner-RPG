@@ -814,10 +814,10 @@
     svg.setAttribute('width',w);svg.setAttribute('height',h);svg.replaceChildren();
     const ns='http://www.w3.org/2000/svg';
     const bodyPoints=[
-      [.43,.16],[.57,.16],[.36,.29],[.64,.29],
-      [.42,.40],[.58,.40],[.39,.53],[.61,.53],
-      [.44,.66],[.56,.66],[.46,.80],[.54,.80],
-      [.43,.91],[.57,.91]
+      [.47,.16],[.53,.16],[.46,.29],[.54,.29],
+      [.47,.40],[.53,.40],[.46,.53],[.54,.53],
+      [.47,.66],[.53,.66],[.48,.80],[.52,.80],
+      [.47,.91],[.53,.91]
     ];
     cards.forEach((card,index)=>{
       const rect=card.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
