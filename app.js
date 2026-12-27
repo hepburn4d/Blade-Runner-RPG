@@ -227,7 +227,7 @@
     const status = document.getElementById('creationStatus');
     if (attributeCheck) attributeCheck.textContent = attributeUsed === null ? 'Complete all four attributes' : attributeUsed + ' / ' + attributeBudget + ' increases used';
     if (skillCheck) skillCheck.textContent = skillUsed === null ? 'Complete all thirteen skills' : skillUsed + ' / ' + skillBudget + ' increases used';
-    const specialtyCount = (get('specialties').split(/[;,\n]/).map(x=>x.trim()).filter(Boolean)).length;
+    const specialtyCount = Array.isArray(characterDraft.specialties) ? characterDraft.specialties.length : 0;
     if (specialtyCheck) specialtyCheck.textContent = rule ? specialtyCount + ' recorded / ' + rule.specialties + ' starting' : 'Select years on the force';
     const physicalIncreases = ['strength','agility'].reduce((total,key) => total + ({B:1,A:2}[get(key)] || 0), 0);
     const replicantBonusValid = type !== 'Replicant' || physicalIncreases >= 1;
@@ -254,6 +254,49 @@
   applyStartingBaselines();
   refreshCharacterCalculations();
   refreshPlayerDashboard();
+
+  // Rulebook-backed specialties, archetype gear suggestions and equipment lists.
+  const specialtyOptions = ['Bodyguard','Cashflow','Controlled','Counselor','Fast Reflexes','Gearhead','Gutter Rat','Hardened','Hip Flask','Insider','Interrogator','Kickbacks','Killer','Married to the Job','Martial Arts','Merciful','Musician','Origami','People Person','Protected','Scientist','Smokes','Sniper','Sycophant','Tough'];
+  const archetypeGear = { Analyst:"Surgeon's Field Kit", Cityspeaker:"Soviet Happy", Doxie:".357 Subcompact", Enforcer:"Ender Assault Rifle", Fixer:"Premium clothes", Inspector:"PK-D M1887 20 Gauge", Skimmer:"" };
+  const weaponOptions = ['PK-D 5223 Blaster','.357 Subcompact','.357 Magnum','PK-D M1887 20 Gauge','Ender Scope Rifle','Ender Assault Rifle'];
+  const additionalGearOptions = ['Voight-Kampff Machine','Baseline Test Machine','Surgeon’s Field Kit','Soviet Happy','Premium clothes','Ender Scope Rifle','Ender Assault Rifle','.357 Magnum','PK-D M1887 20 Gauge'];
+  function populatePicker(id, values) {
+    const select=document.getElementById(id); if(!select)return;
+    const first=select.options[0];select.replaceChildren(first);
+    values.filter(Boolean).forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option);});
+  }
+  if(typeof characterDraft.specialties==='string')characterDraft.specialties=characterDraft.specialties.split(/[;,\n]/).map(x=>x.trim()).filter(Boolean);
+  if(!Array.isArray(characterDraft.specialties))characterDraft.specialties=[];
+  if(typeof characterDraft.additionalGear==='string')characterDraft.additionalGear=characterDraft.additionalGear.split(/[;,\n]/).map(x=>x.trim()).filter(Boolean);
+  if(!Array.isArray(characterDraft.additionalGear))characterDraft.additionalGear=[];
+  if(typeof characterDraft.weaponsList==='string')characterDraft.weaponsList=characterDraft.weaponsList.split(/[;,\n]/).map(x=>x.trim()).filter(Boolean);
+  if(!Array.isArray(characterDraft.weaponsList))characterDraft.weaponsList=[];
+  if(!Array.isArray(characterDraft.standardGear))characterDraft.standardGear=['Badge','PK-D Blaster','Knowledge Integration Assistant','Detective Special Spinner'];
+  populatePicker('specialtyPicker',specialtyOptions);populatePicker('gearPicker',additionalGearOptions);populatePicker('weaponPicker',weaponOptions);
+  function refreshFavoredGear(){
+    const archetype=characterDraft.archetype||'',suggestion=archetypeGear[archetype]||'',select=document.getElementById('favoredGearSelect');if(!select)return;
+    populatePicker('favoredGearSelect',[...new Set([suggestion,'Surgeon’s Field Kit','Soviet Happy','.357 Subcompact','Ender Assault Rifle','Premium clothes','PK-D M1887 20 Gauge'].filter(Boolean))]);
+    if(characterDraft.favoredGear&&!([...select.options].some(o=>o.value===characterDraft.favoredGear))){const option=document.createElement('option');option.value=characterDraft.favoredGear;option.textContent=characterDraft.favoredGear;select.append(option);}
+    select.value=characterDraft.favoredGear||'';
+  }
+  function renderSelectionList(id,key,emptyText){
+    const list=document.getElementById(id);if(!list)return;list.replaceChildren();const values=characterDraft[key]||[];
+    if(!values.length){const p=document.createElement('p');p.className='muted';p.textContent=emptyText;list.append(p);return;}
+    values.forEach((value,index)=>{const row=document.createElement('div');row.className='selection-row';const label=document.createElement('span');label.textContent=value;const remove=document.createElement('button');remove.type='button';remove.className='outline-button';remove.textContent='REMOVE';remove.addEventListener('click',()=>{characterDraft[key].splice(index,1);localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderSelectionList(id,key,emptyText);refreshCharacterCalculations();});row.append(label,remove);list.append(row);});
+  }
+  function addSelected(id,key,listId,emptyText){
+    const select=document.getElementById(id),value=select?.value;if(!value)return;
+    if(!characterDraft[key].includes(value))characterDraft[key].push(value);
+    localStorage.setItem(characterKey,JSON.stringify(characterDraft));select.value='';renderSelectionList(listId,key,emptyText);refreshCharacterCalculations();
+  }
+  document.getElementById('addSpecialty')?.addEventListener('click',()=>addSelected('specialtyPicker','specialties','specialtyList','No specialties selected.'));
+  document.getElementById('addGear')?.addEventListener('click',()=>addSelected('gearPicker','additionalGear','gearList','No additional gear recorded.'));
+  document.getElementById('addWeapon')?.addEventListener('click',()=>addSelected('weaponPicker','weaponsList','weaponList','No additional weapons recorded.'));
+  document.querySelectorAll('[data-standard-gear]').forEach(field=>{field.checked=characterDraft.standardGear.includes(field.dataset.standardGear);field.addEventListener('change',()=>{const value=field.dataset.standardGear;if(field.checked&&!characterDraft.standardGear.includes(value))characterDraft.standardGear.push(value);if(!field.checked)characterDraft.standardGear=characterDraft.standardGear.filter(item=>item!==value);localStorage.setItem(characterKey,JSON.stringify(characterDraft));});});
+  document.querySelector('[data-character="archetype"]')?.addEventListener('change',()=>{characterDraft.archetype=document.querySelector('[data-character="archetype"]').value;refreshFavoredGear();});
+  document.querySelector('[data-character="type"]')?.addEventListener('change',refreshFavoredGear);
+  document.querySelector('[data-character="favoredGear"]')?.addEventListener('change',()=>{characterDraft.favoredGear=document.querySelector('[data-character="favoredGear"]').value;localStorage.setItem(characterKey,JSON.stringify(characterDraft));});
+  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshFavoredGear();
 
   // Player journal: one canonical record for case notes, people, places and personal events.
   const storyKey = 'br-player-story-journal';
