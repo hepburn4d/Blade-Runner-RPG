@@ -186,11 +186,38 @@
     const rating=characterDraft[advancementSkill.value]||'D',cost=skillUpgradeCost(rating);
     advancementCost.textContent=cost===null?'This skill is already at A.':cost+' HUMANITY POINTS · ONE SHIFT OF DOWNTIME';
   }
+  function refreshUpgradeBadge(){
+    const tabs=document.querySelectorAll('[data-character-tab="player-stats"]');
+    const active=characterDraft.lifecycle==='active';
+    const humanity=Number(characterDraft['humanity points']||0);
+    const promotion=Number(characterDraft['promotion points']||0);
+    let availableSkills=0,availableSpecialties=0;
+    if(active){
+      availableSkills=skillKeys.filter(key=>skillUpgradeCost(characterDraft[key]||'D')!==null&&skillUpgradeCost(characterDraft[key]||'D')<=humanity).length;
+      const picker=document.getElementById('specialtyPicker');
+      if(promotion>=5&&picker){
+        const owned=Array.isArray(characterDraft.specialties)?characterDraft.specialties:[];
+        availableSpecialties=[...picker.options].filter(option=>{
+          const name=option.value;if(!name)return false;
+          const count=owned.filter(item=>item===name).length;
+          return count===0||(['Hardened','Tough'].includes(name)&&count<3);
+        }).length;
+      }
+    }
+    const total=availableSkills+availableSpecialties;
+    tabs.forEach(tab=>{
+      let badge=tab.querySelector('.upgrade-notification');
+      if(!badge){badge=document.createElement('span');badge.className='upgrade-notification';badge.setAttribute('aria-label','Available upgrades');tab.append(badge);}
+      badge.textContent=String(total);
+      badge.hidden=total===0;
+    });
+  }
   function refreshLifecycleUI(){
     const active=characterDraft.lifecycle==='active',retired=characterDraft.lifecycle==='retired';
     if(completeButton)completeButton.hidden=active||retired;
     if(lifecycleMessage)lifecycleMessage.textContent=active?'CHARACTER ACTIVE · Starting allocations approved.':retired?'CHARACTER RETIRED':'Complete all starting allocations to approve this character.';
     if(advancementPanel)advancementPanel.hidden=!active;
+    refreshUpgradeBadge();
     document.querySelectorAll('[data-character]').forEach(field=>{const key=field.dataset.character;if(attributeKeys.includes(key)||skillKeys.includes(key)||key==='type'||key==='years')field.disabled=active||retired;});
     const sp=document.getElementById('specialtyPicker'),ab=document.getElementById('addSpecialty');
     if(sp)sp.disabled=retired;if(ab)ab.disabled=retired;
@@ -524,6 +551,7 @@
   let editingCurrencyKey='';
   function refreshCurrencyValues(){
     document.querySelectorAll('[data-edit-currency]').forEach(button=>{const key=button.dataset.editCurrency;button.textContent=String(Number(characterDraft[key]||0));});
+    refreshUpgradeBadge();
   }
   document.querySelectorAll('[data-edit-currency]').forEach(button=>button.addEventListener('click',()=>{
     editingCurrencyKey=button.dataset.editCurrency;
