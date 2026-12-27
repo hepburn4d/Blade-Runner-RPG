@@ -741,6 +741,8 @@
   if(!Array.isArray(characterDraft.additionalGear))characterDraft.additionalGear=[];
   if(typeof characterDraft.weaponsList==='string')characterDraft.weaponsList=characterDraft.weaponsList.split(/[;,\n]/).map(x=>x.trim()).filter(Boolean);
   if(!Array.isArray(characterDraft.weaponsList))characterDraft.weaponsList=[];
+  if(!Array.isArray(characterDraft.equippedWeapons))characterDraft.equippedWeapons=[];
+  characterDraft.armorEquipped=!!characterDraft.armorEquipped;
   if(!Array.isArray(characterDraft.standardGear))characterDraft.standardGear=['Badge','PK-D Blaster','Knowledge Integration Assistant','Detective Special Spinner'];
   populatePicker('specialtyPicker',specialtyOptions);populatePicker('gearPicker',additionalGearOptions);populatePicker('weaponPicker',weaponOptions);populatePicker('armorPicker',Object.keys(armorData));
   function refreshFavoredGear(){
@@ -757,9 +759,15 @@
       const card=document.createElement('article');card.className='equipment-entry';
       const head=document.createElement('div');head.className='selection-row';
       const label=document.createElement('strong');label.textContent=value;
+      const actions=document.createElement('div');actions.className='equipment-entry-actions';
+      if(key==='weaponsList'){
+        const equip=document.createElement('button');equip.type='button';equip.className='outline-button equip-toggle';equip.textContent=characterDraft.equippedWeapons.includes(value)?'UNEQUIP':'EQUIP';
+        equip.addEventListener('click',()=>{const owned=characterDraft.equippedWeapons||[];characterDraft.equippedWeapons=owned.includes(value)?owned.filter(item=>item!==value):[...owned,value];persistCharacterDraft();renderSelectionList(id,key,emptyText);refreshInventorySummary();});
+        actions.append(equip);
+      }
       const remove=document.createElement('button');remove.type='button';remove.className='outline-button';remove.textContent='REMOVE';
-      remove.addEventListener('click',()=>{characterDraft[key].splice(index,1);persistCharacterDraft();renderSelectionList(id,key,emptyText);refreshCharacterCalculations();refreshInventorySummary();});
-      head.append(label,remove);card.append(head);
+      remove.addEventListener('click',()=>{characterDraft[key].splice(index,1);characterDraft.equippedWeapons=(characterDraft.equippedWeapons||[]).filter(item=>item!==value);persistCharacterDraft();renderSelectionList(id,key,emptyText);refreshCharacterCalculations();refreshInventorySummary();});
+      actions.append(remove);head.append(label,actions);card.append(head);
       const details=document.createElement('div');details.className='equipment-details';
       if(key==='weaponsList'&&weaponData[value]){
         const d=weaponData[value];
@@ -775,9 +783,9 @@
     host.replaceChildren();
     const groups=[
       ['FAVORED',characterDraft.favoredGear?[characterDraft.favoredGear]:[]],
-      ['STANDARD ISSUE',(characterDraft.standardGear||[])],
+      ['STANDARD ISSUE',(characterDraft.standardGear||[]).filter(name=>!['PK-D Blaster','.357 Subcompact'].includes(name))],
       ['ARMOR',characterDraft.armor?[characterDraft.armor]:[]],
-      ['WEAPONS',(characterDraft.weaponsList||[])],
+      ['WEAPONS',[...(characterDraft.standardGear||[]).filter(name=>['PK-D Blaster','.357 Subcompact'].includes(name)),...(characterDraft.weaponsList||[])]],
       ['GEAR',(characterDraft.additionalGear||[])]
     ];
     const items=groups.flatMap(([category,names])=>names.map(name=>({category,name})));
@@ -786,6 +794,8 @@
     items.forEach(({category,name})=>{
       const card=document.createElement('article');card.className='inventory-item';
       card.dataset.category=category;card.dataset.itemName=name;
+      const equipped=category==='WEAPONS'?characterDraft.equippedWeapons.includes(name):category==='ARMOR'&&characterDraft.armorEquipped;
+      card.classList.toggle('is-equipped',!!equipped);
       const info=document.createElement('div');info.className='inventory-item-info';
       const type=document.createElement('small');type.textContent=category;
       const title=document.createElement('strong');title.textContent=name;
@@ -881,6 +891,9 @@
     const sidearm=characterDraft.standardGear.includes('PK-D Blaster')?'PK-D Blaster':characterDraft.standardGear.includes('.357 Subcompact')?'.357 Subcompact':'';
     if(sidearm){
       const title=document.createElement('strong');title.textContent=sidearm;host.append(title);
+      const equip=document.createElement('button');equip.type='button';equip.className='outline-button equip-toggle';equip.textContent=characterDraft.equippedWeapons.includes(sidearm)?'UNEQUIP':'EQUIP';
+      equip.addEventListener('click',()=>{characterDraft.equippedWeapons=characterDraft.equippedWeapons.includes(sidearm)?characterDraft.equippedWeapons.filter(item=>item!==sidearm):[...characterDraft.equippedWeapons,sidearm];persistCharacterDraft();refreshStandardGearDetails();refreshInventorySummary();});
+      host.append(equip);
       if(sidearm==='.357 Subcompact'){
         const d=weaponData[sidearm];host.append(detailLine('DAMAGE',d.damage),detailLine('CRIT DIE',d.crit),detailLine('TYPE',d.type),detailLine('RANGE',d.min+'–'+d.max),detailLine('AVAILABILITY',d.availability),detailLine('COST',d.cost));
         if(d.notes)host.append(detailLine('NOTES',d.notes));
@@ -897,8 +910,16 @@
   document.querySelector('[data-character="archetype"]')?.addEventListener('change',()=>{characterDraft.archetype=document.querySelector('[data-character="archetype"]').value;refreshFavoredGear();});
   document.querySelector('[data-character="type"]')?.addEventListener('change',refreshFavoredGear);
   document.querySelector('[data-character="favoredGear"]')?.addEventListener('change',()=>{characterDraft.favoredGear=document.querySelector('[data-character="favoredGear"]').value;localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshInventorySummary();});
-  document.querySelector('[data-character="armor"]')?.addEventListener('change',()=>{characterDraft.armor=document.querySelector('[data-character="armor"]').value;refreshArmorDetails();refreshInventorySummary();});
-  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshFavoredGear();refreshArmorDetails();refreshStandardGearDetails();refreshCharacterCalculations();refreshInventorySummary();
+  function refreshArmorEquipControl(){
+    const host=document.getElementById('armorDetails');if(!host)return;
+    host.querySelectorAll('.armor-equip-toggle').forEach(button=>button.remove());
+    if(!characterDraft.armor)return;
+    const button=document.createElement('button');button.type='button';button.className='outline-button equip-toggle armor-equip-toggle';button.textContent=characterDraft.armorEquipped?'UNEQUIP ARMOUR':'EQUIP ARMOUR';
+    button.addEventListener('click',()=>{characterDraft.armorEquipped=!characterDraft.armorEquipped;persistCharacterDraft();refreshArmorEquipControl();refreshInventorySummary();});
+    host.append(button);
+  }
+  document.querySelector('[data-character="armor"]')?.addEventListener('change',()=>{characterDraft.armor=document.querySelector('[data-character="armor"]').value;characterDraft.armorEquipped=false;refreshArmorDetails();refreshArmorEquipControl();refreshInventorySummary();});
+  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshFavoredGear();refreshArmorDetails();refreshArmorEquipControl();refreshStandardGearDetails();refreshCharacterCalculations();refreshInventorySummary();
 
   // Player skill roller, following Core Rulebook Base Dice and pushing rules.
   const dieByRating={A:12,B:10,C:8,D:6};
