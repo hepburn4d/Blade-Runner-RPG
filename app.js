@@ -612,6 +612,8 @@
     groups.forEach(([category,items])=>{
       items.forEach(name=>{
         const card=document.createElement('article');card.className='inventory-item';
+        card.dataset.category=category;
+        card.dataset.itemName=name;
         const icon=document.createElement('span');icon.className='inventory-item-icon';icon.setAttribute('aria-hidden','true');
         icon.textContent=category==='WEAPONS'?'⌁':category==='ARMOR'?'⬡':category==='FAVORED'?'✦':category==='STANDARD ISSUE'?'▣':'◇';
         const info=document.createElement('div');info.className='inventory-item-info';
@@ -621,6 +623,33 @@
       });
     });
     if(!total){const empty=document.createElement('p');empty.className='inventory-empty';empty.textContent='No equipment selected yet. Add items using the sections below.';host.append(empty);}
+    drawInventoryConnectors();
+  }
+  function drawInventoryConnectors(){
+    const stage=document.querySelector('.inventory-stage'),host=document.getElementById('inventoryGrid');
+    if(!stage||!host)return;
+    let svg=stage.querySelector('.inventory-connectors');
+    if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('inventory-connectors');svg.setAttribute('aria-hidden','true');stage.insertBefore(svg,host);}
+    const w=stage.clientWidth,h=stage.clientHeight;svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.replaceChildren();
+    const ns='http://www.w3.org/2000/svg';
+    const targets={FAVORED:[.5,.34], 'STANDARD ISSUE':[.5,.25], ARMOR:[.5,.39], WEAPONS:[.73,.57], GEAR:[.29,.72]};
+    host.querySelectorAll('.inventory-item').forEach((card,index)=>{
+      const r=card.getBoundingClientRect(),s=stage.getBoundingClientRect();
+      const left=r.left-s.left,top=r.top-s.top;
+      const fromX=left+(r.width/2),fromY=top+(r.height/2);
+      const side=fromX<w/2?'left':'right';
+      const [tx,ty]=targets[card.dataset.category]||[.5,.5];
+      const endX=tx*w+(side==='left'?-8:8),endY=ty*h;
+      const startX=side==='left'?left+r.width:left;
+      const startY=fromY;
+      const midX=(startX+endX)/2;
+      const path=document.createElementNS(ns,'path');
+      path.setAttribute('d',`M ${startX} ${startY} L ${midX} ${startY} L ${endX} ${endY}`);
+      path.setAttribute('class','inventory-connector-line');
+      svg.append(path);
+      const circle=document.createElementNS(ns,'circle');circle.setAttribute('cx',endX);circle.setAttribute('cy',endY);circle.setAttribute('r','4');circle.setAttribute('class','inventory-connector-node');svg.append(circle);
+      const halo=document.createElementNS(ns,'circle');halo.setAttribute('cx',endX);halo.setAttribute('cy',endY);halo.setAttribute('r','9');halo.setAttribute('class','inventory-connector-halo');svg.append(halo);
+    });
   }
   function refreshArmorDetails(){
     const name=characterDraft.armor||'',data=armorData[name],rating=document.querySelector('[data-character="armorRating"]'),details=document.getElementById('armorDetails');
