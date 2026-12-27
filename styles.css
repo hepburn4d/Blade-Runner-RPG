@@ -742,3 +742,51 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 .maximum-dialog-actions { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:4px; }
 .inventory-item-icon { display:none !important; }
 .inventory-item { padding-left:12px; }
+
+
+/* BUILD 0.5.18 — restore the Player journal form layout and tighten its heading. */
+#view-player-story > h1 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+.journal-entry-form > label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .8px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.journal-entry-form input,
+.journal-entry-form select,
+.journal-entry-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 0;
+  background: rgba(0,0,0,.42);
+  color: var(--text);
+  font: 16px/1.35 Barlow, Arial, sans-serif;
+  letter-spacing: .02em;
+}
+.journal-entry-form textarea {
+  min-height: 116px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.journal-entry-form .outline-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 2px;
+}
+@media (max-width: 650px) {
+  #view-player-story > h1 { margin-top: 0; margin-bottom: 14px; }
+  .journal-entry-form { gap: 12px; }
+}
