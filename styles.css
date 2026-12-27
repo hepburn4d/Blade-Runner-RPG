@@ -179,3 +179,17 @@ button{border:1px solid var(--line)}
 .condition-actions{display:flex;gap:7px}
 .condition-actions .outline-button{min-width:40px;padding:7px 12px;font-size:17px;line-height:1}
 #applyDowntime{justify-self:start}
+
+
+/* Player dice roller */
+.roll-pool-preview{padding:10px;border:1px solid var(--line-soft);color:var(--accent);font-size:10px;letter-spacing:1.2px;text-align:center}
+.roll-result-panel{display:grid;gap:10px;margin-top:12px}
+.roll-total{font:400 28px 'Barlow Condensed';letter-spacing:1px;color:var(--accent)}
+.roll-dice{display:flex;flex-wrap:wrap;gap:7px}
+.roll-die{padding:8px 10px;border:1px solid var(--line);font-size:11px;color:var(--text);background:rgba(0,0,0,.3)}
+.roll-die.is-success{border-color:var(--accent);color:var(--accent)}
+.roll-die.is-one{border-color:#a34e4e;color:#e18b82}
+.roll-cost{font-size:10px;color:var(--secondary);margin:0}
+.roll-history{display:grid;gap:7px}
+.roll-history-row{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid var(--line-soft);font-size:10px;color:var(--muted)}
+.roll-history-row strong{color:var(--accent);white-space:nowrap}
