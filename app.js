@@ -259,6 +259,8 @@
   const specialtyOptions = ['Bodyguard','Cashflow','Controlled','Counselor','Fast Reflexes','Gearhead','Gutter Rat','Hardened','Hip Flask','Insider','Interrogator','Kickbacks','Killer','Married to the Job','Martial Arts','Merciful','Musician','Origami','People Person','Protected','Scientist','Smokes','Sniper','Sycophant','Tough'];
   const archetypeGear = { Analyst:"Surgeon's Field Kit", Cityspeaker:"Soviet Happy", Doxie:".357 Subcompact", Enforcer:"Ender Assault Rifle", Fixer:"Premium clothes", Inspector:"PK-D M1887 20 Gauge", Skimmer:"" };
   const weaponData = {
+    'PK-D 5223 Blaster': {damage:'—',crit:'—',type:'—',min:'—',max:'—',availability:'Standard',cost:'1',notes:'The platform uses interchangeable ammunition profiles; see the three .44 Caseless, Sonic Round and .222 Rifle Round entries.'},
+    'PK-D FKM890 Blaster': {damage:'—',crit:'—',type:'—',min:'—',max:'—',availability:'Standard',cost:'2',notes:'Rechargeable platform. Use the Sonic Round or Sonic Blast profiles for its ammunition.'},
     '.357 Subcompact': {damage:'1',crit:'D8',type:'Piercing',min:'Engaged',max:'Short',availability:'Standard',cost:'1',notes:'Four-shot capacity. Requires an OBSERVATION roll to spot.'},
     '.357 Magnum': {damage:'2',crit:'D10',type:'Piercing',min:'Short',max:'Medium',availability:'Standard',cost:'1'},
     'PK-D M1887 20 Gauge': {damage:'3',crit:'D10',type:'Piercing',min:'Short',max:'Medium',availability:'Standard',cost:'2',notes:'Lever-action shotgun; 5 + 1 round capacity.'},
