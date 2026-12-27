@@ -716,8 +716,9 @@
     const stage=document.querySelector('.inventory-stage');
     const rows=Math.max(3,Math.ceil(total/2));
     if(stage){
-      stage.style.height=Math.max(500,rows*104+32)+'px';
-      host.style.gridTemplateRows='repeat('+rows+', minmax(88px, 1fr))';
+      stage.style.height=Math.max(500,rows*100+28)+'px';
+      host.style.height='100%';
+      host.style.gridTemplateRows='repeat('+rows+', minmax(0, 1fr))';
     }
     groups.forEach(([category,items])=>{
       items.forEach(name=>{
@@ -740,26 +741,26 @@
     if(!stage||!host)return;
     let svg=stage.querySelector('.inventory-connectors');
     if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('inventory-connectors');svg.setAttribute('aria-hidden','true');stage.insertBefore(svg,host);}
-    const w=stage.clientWidth,h=stage.clientHeight;svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.replaceChildren();
+    const w=stage.clientWidth,h=stage.clientHeight;
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    svg.replaceChildren();
     const ns='http://www.w3.org/2000/svg';
-    host.querySelectorAll('.inventory-item').forEach((card,index)=>{
-      const r=card.getBoundingClientRect(),s=stage.getBoundingClientRect();
-      const left=r.left-s.left,top=r.top-s.top;
-      const side=index%2===0?'left':'right';
-      const row=Math.floor(index/2);
-      const rows=Math.max(3,Math.ceil(host.querySelectorAll('.inventory-item').length/2));
-      const ty=(row+.5)/rows;
-      const tx=side==='left'?.455:.545;
-      const endX=tx*w,endY=ty*h;
-      // One crisp elbow from each card to its own point along the silhouette.
-      const startX=side==='left'?left+r.width:left;
-      const startY=top+(r.height/2);
-      const path=document.createElementNS(ns,'path');
-      path.setAttribute('d',`M ${startX} ${startY} L ${endX} ${startY} L ${endX} ${endY}`);
-      path.setAttribute('class','inventory-connector-line');
-      svg.append(path);
-      const halo=document.createElementNS(ns,'circle');halo.setAttribute('cx',endX);halo.setAttribute('cy',endY);halo.setAttribute('r','11');halo.setAttribute('class','inventory-connector-halo');svg.append(halo);
-      const circle=document.createElementNS(ns,'circle');circle.setAttribute('cx',endX);circle.setAttribute('cy',endY);circle.setAttribute('r','4');circle.setAttribute('class','inventory-connector-node');svg.append(circle);
+    const cards=[...host.querySelectorAll('.inventory-item')];
+    // Locator positions are deliberately varied across the silhouette; no connector lines.
+    const bodyPoints=[
+      [.43,.20],[.57,.20],[.37,.34],[.63,.34],
+      [.42,.47],[.58,.47],[.40,.61],[.60,.61],
+      [.44,.76],[.56,.76],[.46,.89],[.54,.89]
+    ];
+    cards.forEach((card,index)=>{
+      const [px,py]=bodyPoints[index%bodyPoints.length];
+      const x=px*w,y=py*h;
+      const halo=document.createElementNS(ns,'circle');
+      halo.setAttribute('cx',x);halo.setAttribute('cy',y);halo.setAttribute('r','10');
+      halo.setAttribute('class','inventory-connector-halo');svg.append(halo);
+      const dot=document.createElementNS(ns,'circle');
+      dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r','3.5');
+      dot.setAttribute('class','inventory-connector-node');svg.append(dot);
     });
   }
   function refreshArmorDetails(){
