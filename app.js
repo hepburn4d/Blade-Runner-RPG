@@ -171,6 +171,53 @@
   };
   const attributeKeys = ['strength','agility','intelligence','empathy'];
   const skillKeys = ['close combat','firearms','force','mobility','stamina','stealth','medical aid','observation','tech','connections','insight','manipulation','driving'];
+  const skillLabels = {'close combat':'Close Combat','firearms':'Firearms','force':'Force','mobility':'Mobility','stamina':'Stamina','stealth':'Stealth','medical aid':'Medical Aid','observation':'Observation','tech':'Tech','connections':'Connections','insight':'Insight','manipulation':'Manipulation','driving':'Driving'};
+  if(!['creating','active','retired'].includes(characterDraft.lifecycle)) characterDraft.lifecycle='creating';
+  const lifecycleMessage=document.getElementById('lifecycleMessage');
+  const advancementPanel=document.getElementById('advancementPanel');
+  const completeButton=document.getElementById('completeCharacterCreation');
+  const advancementSkill=document.getElementById('advancementSkill');
+  const advancementCost=document.getElementById('advancementCost');
+  const advancementMessage=document.getElementById('advancementMessage');
+  function skillUpgradeCost(rating){return ({D:5,C:10,B:15})[rating]||null;}
+  function updateAdvancementCost(){
+    if(!advancementSkill||!advancementCost)return;
+    const rating=characterDraft[advancementSkill.value]||'D',cost=skillUpgradeCost(rating);
+    advancementCost.textContent=cost===null?'This skill is already at A.':cost+' HUMANITY POINTS · ONE SHIFT OF DOWNTIME';
+  }
+  function refreshLifecycleUI(){
+    const active=characterDraft.lifecycle==='active',retired=characterDraft.lifecycle==='retired';
+    if(completeButton)completeButton.hidden=active||retired;
+    if(lifecycleMessage)lifecycleMessage.textContent=active?'CHARACTER ACTIVE · Starting allocations approved.':retired?'CHARACTER RETIRED':'Complete all starting allocations to approve this character.';
+    if(advancementPanel)advancementPanel.hidden=!active;
+    document.querySelectorAll('[data-character]').forEach(field=>{const key=field.dataset.character;if(attributeKeys.includes(key)||skillKeys.includes(key))field.disabled=active||retired;});
+    const sp=document.getElementById('specialtyPicker'),ab=document.getElementById('addSpecialty');
+    if(sp)sp.disabled=active||retired;if(ab)ab.disabled=active||retired;
+    if(advancementSkill){
+      const current=advancementSkill.value;advancementSkill.replaceChildren();
+      skillKeys.forEach(key=>{const rating=characterDraft[key]||'D';if(rating==='A')return;const option=document.createElement('option');option.value=key;option.textContent=skillLabels[key]+' · '+rating+' → '+({D:'C',C:'B',B:'A'}[rating]);advancementSkill.append(option);});
+      if([...advancementSkill.options].some(o=>o.value===current))advancementSkill.value=current;
+      updateAdvancementCost();
+    }
+  }
+  completeButton?.addEventListener('click',()=>{
+    if(document.getElementById('allocationBadge')?.textContent!=='VALID'){if(lifecycleMessage)lifecycleMessage.textContent='Complete all starting allocations before approval.';return;}
+    characterDraft.lifecycle='active';localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshLifecycleUI();refreshCharacterCalculations();
+  });
+  advancementSkill?.addEventListener('change',updateAdvancementCost);
+  document.getElementById('advanceSkill')?.addEventListener('click',()=>{
+    const key=advancementSkill?.value,rating=characterDraft[key]||'D',cost=skillUpgradeCost(rating),points=Number(characterDraft['humanity points']||0);
+    if(!key||cost===null)return;
+    if(points<cost){if(advancementMessage)advancementMessage.textContent='Not enough Humanity Points. '+cost+' required; '+points+' available.';return;}
+    const next=({D:'C',C:'B',B:'A'})[rating];characterDraft['humanity points']=String(points-cost);characterDraft[key]=next;
+    characterDraft.advancementHistory=Array.isArray(characterDraft.advancementHistory)?characterDraft.advancementHistory:[];
+    characterDraft.advancementHistory.push({type:'skill',skill:key,from:rating,to:next,cost,date:new Date().toISOString()});
+    localStorage.setItem(characterKey,JSON.stringify(characterDraft));
+    const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=next;
+    const hp=document.querySelector('[data-character="humanity points"]');if(hp)hp.value=characterDraft['humanity points'];
+    if(advancementMessage)advancementMessage.textContent=skillLabels[key]+' improved '+rating+' → '+next+'. '+cost+' Humanity Points spent.';
+    refreshLifecycleUI();refreshCharacterCalculations();
+  });
   const yearSelect = document.getElementById('yearSelect');
   const yearOptions = yearSelect ? [...yearSelect.options].map(option => ({value:option.value,text:option.textContent})) : [];
   function refreshExperienceOptions() {
@@ -493,6 +540,7 @@
   refreshExperienceOptions();
   applyStartingBaselines();
   refreshCharacterCalculations();
+  refreshLifecycleUI();
   refreshPlayerDashboard();
 
   // Rulebook-backed specialties, archetype gear suggestions and equipment lists.
@@ -670,7 +718,24 @@
     characterDraft[key].push(value);
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));select.value='';renderSelectionList(listId,key,emptyText);refreshCharacterCalculations();refreshInventorySummary();
   }
-  document.getElementById('addSpecialty')?.addEventListener('click',()=>addSelected('specialtyPicker','specialties','specialtyList','No specialties selected.'));
+  document.getElementById('addSpecialty')?.addEventListener('click',()=>{
+    if(characterDraft.lifecycle==='active'){
+      const select=document.getElementById('specialtyPicker'),value=select?.value,points=Number(characterDraft['promotion points']||0);
+      if(!value)return;
+      if(points<5){if(advancementMessage)advancementMessage.textContent='A new specialty costs 5 Promotion Points and one Shift at the LAPD Training Grounds.';return;}
+      const count=(characterDraft.specialties||[]).filter(item=>item===value).length;
+      if(count>0&&!['Hardened','Tough'].includes(value))return;if(count>=3)return;
+      characterDraft.specialties.push(value);characterDraft['promotion points']=String(points-5);
+      characterDraft.advancementHistory=Array.isArray(characterDraft.advancementHistory)?characterDraft.advancementHistory:[];
+      characterDraft.advancementHistory.push({type:'specialty',specialty:value,cost:5,shift:'LAPD Training Grounds',date:new Date().toISOString()});
+      localStorage.setItem(characterKey,JSON.stringify(characterDraft));select.value='';
+      renderSelectionList('specialtyList','specialties','No specialties selected.');refreshCharacterCalculations();
+      const pp=document.querySelector('[data-character="promotion points"]');if(pp)pp.value=characterDraft['promotion points'];
+      if(advancementMessage)advancementMessage.textContent=value+' learned. 5 Promotion Points spent; record one Shift at the LAPD Training Grounds.';
+      return;
+    }
+    addSelected('specialtyPicker','specialties','specialtyList','No specialties selected.');
+  });
   document.getElementById('addGear')?.addEventListener('click',()=>addSelected('gearPicker','additionalGear','gearList','No additional gear recorded.'));
   document.getElementById('addWeapon')?.addEventListener('click',()=>addSelected('weaponPicker','weaponsList','weaponList','No additional weapons recorded.'));
   document.querySelectorAll('[data-standard-gear]').forEach(field=>{field.checked=characterDraft.standardGear.includes(field.dataset.standardGear);field.addEventListener('change',()=>{const value=field.dataset.standardGear;if(field.checked&&['PK-D Blaster','.357 Subcompact'].includes(value)){document.querySelectorAll('[data-standard-gear="PK-D Blaster"],[data-standard-gear=".357 Subcompact"]').forEach(other=>{if(other!==field)other.checked=false;});characterDraft.standardGear=characterDraft.standardGear.filter(item=>!['PK-D Blaster','.357 Subcompact'].includes(item));}if(field.checked&&!characterDraft.standardGear.includes(value))characterDraft.standardGear.push(value);if(!field.checked)characterDraft.standardGear=characterDraft.standardGear.filter(item=>item!==value);localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshInventorySummary();});});
