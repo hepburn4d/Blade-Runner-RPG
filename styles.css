@@ -1593,3 +1593,19 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   color:#9ce5c9;
   letter-spacing:.08em;
 }
+
+/* BUILD 0.5.61 — colour the complete expandable equipment sections. */
+#view-player-gear .mobile-disclosure:has(#weaponPicker) {
+  border-color:rgba(235,105,105,.72) !important;
+  box-shadow:inset 0 0 18px rgba(170,45,45,.07),0 0 8px rgba(190,55,55,.08);
+}
+#view-player-gear .mobile-disclosure:has(#weaponPicker) > summary {
+  color:rgba(255,175,170,.96);
+}
+#view-player-gear .mobile-disclosure:has(#armorPicker) {
+  border-color:rgba(125,205,145,.68) !important;
+  box-shadow:inset 0 0 18px rgba(75,160,95,.07),0 0 8px rgba(75,160,95,.07);
+}
+#view-player-gear .mobile-disclosure:has(#armorPicker) > summary {
+  color:rgba(165,225,175,.96);
+}
