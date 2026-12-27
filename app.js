@@ -572,6 +572,32 @@
       card.append(details);list.append(card);
     });
   }
+  function refreshInventorySummary(){
+    const host=document.getElementById('inventoryGrid'),count=document.getElementById('inventoryItemCount');
+    if(!host)return;
+    host.replaceChildren();
+    const groups=[
+      ['FAVORED',characterDraft.favoredGear?[characterDraft.favoredGear]:[]],
+      ['STANDARD ISSUE',(characterDraft.standardGear||[])],
+      ['ARMOR',characterDraft.armor?[characterDraft.armor]:[]],
+      ['WEAPONS',(characterDraft.weaponsList||[])],
+      ['GEAR',(characterDraft.additionalGear||[])]
+    ];
+    const total=groups.reduce((n,g)=>n+g[1].length,0);
+    if(count)count.textContent=total+' '+(total===1?'ITEM':'ITEMS');
+    groups.forEach(([category,items])=>{
+      items.forEach(name=>{
+        const card=document.createElement('article');card.className='inventory-item';
+        const icon=document.createElement('span');icon.className='inventory-item-icon';icon.setAttribute('aria-hidden','true');
+        icon.textContent=category==='WEAPONS'?'⌁':category==='ARMOR'?'⬡':category==='FAVORED'?'✦':category==='STANDARD ISSUE'?'▣':'◇';
+        const info=document.createElement('div');info.className='inventory-item-info';
+        const type=document.createElement('small');type.textContent=category;
+        const title=document.createElement('strong');title.textContent=name;
+        info.append(type,title);card.append(icon,info);host.append(card);
+      });
+    });
+    if(!total){const empty=document.createElement('p');empty.className='inventory-empty';empty.textContent='No equipment selected yet. Add items using the sections below.';host.append(empty);}
+  }
   function refreshArmorDetails(){
     const name=characterDraft.armor||'',data=armorData[name],rating=document.querySelector('[data-character="armorRating"]'),details=document.getElementById('armorDetails');
     if(rating)rating.value=data?.rating||'';
@@ -585,12 +611,12 @@
       if(count>=3)return;
     } else if(characterDraft[key].includes(value))return;
     characterDraft[key].push(value);
-    localStorage.setItem(characterKey,JSON.stringify(characterDraft));select.value='';renderSelectionList(listId,key,emptyText);refreshCharacterCalculations();
+    localStorage.setItem(characterKey,JSON.stringify(characterDraft));select.value='';renderSelectionList(listId,key,emptyText);refreshCharacterCalculations();refreshInventorySummary();
   }
   document.getElementById('addSpecialty')?.addEventListener('click',()=>addSelected('specialtyPicker','specialties','specialtyList','No specialties selected.'));
   document.getElementById('addGear')?.addEventListener('click',()=>addSelected('gearPicker','additionalGear','gearList','No additional gear recorded.'));
   document.getElementById('addWeapon')?.addEventListener('click',()=>addSelected('weaponPicker','weaponsList','weaponList','No additional weapons recorded.'));
-  document.querySelectorAll('[data-standard-gear]').forEach(field=>{field.checked=characterDraft.standardGear.includes(field.dataset.standardGear);field.addEventListener('change',()=>{const value=field.dataset.standardGear;if(field.checked&&['PK-D Blaster','.357 Subcompact'].includes(value)){document.querySelectorAll('[data-standard-gear="PK-D Blaster"],[data-standard-gear=".357 Subcompact"]').forEach(other=>{if(other!==field)other.checked=false;});characterDraft.standardGear=characterDraft.standardGear.filter(item=>!['PK-D Blaster','.357 Subcompact'].includes(item));}if(field.checked&&!characterDraft.standardGear.includes(value))characterDraft.standardGear.push(value);if(!field.checked)characterDraft.standardGear=characterDraft.standardGear.filter(item=>item!==value);localStorage.setItem(characterKey,JSON.stringify(characterDraft));});});
+  document.querySelectorAll('[data-standard-gear]').forEach(field=>{field.checked=characterDraft.standardGear.includes(field.dataset.standardGear);field.addEventListener('change',()=>{const value=field.dataset.standardGear;if(field.checked&&['PK-D Blaster','.357 Subcompact'].includes(value)){document.querySelectorAll('[data-standard-gear="PK-D Blaster"],[data-standard-gear=".357 Subcompact"]').forEach(other=>{if(other!==field)other.checked=false;});characterDraft.standardGear=characterDraft.standardGear.filter(item=>!['PK-D Blaster','.357 Subcompact'].includes(item));}if(field.checked&&!characterDraft.standardGear.includes(value))characterDraft.standardGear.push(value);if(!field.checked)characterDraft.standardGear=characterDraft.standardGear.filter(item=>item!==value);localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshInventorySummary();});});
   function refreshStandardGearDetails(){
     const host=document.getElementById('standardGearDetails');if(!host)return;host.replaceChildren();
     const sidearm=characterDraft.standardGear.includes('PK-D Blaster')?'PK-D Blaster':characterDraft.standardGear.includes('.357 Subcompact')?'.357 Subcompact':'';
@@ -611,9 +637,9 @@
 
   document.querySelector('[data-character="archetype"]')?.addEventListener('change',()=>{characterDraft.archetype=document.querySelector('[data-character="archetype"]').value;refreshFavoredGear();});
   document.querySelector('[data-character="type"]')?.addEventListener('change',refreshFavoredGear);
-  document.querySelector('[data-character="favoredGear"]')?.addEventListener('change',()=>{characterDraft.favoredGear=document.querySelector('[data-character="favoredGear"]').value;localStorage.setItem(characterKey,JSON.stringify(characterDraft));});
-  document.querySelector('[data-character="armor"]')?.addEventListener('change',()=>{characterDraft.armor=document.querySelector('[data-character="armor"]').value;refreshArmorDetails();});
-  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshFavoredGear();refreshArmorDetails();refreshStandardGearDetails();refreshCharacterCalculations();
+  document.querySelector('[data-character="favoredGear"]')?.addEventListener('change',()=>{characterDraft.favoredGear=document.querySelector('[data-character="favoredGear"]').value;localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshInventorySummary();});
+  document.querySelector('[data-character="armor"]')?.addEventListener('change',()=>{characterDraft.armor=document.querySelector('[data-character="armor"]').value;refreshArmorDetails();refreshInventorySummary();});
+  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshFavoredGear();refreshArmorDetails();refreshStandardGearDetails();refreshCharacterCalculations();refreshInventorySummary();
 
   // Player skill roller, following Core Rulebook Base Dice and pushing rules.
   const dieByRating={A:12,B:10,C:8,D:6};
