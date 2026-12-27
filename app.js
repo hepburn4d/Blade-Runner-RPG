@@ -1017,7 +1017,8 @@
     const selectedWeapon=rollWeaponControls&&!rollWeaponControls.hidden?weaponData[rollWeaponSelect?.value]:null;
     const selectedWeaponName=rollWeaponSelect?.value||'';
     const selectedRange=rollWeaponRange?.value||'Engaged';
-    const outOfRange=!!selectedWeapon&&rangeOrder.indexOf(selectedRange)>rangeOrder.indexOf(selectedWeapon.max);
+    const maxRangeIndex=selectedWeapon?rangeOrder.indexOf(selectedWeapon.max):-1;
+    const outOfRange=!!selectedWeapon&&maxRangeIndex>=0&&rangeOrder.indexOf(selectedRange)>maxRangeIndex;
     if(outOfRange)disadvantages++;
     const modifier=advantages>disadvantages?'advantage':disadvantages>advantages?'disadvantage':'normal';
     let dice=[{sides:p.attributeDie,kind:'attribute'},{sides:p.skillDie,kind:'skill'}];
