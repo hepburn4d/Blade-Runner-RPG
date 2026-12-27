@@ -1014,3 +1014,9 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   .inventory-grid { grid-template-rows:repeat(3,minmax(74px,auto)); gap:20px 12px; }
   .inventory-item { width:100%; min-height:54px; }
 }
+
+/* BUILD 0.5.29 — character lifecycle and advancement controls. */
+#completeCharacterCreation{width:100%;margin-top:10px}
+#advancementPanel[hidden]{display:none!important}
+#advancementPanel{margin-top:12px}
+#advancementPanel select{width:100%}
