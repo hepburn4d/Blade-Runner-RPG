@@ -862,13 +862,13 @@
   makeDisclosure(profilePanels[1], false);
   const gearView = document.getElementById('view-player-gear');
   if (gearView) {
-    [...gearView.querySelectorAll('.compact-panel.player-form')].slice(1).forEach(panel => makeDisclosure(panel, false));
+    [...gearView.querySelectorAll('.compact-panel.player-form')].forEach(panel => makeDisclosure(panel, false));
   }
   const statusView = document.getElementById('view-player-status');
   if (statusView) {
     [...statusView.querySelectorAll('.compact-panel.player-form')].filter(panel => {
       const heading = panel.querySelector(':scope > .data-label')?.textContent || '';
-      return /CRITICAL INJURIES|CRITICAL STRESS EFFECT/.test(heading);
+      return /DOWNTIME & RECOVERY|CRITICAL INJURIES|CRITICAL STRESS EFFECT/.test(heading);
     }).forEach(panel => makeDisclosure(panel, false));
     const advancement = [...statusView.querySelectorAll('.compact-panel')].find(panel =>
       panel.querySelector(':scope > .data-label')?.textContent.includes('ADVANCEMENT & CURRENCY'));
