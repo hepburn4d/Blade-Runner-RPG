@@ -1004,3 +1004,16 @@ main { padding-top: 24px; }
     contain-intrinsic-size: auto 470px;
   }
 }
+
+
+/* BUILD 0.5.72 — give every Player tab the same single footer rule. */
+.player-view > .source-note:last-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.player-view::after {
+  content: "";
+  display: block;
+  margin-top: 22px;
+  border-top: 1px solid var(--line-soft);
+}
