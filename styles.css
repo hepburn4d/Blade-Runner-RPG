@@ -2168,3 +2168,17 @@ main{padding-top:8px}
 #weaponList .equipment-details > .weapon-ammo-label {
   grid-column: 1 / -1;
 }
+
+
+/* BUILD 0.5.119 — align the Case Journal heading and simplify its selectors. */
+#view-player-story > h1.journal-title {
+  text-align: left;
+  margin-inline: 0;
+}
+#view-player-story .journal-shift-row label {
+  display: block;
+  min-width: 0;
+}
+#view-player-story .journal-shift-row select {
+  width: 100%;
+}
