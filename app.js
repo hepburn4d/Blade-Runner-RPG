@@ -716,14 +716,13 @@
   refreshPlayerDashboard();
 
   // Rulebook-backed specialties, archetype gear suggestions and equipment lists.
-  const specialtyOptions = ['Bodyguard','Cashflow','Controlled','Counselor','Fast Reflexes','Gearhead','Gutter Rat','Hardened','Hip Flask','Insider','Interrogator','Kickbacks','Killer','Married to the Job','Martial Arts','Merciful','Musician','Origami','People Person','Protected','Scientist','Smokes','Sniper','Sycophant','Tough'];
+  const specialtyOptions = ['Bodyguard','Cashflow','Controlled','Counselor','Fast Reflexes','Gutter Rat','Hardened','Hip Flask','Insider','Interrogator','Kickbacks','Killer','Married to the Job','Martial Arts','Merciful','Musician','Origami','People Person','Protected','Scientist','Smokes','Sniper','Sycophant','Tough'];
   const specialtyDescriptions = {
     'Bodyguard':'Protect someone close to you from an attack.\n\nWhen someone within Short range is hit, you may dive in and roll Mobility to take the hit instead. This does not count as an action in combat; you can push the roll.',
     'Cashflow':'Maintain an off-the-books source of cash.\n\nGain one Chinyen Point at the start of every Case File.',
     'Controlled':'Keep control when a critical stress effect occurs.\n\nWhen rolling for a critical stress effect, you may reroll once. If you do, you must keep the new result.',
     'Counselor':'Help another character recover from stress through conversation.\n\nOnce per Shift, heal one point of stress from another character by talking to them for a few minutes. You cannot use this on yourself.',
     'Fast Reflexes':'React quickly when combat begins.\n\nDraw one additional initiative card at the start of combat, then choose which card to use.',
-    'Gearhead':'Maintain a second type of favored gear.\n\nYou may choose a second type of favored gear.',
     'Gutter Rat':'Navigate Los Angeles on foot using local knowledge.\n\nMove to a new location in LA on foot without rolling Connections.',
     'Hardened':'Increase your maximum Resolve.\n\nMaximum Resolve increases by 1. You may take this specialty up to three times.',
     'Hip Flask':'Use a drink to steady yourself.\n\nOnce per Shift, take a swig to heal one point of stress.',
@@ -744,7 +743,6 @@
     'Sycophant':'Gain influence with your superiors.\n\nGain one additional Promotion Point at the end of each session.',
     'Tough':'Increase your maximum Health.\n\nMaximum Health increases by 1. You may take this specialty up to three times.'
   };
-  const archetypeGear = { Analyst:"Surgeon's Field Kit", Cityspeaker:"Soviet Happy", Doxie:".357 Subcompact", Enforcer:"Ender Assault Rifle", Fixer:"Premium clothes", Inspector:"PK-D M1887 20 Gauge", Skimmer:"" };
   const weaponData = {
     'PK-D 5223 Blaster': {damage:'—',crit:'—',type:'—',min:'—',max:'—',availability:'Standard',cost:'1',notes:'Standard Blade Runner sidearm. Five-shot cylinder loaded with .44 10mm caseless rounds. The double-set trigger supports careful precision shooting. The optional single-shot bolt-action long-range barrel accepts one .222 cartridge; fitting or removing it takes one combat action. Sonic cartridges are rechargeable and activated with the switch on the right side (no action). The muzzle blast is a distinctive public alarm.'},
     'PK-D FKM890 Blaster': {damage:'—',crit:'—',type:'—',min:'—',max:'—',availability:'Standard',cost:'2',notes:'Rechargeable sonic blaster platform. Choose the Sonic Round or Sonic Blast ammunition profile below. Firing too often can overheat the battery, slowing recharge and reducing the number of available shots.'},
@@ -800,7 +798,7 @@
     'Ko-Kuma': 'Energy drink.',
     'Experience': 'Light narcotic.',
     'ZLLSH': 'Hard narcotic. No skill rolls can be made for a Shift after use.',
-    'Premium clothes': 'Non-standard clothing selected as favored gear. The equipment table specifies no additional mechanical effect.'
+    'Premium clothes': 'Non-standard clothing. The equipment table specifies no additional mechanical effect.'
   };
   const additionalGearOptions = Object.keys(gearData);
   function populatePicker(id, values) {
@@ -827,12 +825,6 @@
     characterDraft.standardGearMigrated=true;
   }
   populatePicker('specialtyPicker',specialtyOptions);populatePicker('gearPicker',additionalGearOptions);populatePicker('weaponPicker',weaponOptions);populatePicker('armorPicker',Object.keys(armorData));
-  function refreshFavoredGear(){
-    const archetype=characterDraft.archetype||'',suggestion=archetypeGear[archetype]||'',select=document.getElementById('favoredGearSelect');if(!select)return;
-    populatePicker('favoredGearSelect',[...new Set([suggestion,'Surgeon’s Field Kit','Soviet Happy','.357 Subcompact','Ender Assault Rifle','Premium clothes','PK-D M1887 20 Gauge'].filter(Boolean))]);
-    if(characterDraft.favoredGear&&!([...select.options].some(o=>o.value===characterDraft.favoredGear))){const option=document.createElement('option');option.value=characterDraft.favoredGear;option.textContent=characterDraft.favoredGear;select.append(option);}
-    select.value=characterDraft.favoredGear||'';
-  }
   const pkd5223AmmoProfiles={
     '.44 Caseless':'PK-D 5223 Blaster · .44 Caseless',
     'Sonic Round':'PK-D 5223 Blaster · Sonic Round',
@@ -889,7 +881,6 @@
     host.replaceChildren();
     const groups=[
       ['SIGNATURE',characterDraft.signatureItem?[characterDraft.signatureItem]:[]],
-      ['FAVORED',characterDraft.favoredGear?[characterDraft.favoredGear]:[]],
       ['ARMOR',characterDraft.armor?[characterDraft.armor]:[]],
       ['WEAPONS',(characterDraft.weaponsList||[])],
       ['GEAR',(characterDraft.additionalGear||[])]
@@ -1008,9 +999,7 @@
   }
   document.querySelectorAll('[data-standard-gear]').forEach(field=>field.addEventListener('change',refreshStandardGearDetails));
 
-  document.querySelector('[data-character="archetype"]')?.addEventListener('change',()=>{characterDraft.archetype=document.querySelector('[data-character="archetype"]').value;refreshFavoredGear();});
-  document.querySelector('[data-character="type"]')?.addEventListener('change',refreshFavoredGear);
-  document.querySelector('[data-character="favoredGear"]')?.addEventListener('change',()=>{characterDraft.favoredGear=document.querySelector('[data-character="favoredGear"]').value;localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshInventorySummary();});
+  document.querySelector('[data-character="archetype"]')?.addEventListener('change',()=>{characterDraft.archetype=document.querySelector('[data-character="archetype"]').value;});
   function refreshArmorEquipControl(){
     const host=document.getElementById('armorDetails');if(!host)return;
     host.querySelectorAll('.armor-equip-toggle').forEach(button=>button.remove());
@@ -1020,7 +1009,7 @@
     host.append(button);
   }
   document.querySelector('[data-character="armor"]')?.addEventListener('change',()=>{characterDraft.armor=document.querySelector('[data-character="armor"]').value;characterDraft.armorEquipped=false;refreshArmorDetails();refreshArmorEquipControl();refreshInventorySummary();});
-  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshFavoredGear();refreshArmorDetails();refreshArmorEquipControl();refreshStandardGearDetails();refreshCharacterCalculations();refreshInventorySummary();
+  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshArmorDetails();refreshArmorEquipControl();refreshStandardGearDetails();refreshCharacterCalculations();refreshInventorySummary();
 
   // Player skill roller, following Core Rulebook Base Dice and pushing rules.
   const dieByRating={A:12,B:10,C:8,D:6};
@@ -1293,7 +1282,6 @@
     {category:'Specialties',topic:'Controlled',page:'061',summary:'Keep control when a critical stress effect occurs.',detail:'When rolling for a critical stress effect, you may reroll once. If you do, you must keep the new result.',tags:'stress reroll'},
     {category:'Specialties',topic:'Counselor',page:'061',summary:'Help another character recover from stress through conversation.',detail:'Once per Shift, heal one point of stress from another character by talking to them for a few minutes. You cannot use this on yourself.',tags:'stress healing support'},
     {category:'Specialties',topic:'Fast Reflexes',page:'061',summary:'React quickly when combat begins.',detail:'Draw one additional initiative card at the start of combat, then choose which card to use.',tags:'initiative combat'},
-    {category:'Specialties',topic:'Gearhead',page:'061',summary:'Maintain a second type of favored gear.',detail:'You may choose a second type of favored gear.',tags:'equipment favored gear'},
     {category:'Specialties',topic:'Gutter Rat',page:'061',summary:'Navigate Los Angeles on foot using local knowledge.',detail:'Move to a new location in LA on foot without rolling Connections.',tags:'movement los angeles'},
     {category:'Specialties',topic:'Hardened',page:'061',summary:'Increase your maximum Resolve.',detail:'Maximum Resolve increases by 1. You may take this specialty up to three times.',tags:'resolve maximum'},
     {category:'Specialties',topic:'Hip Flask',page:'061',summary:'Use a drink to steady yourself.',detail:'Once per Shift, take a swig to heal one point of stress.',tags:'stress healing'},
@@ -1313,7 +1301,6 @@
     {category:'Specialties',topic:'Sniper',page:'061',summary:'Improve a carefully prepared long-range shot.',detail:'Gain an advantage on Firearms rolls when firing a single shot (not full auto) at Long range or more, from a hidden position.',tags:'firearms long range'},
     {category:'Specialties',topic:'Sycophant',page:'061',summary:'Gain influence with your superiors.',detail:'Gain one additional Promotion Point at the end of each session.',tags:'promotion points'},
     {category:'Specialties',topic:'Tough',page:'061',summary:'Increase your maximum Health.',detail:'Maximum Health increases by 1. You may take this specialty up to three times.',tags:'health maximum'},
-    {category:'Equipment',topic:'Favored gear',page:'034',summary:'A non-standard-issue item you favor and use regularly.',detail:'When requesting or purchasing your favored gear, you gain an advantage on the Connections roll. Choose freely from Chapter 8 or use the suggestion for your archetype. Gearhead allows a second favored gear type.',tags:'archetype gear connections'},
     {category:'Equipment',topic:'Signature item',page:'034',summary:'A personal item with sentimental value rather than practical use.',detail:'It is usually connected to your key memory, key relationship or both. By interacting with it, once per game session you can immediately recover one point of stress.',tags:'memory relationship stress'},
     {category:'Equipment',topic:'Standard issue',page:'035, 174',summary:'Equipment supplied cost-free to LAPD Rep-Detect Blade Runners.',detail:'Badge; PK-D Blaster or .357 Subcompact; Knowledge Integration Assistant (KIA); Detective Special Spinner. Standard issue is replaced cost-free if lost, but losing it also costs Promotion Points and may cause disciplinary action.',tags:'badge blaster kia spinner'},
     {category:'Equipment',topic:'Requesting RDU gear',page:'162, 174',summary:'Specialized LAPD equipment is requested through official channels.',detail:'File an official request with the appropriate source. Requests cost Promotion Points and require a Connections roll. Specialized gear is normally loaned for a defined use and must be returned.',tags:'lapd promotion points connections'},
