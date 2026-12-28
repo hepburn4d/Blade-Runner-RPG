@@ -2284,3 +2284,57 @@ main{padding-top:8px}
 .push-info-content .outline-button {
   justify-self: stretch;
 }
+
+
+/* BUILD 0.5.124 — square info controls, compact upgrade badge and currency editor. */
+.info-link {
+  border-radius: 0 !important;
+}
+.character-subnav button > span:not(.upgrade-notification) {
+  width: 100%;
+  text-align: justify;
+  text-align-last: justify;
+}
+.character-subnav .upgrade-notification {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  display: inline-flex;
+  width: 19px;
+  min-width: 19px;
+  max-width: 19px;
+  height: 19px;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  text-align: center;
+  text-align-last: center;
+  line-height: 19px;
+  letter-spacing: 0;
+  word-spacing: 0;
+  font-size: 11px;
+}
+.currency-dialog .maximum-dialog-form {
+  gap: 13px;
+}
+.currency-dialog .currency-stepper {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.currency-dialog .currency-stepper > button,
+.currency-dialog .currency-stepper > input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  min-height: 48px;
+  margin: 0;
+  box-sizing: border-box;
+}
+.currency-dialog .currency-stepper > input {
+  text-align: center;
+  font-size: 18px;
+}
