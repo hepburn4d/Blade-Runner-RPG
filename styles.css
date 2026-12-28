@@ -4,7 +4,9 @@
 :root[data-mode="runner"]{--accent:#c2aa75;--accent-rgb:194,170,117;--accent-dim:#8b754c;--background-art:url('./assets/textures/runner-atmosphere.svg');--line:#8b7958;--line-soft:#8b79585c;--secondary:#b7aa88}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg);scroll-behavior:auto}
-body{margin:0;min-height:100vh;background-color:var(--bg);background-image:var(--background-art);background-size:cover;background-position:center top;background-repeat:no-repeat;background-attachment:scroll;color:var(--text);font-family:Barlow,Arial,sans-serif;font-weight:300;letter-spacing:.015em}
+body{position:relative;margin:0;min-height:100vh;background-color:transparent;color:var(--text);font-family:Barlow,Arial,sans-serif;font-weight:300;letter-spacing:.015em}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-color:var(--bg);background-image:var(--background-art);background-size:cover;background-position:center top;background-repeat:no-repeat}
+.app-shell{z-index:1}
 button{font:inherit;color:inherit}
 .app-shell{position:relative;min-height:100vh;max-width:1000px;margin:0 auto;padding:0 22px 112px}
 .app-shell:before{content:"";position:fixed;pointer-events:none;z-index:-1;inset:12px max(calc((100vw - 1000px)/2 + 10px),10px);border:1px solid var(--line-soft);opacity:.45}
