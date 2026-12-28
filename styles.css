@@ -2388,3 +2388,108 @@ main{padding-top:8px}
 .personal-history-subheading{padding-top:12px;border-top:1px solid var(--line-soft);color:var(--accent);font-size:9px;letter-spacing:1.6px}
 .personal-history-done{margin-top:5px;width:100%}
 @media(min-width:600px){.personal-history-story{max-width:72ch}.personal-history-reading{gap:23px}}
+
+
+/* BUILD 0.5.130 — isolate Personal History editor controls and make the form mobile-first. */
+#personalHistoryPanel {
+  width: 100%;
+  min-width: 0;
+}
+#personalHistoryEditor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 13px;
+  width: 100%;
+  min-width: 0;
+}
+#personalHistoryEditor[hidden] {
+  display: none !important;
+}
+#personalHistoryEditor > label,
+#personalHistoryEditor .form-pair > label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: var(--muted);
+  font: 500 10px/1.4 Barlow, Arial, sans-serif;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+#personalHistoryEditor .form-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+#personalHistoryEditor select,
+#personalHistoryEditor textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 0;
+  background: rgba(0,0,0,.42);
+  color: var(--text);
+  font: 16px/1.35 Barlow, Arial, sans-serif;
+  letter-spacing: .01em;
+  text-transform: none;
+  box-sizing: border-box;
+}
+#personalHistoryEditor textarea {
+  min-height: 104px;
+  resize: vertical;
+  line-height: 1.5;
+}
+#personalHistoryEditor select:focus,
+#personalHistoryEditor textarea:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+#personalHistoryEditor .personal-history-subheading {
+  width: 100%;
+  margin-top: 3px;
+}
+#personalHistoryEditor .personal-history-done {
+  width: 100%;
+  min-height: 48px;
+  margin: 4px 0 0;
+}
+@media (max-width: 650px) {
+  #personalHistoryEditor {
+    gap: 12px;
+  }
+  #personalHistoryEditor .form-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #personalHistoryEditor > label,
+  #personalHistoryEditor .form-pair > label {
+    font-size: 10px;
+    line-height: 1.45;
+  }
+  #personalHistoryEditor select,
+  #personalHistoryEditor textarea {
+    min-height: 50px;
+    padding: 12px;
+    font-size: 16px;
+  }
+  #personalHistoryEditor textarea {
+    min-height: 108px;
+  }
+}
+@media (min-width: 651px) {
+  #personalHistoryEditor .form-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
