@@ -44,12 +44,16 @@
     });
     document.getElementById('mainContent').focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'auto'});
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      const timing = { view: name, synchronousMs: Number((performance.now() - navigationStartedAt).toFixed(2)), firstPaintMs: Number((performance.now() - navigationStartedAt).toFixed(2)) };
-      navigationTimings.push(timing);
-      if (navigationTimings.length > 12) navigationTimings.shift();
-      console.info('[Blade Runner performance] navigation', timing);
-    }));
+    const handlerMs = Number((performance.now() - navigationStartedAt).toFixed(2));
+    requestAnimationFrame(() => {
+      const frame1Ms = Number((performance.now() - navigationStartedAt).toFixed(2));
+      requestAnimationFrame(() => {
+        const timing = { view: name, handlerMs, frame1Ms, frame2Ms: Number((performance.now() - navigationStartedAt).toFixed(2)) };
+        navigationTimings.push(timing);
+        if (navigationTimings.length > 12) navigationTimings.shift();
+        console.info('[Blade Runner performance] navigation', timing);
+      });
+    });
   }
   modeSwitch.addEventListener('click', () => setMode(mode === 'runner' ? 'player' : 'runner'));
   navItems.forEach(item => item.addEventListener('click', () => showView(item.dataset.view)));
