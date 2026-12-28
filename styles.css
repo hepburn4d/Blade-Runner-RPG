@@ -1812,3 +1812,11 @@ main{padding-top:8px}
 .vehicle-skill-group .attribute-skill-list select{flex:0 0 58px;width:58px;min-width:58px;max-width:58px}
 .vehicle-skill-group .attribute-die-footer{text-align:left}
 @media(max-width:430px){.topbar{height:62px;min-height:62px}.attribute-skill-heading{gap:8px}.attribute-skill-heading label{font-size:11px}.attribute-skill-heading label select{flex-basis:54px;width:54px;min-width:54px;max-width:54px}.vehicle-skill-group .attribute-skill-list select{flex-basis:58px;width:58px;min-width:58px;max-width:58px}}
+
+/* BUILD 0.5.90 — consistent title inset and matching attribute/skill controls. */
+.player-view > h1{margin:0 0 18px;padding:12px 14px;}
+.attribute-skill-heading label select,
+.attribute-skill-list label select,
+.vehicle-skill-group .attribute-skill-list select{flex:0 0 58px;width:58px;min-width:58px;max-width:58px;}
+.attribute-die-footer{font-size:10px;letter-spacing:.035em;text-align:center;white-space:nowrap;}
+@media(max-width:430px){.player-view > h1{margin:0 0 16px;padding:11px 12px}.attribute-skill-heading label select,.attribute-skill-list label select,.vehicle-skill-group .attribute-skill-list select{flex-basis:54px;width:54px;min-width:54px;max-width:54px}.attribute-die-footer{font-size:9px;letter-spacing:0}}
