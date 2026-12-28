@@ -2338,3 +2338,29 @@ main{padding-top:8px}
   text-align: center;
   font-size: 18px;
 }
+
+
+/* BUILD 0.5.125 — give selected specialties the clearer reference-popup typography. */
+#specialtyList .specialty-description {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(125,220,210,.18);
+  color: var(--muted);
+  font: 14px/1.55 var(--serif);
+  letter-spacing: .01em;
+}
+#specialtyList .specialty-description p {
+  margin: 0;
+  white-space: normal;
+}
+#specialtyList .specialty-description .specialty-description-lead {
+  color: #d5f1ed;
+  font: 600 14px/1.45 Barlow, Arial, sans-serif;
+  letter-spacing: .015em;
+}
+#specialtyList .specialty-description .specialty-description-body {
+  color: #aab6b7;
+  font: 14px/1.55 var(--serif);
+}
