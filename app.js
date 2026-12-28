@@ -149,6 +149,8 @@
   activeCharacterFileId=activeCharacterFile.id;
   characterDraft=activeCharacterFile.data||characterDraft;
   characterDraft.permanentResolveLoss=Number(characterDraft.permanentResolveLoss||0);
+  if(!characterDraft.weaponAmmo||typeof characterDraft.weaponAmmo!=='object')characterDraft.weaponAmmo={};
+  if(!characterDraft.weaponAmmo['PK-D 5223 Blaster'])characterDraft.weaponAmmo['PK-D 5223 Blaster']='.44 Caseless';
   localStorage.setItem(characterKey,JSON.stringify(characterDraft));
   function persistCharacterDraft(){
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));
@@ -742,7 +744,7 @@
     'Brass Knuckles': {damage:'2',crit:'Strength*',type:'Crushing',min:'—',max:'—',availability:'Standard',cost:'1',notes:'Requires an OBSERVATION roll to spot.'},
     'Pepper Spray': {damage:'1',crit:'—',type:'—',min:'—',max:'—',availability:'Standard',cost:'1',notes:'Cannot inflict a critical injury.'}
   };
-  const weaponOptions = Object.keys(weaponData);
+  const weaponOptions = Object.keys(weaponData).filter(name=>!name.startsWith('PK-D 5223 Blaster · '));
   const armorData = {
     'Police Heavy Duty Street Gear': {rating:'B',effect:'Disadvantage to wearer’s MOBILITY, STEALTH, OBSERVATION, CONNECTIONS and MANIPULATION.',availability:'Premium',cost:'2'},
     'Police Undershirt Armor': {rating:'C',effect:'Disadvantage to wearer’s MOBILITY and STEALTH.',availability:'Standard',cost:'1'},
@@ -810,6 +812,15 @@
     if(characterDraft.favoredGear&&!([...select.options].some(o=>o.value===characterDraft.favoredGear))){const option=document.createElement('option');option.value=characterDraft.favoredGear;option.textContent=characterDraft.favoredGear;select.append(option);}
     select.value=characterDraft.favoredGear||'';
   }
+  const pkd5223AmmoProfiles={
+    '.44 Caseless':'PK-D 5223 Blaster · .44 Caseless',
+    'Sonic Round':'PK-D 5223 Blaster · Sonic Round',
+    '.222 Rifle Round':'PK-D 5223 Blaster · .222 Rifle Round'
+  };
+  function getWeaponProfile(name){
+    if(name==='PK-D 5223 Blaster')return weaponData[pkd5223AmmoProfiles[characterDraft.weaponAmmo?.[name]||'.44 Caseless']];
+    return weaponData[name];
+  }
   function detailLine(label,value){const span=document.createElement('span');span.className='equipment-detail';span.textContent=label+' · '+value;return span;}
   function renderSelectionList(id,key,emptyText){
     const list=document.getElementById(id);if(!list)return;list.replaceChildren();const values=characterDraft[key]||[];
@@ -829,7 +840,15 @@
       actions.append(remove);head.append(label,actions);card.append(head);
       const details=document.createElement('div');details.className='equipment-details';
       if(key==='weaponsList'&&weaponData[value]){
-        const d=weaponData[value];
+        if(value==='PK-D 5223 Blaster'){
+          const ammoLabel=document.createElement('label');ammoLabel.className='weapon-ammo-label';ammoLabel.textContent='AMMUNITION';
+          const ammo=document.createElement('select');ammo.className='weapon-ammo-select';
+          Object.keys(pkd5223AmmoProfiles).forEach(optionValue=>ammo.append(new Option(optionValue,optionValue)));
+          ammo.value=characterDraft.weaponAmmo?.[value]||'.44 Caseless';
+          ammo.addEventListener('change',()=>{characterDraft.weaponAmmo=characterDraft.weaponAmmo||{};characterDraft.weaponAmmo[value]=ammo.value;persistCharacterDraft();renderSelectionList(id,key,emptyText);refreshRollWeapon();});
+          ammoLabel.append(ammo);details.append(ammoLabel);
+        }
+        const d=getWeaponProfile(value)||weaponData[value];
         [['DAMAGE',d.damage],['CRIT DIE',d.crit],['TYPE',d.type],['MIN RANGE',d.min],['MAX RANGE',d.max],['AVAILABILITY',d.availability],['COST',d.cost]].forEach(([k,v])=>details.append(detailLine(k,v)));
         if(d.notes)details.append(detailLine('NOTES',d.notes));
       } else if(key==='additionalGear'&&gearData[value]) details.textContent=gearData[value];
@@ -970,8 +989,8 @@
   const rollWeaponStats=document.getElementById('rollWeaponStats');
   const rangeOrder=['Engaged','Short','Medium','Long','Extreme'];
   function equippedWeaponChoices(skill){
-    const names=[...(characterDraft.weaponsList||[])].filter(name=>(characterDraft.equippedWeapons||[]).includes(name)&&weaponData[name]&&weaponData[name].damage!=='—');
-    return names.filter(name=>skill==='firearms'?weaponData[name].max!=='—':weaponData[name].max==='—');
+    const names=[...(characterDraft.weaponsList||[])].filter(name=>(characterDraft.equippedWeapons||[]).includes(name)&&getWeaponProfile(name)&&getWeaponProfile(name).damage!=='—');
+    return names.filter(name=>skill==='firearms'?getWeaponProfile(name).max!=='—':getWeaponProfile(name).max==='—');
   }
   function refreshRollWeapon(){
     if(!rollWeaponControls||!rollWeaponSelect)return;
@@ -986,7 +1005,7 @@
   }
   function refreshRollWeaponStats(){
     if(!rollWeaponStats||!rollWeaponSelect)return;
-    const name=rollWeaponSelect.value,d=weaponData[name];
+    const name=rollWeaponSelect.value,d=getWeaponProfile(name);
     rollWeaponStats.replaceChildren();
     if(!d)return;
     [['DAMAGE',d.damage],['CRIT DIE',d.crit],['TYPE',d.type],['RANGE',d.min+'–'+d.max]].forEach(([label,value])=>{
