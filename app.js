@@ -1,8 +1,4 @@
 (() => {
-  const startupStartedAt = performance.now();
-  const performanceDiagnosticMode = new URLSearchParams(window.location.search).get('perfdiag');
-  if (performanceDiagnosticMode === '3') document.documentElement.classList.add('perf-no-view-animation');
-  const navigationTimings = [];
   const views = [...document.querySelectorAll('.view')];
   const navItems = [...document.querySelectorAll('.nav-item')];
   const playerNav = document.getElementById('playerNav');
@@ -25,38 +21,7 @@
     showView(mode === 'player' ? 'player-profile' : 'overview');
   }
   function showView(name) {
-    const navigationStartedAt = performance.now();
-    const nextView = document.getElementById('view-' + name);
-    const currentView = document.querySelector('.view.active');
-    if (currentView !== nextView) {
-      currentView?.classList.remove('active');
-      nextView?.classList.add('active');
-    }
-    navItems.forEach(item => {
-      const active = item.dataset.view === name || (mode === 'player' && item.dataset.view === 'player-profile' && ['player-profile','player-stats','player-gear','player-status'].includes(name));
-      item.classList.toggle('active', active);
-      if (active) item.setAttribute('aria-current', 'page');
-      else item.removeAttribute('aria-current');
-    });
-    document.querySelectorAll('.character-subnav button').forEach(item => {
-      const active = item.dataset.characterTab === name;
-      item.classList.toggle('active', active);
-      if (active) item.setAttribute('aria-current', 'page');
-      else item.removeAttribute('aria-current');
-    });
-    document.getElementById('mainContent').focus({preventScroll:true});
-    window.scrollTo({top:0,behavior:'auto'});
-    const handlerMs = Number((performance.now() - navigationStartedAt).toFixed(2));
-    requestAnimationFrame(() => {
-      const frame1Ms = Number((performance.now() - navigationStartedAt).toFixed(2));
-      requestAnimationFrame(() => {
-        const fontResources = performance.getEntriesByType('resource').filter(entry => /fonts\\.(googleapis|gstatic)\\.com/i.test(entry.name)).map(entry => ({ name: entry.name.split('/').pop().split('?')[0], durationMs: Number(entry.duration.toFixed(1)), transferSize: entry.transferSize }));
-        const timing = { view: name, handlerMs, frame1Ms, frame2Ms: Number((performance.now() - navigationStartedAt).toFixed(2)), fontsLoaded: document.fonts.status, fontResources };
-        navigationTimings.push(timing);
-        if (navigationTimings.length > 12) navigationTimings.shift();
-        console.info('[Blade Runner performance] navigation', timing);
-      });
-    });
+
   }
   modeSwitch.addEventListener('click', () => setMode(mode === 'runner' ? 'player' : 'runner'));
   navItems.forEach(item => item.addEventListener('click', () => showView(item.dataset.view)));
@@ -208,7 +173,7 @@
     persistCharacterDraft();
     const id='file-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
     const fresh=Object.fromEntries([...document.querySelectorAll('[data-character]')].map(field=>[field.dataset.character,'']));
-    Object.assign(fresh,{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],additionalGear:[],weaponsList:[],injuryRecords:[],stressEffects:[],advancementHistory:[]});
+    Object.assign(fresh,{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant','Detective Special Spinner'],weaponsList:['PK-D Blaster'],injuryRecords:[],stressEffects:[],advancementHistory:[]});
     characterFiles.push({id,name:'Untitled file',data:fresh});
     localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
     localStorage.setItem('br-player-active-file',id);
@@ -220,7 +185,7 @@
     characterFiles=characterFiles.filter(file=>file.id!==activeCharacterFileId);
     if(!characterFiles.length){
       const id='file-'+Date.now();
-      characterFiles=[{id,name:'Untitled file',data:{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],additionalGear:[],weaponsList:[]}}];
+      characterFiles=[{id,name:'Untitled file',data:{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant','Detective Special Spinner'],weaponsList:['PK-D Blaster']}}];
     }
     const next=characterFiles[0];
     localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
@@ -799,6 +764,15 @@
   if(!Array.isArray(characterDraft.equippedWeapons))characterDraft.equippedWeapons=[];
   characterDraft.armorEquipped=!!characterDraft.armorEquipped;
   if(!Array.isArray(characterDraft.standardGear))characterDraft.standardGear=['Badge','PK-D Blaster','Knowledge Integration Assistant','Detective Special Spinner'];
+  // One-time migration: move legacy LAPD standard issue into the normal gear and weapon lists.
+  if(!characterDraft.standardGearMigrated){
+    const legacy=[...characterDraft.standardGear];
+    const sidearm=legacy.find(name=>['PK-D Blaster','.357 Subcompact'].includes(name));
+    if(sidearm&&!characterDraft.weaponsList.includes(sidearm))characterDraft.weaponsList.unshift(sidearm);
+    legacy.filter(name=>!['PK-D Blaster','.357 Subcompact'].includes(name)).forEach(name=>{if(!characterDraft.additionalGear.includes(name))characterDraft.additionalGear.push(name);});
+    characterDraft.standardGear=[];
+    characterDraft.standardGearMigrated=true;
+  }
   populatePicker('specialtyPicker',specialtyOptions);populatePicker('gearPicker',additionalGearOptions);populatePicker('weaponPicker',weaponOptions);populatePicker('armorPicker',Object.keys(armorData));
   function refreshFavoredGear(){
     const archetype=characterDraft.archetype||'',suggestion=archetypeGear[archetype]||'',select=document.getElementById('favoredGearSelect');if(!select)return;
@@ -838,9 +812,8 @@
     host.replaceChildren();
     const groups=[
       ['FAVORED',characterDraft.favoredGear?[characterDraft.favoredGear]:[]],
-      ['STANDARD ISSUE',(characterDraft.standardGear||[]).filter(name=>!['PK-D Blaster','.357 Subcompact'].includes(name))],
       ['ARMOR',characterDraft.armor?[characterDraft.armor]:[]],
-      ['WEAPONS',[...(characterDraft.standardGear||[]).filter(name=>['PK-D Blaster','.357 Subcompact'].includes(name)),...(characterDraft.weaponsList||[])]],
+      ['WEAPONS',(characterDraft.weaponsList||[])],
       ['GEAR',(characterDraft.additionalGear||[])]
     ];
     const items=groups.flatMap(([category,names])=>names.map(name=>({category,name})));
@@ -870,6 +843,7 @@
       if(count>0&&!['Hardened','Tough'].includes(value))return;
       if(count>=3)return;
     } else if(characterDraft[key].includes(value))return;
+    if(key==='weaponsList'&&characterDraft.weaponsList.length>=3){const message=document.getElementById('weaponMessage');if(message)message.textContent='Weapon limit reached. Remove a weapon before adding another.';return;}
     characterDraft[key].push(value);
     localStorage.setItem(characterKey,JSON.stringify(characterDraft));select.value='';renderSelectionList(listId,key,emptyText);refreshCharacterCalculations();refreshInventorySummary();
   }
@@ -893,7 +867,12 @@
     addSelected('specialtyPicker','specialties','specialtyList','No specialties selected.');
   });
   document.getElementById('addGear')?.addEventListener('click',()=>addSelected('gearPicker','additionalGear','gearList','No additional gear recorded.'));
-  document.getElementById('addWeapon')?.addEventListener('click',()=>addSelected('weaponPicker','weaponsList','weaponList','No additional weapons recorded.'));
+  document.getElementById('addWeapon')?.addEventListener('click',()=>{
+    const message=document.getElementById('weaponMessage');
+    if(characterDraft.weaponsList.length>=3){if(message)message.textContent='Weapon limit reached. Remove a weapon before adding another.';return;}
+    if(message)message.textContent='Up to three weapons, including your standard-issue sidearm.';
+    addSelected('weaponPicker','weaponsList','weaponList','No weapons recorded.');
+  });
   document.querySelectorAll('[data-standard-gear]').forEach(field=>{field.checked=characterDraft.standardGear.includes(field.dataset.standardGear);field.addEventListener('change',()=>{const value=field.dataset.standardGear;if(field.checked&&!characterDraft.standardGear.includes(value))characterDraft.standardGear.push(value);if(!field.checked)characterDraft.standardGear=characterDraft.standardGear.filter(item=>item!==value);persistCharacterDraft();refreshInventorySummary();});});
   const standardSidearmPicker=document.getElementById('standardSidearmPicker');
   if(standardSidearmPicker){
@@ -961,7 +940,7 @@
   const rollWeaponStats=document.getElementById('rollWeaponStats');
   const rangeOrder=['Engaged','Short','Medium','Long','Extreme'];
   function equippedWeaponChoices(skill){
-    const names=[...(characterDraft.standardGear||[]).filter(name=>['PK-D Blaster','.357 Subcompact'].includes(name)),...(characterDraft.weaponsList||[])].filter(name=>(characterDraft.equippedWeapons||[]).includes(name)&&weaponData[name]&&weaponData[name].damage!=='—');
+    const names=[...(characterDraft.weaponsList||[])].filter(name=>(characterDraft.equippedWeapons||[]).includes(name)&&weaponData[name]&&weaponData[name].damage!=='—');
     return names.filter(name=>skill==='firearms'?weaponData[name].max!=='—':weaponData[name].max==='—');
   }
   function refreshRollWeapon(){
@@ -1271,6 +1250,4 @@
   referenceCategoryPicker?.addEventListener('change',()=>{playerReferenceCategory=referenceCategoryPicker.value;renderPlayerReference();});
   document.querySelectorAll('[data-reference-open]').forEach(button=>button.addEventListener('click',()=>openPlayerReference(button.dataset.referenceOpen)));
 
-  console.info('[Blade Runner performance] startup initialisation', Number((performance.now() - startupStartedAt).toFixed(2)) + 'ms');
-  window.__bladeRunnerPerformance = navigationTimings;
 })();
