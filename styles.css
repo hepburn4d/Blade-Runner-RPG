@@ -1978,3 +1978,13 @@ main{padding-top:8px}
   color: #fff;
   background: #101719;
 }
+
+
+/* BUILD 0.5.109 — readable multi-line specialty descriptions. */
+#specialtyList .equipment-details {
+  display: block;
+  margin-top: 10px;
+  color: #c0c1ba;
+  font: 12px/1.55 var(--serif);
+  white-space: pre-line;
+}
