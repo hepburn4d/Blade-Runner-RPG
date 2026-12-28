@@ -301,7 +301,6 @@
     personalHistoryEditor.hidden=!editing;
     personalHistoryReading.hidden=editing;
     editPersonalHistory.hidden=editing;
-    if(editing)personalHistoryEditor.querySelector('select,textarea')?.focus({preventScroll:true});
     else renderPersonalHistory();
   }
   editPersonalHistory?.addEventListener('click',()=>setPersonalHistoryEditing(true));
