@@ -298,7 +298,6 @@
         })?1:0;
       }
     }
-    document.getElementById('advancementPanel')?.classList.toggle('has-available-upgrade',availableSkills>0);
     document.getElementById('specialtiesPanel')?.classList.toggle('has-available-upgrade',availableSpecialties>0);
     const total=availableSkills+availableSpecialties;
     tabs.forEach(tab=>{
@@ -317,12 +316,6 @@
     document.querySelectorAll('[data-character]').forEach(field=>{const key=field.dataset.character;if(attributeKeys.includes(key)||skillKeys.includes(key)||key==='type'||key==='years')field.disabled=active||retired;});
     const sp=document.getElementById('specialtyPicker'),ab=document.getElementById('addSpecialty');
     if(sp)sp.disabled=retired;if(ab)ab.disabled=retired;
-    if(advancementSkill){
-      const current=advancementSkill.value;advancementSkill.replaceChildren();
-      skillKeys.forEach(key=>{const rating=characterDraft[key]||'D';if(rating==='A')return;const option=document.createElement('option');option.value=key;option.textContent=skillLabels[key]+' · '+rating+' → '+({D:'C',C:'B',B:'A'}[rating]);advancementSkill.append(option);});
-      if([...advancementSkill.options].some(o=>o.value===current))advancementSkill.value=current;
-      updateAdvancementCost();
-    }
   }
   completeButton?.addEventListener('click',()=>{
     if(document.getElementById('allocationBadge')?.textContent!=='VALID'){if(lifecycleMessage)lifecycleMessage.textContent='Complete all starting allocations before approval.';return;}
