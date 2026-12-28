@@ -2150,25 +2150,6 @@ main{padding-top:8px}
 }
 
 
-/* BUILD 0.5.118 — arrange compact weapon stats in paired columns. */
-#weaponList .equipment-details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 6px 10px;
-}
-#weaponList .equipment-details > .equipment-detail {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
-#weaponList .equipment-details > .equipment-detail:last-child {
-  grid-column: 1 / -1;
-}
-#weaponList .equipment-details > .weapon-ammo-label {
-  grid-column: 1 / -1;
-}
-
 
 /* BUILD 0.5.119 — align the Case Journal heading and simplify its selectors. */
 #view-player-story > h1.journal-title {
@@ -2181,4 +2162,21 @@ main{padding-top:8px}
 }
 #view-player-story .journal-shift-row select {
   width: 100%;
+}
+
+
+/* BUILD 0.5.120 — keep Damage type and Crit Die side by side in Critical Injuries. */
+#view-player-status #injuryType,
+#view-player-status #injuryDie {
+  min-width: 0;
+}
+#view-player-status .compact-panel:has(#injuryType) .form-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: end;
+  gap: 10px;
+  width: 100%;
+}
+#view-player-status .compact-panel:has(#injuryType) .form-pair > label {
+  min-width: 0;
 }
