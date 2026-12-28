@@ -1713,7 +1713,6 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 
 
 /* BUILD 0.5.79 — temporary diagnostic switch to isolate view fade compositing. */
-.perf-no-view-animation .view { animation: none !important; }
 
 
 /* BUILD 0.5.80 — simple Current Loadout cards; no SVG connectors or locator dots. */
