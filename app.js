@@ -1119,14 +1119,18 @@
   pushButton?.addEventListener('click',pushActiveRoll);
   document.getElementById('clearRollHistory')?.addEventListener('click',()=>{rollHistory=[];localStorage.removeItem(rollKey);renderRollHistory()});
   refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();
-  // Player journal: one canonical record for case notes, people, places and personal events.
+  // Player journal: case-file name persists; each entry records its in-world day and shift.
   const storyKey = 'br-player-story-journal';
+  const storyCaseNameKey = 'br-player-story-case-name';
   let storyEntries = [];
   try { storyEntries = JSON.parse(localStorage.getItem(storyKey) || '[]'); } catch (_) { storyEntries = []; }
-  const storyType = document.getElementById('storyType');
-  const storyTitle = document.getElementById('storyTitle');
+  const storyCaseName = document.getElementById('storyCaseName');
+  const storyDay = document.getElementById('storyDay');
+  const storyShift = document.getElementById('storyShift');
   const storyBody = document.getElementById('storyBody');
   const storyList = document.getElementById('storyEntries');
+  if(storyCaseName)storyCaseName.value=localStorage.getItem(storyCaseNameKey)||'';
+  storyCaseName?.addEventListener('change',()=>localStorage.setItem(storyCaseNameKey,storyCaseName.value.trim()));
   function refreshHomeJournal() {
     const latestButton = document.getElementById('homeLatestEntry');
     const empty = document.getElementById('homeJournalEmpty');
@@ -1137,8 +1141,8 @@
     if (latestButton) latestButton.hidden = !latest;
     if (empty) empty.hidden = !!latest;
     if (latest) {
-      if (meta) meta.textContent = (latest.type || 'ENTRY').toUpperCase() + ' · ' + new Date(latest.createdAt).toLocaleDateString();
-      if (title) title.textContent = latest.title || 'Untitled entry';
+      if (meta) meta.textContent = 'DAY '+(latest.day||1)+' · SHIFT '+(latest.shift||1)+' · '+new Date(latest.createdAt).toLocaleDateString();
+      if (title) title.textContent = latest.caseName || 'Untitled case file';
       if (body) body.textContent = latest.body || '';
     }
   }
@@ -1149,12 +1153,12 @@
     if (count) count.textContent = storyEntries.length + (storyEntries.length === 1 ? ' ENTRY' : ' ENTRIES');
     refreshHomeJournal();
     if (!storyEntries.length) {
-      const empty = document.createElement('p'); empty.className = 'muted'; empty.textContent = 'Your journal is empty. Record your first discovery above.'; storyList.append(empty); return;
+      const empty = document.createElement('p'); empty.className = 'muted'; empty.textContent = 'Your case journal is empty. Record your first entry above.'; storyList.append(empty); return;
     }
     [...storyEntries].reverse().forEach(entry => {
       const article = document.createElement('article'); article.className = 'story-entry';
-      const meta = document.createElement('div'); meta.className = 'story-entry-meta'; meta.textContent = entry.type + ' · ' + new Date(entry.createdAt).toLocaleString();
-      const title = document.createElement('strong'); title.textContent = entry.title;
+      const meta = document.createElement('div'); meta.className = 'story-entry-meta'; meta.textContent = 'DAY '+(entry.day||1)+' · SHIFT '+(entry.shift||1)+' · '+new Date(entry.createdAt).toLocaleString();
+      const title = document.createElement('strong'); title.textContent = entry.caseName || 'Untitled case file';
       const body = document.createElement('p'); body.textContent = entry.body;
       const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'outline-button'; remove.textContent = 'DELETE ENTRY';
       remove.addEventListener('click', () => { storyEntries = storyEntries.filter(item => item.id !== entry.id); localStorage.setItem(storyKey, JSON.stringify(storyEntries)); renderStoryEntries(); });
@@ -1162,11 +1166,12 @@
     });
   }
   document.getElementById('saveStoryEntry')?.addEventListener('click', () => {
-    const title = storyTitle?.value.trim(), body = storyBody?.value.trim();
-    if (!title || !body) { ( !title ? storyTitle : storyBody )?.focus(); return; }
-    storyEntries.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), type: storyType.value, title, body, createdAt: new Date().toISOString()});
+    const caseName = storyCaseName?.value.trim(), body = storyBody?.value.trim();
+    if (!caseName || !body) { (!caseName ? storyCaseName : storyBody)?.focus(); return; }
+    localStorage.setItem(storyCaseNameKey,caseName);
+    storyEntries.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), caseName, day:Number(storyDay?.value||1), shift:Number(storyShift?.value||1), body, createdAt: new Date().toISOString()});
     localStorage.setItem(storyKey, JSON.stringify(storyEntries));
-    storyTitle.value = ''; storyBody.value = ''; renderStoryEntries();
+    storyBody.value = ''; renderStoryEntries();
   });
   renderStoryEntries();
 
