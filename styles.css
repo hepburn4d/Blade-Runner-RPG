@@ -1896,3 +1896,26 @@ main{padding-top:8px}
   background:var(--line);
   pointer-events:none;
 }
+
+
+/* BUILD 0.5.103 — two-line player section labels replace page headings. */
+.character-subnav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  line-height: 1.05;
+}
+.character-subnav button > span {
+  color: var(--muted);
+  font-size: .82em;
+  font-weight: 400;
+}
+.character-subnav button > strong {
+  color: #fff;
+  font: 500 1.08em 'Barlow Condensed', sans-serif;
+  letter-spacing: 1px;
+}
+.character-subnav button.active > span { color: var(--accent); }
+.character-subnav button.active > strong { color: #fff; }
