@@ -1941,3 +1941,7 @@ main{padding-top:8px}
 @media (max-width: 430px) {
   .character-subnav button { min-height: 62px; font-size: 14px; }
 }
+
+
+/* BUILD 0.5.105 — hide the empty character-file message so it adds no stray divider. */
+#characterFileMessage:empty { display:none; }
