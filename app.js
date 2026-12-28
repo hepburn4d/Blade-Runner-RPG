@@ -895,7 +895,7 @@
       card.dataset.category=category;card.dataset.itemName=name;
       const equipped=category==='WEAPONS'?characterDraft.equippedWeapons.includes(name):category==='ARMOR'&&characterDraft.armorEquipped;
       card.classList.toggle('is-equipped',!!equipped);
-      card.classList.toggle('is-signature-item',category==='SIGNATURE');
+      card.classList.toggle('is-signature-item',category==='SIGNATURE'||!!weaponData[name]);
       const info=document.createElement('div');info.className='inventory-item-info';
       const type=document.createElement('small');type.textContent=category;
       const title=document.createElement('strong');title.textContent=name;
