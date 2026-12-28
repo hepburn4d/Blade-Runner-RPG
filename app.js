@@ -309,6 +309,8 @@
   }
   function refreshLifecycleUI(){
     const active=characterDraft.lifecycle==='active',retired=characterDraft.lifecycle==='retired';
+    const allocationSummary=document.querySelector('.allocation-summary');
+    if(allocationSummary)allocationSummary.hidden=active||retired;
     if(completeButton)completeButton.hidden=active||retired;
     if(lifecycleMessage)lifecycleMessage.textContent=active?'CHARACTER ACTIVE · Starting allocations approved.':retired?'CHARACTER RETIRED':'Complete all starting allocations to approve this character.';
     refreshSkillUpgradeControls();
