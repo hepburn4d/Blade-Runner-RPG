@@ -1838,3 +1838,7 @@ main{padding-top:8px}
 .journal-entry-form .journal-shift-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .journal-entry-form .journal-shift-row label{min-width:0}
 .journal-entry-form #storyCaseName{width:100%}
+
+/* BUILD 0.5.93 — ammunition profile selector for the standard PK-D 5223. */
+.weapon-ammo-label{display:flex;flex-direction:column;gap:6px;width:100%;margin:2px 0 8px;color:var(--muted);font-size:10px;letter-spacing:.1em}
+.weapon-ammo-select{width:100%;min-height:38px;padding:7px 10px;font-size:13px;letter-spacing:0}
