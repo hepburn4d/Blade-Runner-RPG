@@ -1786,3 +1786,14 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 .brand-copy small{font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:1.15px;color:var(--text-primary,#e8eeee);white-space:nowrap}
 @media(max-width:430px){.brand-copy{gap:8px}.brand-copy strong{font-size:clamp(34px,10vw,43px);letter-spacing:1.5px}.brand-copy small{font-size:10px;letter-spacing:.7px}.topbar{gap:8px}.mode-switch{padding:8px 7px;font-size:8px;letter-spacing:1px}}
 @media(max-width:360px){.brand-copy{display:grid;gap:2px}.brand-copy small{font-size:9px}}
+
+/* BUILD 0.5.88 — keep the full LAPD masthead visible and tighten the header-to-content gap. */
+.topbar{height:76px;min-height:76px;padding:0;align-items:center;gap:10px}
+.brand{flex:1 1 auto;min-width:0;overflow:visible}
+.brand-copy{display:flex!important;flex:0 1 auto;align-items:baseline;gap:10px;min-width:0;overflow:visible}
+.brand-copy strong{flex:0 0 auto;display:inline-block;font-size:clamp(35px,7vw,48px);line-height:1;letter-spacing:1.7px}
+.brand-copy small{display:inline-block!important;flex:0 0 auto;visibility:visible;opacity:1;font-size:12px;letter-spacing:.9px;line-height:1;white-space:nowrap;color:var(--text)}
+.mode-switch{flex:0 0 auto}
+main{padding-top:8px}
+@media(max-width:430px){.brand-copy{gap:7px}.brand-copy strong{font-size:clamp(33px,9vw,41px)}.brand-copy small{font-size:10px;letter-spacing:.5px}}
+@media(max-width:350px){.brand-copy{gap:5px}.brand-copy strong{font-size:31px}.brand-copy small{font-size:9px}.mode-switch{padding:7px 5px;font-size:7px}}
