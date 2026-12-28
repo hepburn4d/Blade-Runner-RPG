@@ -240,6 +240,77 @@
   });
 
   refreshArchetypes(); // Re-filter the list after restoring the saved Human/Replicant type.
+  // Personal history: keep the Core Rulebook prompts for editing, but present saved details as a readable character biography.
+  const personalHistoryPanel=document.getElementById('personalHistoryPanel');
+  const personalHistoryReading=document.getElementById('personalHistoryReading');
+  const personalHistoryEditor=document.getElementById('personalHistoryEditor');
+  const editPersonalHistory=document.getElementById('editPersonalHistory');
+  const donePersonalHistory=document.getElementById('donePersonalHistory');
+  function addHistoryText(parent, value, className){
+    if(!value)return;
+    const node=document.createElement('p');
+    if(className)node.className=className;
+    node.textContent=value;
+    parent.append(node);
+  }
+  function renderPersonalHistory(){
+    if(!personalHistoryPanel)return;
+    const get=key=>String(characterDraft[key]||'').trim();
+    const story=document.getElementById('personalHistoryStory');
+    const details=document.getElementById('personalHistoryDetails');
+    const title=document.getElementById('personalHistoryTitle');
+    story.replaceChildren();details.replaceChildren();
+    const when=get('memoryWhen'),who=get('memoryWho'),where=get('memoryWhere'),what=get('memoryWhat'),feeling=get('memoryFeeling'),memory=get('memory');
+    const hasMemory=[when,who,where,what,feeling,memory].some(Boolean);
+    title.textContent=hasMemory?'A memory worth keeping.':'Your story begins here.';
+    if(memory)addHistoryText(story,memory,'personal-history-free-text');
+    const selected=[when,who,where,what,feeling].filter(Boolean);
+    if(selected.length){
+      let narrative='';
+      if(when)narrative+='You remember a moment from '+when.charAt(0).toLowerCase()+when.slice(1)+'. ';
+      if(who)narrative+=who+'. ';
+      if(where)narrative+=where+'. ';
+      if(what)narrative+=what+'. ';
+      if(feeling)narrative+='It left you feeling '+feeling.toLowerCase()+'.';
+      addHistoryText(story,narrative.trim());
+    }
+    if(!hasMemory)addHistoryText(story,'The moments, people and places that shaped this character will live here. Choose EDIT HISTORY to begin.');
+    const relationship=[get('relationshipWho'),get('relationshipNature'),get('relationshipSituation'),get('relationship')];
+    if(relationship.some(Boolean)){
+      const section=document.createElement('section');section.className='personal-history-section';
+      const heading=document.createElement('span');heading.className='personal-history-kicker';heading.textContent='KEY RELATIONSHIP';section.append(heading);
+      const [relationWho,relationNature,relationSituation,relationDetails]=relationship;
+      if(relationWho||relationNature)addHistoryText(section,[relationNature,relationWho].filter(Boolean).join(' ') + (relationWho?' connection':''));
+      addHistoryText(section,relationSituation);addHistoryText(section,relationDetails,'personal-history-free-text');details.append(section);
+    }
+    const home=get('home'),appearance=get('appearance');
+    if(home||appearance){
+      const section=document.createElement('section');section.className='personal-history-section';
+      const heading=document.createElement('span');heading.className='personal-history-kicker';heading.textContent='HOME & APPEARANCE';section.append(heading);
+      if(home)addHistoryText(section,home,'personal-history-detail-value');
+      if(appearance)addHistoryText(section,appearance,'personal-history-free-text');
+      details.append(section);
+    }
+    const editing=!personalHistoryEditor.hidden;
+    personalHistoryReading.hidden=editing;
+    editPersonalHistory.hidden=editing;
+  }
+  function setPersonalHistoryEditing(editing){
+    personalHistoryEditor.hidden=!editing;
+    personalHistoryReading.hidden=editing;
+    editPersonalHistory.hidden=editing;
+    if(editing)personalHistoryEditor.querySelector('select,textarea')?.focus({preventScroll:true});
+    else renderPersonalHistory();
+  }
+  editPersonalHistory?.addEventListener('click',()=>setPersonalHistoryEditing(true));
+  donePersonalHistory?.addEventListener('click',()=>setPersonalHistoryEditing(false));
+  document.querySelectorAll('#personalHistoryEditor [data-character]').forEach(field=>{
+    field.addEventListener('input',renderPersonalHistory);
+    field.addEventListener('change',renderPersonalHistory);
+  });
+  renderPersonalHistory();
+  if(!['memoryWhen','memoryWho','memoryWhere','memoryWhat','memoryFeeling','memory','relationshipWho','relationshipNature','relationshipSituation','relationship','home','appearance'].some(key=>String(characterDraft[key]||'').trim()))setPersonalHistoryEditing(true);
+
 
   const dieSizes = { A: 12, B: 10, C: 8, D: 6 };
   const experienceRules = {
