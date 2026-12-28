@@ -276,7 +276,7 @@
     characterDraft['humanity points']=String(points-cost);characterDraft[key]=next;
     characterDraft.advancementHistory=Array.isArray(characterDraft.advancementHistory)?characterDraft.advancementHistory:[];
     characterDraft.advancementHistory.push({type:'skill',skill:key,from:rating,to:next,cost,date:new Date().toISOString()});
-    localStorage.setItem(characterKey,JSON.stringify(characterDraft));
+    persistCharacterDraft();
     const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=next;
     refreshCurrencyValues();refreshLifecycleUI();refreshCharacterCalculations();
   }
@@ -669,7 +669,7 @@
     const value=Number(currencyDialogValue.value);
     if(!Number.isInteger(value)||value<0){currencyDialogValue.focus();return;}
     characterDraft[editingCurrencyKey]=String(value);
-    localStorage.setItem(characterKey,JSON.stringify(characterDraft));
+    persistCharacterDraft();
     refreshCurrencyValues();
     currencyDialog.close();
   });
