@@ -21,7 +21,12 @@
     showView(mode === 'player' ? 'player-profile' : 'overview');
   }
   function showView(name) {
-    views.forEach(view => view.classList.toggle('active', view.id === 'view-' + name));
+    const nextView = document.getElementById('view-' + name);
+    const currentView = document.querySelector('.view.active');
+    if (currentView !== nextView) {
+      currentView?.classList.remove('active');
+      nextView?.classList.add('active');
+    }
     navItems.forEach(item => {
       const active = item.dataset.view === name || (mode === 'player' && item.dataset.view === 'player-profile' && ['player-profile','player-stats','player-gear','player-status'].includes(name));
       item.classList.toggle('active', active);
