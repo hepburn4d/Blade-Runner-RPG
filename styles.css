@@ -1712,3 +1712,47 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 
 /* BUILD 0.5.79 — temporary diagnostic switch to isolate view fade compositing. */
 .perf-no-view-animation .view { animation: none !important; }
+
+
+/* BUILD 0.5.80 — simple Current Loadout cards; no SVG connectors or locator dots. */
+.inventory-stage {
+  min-height:0 !important;
+  height:auto !important;
+  display:block;
+  padding:12px;
+  overflow:hidden;
+}
+.inventory-grid {
+  position:relative;
+  z-index:1 !important;
+  display:grid;
+  width:100%;
+  height:auto !important;
+  min-height:0 !important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:none !important;
+  grid-auto-rows:minmax(58px,auto) !important;
+  grid-auto-flow:row;
+  align-content:start !important;
+  align-items:stretch;
+  gap:8px 10px;
+  padding:0;
+}
+.inventory-item {
+  width:100% !important;
+  min-width:0;
+  min-height:58px;
+  height:auto !important;
+  align-self:stretch !important;
+  justify-self:stretch !important;
+  transform:none !important;
+}
+.inventory-connectors { display:none !important; }
+.inventory-connector-line,
+.inventory-connector-node,
+.inventory-connector-halo { display:none !important; }
+@media(max-width:390px) {
+  .inventory-stage { padding:10px; }
+  .inventory-grid { gap:7px; }
+  .inventory-item { min-height:54px; }
+}
