@@ -1988,3 +1988,23 @@ main{padding-top:8px}
   font: 12px/1.55 var(--serif);
   white-space: pre-line;
 }
+
+
+/* BUILD 0.5.110 — override browser disabled-control dimming on attribute ratings. */
+.attribute-skill-groups select,
+.attribute-skill-groups select:disabled,
+.attribute-skill-groups select:disabled:focus {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  opacity: 1 !important;
+  filter: none !important;
+  font-weight: 700 !important;
+  background-color: #101719 !important;
+}
+.attribute-skill-groups select:disabled {
+  cursor: default;
+}
+.attribute-skill-groups select option {
+  color: #fff !important;
+  background-color: #101719 !important;
+}
