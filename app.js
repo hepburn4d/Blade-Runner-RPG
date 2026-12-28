@@ -21,7 +21,27 @@
     showView(mode === 'player' ? 'player-profile' : 'overview');
   }
   function showView(name) {
-
+    const target = document.getElementById('view-' + name);
+    if (!target) return;
+    views.forEach(view => {
+      const active = view === target;
+      view.classList.toggle('active', active);
+      view.setAttribute('aria-hidden', active ? 'false' : 'true');
+    });
+    navItems.forEach(item => {
+      const active = item.dataset.view === name;
+      item.classList.toggle('active', active);
+      if (active) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('[data-character-tab]').forEach(item => {
+      const active = item.dataset.characterTab === name;
+      item.classList.toggle('active', active);
+      if (active) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+    document.getElementById('mainContent')?.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'auto'});
   }
   modeSwitch.addEventListener('click', () => setMode(mode === 'runner' ? 'player' : 'runner'));
   navItems.forEach(item => item.addEventListener('click', () => showView(item.dataset.view)));
