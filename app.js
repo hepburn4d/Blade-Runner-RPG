@@ -857,53 +857,7 @@
       info.append(type,title);card.append(info);host.append(card);
     });
     if(!total){const empty=document.createElement('p');empty.className='inventory-empty';empty.textContent='No equipment selected yet. Add items using the sections below.';host.append(empty);}
-    requestAnimationFrame(()=>requestAnimationFrame(drawInventoryConnectors));
   }
-  function drawInventoryConnectors(){
-    const stage=document.querySelector('.inventory-stage'),host=document.getElementById('inventoryGrid');
-    if(!stage||!host)return;
-    const cards=[...host.querySelectorAll('.inventory-item')];
-    const rows=Math.max(3,Math.ceil(cards.length/2));
-    const rowHeight=94;
-    const stageHeight=Math.max(500,rows*rowHeight+24);
-    stage.style.height=stageHeight+'px';
-    host.style.height='auto';
-    host.style.minHeight='100%';
-    host.style.gridTemplateRows='none';
-    host.style.gridAutoRows=rowHeight+'px';
-    host.style.alignContent='start';
-    let svg=stage.querySelector('.inventory-connectors');
-    if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('inventory-connectors');svg.setAttribute('aria-hidden','true');stage.insertBefore(svg,host);}
-    const w=stage.clientWidth,h=stage.clientHeight;
-    if(!w||!h)return;
-    svg.setAttribute('viewBox','0 0 '+w+' '+h);
-    svg.setAttribute('width',w);svg.setAttribute('height',h);svg.replaceChildren();
-    const ns='http://www.w3.org/2000/svg';
-    const bodyPoints=[
-      [.47,.16],[.53,.16],[.46,.29],[.54,.29],
-      [.47,.40],[.53,.40],[.46,.53],[.54,.53],
-      [.47,.66],[.53,.66],[.48,.80],[.52,.80],
-      [.47,.91],[.53,.91]
-    ];
-    cards.forEach((card,index)=>{
-      const rect=card.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
-      const side=index%2===0?'left':'right';
-      const xCard=rect.left-bounds.left,yCard=rect.top-bounds.top;
-      const startX=side==='left'?xCard+rect.width:xCard;
-      const startY=yCard+rect.height/2;
-      const [px,py]=bodyPoints[index%bodyPoints.length];
-      const endX=px*w,endY=py*h;
-      const bendX=side==='left'?Math.min(startX+Math.max(12,(endX-startX)*.52),endX):Math.max(startX-Math.max(12,(startX-endX)*.52),endX);
-      const path=document.createElementNS(ns,'path');
-      path.setAttribute('d',`M ${startX} ${startY} L ${bendX} ${startY} L ${endX} ${endY}`);
-      path.setAttribute('class','inventory-connector-line');svg.append(path);
-      const dot=document.createElementNS(ns,'circle');
-      dot.setAttribute('cx',endX);dot.setAttribute('cy',endY);dot.setAttribute('r','4');
-      dot.setAttribute('class','inventory-connector-node');svg.append(dot);
-    });
-  }
-  window.addEventListener('resize',()=>requestAnimationFrame(drawInventoryConnectors));
-  document.querySelectorAll('[data-character-tab="player-gear"]').forEach(tab=>tab.addEventListener('click',()=>requestAnimationFrame(()=>requestAnimationFrame(drawInventoryConnectors))));
   function refreshArmorDetails(){
     const name=characterDraft.armor||'',data=armorData[name],rating=document.querySelector('[data-character="armorRating"]'),details=document.getElementById('armorDetails');
     if(rating)rating.value=data?.rating||'';
