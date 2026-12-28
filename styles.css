@@ -1963,3 +1963,18 @@ main{padding-top:8px}
     letter-spacing: 1.1px;
   }
 }
+
+
+/* BUILD 0.5.108 — keep attribute and skill ratings clearly legible. */
+.attribute-skill-heading select,
+.attribute-skill-list select {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+.attribute-skill-heading select option,
+.attribute-skill-list select option {
+  color: #fff;
+  background: #101719;
+}
