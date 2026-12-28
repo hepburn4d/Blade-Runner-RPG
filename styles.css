@@ -1820,3 +1820,16 @@ main{padding-top:8px}
 .vehicle-skill-group .attribute-skill-list select{flex:0 0 58px;width:58px;min-width:58px;max-width:58px;}
 .attribute-die-footer{font-size:10px;letter-spacing:.035em;text-align:center;white-space:nowrap;}
 @media(max-width:430px){.player-view > h1{margin:0 0 16px;padding:11px 12px}.attribute-skill-heading label select,.attribute-skill-list label select,.vehicle-skill-group .attribute-skill-list select{flex-basis:54px;width:54px;min-width:54px;max-width:54px}.attribute-die-footer{font-size:9px;letter-spacing:0}}
+
+/* BUILD 0.5.91 — compact matching attribute controls, vital cards and critical-condition tab alert. */
+.attribute-skill-heading label select,
+.attribute-skill-list label select,
+.vehicle-skill-group .attribute-skill-list select{height:38px;min-height:38px;padding:5px 8px;font:12px Barlow,Arial,sans-serif;letter-spacing:.02em;}
+.status-card{padding:11px;gap:9px;}
+.status-card-heading{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;}
+.status-card-heading .condition-value{min-height:0;margin:0;padding:0;text-align:right;font-size:22px;line-height:1;white-space:nowrap;}
+.status-card .vital-track{height:11px;}
+.status-card .condition-actions{gap:7px;}
+.status-card .condition-actions .outline-button{min-height:39px;padding:5px;font-size:18px;}
+.character-subnav button.active.has-critical-condition{color:#ff8585;background:rgba(170,35,40,.14);box-shadow:inset 0 -2px 0 #d84b52;}
+@media(max-width:430px){.status-card{padding:9px;gap:8px}.status-card-heading .condition-value{font-size:21px}.status-card .condition-actions .outline-button{min-height:36px}}
