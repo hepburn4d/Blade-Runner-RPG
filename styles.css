@@ -2521,3 +2521,12 @@ main{padding-top:8px}
 .attribute-skill-list label.skill-reference-row {
   box-shadow: none;
 }
+
+/* BUILD 0.5.134 — remove native stepper arrows from A–D attribute and skill ratings. */
+#view-player-stats .attribute-skill-groups select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: none !important;
+  padding-right: 8px;
+  text-align: center;
+}
