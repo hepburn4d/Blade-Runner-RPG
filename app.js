@@ -715,6 +715,33 @@
 
   // Rulebook-backed specialties, archetype gear suggestions and equipment lists.
   const specialtyOptions = ['Bodyguard','Cashflow','Controlled','Counselor','Fast Reflexes','Gearhead','Gutter Rat','Hardened','Hip Flask','Insider','Interrogator','Kickbacks','Killer','Married to the Job','Martial Arts','Merciful','Musician','Origami','People Person','Protected','Scientist','Smokes','Sniper','Sycophant','Tough'];
+  const specialtyDescriptions = {
+    'Bodyguard':'Protect someone close to you from an attack.\n\nWhen someone within Short range is hit, you may dive in and roll Mobility to take the hit instead. This does not count as an action in combat; you can push the roll.',
+    'Cashflow':'Maintain an off-the-books source of cash.\n\nGain one Chinyen Point at the start of every Case File.',
+    'Controlled':'Keep control when a critical stress effect occurs.\n\nWhen rolling for a critical stress effect, you may reroll once. If you do, you must keep the new result.',
+    'Counselor':'Help another character recover from stress through conversation.\n\nOnce per Shift, heal one point of stress from another character by talking to them for a few minutes. You cannot use this on yourself.',
+    'Fast Reflexes':'React quickly when combat begins.\n\nDraw one additional initiative card at the start of combat, then choose which card to use.',
+    'Gearhead':'Maintain a second type of favored gear.\n\nYou may choose a second type of favored gear.',
+    'Gutter Rat':'Navigate Los Angeles on foot using local knowledge.\n\nMove to a new location in LA on foot without rolling Connections.',
+    'Hardened':'Increase your maximum Resolve.\n\nMaximum Resolve increases by 1. You may take this specialty up to three times.',
+    'Hip Flask':'Use a drink to steady yourself.\n\nOnce per Shift, take a swig to heal one point of stress.',
+    'Insider':'Use LAPD contacts to obtain resources.\n\nGain an advantage on Connections rolls to acquire gear or other resources from the LAPD.',
+    'Interrogator':'Extract information from prisoners or witnesses.\n\nGain an advantage on Manipulation rolls to extract information from a prisoner or a witness in court.',
+    'Kickbacks':'Work the black market.\n\nGain an advantage on Connections rolls to buy or sell things on the black market.',
+    'Killer':'Choose between critical injury results when inflicting a critical hit.\n\nYou may roll an extra Critical Die when inflicting a critical hit and choose the result you prefer.',
+    'Married to the Job':'Work longer before needing downtime.\n\nYou can go for four Shifts without Downtime before suffering stress, instead of the normal three.',
+    'Martial Arts':'Improve unarmed close-combat technique.\n\nGain an advantage on all Close Combat rolls when fighting unarmed.',
+    'Merciful':'Make your critical injuries less lethal.\n\nWhen you inflict a critical injury, you may reduce the Critical Die rolled if you wish.',
+    'Musician':'Use music to support persuasion.\n\nGain an advantage on Manipulation rolls when singing or playing an instrument is helpful. The Game Runner has final say.',
+    'Origami':'Use origami as a way to recover stress.\n\nFolding an origami figure takes a few minutes and heals one point of stress. Usable once per Shift.',
+    'People Person':'Build a second key relationship.\n\nYou gain a second key relationship, with the same rules effects as your first.',
+    'Protected':'Call on connections to limit losses in Promotion Points.\n\nWhen you lose Promotion Points due to failures in your duties, roll Connections. Each success reduces the points lost by one, to a minimum of zero.',
+    'Scientist':'Apply scientific expertise to assessments.\n\nGain an advantage on Tech or Medical Aid rolls for assessments requiring knowledge of physics, biology, geology, forensics or another natural science.',
+    'Smokes':'Use a cigarette break to recover stress.\n\nOnce per Shift, light up to heal one point of stress.',
+    'Sniper':'Improve a carefully prepared long-range shot.\n\nGain an advantage on Firearms rolls when firing a single shot (not full auto) at Long range or more, from a hidden position.',
+    'Sycophant':'Gain influence with your superiors.\n\nGain one additional Promotion Point at the end of each session.',
+    'Tough':'Increase your maximum Health.\n\nMaximum Health increases by 1. You may take this specialty up to three times.'
+  };
   const archetypeGear = { Analyst:"Surgeon's Field Kit", Cityspeaker:"Soviet Happy", Doxie:".357 Subcompact", Enforcer:"Ender Assault Rifle", Fixer:"Premium clothes", Inspector:"PK-D M1887 20 Gauge", Skimmer:"" };
   const weaponData = {
     'PK-D 5223 Blaster': {damage:'—',crit:'—',type:'—',min:'—',max:'—',availability:'Standard',cost:'1',notes:'The platform uses interchangeable ammunition profiles; see the three .44 Caseless, Sonic Round and .222 Rifle Round entries.'},
@@ -832,6 +859,7 @@
       remove.addEventListener('click',()=>{characterDraft[key].splice(index,1);characterDraft.equippedWeapons=(characterDraft.equippedWeapons||[]).filter(item=>item!==value);persistCharacterDraft();renderSelectionList(id,key,emptyText);refreshCharacterCalculations();refreshInventorySummary();});
       actions.append(remove);head.append(label,actions);card.append(head);
       const details=document.createElement('div');details.className='equipment-details';
+      if(key==='specialties'&&specialtyDescriptions[value]) details.textContent=specialtyDescriptions[value];
       if(key==='weaponsList'&&weaponData[value]){
         if(value==='PK-D 5223 Blaster'){
           const ammoLabel=document.createElement('label');ammoLabel.className='weapon-ammo-label';ammoLabel.textContent='AMMUNITION';
