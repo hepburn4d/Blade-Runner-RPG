@@ -34,6 +34,8 @@
       if (active) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
     });
+    const brandSubtitle=document.getElementById('brandSubtitle');
+    if(brandSubtitle)brandSubtitle.textContent=name==='player-story'?'TIME REPORT':'PROFILE DATABASE';
     document.querySelectorAll('[data-character-tab]').forEach(item => {
       const active = item.dataset.characterTab === name;
       item.classList.toggle('active', active);
