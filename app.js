@@ -1070,13 +1070,12 @@
   function renderRollResult(){
     if(!activeRoll||!rollResult)return;
     rollResult.replaceChildren();
-    const label=document.createElement('span');label.className='data-label';label.textContent='ROLL '+(activeRoll.pushes?'AFTER PUSH':'RESULT');
     const title=document.createElement('strong');title.className='roll-total';title.textContent=successes(activeRoll.dice)+' SUCCESS'+(successes(activeRoll.dice)===1?'':'ES');
     const dice=document.createElement('div');dice.className='roll-dice';
     activeRoll.dice.forEach(d=>{const chip=document.createElement('span');chip.className='roll-die'+(d.value===1?' is-one':d.value>=6?' is-success':'');chip.textContent='D'+d.sides+' · '+d.value;dice.append(chip)});
-    const summary=document.createElement('p');summary.textContent=successes(activeRoll.dice)>=1?(successes(activeRoll.dice)>=2?'Critical success — two or more successes.':'Success.'):'Failure — no successes.';
     const cost=document.createElement('p');cost.className='roll-cost';cost.textContent=activeRoll.pushes?(activeRoll.costType==='manual'?'Driving push: resolve vehicle consequences with the Game Runner.':'Push cost applied: '+activeRoll.cost+' '+activeRoll.costType+'.'):'';
-    rollResult.append(label,title,dice,summary,cost);
+    const pushControls=document.createElement('div');pushControls.className='roll-push-controls';pushControls.append(pushButton,document.getElementById('pushInfo'));
+    rollResult.append(title,dice,cost,pushControls);
     if(activeRoll.weapon){const weapon=document.createElement('p');weapon.className='roll-weapon-outcome';weapon.textContent=activeRoll.weapon.name+' · DAMAGE '+activeRoll.weapon.damage+' · CRIT '+activeRoll.weapon.crit+' · '+activeRoll.weapon.type+' · '+activeRoll.weapon.range+' RANGE'+(activeRoll.weapon.outOfRange?' · DISADVANTAGE: BEYOND MAX RANGE':'');rollResult.append(weapon);}
     pushButton.disabled=!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.value!==1&&(d.value<6||((d.sides>=10)&&d.value<10)));
     pushButton.textContent=activeRoll.pushes>=activeRoll.maxPushes?'PUSH LIMIT REACHED':'PUSH ROLL';
@@ -1181,6 +1180,10 @@
     if(rollCondition().stressBlocked){rollResult.replaceChildren();const p=document.createElement('p');p.textContent='Your current critical stress effect prevents skill rolls. Recover Resolve to clear the effect.';rollResult.append(p);return;}
     rollInitial();
   });
+  const pushInfoDialog=document.getElementById('pushInfoDialog');
+  document.getElementById('pushInfo')?.addEventListener('click',()=>pushInfoDialog?.showModal());
+  document.getElementById('closePushInfo')?.addEventListener('click',()=>pushInfoDialog?.close());
+  pushInfoDialog?.addEventListener('click',event=>{if(event.target===pushInfoDialog)pushInfoDialog.close();});
   pushButton?.addEventListener('click',pushActiveRoll);
   document.getElementById('clearRollHistory')?.addEventListener('click',()=>{rollHistory=[];localStorage.removeItem(rollKey);renderRollHistory()});
   refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();
