@@ -1699,3 +1699,11 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   margin:0 !important;
   box-sizing:border-box !important;
 }
+
+
+/* BUILD 0.5.72 — avoid compositing the long Player sheet as an animated layer on mobile. */
+@media (max-width: 650px) {
+  .player-view {
+    animation: none !important;
+  }
+}
