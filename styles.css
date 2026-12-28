@@ -2008,3 +2008,27 @@ main{padding-top:8px}
   color: #fff !important;
   background-color: #101719 !important;
 }
+
+
+/* BUILD 0.5.111 — equipment controls and signature-item loadout styling. */
+#armorPicker + label,
+.player-form label[hidden],
+.player-form label[hidden] { display:none !important; }
+#armorPicker ~ label[hidden] { display:none !important; }
+#addGear[hidden] { display:none !important; }
+#specialtiesPanel .data-label,
+.player-view .reference-heading-row .data-label {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.25px;
+  line-height: 1.45;
+}
+.inventory-item.is-signature-item {
+  border-color: rgba(205, 72, 72, .72);
+  background: rgba(125, 25, 31, .22);
+}
+.inventory-item.is-signature-item .inventory-item-info small,
+.inventory-item.is-signature-item .inventory-item-info strong {
+  color: #ff8585;
+}
