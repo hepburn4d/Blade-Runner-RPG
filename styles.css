@@ -1699,18 +1699,3 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   margin:0 !important;
   box-sizing:border-box !important;
 }
-
-
-/* BUILD 0.5.73 — one consistent separator at the foot of every Player tab. */
-@media (max-width: 650px) {
-  .player-view > .source-note:last-child {
-    border-top: 0;
-    padding-top: 0;
-  }
-}
-.player-view::after {
-  content: "";
-  display: block;
-  margin-top: 22px;
-  border-top: 1px solid var(--line-soft);
-}
