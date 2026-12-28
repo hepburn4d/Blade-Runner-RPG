@@ -2216,3 +2216,71 @@ main{padding-top:8px}
   .character-subnav button > span { font-size: clamp(10px, 2.8vw, 12px); }
   .character-subnav button > strong { font-size: clamp(16px, 4.2vw, 19px); }
 }
+
+
+/* BUILD 0.5.123 — compact dice results and tuck push controls into the result panel. */
+#view-player-dice > .compact-panel {
+  gap: 8px;
+  padding: 12px 14px;
+}
+#view-player-dice .roll-result-panel {
+  gap: 7px;
+  margin-top: 8px;
+}
+#view-player-dice .roll-result-panel > p {
+  margin: 0;
+}
+#view-player-dice .roll-total {
+  font-size: 25px;
+  line-height: 1;
+}
+#view-player-dice .roll-dice {
+  gap: 5px;
+}
+#view-player-dice .roll-die {
+  padding: 5px 8px;
+}
+.roll-push-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.roll-push-controls #pushDice {
+  min-height: 38px;
+  padding: 7px 14px;
+}
+.roll-push-controls .info-link {
+  margin: 0;
+}
+.push-info-dialog {
+  width: min(340px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid rgba(120,205,198,.5);
+  background: #0a1115;
+  color: var(--text, #e8eeee);
+  box-shadow: 0 0 35px rgba(0,0,0,.65);
+}
+.push-info-dialog::backdrop {
+  background: rgba(0,5,8,.82);
+  backdrop-filter: blur(4px);
+}
+.push-info-content {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+}
+.push-info-content h2 {
+  margin: 0;
+  color: var(--accent);
+  font: 400 22px 'Barlow Condensed', sans-serif;
+  letter-spacing: 1px;
+}
+.push-info-content p {
+  margin: 0;
+  color: var(--muted);
+  font: 14px/1.5 var(--serif);
+}
+.push-info-content .outline-button {
+  justify-self: stretch;
+}
