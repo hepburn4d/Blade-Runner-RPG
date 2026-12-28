@@ -301,7 +301,7 @@
     personalHistoryEditor.hidden=!editing;
     personalHistoryReading.hidden=editing;
     editPersonalHistory.hidden=editing;
-    else renderPersonalHistory();
+    if(!editing)renderPersonalHistory();
   }
   editPersonalHistory?.addEventListener('click',()=>setPersonalHistoryEditing(true));
   donePersonalHistory?.addEventListener('click',()=>setPersonalHistoryEditing(false));
