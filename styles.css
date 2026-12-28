@@ -934,3 +934,29 @@ main { padding-top: 24px; }
   .topbar .brand-copy strong { font-size: 13px; letter-spacing: .8px; }
   .topbar .mode-switch { padding-inline: 8px; font-size: 9px; }
 }
+
+
+/* BUILD 0.5.70 — reduce mobile scroll repaint/compositing work.
+   Keep desktop atmosphere and effects; use simpler layers on touch-sized screens. */
+@media (max-width: 650px) {
+  body {
+    background-attachment: scroll;
+    background-size: auto 100vh;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+  .character-subnav {
+    background: rgba(5, 8, 9, .98);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
+  }
+  .bottom-nav {
+    background: rgba(5, 7, 8, .98);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .view {
+    animation: none;
+  }
+}
