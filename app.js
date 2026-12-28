@@ -268,7 +268,7 @@
     if(selected.length){
       let narrative='';
       if(when)narrative+='You remember a moment from '+when.charAt(0).toLowerCase()+when.slice(1)+'. ';
-      if(who)narrative+=who+'. ';
+      if(who)narrative+='Who was there: '+who+'. ';
       if(where)narrative+=where+'. ';
       if(what)narrative+=what+'. ';
       if(feeling)narrative+='It left you feeling '+feeling.toLowerCase()+'.';
@@ -280,7 +280,7 @@
       const section=document.createElement('section');section.className='personal-history-section';
       const heading=document.createElement('span');heading.className='personal-history-kicker';heading.textContent='KEY RELATIONSHIP';section.append(heading);
       const [relationWho,relationNature,relationSituation,relationDetails]=relationship;
-      if(relationWho||relationNature)addHistoryText(section,[relationNature,relationWho].filter(Boolean).join(' ') + (relationWho?' connection':''));
+      if(relationWho&&relationNature)addHistoryText(section,'Your relationship with '+relationWho.toLowerCase()+' is '+relationNature.toLowerCase()+'.');\n      else if(relationWho)addHistoryText(section,'Your key relationship is with '+relationWho.toLowerCase()+'.');\n      else if(relationNature)addHistoryText(section,'The relationship is '+relationNature.toLowerCase()+'.');
       addHistoryText(section,relationSituation);addHistoryText(section,relationDetails,'personal-history-free-text');details.append(section);
     }
     const home=get('home'),appearance=get('appearance');
