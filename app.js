@@ -251,24 +251,34 @@
   const skillLabels = {'close combat':'Close Combat','firearms':'Firearms','force':'Force','mobility':'Mobility','stamina':'Stamina','stealth':'Stealth','medical aid':'Medical Aid','observation':'Observation','tech':'Tech','connections':'Connections','insight':'Insight','manipulation':'Manipulation','driving':'Driving'};
   if(!['creating','active','retired'].includes(characterDraft.lifecycle)) characterDraft.lifecycle='creating';
   const lifecycleMessage=document.getElementById('lifecycleMessage');
-  const advancementPanel=document.getElementById('advancementPanel');
   const completeButton=document.getElementById('completeCharacterCreation');
-  const advancementSkill=document.getElementById('advancementSkill');
-  const advancementCost=document.getElementById('advancementCost');
-  const advancementMessage=document.getElementById('advancementMessage');
   const specialtyMessage=document.getElementById('specialtyMessage');
   function skillUpgradeCost(rating){return ({D:5,C:10,B:15})[rating]||null;}
-  function updateAdvancementCost(){
-    if(!advancementSkill||!advancementCost)return;
-    const points=Number(characterDraft['humanity points']||0);
-    [...advancementSkill.options].forEach(option=>{
-      const rating=characterDraft[option.value]||'D',cost=skillUpgradeCost(rating);
-      const unaffordable=cost!==null&&cost>points;
-      option.classList.toggle('upgrade-unaffordable',unaffordable);
-      option.dataset.affordable=String(!unaffordable);
+  function canUpgradeSkill(key){
+    const cost=skillUpgradeCost(characterDraft[key]||'D');
+    return characterDraft.lifecycle==='active'&&cost!==null&&cost<=Number(characterDraft['humanity points']||0);
+  }
+  function refreshSkillUpgradeControls(){
+    document.querySelectorAll('.attribute-skill-group:not(.vehicle-skill-group)').forEach(panel=>panel.classList.remove('has-upgrade-available'));
+    skillKeys.forEach(key=>{
+      const button=document.querySelector('[data-upgrade-skill="'+key+'"]');
+      const row=document.querySelector('[data-skill-row="'+key+'"]');
+      const available=canUpgradeSkill(key);
+      if(button)button.hidden=!available;
+      if(row)row.classList.toggle('can-upgrade',available);
+      if(available)row?.closest('.attribute-skill-group')?.classList.add('has-upgrade-available');
     });
-    const rating=characterDraft[advancementSkill.value]||'D',cost=skillUpgradeCost(rating);
-    advancementCost.textContent=cost===null?'This skill is already at A.':cost+' HUMANITY POINTS · '+(cost<=points?'AVAILABLE':'NEEDED · '+points+' AVAILABLE')+' · ONE SHIFT OF DOWNTIME';
+  }
+  function upgradeSkill(key){
+    const rating=characterDraft[key]||'D',cost=skillUpgradeCost(rating),points=Number(characterDraft['humanity points']||0);
+    if(!key||cost===null||points<cost||characterDraft.lifecycle!=='active')return;
+    const next=({D:'C',C:'B',B:'A'})[rating];
+    characterDraft['humanity points']=String(points-cost);characterDraft[key]=next;
+    characterDraft.advancementHistory=Array.isArray(characterDraft.advancementHistory)?characterDraft.advancementHistory:[];
+    characterDraft.advancementHistory.push({type:'skill',skill:key,from:rating,to:next,cost,date:new Date().toISOString()});
+    localStorage.setItem(characterKey,JSON.stringify(characterDraft));
+    const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=next;
+    refreshCurrencyValues();refreshLifecycleUI();refreshCharacterCalculations();
   }
   function refreshUpgradeBadge(){
     const tabs=document.querySelectorAll('[data-character-tab="player-stats"]');
@@ -302,7 +312,7 @@
     const active=characterDraft.lifecycle==='active',retired=characterDraft.lifecycle==='retired';
     if(completeButton)completeButton.hidden=active||retired;
     if(lifecycleMessage)lifecycleMessage.textContent=active?'CHARACTER ACTIVE · Starting allocations approved.':retired?'CHARACTER RETIRED':'Complete all starting allocations to approve this character.';
-    if(advancementPanel)advancementPanel.hidden=!active;
+    refreshSkillUpgradeControls();
     refreshUpgradeBadge();
     document.querySelectorAll('[data-character]').forEach(field=>{const key=field.dataset.character;if(attributeKeys.includes(key)||skillKeys.includes(key)||key==='type'||key==='years')field.disabled=active||retired;});
     const sp=document.getElementById('specialtyPicker'),ab=document.getElementById('addSpecialty');
@@ -318,20 +328,7 @@
     if(document.getElementById('allocationBadge')?.textContent!=='VALID'){if(lifecycleMessage)lifecycleMessage.textContent='Complete all starting allocations before approval.';return;}
     characterDraft.lifecycle='active';localStorage.setItem(characterKey,JSON.stringify(characterDraft));refreshLifecycleUI();refreshCharacterCalculations();
   });
-  advancementSkill?.addEventListener('change',updateAdvancementCost);
-  document.getElementById('advanceSkill')?.addEventListener('click',()=>{
-    const key=advancementSkill?.value,rating=characterDraft[key]||'D',cost=skillUpgradeCost(rating),points=Number(characterDraft['humanity points']||0);
-    if(!key||cost===null)return;
-    if(points<cost){if(advancementMessage)advancementMessage.textContent='Not enough Humanity Points. '+cost+' required; '+points+' available.';return;}
-    const next=({D:'C',C:'B',B:'A'})[rating];characterDraft['humanity points']=String(points-cost);characterDraft[key]=next;
-    characterDraft.advancementHistory=Array.isArray(characterDraft.advancementHistory)?characterDraft.advancementHistory:[];
-    characterDraft.advancementHistory.push({type:'skill',skill:key,from:rating,to:next,cost,date:new Date().toISOString()});
-    localStorage.setItem(characterKey,JSON.stringify(characterDraft));
-    const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=next;
-    refreshCurrencyValues();
-    if(advancementMessage)advancementMessage.textContent=skillLabels[key]+' improved '+rating+' → '+next+'. '+cost+' Humanity Points spent.';
-    refreshLifecycleUI();refreshCharacterCalculations();
-  });
+  document.querySelectorAll('[data-upgrade-skill]').forEach(button=>button.addEventListener('click',()=>upgradeSkill(button.dataset.upgradeSkill)));
   const yearSelect = document.getElementById('yearSelect');
   const yearOptions = yearSelect ? [...yearSelect.options].map(option => ({value:option.value,text:option.textContent})) : [];
   function refreshExperienceOptions() {
