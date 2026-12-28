@@ -35,7 +35,7 @@
       else item.removeAttribute('aria-current');
     });
     document.getElementById('mainContent').focus({preventScroll:true});
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo({top:0,behavior:'auto'});
   }
   modeSwitch.addEventListener('click', () => setMode(mode === 'runner' ? 'player' : 'runner'));
   navItems.forEach(item => item.addEventListener('click', () => showView(item.dataset.view)));
