@@ -878,152 +878,839 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 }
 .inventory-item-icon { display:none !important; }
 .inventory-item-info { gap:4px; }
-
-/* BUILD 0.5.69 — isolate and rebalance the masthead.
-   The header owns its background so atmospheric artwork cannot read as
-   a horizontal rule crossing the title or mode control. */
-.topbar {
-  position: relative;
-  z-index: 1;
-  isolation: isolate;
-  height: auto;
-  min-height: 104px;
-  padding: 16px 0;
-  gap: 20px;
-  background: linear-gradient(180deg, rgba(7, 10, 11, .82), rgba(7, 10, 11, .68));
-  border-bottom: 1px solid var(--line);
-}
-.topbar .brand,
-.topbar .mode-switch {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
-}
-.topbar .brand-copy strong {
-  display: block;
-  line-height: 1.15;
-}
-.topbar .mode-switch {
-  flex: 0 0 auto;
-  justify-content: center;
-  min-height: 48px;
-  padding: 10px 16px;
-  white-space: nowrap;
-}
-main { padding-top: 24px; }
-@media (max-width: 650px) {
-  .topbar {
-    min-height: 82px;
-    padding: 12px 0;
-    gap: 12px;
-  }
-  .topbar .brand-copy strong {
-    font-size: clamp(14px, 4.1vw, 17px);
-    letter-spacing: clamp(1px, .5vw, 2px);
-  }
-  .topbar .mode-switch {
-    min-height: 44px;
-    padding: 9px 11px;
-    font-size: 10px;
-    letter-spacing: .8px;
-  }
-  main { padding-top: 20px; }
+.inventory-item-info small { font-size:9px; }
+.inventory-item-info strong { font-size:14px; }
+.inventory-empty {
+  width: min(230px,100%);
+  justify-self: center;
+  align-self: center;
+  text-align: center;
+  border: 1px solid var(--line-soft);
+  background: rgba(3,8,9,.82);
 }
 @media (max-width: 390px) {
-  .topbar { gap: 8px; }
-  .topbar .brand-copy strong { font-size: 13px; letter-spacing: .8px; }
-  .topbar .mode-switch { padding-inline: 8px; font-size: 9px; }
+  .inventory-stage { min-height: 360px; }
+  .inventory-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap:6px; }
+  .inventory-item { min-height:48px; padding:6px; }
+  .inventory-item-info strong { font-size:13px; }
 }
 
 
-/* BUILD 0.5.70 — reduce mobile scroll repaint/compositing work.
-   Keep desktop atmosphere and effects; use simpler layers on touch-sized screens. */
+/* BUILD 0.5.26 — irregular equipment callouts and body locator lines. */
+.inventory-stage { min-height: 410px; }
+.inventory-connectors {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  overflow:visible;
+  pointer-events:none;
+}
+.inventory-connector-line {
+  fill:none;
+  stroke:rgba(119,224,218,.78);
+  stroke-width:1.1;
+  vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 3px rgba(92,226,220,.8));
+}
+.inventory-connector-node {
+  fill:#b8fff4;
+  stroke:rgba(92,226,220,.95);
+  stroke-width:1;
+  filter:drop-shadow(0 0 4px rgba(92,226,220,.95));
+}
+.inventory-connector-halo {
+  fill:rgba(92,226,220,.13);
+  stroke:rgba(92,226,220,.55);
+  stroke-width:1;
+  filter:drop-shadow(0 0 5px rgba(92,226,220,.75));
+}
+.inventory-grid {
+  z-index:2;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-content:space-around;
+  gap:9px 12px;
+  padding:12px 0;
+}
+.inventory-item {
+  position:relative;
+  width:calc(100% - 10px);
+  min-height:55px;
+}
+.inventory-item:nth-child(4n+1) { transform:translateX(2px) translateY(-4px); }
+.inventory-item:nth-child(4n+2) { justify-self:end; transform:translateX(-1px) translateY(7px); }
+.inventory-item:nth-child(4n+3) { transform:translateX(-3px) translateY(2px); }
+.inventory-item:nth-child(4n) { justify-self:end; transform:translateX(3px) translateY(-6px); }
+@media (max-width:390px) {
+  .inventory-stage { min-height:390px; }
+  .inventory-grid { gap:8px; }
+  .inventory-item { width:calc(100% - 5px); min-height:50px; }
+}
+
+
+/* BUILD 0.5.27 — make locator lines prominent and callouts less grid-like. */
+.inventory-connectors { z-index:3; }
+.inventory-grid { position:relative; z-index:4; gap:12px 10px; }
+.inventory-connector-line {
+  stroke:rgba(135,255,245,.98);
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 4px rgba(82,255,239,.95)) drop-shadow(0 0 8px rgba(82,255,239,.6));
+}
+.inventory-connector-node {
+  fill:#e4fffc;
+  stroke:#65fff2;
+  stroke-width:1.5;
+  filter:drop-shadow(0 0 5px #55fff0) drop-shadow(0 0 10px rgba(85,255,240,.85));
+}
+.inventory-connector-halo {
+  fill:rgba(74,255,239,.18);
+  stroke:rgba(105,255,245,.9);
+  stroke-width:1.2;
+  filter:drop-shadow(0 0 8px rgba(85,255,240,.9));
+}
+.inventory-item { width:86%; min-height:54px; }
+.inventory-item:nth-child(4n+1) { justify-self:start; transform:translate(-2px,-8px); }
+.inventory-item:nth-child(4n+2) { justify-self:end; transform:translate(4px,10px); }
+.inventory-item:nth-child(4n+3) { justify-self:start; transform:translate(8px,5px); }
+.inventory-item:nth-child(4n) { justify-self:end; transform:translate(-5px,-9px); }
+@media(max-width:390px) {
+  .inventory-item { width:90%; }
+}
+
+
+/* BUILD 0.5.28 — deliberate six-position equipment callout layout. */
+.inventory-stage {
+  min-height: 440px;
+  padding: 10px 0;
+}
+.inventory-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:repeat(3,minmax(76px,auto));
+  align-content:space-between;
+  align-items:center;
+  gap:22px 18px;
+  padding:10px 0;
+}
+.inventory-item {
+  width:100%;
+  min-height:58px;
+  transform:none !important;
+}
+.inventory-item:nth-child(odd) { justify-self:start; }
+.inventory-item:nth-child(even) { justify-self:end; }
+.inventory-item:nth-child(6n+1) { grid-column:1; grid-row:1; }
+.inventory-item:nth-child(6n+2) { grid-column:2; grid-row:1; }
+.inventory-item:nth-child(6n+3) { grid-column:1; grid-row:2; }
+.inventory-item:nth-child(6n+4) { grid-column:2; grid-row:2; }
+.inventory-item:nth-child(6n+5) { grid-column:1; grid-row:3; }
+.inventory-item:nth-child(6n) { grid-column:2; grid-row:3; }
+.inventory-connector-line { stroke-width:1.6; }
+@media(max-width:390px) {
+  .inventory-stage { min-height:430px; }
+  .inventory-grid { grid-template-rows:repeat(3,minmax(74px,auto)); gap:20px 12px; }
+  .inventory-item { width:100%; min-height:54px; }
+}
+
+/* BUILD 0.5.29 — character lifecycle and advancement controls. */
+#completeCharacterCreation{width:100%;margin-top:10px}
+#advancementPanel[hidden]{display:none!important}
+#advancementPanel{margin-top:12px}
+#advancementPanel select{width:100%}
+
+
+/* BUILD 0.5.30 — clear visual state for locked attribute and skill ratings. */
+.rating-locked,
+.rating-locked:disabled {
+  appearance:none;
+  -webkit-appearance:none;
+  background-color:rgba(110,160,158,.13) !important;
+  border-color:rgba(123,190,184,.28) !important;
+  color:rgba(220,238,234,.76) !important;
+  opacity:1 !important;
+  background-image:none !important;
+  padding-right:12px !important;
+  cursor:default;
+  box-shadow:inset 0 0 14px rgba(110,210,200,.045);
+}
+.rating-locked:disabled { -webkit-text-fill-color:rgba(220,238,234,.76); }
+
+
+/* BUILD 0.5.31 — top/middle/bottom loadout alignment and elbow connectors. */
+.inventory-stage {
+  min-height: 500px;
+  padding: 14px 0;
+}
+.inventory-grid {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:repeat(3,minmax(90px,1fr));
+  align-content:stretch;
+  align-items:stretch;
+  gap:0 18px;
+  padding:0;
+}
+.inventory-item {
+  width:100%;
+  min-height:58px;
+  align-self:center;
+  transform:none !important;
+}
+.inventory-item:nth-child(6n+1),
+.inventory-item:nth-child(6n+2) { align-self:start; }
+.inventory-item:nth-child(6n+3),
+.inventory-item:nth-child(6n+4) { align-self:center; }
+.inventory-item:nth-child(6n+5),
+.inventory-item:nth-child(6n) { align-self:end; }
+.inventory-connectors { z-index:3; }
+.inventory-connector-line {
+  stroke:rgba(132,255,246,.98);
+  stroke-width:1.7;
+  stroke-linecap:square;
+  stroke-linejoin:miter;
+  filter:drop-shadow(0 0 4px rgba(82,255,239,.95)) drop-shadow(0 0 8px rgba(82,255,239,.6));
+}
+.inventory-grid { z-index:4; }
+@media(max-width:390px) {
+  .inventory-stage { min-height:470px; }
+  .inventory-grid { grid-template-rows:repeat(3,minmax(84px,1fr)); gap:0 10px; }
+  .inventory-item { min-height:54px; }
+}
+
+/* BUILD 0.5.32 — tap-to-edit currency cards. */
+.currency-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.currency-card{display:flex;flex-direction:column;min-width:0;gap:10px}
+.currency-card>span{min-height:2.6em;color:var(--muted);font-size:10px;line-height:1.35;letter-spacing:1px;text-transform:uppercase}
+.currency-value{width:100%;min-height:68px;display:flex;align-items:center;padding:12px 14px;border:1px solid var(--line-soft);background:rgba(0,0,0,.42);color:var(--text);font:24px Barlow,Arial,sans-serif;text-align:left}
+.currency-value:focus-visible{outline:1px solid var(--accent)}
+@media(max-width:650px){.currency-grid{gap:8px}.currency-card{gap:8px}.currency-card>span{min-height:2.8em;font-size:9px}.currency-value{min-height:64px;font-size:23px;padding:10px}}
+
+/* BUILD 0.5.33 — visible central connector channel and stronger vertical placement. */
+.inventory-stage { min-height:520px; }
+.inventory-connectors { z-index:5 !important; }
+.inventory-grid { position:relative; z-index:6 !important; grid-template-rows:repeat(3,minmax(100px,1fr)); }
+.inventory-item { width:82% !important; min-height:60px; }
+.inventory-item:nth-child(odd) { justify-self:start; }
+.inventory-item:nth-child(even) { justify-self:end; }
+.inventory-item:nth-child(6n+1), .inventory-item:nth-child(6n+2) { align-self:start; }
+.inventory-item:nth-child(6n+3), .inventory-item:nth-child(6n+4) { align-self:center; }
+.inventory-item:nth-child(6n+5), .inventory-item:nth-child(6n) { align-self:end; }
+.inventory-connector-line {
+  stroke:#8afff4;
+  stroke-width:2;
+  stroke-linecap:square;
+  stroke-linejoin:miter;
+  filter:drop-shadow(0 0 3px #65fff0) drop-shadow(0 0 7px rgba(70,255,240,.9));
+}
+.inventory-connector-halo { r:11px; fill:rgba(70,255,240,.2); stroke:#7afff2; stroke-width:1.3; filter:drop-shadow(0 0 7px #55fff0); }
+.inventory-connector-node { fill:#effffc; stroke:#65fff2; stroke-width:1.5; filter:drop-shadow(0 0 5px #55fff0); }
+@media(max-width:390px) {
+  .inventory-stage { min-height:490px; }
+  .inventory-item { width:80% !important; min-height:56px; }
+}
+
+/* BUILD 0.5.34 — expandable loadout: every item gets its own row and locator. */
+.inventory-stage { min-height:500px; height:auto; }
+.inventory-grid {
+  height:100%;
+  grid-template-rows:repeat(3,minmax(88px,1fr));
+  align-content:stretch;
+  gap:0 18px;
+  padding:0;
+}
+.inventory-item {
+  width:82% !important;
+  min-height:60px;
+  align-self:center !important;
+  transform:none !important;
+}
+.inventory-item:nth-child(odd) { grid-column:1; justify-self:start; }
+.inventory-item:nth-child(even) { grid-column:2; justify-self:end; }
+.inventory-connectors { z-index:5 !important; }
+.inventory-grid { z-index:6 !important; }
+@media(max-width:390px) {
+  .inventory-item { width:80% !important; min-height:56px; }
+}
+
+/* BUILD 0.5.36 — available advancement badge on Attributes navigation. */
+.character-subnav button { position:relative; }
+.upgrade-notification {
+  position:absolute;
+  top:5px;
+  right:7px;
+  min-width:19px;
+  height:19px;
+  padding:0 5px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:999px;
+  background:#b8f4e9;
+  color:#071011;
+  font:700 11px/1 Arial,sans-serif;
+  box-shadow:0 0 10px rgba(110,255,235,.45);
+}
+.upgrade-notification[hidden] { display:none !important; }
+
+/* BUILD 0.5.37 — clean loadout cards and body-only locator dots. */
+.inventory-stage {
+  min-height:500px;
+  height:auto;
+  display:block;
+  overflow:hidden;
+}
+.inventory-connectors {
+  z-index:2 !important;
+  pointer-events:none;
+}
+.inventory-grid {
+  position:relative;
+  z-index:3 !important;
+  display:grid;
+  width:100%;
+  height:100%;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:stretch;
+  align-items:stretch;
+  grid-auto-flow:row;
+  gap:0 18px;
+  padding:0;
+}
+.inventory-item {
+  box-sizing:border-box;
+  width:82% !important;
+  min-width:0;
+  min-height:58px;
+  height:auto;
+  align-self:center !important;
+  justify-self:stretch;
+  transform:none !important;
+}
+.inventory-item:nth-child(odd) { grid-column:1; justify-self:start; }
+.inventory-item:nth-child(even) { grid-column:2; justify-self:end; }
+.inventory-connector-line { display:none !important; }
+.inventory-connector-halo {
+  fill:rgba(70,255,240,.20);
+  stroke:rgba(120,255,246,.95);
+  stroke-width:1.2;
+  filter:drop-shadow(0 0 6px rgba(70,255,240,.9));
+}
+.inventory-connector-node {
+  fill:#eafffc;
+  stroke:#65fff2;
+  stroke-width:1.4;
+  filter:drop-shadow(0 0 5px #55fff0);
+}
+@media(max-width:390px) {
+  .inventory-stage { min-height:490px; }
+  .inventory-grid { gap:0 10px; }
+  .inventory-item { width:80% !important; min-height:54px; }
+}
+
+/* BUILD 0.5.38 — stable unlimited loadout rows, one elbow line and one marker per item. */
+.inventory-stage {
+  position:relative;
+  display:block;
+  min-height:500px;
+  height:auto;
+  overflow:hidden;
+}
+.inventory-grid {
+  position:relative;
+  z-index:3 !important;
+  display:grid;
+  width:100%;
+  height:auto;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:minmax(76px,1fr);
+  align-content:stretch;
+  align-items:center;
+  gap:0 18px;
+  padding:0;
+}
+.inventory-item {
+  box-sizing:border-box;
+  width:82% !important;
+  min-width:0;
+  min-height:58px;
+  height:auto;
+  align-self:center !important;
+  transform:none !important;
+}
+.inventory-item:nth-child(odd) { grid-column:1; justify-self:start; }
+.inventory-item:nth-child(even) { grid-column:2; justify-self:end; }
+.inventory-connectors {
+  position:absolute;
+  inset:0;
+  z-index:2 !important;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+}
+.inventory-connector-line {
+  display:block !important;
+  fill:none;
+  stroke:rgba(132,255,246,.92);
+  stroke-width:1.35;
+  stroke-linecap:square;
+  stroke-linejoin:miter;
+  vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 3px rgba(82,255,239,.75));
+}
+.inventory-connector-node {
+  fill:#b8fff4;
+  stroke:rgba(92,226,220,.95);
+  stroke-width:1;
+  filter:drop-shadow(0 0 3px rgba(92,226,220,.75));
+}
+.inventory-connector-halo { display:none !important; }
+@media(max-width:390px) {
+  .inventory-grid { gap:0 10px; }
+  .inventory-item { width:80% !important; min-height:54px; }
+}
+
+/* BUILD 0.5.39 — local character file management controls. */
+.character-file-controls { margin-top:16px; display:grid; gap:12px; }
+.character-file-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.character-file-actions .outline-button { min-height:46px; }
+#selectCharacterFileLabel { display:grid; gap:7px; }
+#selectCharacterFileLabel[hidden] { display:none !important; }
+#selectCharacterFile { width:100%; min-height:48px; }
+#deleteCharacterFile:disabled { opacity:.45; }
+#characterFileMessage { min-height:0; margin:0; }
+
+/* BUILD 0.5.40 — let inventory grid create all required rows naturally. */
+.inventory-stage { position:relative; overflow:hidden; }
+.inventory-grid {
+  display:grid;
+  grid-template-rows:none !important;
+  grid-auto-rows:94px !important;
+  height:auto !important;
+  min-height:100%;
+  align-content:start !important;
+  grid-auto-flow:row;
+}
+.inventory-item {
+  position:relative;
+  grid-row:auto !important;
+  min-height:58px;
+  height:auto !important;
+}
+.inventory-item:nth-child(odd) { grid-column:1; }
+.inventory-item:nth-child(even) { grid-column:2; }
+.inventory-connectors { position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; }
+.inventory-grid { z-index:3 !important; }
+
+/* BUILD 0.5.43 — keep locator dots on the silhouette's central body area. */
+.inventory-connector-node {
+  r:4.5px;
+  fill:#c5fff8;
+  stroke:rgba(92,226,220,.98);
+  stroke-width:1.2;
+  filter:drop-shadow(0 0 4px rgba(92,226,220,.8));
+}
+
+/* BUILD 0.5.44 — category accents for weapons and armour in Current Loadout. */
+.inventory-item[data-category="WEAPONS"] {
+  border-color:rgba(235,105,105,.62) !important;
+  box-shadow:inset 0 0 12px rgba(180,55,55,.055);
+}
+.inventory-item[data-category="ARMOR"] {
+  border-color:rgba(125,205,145,.58) !important;
+  box-shadow:inset 0 0 12px rgba(75,160,95,.055);
+}
+
+/* BUILD 0.5.45 — destructive character-file action uses a clear red accent. */
+#deleteCharacterFile {
+  border-color:rgba(235,105,105,.72) !important;
+  color:rgba(255,175,170,.92) !important;
+  background:rgba(120,35,35,.10) !important;
+}
+#deleteCharacterFile:focus-visible,
+#deleteCharacterFile:hover {
+  border-color:rgba(255,125,115,.95) !important;
+  background:rgba(150,42,42,.20) !important;
+  box-shadow:0 0 12px rgba(235,85,75,.16);
+}
+
+/* BUILD 0.5.46 — equipped weapon and armour state in Current Loadout. */
+.equipment-entry-actions { display:flex; flex-wrap:wrap; gap:7px; }
+.equip-toggle { min-height:38px; padding:7px 12px; }
+.inventory-item[data-category="WEAPONS"].is-equipped {
+  background:rgba(150,48,48,.20) !important;
+  border-color:rgba(235,105,105,.88) !important;
+  box-shadow:inset 0 0 18px rgba(190,55,55,.12),0 0 8px rgba(190,55,55,.08);
+}
+.inventory-item[data-category="ARMOR"].is-equipped {
+  background:rgba(55,130,75,.20) !important;
+  border-color:rgba(125,205,145,.88) !important;
+  box-shadow:inset 0 0 18px rgba(75,160,95,.12),0 0 8px rgba(75,160,95,.08);
+}
+
+/* BUILD 0.5.47 — equipment management panels match their loadout category accents. */
+#armorPicker,
+#armorPicker:focus,
+#armorPicker:hover {
+  border-color:rgba(125,205,145,.62) !important;
+}
+#armorPicker:focus-visible {
+  box-shadow:0 0 0 2px rgba(125,205,145,.18),0 0 10px rgba(75,160,95,.12);
+}
+#armorPicker {
+  background-color:rgba(55,130,75,.045);
+}
+#weaponPicker,
+#weaponPicker:focus,
+#weaponPicker:hover {
+  border-color:rgba(235,105,105,.65) !important;
+}
+#weaponPicker:focus-visible {
+  box-shadow:0 0 0 2px rgba(235,105,105,.16),0 0 10px rgba(190,55,55,.12);
+}
+#weaponPicker {
+  background-color:rgba(150,48,48,.045);
+}
+
+/* BUILD 0.5.48 — stronger equipped-state fills and readable weapon statistics. */
+.inventory-item[data-category="WEAPONS"].is-equipped {
+  background:rgba(190,48,48,.34) !important;
+  border-color:rgba(255,125,115,.98) !important;
+  box-shadow:inset 0 0 24px rgba(220,55,55,.20),0 0 12px rgba(220,65,55,.15);
+}
+.inventory-item[data-category="ARMOR"].is-equipped {
+  background:rgba(55,155,85,.32) !important;
+  border-color:rgba(145,235,160,.98) !important;
+  box-shadow:inset 0 0 24px rgba(65,185,95,.18),0 0 12px rgba(75,185,105,.14);
+}
+.equipment-detail {
+  display:inline-flex;
+  align-items:center;
+  min-height:30px;
+  padding:5px 8px;
+  font-size:14px !important;
+  line-height:1.35;
+  letter-spacing:.025em;
+}
+.equipment-entry .equipment-detail {
+  font-size:14px !important;
+}
+@media(max-width:600px) {
+  .equipment-detail,
+  .equipment-entry .equipment-detail {
+    min-height:32px;
+    font-size:14px !important;
+  }
+}
+
+/* BUILD 0.5.49 — colour the complete equipment panels and surface weapon data in Dice. */
+#view-player-gear .compact-panel:has(#weaponPicker) {
+  border-color:rgba(235,105,105,.65) !important;
+  box-shadow:inset 0 0 16px rgba(150,48,48,.045);
+}
+#view-player-gear .compact-panel:has(#armorPicker) {
+  border-color:rgba(125,205,145,.62) !important;
+  box-shadow:inset 0 0 16px rgba(75,160,95,.045);
+}
+#rollWeaponControls { display:grid; gap:10px; margin:12px 0; }
+#rollWeaponControls[hidden] { display:none !important; }
+.weapon-roll-stats { display:flex; flex-wrap:wrap; gap:7px; }
+.weapon-roll-stats span {
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:6px 9px;
+  border:1px solid rgba(235,105,105,.48);
+  background:rgba(150,48,48,.10);
+  color:var(--text-primary,#e8eeee);
+  font-size:13px;
+  line-height:1.3;
+}
+.roll-weapon-outcome {
+  margin-top:12px;
+  padding:10px;
+  border-left:2px solid rgba(235,105,105,.8);
+  background:rgba(150,48,48,.10);
+  font-size:14px;
+  line-height:1.45;
+}
+
+/* BUILD 0.5.52 — ensure unavailable optional Dice controls are fully hidden. */
+#rollSpecialtyField[hidden] { display:none !important; }
+
+/* BUILD 0.5.53 — compact mobile-friendly currency stepper. */
+.currency-stepper {
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr) 48px;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  max-width:260px;
+}
+.currency-stepper input {
+  width:100%;
+  min-width:0;
+  max-width:none;
+  text-align:center;
+  min-height:48px;
+  font-size:18px;
+  font-variant-numeric:tabular-nums;
+}
+.currency-step {
+  width:48px;
+  min-width:48px;
+  min-height:48px;
+  padding:0;
+  font-size:22px;
+  line-height:1;
+}
+@media(max-width:420px) {
+  .currency-stepper { grid-template-columns:46px minmax(0,1fr) 46px; max-width:240px; gap:8px; }
+  .currency-step { width:46px; min-width:46px; }
+}
+
+/* BUILD 0.5.54 — visual Health and Resolve meters with generous touch controls. */
+.status-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.status-card {
+  min-width:0;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  border:1px solid var(--line,rgba(170,210,210,.32));
+  background:rgba(5,12,13,.72);
+}
+.status-card-heading { display:flex; flex-direction:column; align-items:flex-start; gap:7px; }
+.status-card-heading .condition-value {
+  padding:0;
+  min-height:36px;
+  border:0;
+  background:transparent;
+  text-align:left;
+  font-size:25px;
+  line-height:1.1;
+  letter-spacing:.04em;
+}
+.vital-track {
+  width:100%;
+  height:13px;
+  overflow:hidden;
+  position:relative;
+  border:1px solid rgba(160,180,180,.32);
+  background:rgba(100,110,110,.20);
+}
+.vital-fill { display:block; width:0; height:100%; transition:width .22s ease; }
+.health-track .vital-fill {
+  background:linear-gradient(90deg,#7c2025,#d34b50);
+  box-shadow:0 0 10px rgba(220,55,65,.32);
+}
+.resolve-track .vital-fill {
+  background:linear-gradient(90deg,#aeb8ba,#f1f3f0);
+  box-shadow:0 0 9px rgba(235,240,240,.22);
+}
+.status-card-resolve.is-low .resolve-track .vital-fill {
+  background:linear-gradient(90deg,#555b60,#858b8f);
+  box-shadow:none;
+}
+.status-card.is-depleted .vital-track { border-color:rgba(220,90,90,.5); }
+.condition-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.condition-actions .outline-button {
+  width:100%;
+  min-height:48px;
+  padding:8px;
+  font-size:20px;
+  touch-action:manipulation;
+}
+.status-card-health { border-color:rgba(210,90,95,.42); }
+.status-card-resolve { border-color:rgba(185,195,195,.36); }
+@media(max-width:390px) {
+  .status-grid { gap:8px; }
+  .status-card { padding:11px; gap:13px; }
+  .status-card-heading .condition-value { font-size:23px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .vital-fill { transition:none; }
+}
+
+/* BUILD 0.5.55 — remove edit glyph and add mobile maximum-value stepper. */
+.condition-max-trigger::after,
+.condition-max-trigger::before { content:none !important; display:none !important; }
+.maximum-stepper {
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr) 48px;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  max-width:260px;
+}
+.maximum-stepper input {
+  width:100%;
+  min-width:0;
+  min-height:48px;
+  text-align:center;
+  font-size:18px;
+  font-variant-numeric:tabular-nums;
+}
+.maximum-step {
+  width:48px;
+  min-width:48px;
+  min-height:48px;
+  padding:0;
+  font-size:22px;
+  line-height:1;
+}
+@media(max-width:420px) {
+  .maximum-stepper { grid-template-columns:46px minmax(0,1fr) 46px; max-width:240px; gap:8px; }
+  .maximum-step { width:46px; min-width:46px; }
+}
+
+/* BUILD 0.5.56 — present critical stress result and notes as one unified panel. */
+#stressEffectResult {
+  border:0 !important;
+  background:transparent !important;
+  padding:0 !important;
+  margin:0 0 10px !important;
+  box-shadow:none !important;
+}
+#stressEffectResult + #rerollStressEffect { margin:0 0 10px; }
+#stressEffectResult ~ label textarea[data-character="stressEffects"] {
+  border-color:rgba(150,185,185,.28);
+  background:rgba(0,0,0,.18);
+}
+
+/* BUILD 0.5.59 — clear section-level indicators for available advancement. */
+#advancementPanel.has-available-upgrade,
+#specialtiesPanel.has-available-upgrade {
+  border-color:rgba(125,220,190,.88) !important;
+  background:linear-gradient(135deg,rgba(55,145,115,.13),rgba(5,12,13,.78) 58%) !important;
+  box-shadow:inset 0 0 18px rgba(75,190,150,.09),0 0 10px rgba(75,190,150,.10);
+}
+#advancementPanel.has-available-upgrade > .data-label::after,
+#specialtiesPanel.has-available-upgrade > .data-label::after {
+  content:" · UPGRADE AVAILABLE";
+  color:#9ce5c9;
+  letter-spacing:.08em;
+}
+
+/* BUILD 0.5.61 — colour the complete expandable equipment sections. */
+#view-player-gear .mobile-disclosure:has(#weaponPicker) {
+  border-color:rgba(235,105,105,.72) !important;
+  box-shadow:inset 0 0 18px rgba(170,45,45,.07),0 0 8px rgba(190,55,55,.08);
+}
+#view-player-gear .mobile-disclosure:has(#weaponPicker) > summary {
+  color:rgba(255,175,170,.96);
+}
+#view-player-gear .mobile-disclosure:has(#armorPicker) {
+  border-color:rgba(125,205,145,.68) !important;
+  box-shadow:inset 0 0 18px rgba(75,160,95,.07),0 0 8px rgba(75,160,95,.07);
+}
+#view-player-gear .mobile-disclosure:has(#armorPicker) > summary {
+  color:rgba(165,225,175,.96);
+}
+
+/* BUILD 0.5.62 — Health card uses the standard panel outline. */
+.status-card-health {
+  border-color:var(--line,rgba(170,210,210,.32)) !important;
+}
+
+/* BUILD 0.5.64 — unaffordable skill upgrades remain selectable but are muted. */
+#advancementSkill option.upgrade-unaffordable {
+  color:#777f80 !important;
+  background:#101718 !important;
+}
+#advancementSkill option:not(.upgrade-unaffordable) {
+  color:#e2e9e8;
+}
+
+/* BUILD 0.5.65 — searchable player reference and contextual information links. */
+.info-link{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;min-width:25px;margin-left:8px;padding:0;border:1px solid rgba(125,220,210,.55);border-radius:50%;background:rgba(80,190,180,.08);color:#a9eee5;font:700 15px/1 Arial,sans-serif;vertical-align:middle;cursor:pointer}
+.info-link:focus-visible{outline:2px solid #9ceee5;outline-offset:3px}
+.player-utilities{display:grid;gap:12px}
+.player-tool-button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:13px 15px;text-align:left;font-size:14px;letter-spacing:.08em}
+.tool-chevron{font-size:18px;color:var(--accent)}
+.player-reference-dialog{width:min(760px,calc(100% - 24px));max-width:760px;max-height:min(88dvh,900px);padding:0;border:1px solid rgba(120,205,198,.5);background:#0a1115;color:var(--text,#e8eeee);box-shadow:0 0 35px rgba(0,0,0,.65),0 0 24px rgba(75,210,195,.10)}
+.player-reference-dialog::backdrop{background:rgba(0,5,8,.82);backdrop-filter:blur(5px)}
+.player-reference-shell{display:grid;gap:16px;padding:clamp(16px,3vw,25px)}
+.player-reference-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.player-reference-heading h2{margin:5px 0 0;font-size:clamp(25px,5vw,34px)}
+.player-reference-heading h2 em{color:var(--accent);font-style:normal}
+.reference-close{width:46px;height:46px;min-width:46px;font-size:25px}
+.reference-search-label{display:grid;gap:7px;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.reference-search-label input{width:100%;min-height:48px;font-size:16px}
+.player-reference-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.player-reference-categories button{min-height:43px;padding:8px 6px;border:1px solid var(--line-soft,rgba(150,190,190,.25));background:transparent;color:var(--muted);font-size:11px;letter-spacing:.05em}
+.player-reference-categories button.active{border-color:var(--accent);background:rgba(80,210,195,.13);color:#d8fffa;box-shadow:0 0 12px rgba(80,210,195,.10)}
+.player-reference-results{display:grid;gap:10px;max-height:48dvh;overflow:auto;padding-right:3px}
+.player-reference-entry{padding:13px 14px;border:1px solid rgba(135,175,175,.22);background:rgba(3,10,13,.55)}
+.player-reference-entry h3{margin:7px 0;font-size:18px}
+.player-reference-entry p{margin:7px 0 0;font-size:14px;line-height:1.5;color:rgba(225,237,235,.85)}
+.player-reference-entry .reference-entry-summary{color:#d8fff8;font-weight:600}
+@media(max-width:430px){.player-reference-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.player-reference-results{max-height:46dvh}.player-reference-entry{padding:12px}.player-reference-entry p{font-size:14px}}
+
+/* BUILD 0.5.66 — align contextual reference icons beside their fields and headings. */
+.field-with-info{display:flex;align-items:center;gap:9px;width:100%;min-width:0;margin-top:5px}
+.field-with-info .info-link{flex:0 0 34px;width:34px;height:34px;min-width:34px;margin:0}
+.field-with-info select{flex:1 1 auto;width:0;min-width:0;margin:0}
+.reference-heading-row{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.reference-heading-row .data-label{margin:0;min-width:0}
+.reference-heading-row .info-link{flex:0 0 28px;width:28px;height:28px;min-width:28px;margin:0}
+
+
+/* BUILD 0.5.67 — compact reference dialog with a category dropdown. */
+.player-reference-shell{gap:12px;padding:12px clamp(14px,3vw,22px) 18px}
+.player-reference-top{display:flex;justify-content:flex-end;align-items:flex-start;min-height:22px}
+.reference-close{width:30px;height:30px;min-width:30px;min-height:30px;padding:0;font-size:19px;line-height:1;border-color:rgba(150,190,190,.32);background:rgba(120,150,150,.06)}
+.reference-close:hover{border-color:var(--accent);color:#d8fffa}
+.reference-category-label{display:grid;gap:6px;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.reference-category-picker{width:100%;min-height:46px;font-size:16px}
+.player-reference-results{max-height:calc(88dvh - 155px);gap:9px}
+@media(max-width:430px){.player-reference-shell{gap:10px;padding:10px 12px 15px}.player-reference-results{max-height:calc(88dvh - 145px)}.player-reference-entry{padding:11px 12px}}
+
+
+/* BUILD 0.5.68 — use an explicit two-column grid for Safari-safe archetype field alignment. */
+.player-form label .field-with-info{
+  display:grid !important;
+  grid-template-columns:34px minmax(0,1fr) !important;
+  align-items:center !important;
+  column-gap:9px !important;
+  width:100% !important;
+  min-width:0 !important;
+}
+.player-form label .field-with-info > .info-link{
+  grid-column:1 !important;
+  grid-row:1 !important;
+  display:inline-flex !important;
+  width:34px !important;
+  min-width:34px !important;
+  max-width:34px !important;
+  height:34px !important;
+  margin:0 !important;
+  justify-self:start !important;
+}
+.player-form label .field-with-info > select{
+  grid-column:2 !important;
+  grid-row:1 !important;
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+
+
+/* BUILD 0.5.73 — one consistent separator at the foot of every Player tab. */
 @media (max-width: 650px) {
-  body {
-    background-attachment: scroll;
-    background-size: auto 100vh;
-    background-position: center top;
-    background-repeat: no-repeat;
+  .player-view > .source-note:last-child {
+    border-top: 0;
+    padding-top: 0;
   }
-  .character-subnav {
-    background: rgba(5, 8, 9, .98);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
-  }
-  .bottom-nav {
-    background: rgba(5, 7, 8, .98);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .view {
-    animation: none;
-  }
-}
-
-
-/* BUILD 0.5.71 — remove mobile background repaint artefacts and defer
-   off-screen character panels until they approach the viewport. */
-@media (max-width: 650px) {
-  /* The SVG texture uses turbulence filters and a decorative frame. On
-     mobile Safari this can repaint during scroll and create stray lines. */
-  body {
-    background-color: #080a0c;
-    background-image:
-      radial-gradient(ellipse at 88% 4%, rgba(82, 125, 130, .22), transparent 48%),
-      radial-gradient(ellipse at 0% 65%, rgba(85, 123, 128, .12), transparent 52%),
-      linear-gradient(145deg, #101719 0%, #050708 54%, #0b1012 100%);
-    background-size: 100% 100%, 100% 100%, 100% 100%;
-    background-position: center top;
-    background-repeat: no-repeat;
-    background-attachment: scroll;
-  }
-  /* The old fixed frame's top edge can drift into the masthead on iOS. */
-  .app-shell::before { display: none; }
-  .topbar {
-    background: rgba(7, 10, 11, .96);
-    border-bottom: 1px solid var(--line);
-  }
-  /* Avoid expensive sticky compositing and keep the tabs visually stable. */
-  .character-subnav {
-    position: relative;
-    top: auto;
-    box-shadow: none;
-    background: rgba(5, 8, 9, .98);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  /* Only player attribute/status panels are long enough to benefit from
-     skipping off-screen layout and paint. Preserve a reserved layout size. */
-  #view-player-stats > .compact-panel,
-  #view-player-status > .compact-panel {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 220px;
-  }
-  #view-player-stats > .compact-panel:has(.skill-grid) {
-    contain-intrinsic-size: auto 470px;
-  }
-}
-
-
-/* BUILD 0.5.72 — give every Player tab the same single footer rule. */
-.player-view > .source-note:last-child {
-  border-top: 0;
-  padding-top: 0;
 }
 .player-view::after {
   content: "";
   display: block;
   margin-top: 22px;
   border-top: 1px solid var(--line-soft);
-}
-
-
-/* Preserve the quick character tabs without the costly blur layer. */
-@media (max-width: 650px) {
-  .character-subnav {
-    position: sticky;
-    top: 0;
-    z-index: 4;
-  }
 }
