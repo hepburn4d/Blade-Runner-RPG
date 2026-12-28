@@ -1722,7 +1722,7 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
   #view-player-stats > #specialtiesPanel {
     contain-intrinsic-size: auto 420px;
   }
-  #view-player-stats > #allocationSummary {
+  #view-player-stats > .allocation-summary {
     contain-intrinsic-size: auto 300px;
   }
 }
