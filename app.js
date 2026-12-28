@@ -875,9 +875,16 @@
   }
   function refreshArmorDetails(){
     const name=characterDraft.armor||'',data=armorData[name],rating=document.querySelector('[data-character="armorRating"]'),details=document.getElementById('armorDetails');
-    if(rating)rating.value=data?.rating||'';
-    if(details){details.textContent='';if(data){const p=document.createElement('p');p.textContent=data.effect;details.append(p);const meta=document.createElement('p');meta.className='equipment-detail';meta.textContent='AVAILABILITY · '+data.availability+'  /  COST · '+data.cost;details.append(meta);}}
+    if(rating){rating.value=data?.rating||'';const ratingLabel=rating.closest('label');if(ratingLabel)ratingLabel.hidden=!data;}
+    if(details){details.textContent='';if(data){const p=document.createElement('p');p.textContent=data.effect;details.append(p);const meta=document.createElement('p');meta.className='equipment-detail';meta.textContent='AVAILABILITY · '+data.availability+'  /  COST · '+data.cost;details.append(p,meta);}}
   }
+  function refreshWeaponAddControl(){
+    const picker=document.getElementById('weaponPicker'),button=document.getElementById('addWeapon');
+    if(button)button.hidden=!picker?.value||characterDraft.weaponsList.length>=3;
+  }
+  const weaponPickerControl=document.getElementById('weaponPicker');
+  weaponPickerControl?.addEventListener('change',refreshWeaponAddControl);
+  refreshWeaponAddControl();
   function addSelected(id,key,listId,emptyText){
     const select=document.getElementById(id),value=select?.value;if(!value)return;
     if(key==='specialties'){
@@ -914,6 +921,7 @@
     if(characterDraft.weaponsList.length>=3){if(message)message.textContent='Weapon limit reached. Remove a weapon before adding another.';return;}
     if(message)message.textContent='Up to three weapons, including your standard-issue sidearm.';
     addSelected('weaponPicker','weaponsList','weaponList','No weapons recorded.');
+    refreshWeaponAddControl();
   });
   document.querySelectorAll('[data-standard-gear]').forEach(field=>{field.checked=characterDraft.standardGear.includes(field.dataset.standardGear);field.addEventListener('change',()=>{const value=field.dataset.standardGear;if(field.checked&&!characterDraft.standardGear.includes(value))characterDraft.standardGear.push(value);if(!field.checked)characterDraft.standardGear=characterDraft.standardGear.filter(item=>item!==value);persistCharacterDraft();refreshInventorySummary();});});
   const standardSidearmPicker=document.getElementById('standardSidearmPicker');
