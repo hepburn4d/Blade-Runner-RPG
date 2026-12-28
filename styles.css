@@ -2148,3 +2148,23 @@ main{padding-top:8px}
     padding-top: 6px;
   }
 }
+
+
+/* BUILD 0.5.118 — arrange compact weapon stats in paired columns. */
+#weaponList .equipment-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 6px 10px;
+}
+#weaponList .equipment-details > .equipment-detail {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#weaponList .equipment-details > .equipment-detail:last-child {
+  grid-column: 1 / -1;
+}
+#weaponList .equipment-details > .weapon-ammo-label {
+  grid-column: 1 / -1;
+}
