@@ -1879,3 +1879,20 @@ main{padding-top:8px}
 .reference-heading-row .data-label{
   flex:1 1 auto;
 }
+
+
+/* BUILD 0.5.99 — lower the masthead divider without moving the header content. */
+.topbar{
+  position:relative;
+  border-bottom-color:transparent;
+}
+.topbar::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-4px;
+  height:1px;
+  background:var(--line);
+  pointer-events:none;
+}
