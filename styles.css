@@ -2364,3 +2364,27 @@ main{padding-top:8px}
   color: #aab6b7;
   font: 14px/1.55 var(--serif);
 }
+
+/* Personal history reading and editing states */
+.personal-history-panel{gap:16px}
+.personal-history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.personal-history-edit{flex:0 0 auto;padding:8px 11px;font-size:9px;letter-spacing:1px}
+.personal-history-reading{display:grid;gap:20px}
+.personal-history-reading[hidden],.personal-history-editor[hidden]{display:none!important}
+.personal-history-memory{padding:5px 0 17px;border-bottom:1px solid var(--line-soft)}
+.personal-history-kicker{display:block;margin-bottom:9px;color:var(--accent);font-size:9px;letter-spacing:1.7px;text-transform:uppercase}
+.personal-history-memory h2{margin:0 0 13px;color:var(--text);font:400 24px 'Barlow Condensed',Arial,sans-serif;letter-spacing:.7px}
+.personal-history-story{color:var(--text);font:400 15px/1.7 Barlow,Arial,sans-serif;letter-spacing:.01em}
+.personal-history-story p,.personal-history-section p{margin:0 0 10px}
+.personal-history-story p:last-child,.personal-history-section p:last-child{margin-bottom:0}
+.personal-history-free-text{white-space:pre-wrap}
+.personal-history-details{display:grid;gap:18px}
+.personal-history-section{display:grid;gap:7px}
+.personal-history-section .personal-history-kicker{margin-bottom:1px}
+.personal-history-section p{color:var(--text);font-size:13px;line-height:1.6}
+.personal-history-detail-value{color:var(--text)}
+.personal-history-editor{display:grid;gap:13px}
+.personal-history-editor-intro{color:var(--muted);font-size:12px;line-height:1.5}
+.personal-history-subheading{padding-top:12px;border-top:1px solid var(--line-soft);color:var(--accent);font-size:9px;letter-spacing:1.6px}
+.personal-history-done{margin-top:5px;width:100%}
+@media(min-width:600px){.personal-history-story{max-width:72ch}.personal-history-reading{gap:23px}}
