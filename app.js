@@ -644,6 +644,7 @@
   let editingCurrencyKey='';
   function refreshCurrencyValues(){
     document.querySelectorAll('[data-edit-currency]').forEach(button=>{const key=button.dataset.editCurrency;button.textContent=String(Number(characterDraft[key]||0));});
+    refreshSkillUpgradeControls();
     refreshUpgradeBadge();
   }
   document.querySelectorAll('[data-edit-currency]').forEach(button=>button.addEventListener('click',()=>{
