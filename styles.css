@@ -2032,3 +2032,58 @@ main{padding-top:8px}
 .inventory-item.is-signature-item .inventory-item-info strong {
   color: #ff8585;
 }
+
+
+/* BUILD 0.5.113 — align the Health and Resolve maximum-value steppers. */
+.maximum-dialog {
+  box-sizing: border-box;
+  width: min(360px, calc(100% - 32px));
+}
+.maximum-dialog-form {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.maximum-stepper,
+.currency-stepper {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: stretch;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+}
+.maximum-stepper > button,
+.currency-stepper > button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 20px;
+  line-height: 1;
+}
+.maximum-stepper > input,
+.currency-stepper > input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 18px;
+}
+.maximum-dialog-actions > button {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  box-sizing: border-box;
+}
