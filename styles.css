@@ -2087,3 +2087,18 @@ main{padding-top:8px}
   margin: 0;
   box-sizing: border-box;
 }
+
+
+/* BUILD 0.5.115 — let maximum-value controls span the full dialog content width. */
+.maximum-dialog-form .maximum-stepper {
+  width: 100%;
+  max-width: none;
+  justify-self: stretch;
+  margin-inline: 0;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+}
+.maximum-dialog-form .maximum-stepper > input {
+  width: 100%;
+  max-width: none;
+  justify-self: stretch;
+}
