@@ -1859,3 +1859,23 @@ main{padding-top:8px}
 /* BUILD 0.5.97 — lower masthead and mode switch together for optical alignment. */
 .topbar .brand-copy,
 .topbar .mode-switch{transform:translateY(8px)}
+
+
+/* BUILD 0.5.98 — place contextual reference icons at the far right of their fields and panels. */
+.player-form label .field-with-info{
+  grid-template-columns:minmax(0,1fr) 34px !important;
+}
+.player-form label .field-with-info > select{
+  grid-column:1 !important;
+}
+.player-form label .field-with-info > .info-link{
+  grid-column:2 !important;
+  justify-self:end !important;
+}
+.reference-heading-row{
+  justify-content:space-between;
+  width:100%;
+}
+.reference-heading-row .data-label{
+  flex:1 1 auto;
+}
