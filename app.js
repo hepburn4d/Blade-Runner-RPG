@@ -1,5 +1,7 @@
 (() => {
   const startupStartedAt = performance.now();
+  const performanceDiagnosticMode = new URLSearchParams(window.location.search).get('perfdiag');
+  if (performanceDiagnosticMode === '3') document.documentElement.classList.add('perf-no-view-animation');
   const navigationTimings = [];
   const views = [...document.querySelectorAll('.view')];
   const navItems = [...document.querySelectorAll('.nav-item')];
@@ -48,7 +50,8 @@
     requestAnimationFrame(() => {
       const frame1Ms = Number((performance.now() - navigationStartedAt).toFixed(2));
       requestAnimationFrame(() => {
-        const timing = { view: name, handlerMs, frame1Ms, frame2Ms: Number((performance.now() - navigationStartedAt).toFixed(2)) };
+        const fontResources = performance.getEntriesByType('resource').filter(entry => /fonts\\.(googleapis|gstatic)\\.com/i.test(entry.name)).map(entry => ({ name: entry.name.split('/').pop().split('?')[0], durationMs: Number(entry.duration.toFixed(1)), transferSize: entry.transferSize }));
+        const timing = { view: name, handlerMs, frame1Ms, frame2Ms: Number((performance.now() - navigationStartedAt).toFixed(2)), fontsLoaded: document.fonts.status, fontResources };
         navigationTimings.push(timing);
         if (navigationTimings.length > 12) navigationTimings.shift();
         console.info('[Blade Runner performance] navigation', timing);
