@@ -1708,3 +1708,7 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
     animation: none !important;
   }
 }
+
+
+/* BUILD 0.5.79 — temporary diagnostic switch to isolate view fade compositing. */
+.perf-no-view-animation .view { animation: none !important; }
