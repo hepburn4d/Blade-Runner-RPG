@@ -881,6 +881,7 @@
     if(!host)return;
     host.replaceChildren();
     const groups=[
+      ['SIGNATURE',characterDraft.signatureItem?[characterDraft.signatureItem]:[]],
       ['FAVORED',characterDraft.favoredGear?[characterDraft.favoredGear]:[]],
       ['ARMOR',characterDraft.armor?[characterDraft.armor]:[]],
       ['WEAPONS',(characterDraft.weaponsList||[])],
@@ -894,6 +895,7 @@
       card.dataset.category=category;card.dataset.itemName=name;
       const equipped=category==='WEAPONS'?characterDraft.equippedWeapons.includes(name):category==='ARMOR'&&characterDraft.armorEquipped;
       card.classList.toggle('is-equipped',!!equipped);
+      card.classList.toggle('is-signature-item',category==='SIGNATURE');
       const info=document.createElement('div');info.className='inventory-item-info';
       const type=document.createElement('small');type.textContent=category;
       const title=document.createElement('strong');title.textContent=name;
@@ -903,7 +905,7 @@
   }
   function refreshArmorDetails(){
     const name=characterDraft.armor||'',data=armorData[name],rating=document.querySelector('[data-character="armorRating"]'),details=document.getElementById('armorDetails');
-    if(rating){rating.value=data?.rating||'';const ratingLabel=rating.closest('label');if(ratingLabel)ratingLabel.hidden=!data;}
+    if(rating){rating.value=data?.rating||'';const ratingLabel=rating.closest('label');if(ratingLabel){ratingLabel.hidden=!data;ratingLabel.style.display=data?'':'none';}}
     if(details){details.textContent='';if(data){const p=document.createElement('p');p.textContent=data.effect;details.append(p);const meta=document.createElement('p');meta.className='equipment-detail';meta.textContent='AVAILABILITY · '+data.availability+'  /  COST · '+data.cost;details.append(p,meta);}}
   }
   function refreshWeaponAddControl(){
@@ -943,7 +945,21 @@
     if(specialtyMessage)specialtyMessage.textContent='';
     addSelected('specialtyPicker','specialties','specialtyList','No specialties selected.');
   });
-  document.getElementById('addGear')?.addEventListener('click',()=>addSelected('gearPicker','additionalGear','gearList','No additional gear recorded.'));
+  function refreshGearAddControl(){
+    const picker=document.getElementById('gearPicker'),button=document.getElementById('addGear');
+    if(button)button.hidden=!picker?.value;
+  }
+  document.getElementById('gearPicker')?.addEventListener('change',refreshGearAddControl);
+  refreshGearAddControl();
+  document.getElementById('addGear')?.addEventListener('click',()=>{
+    addSelected('gearPicker','additionalGear','gearList','No additional gear recorded.');
+    refreshGearAddControl();
+  });
+  document.querySelector('[data-character="signatureItem"]')?.addEventListener('change',event=>{
+    characterDraft.signatureItem=event.currentTarget.value;
+    persistCharacterDraft();
+    refreshInventorySummary();
+  });
   document.getElementById('addWeapon')?.addEventListener('click',()=>{
     const message=document.getElementById('weaponMessage');
     if(characterDraft.weaponsList.length>=3){if(message)message.textContent='Weapon limit reached. Remove a weapon before adding another.';return;}
