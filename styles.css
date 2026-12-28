@@ -960,3 +960,47 @@ main { padding-top: 24px; }
     animation: none;
   }
 }
+
+
+/* BUILD 0.5.71 — remove mobile background repaint artefacts and defer
+   off-screen character panels until they approach the viewport. */
+@media (max-width: 650px) {
+  /* The SVG texture uses turbulence filters and a decorative frame. On
+     mobile Safari this can repaint during scroll and create stray lines. */
+  body {
+    background-color: #080a0c;
+    background-image:
+      radial-gradient(ellipse at 88% 4%, rgba(82, 125, 130, .22), transparent 48%),
+      radial-gradient(ellipse at 0% 65%, rgba(85, 123, 128, .12), transparent 52%),
+      linear-gradient(145deg, #101719 0%, #050708 54%, #0b1012 100%);
+    background-size: 100% 100%, 100% 100%, 100% 100%;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+  }
+  /* The old fixed frame's top edge can drift into the masthead on iOS. */
+  .app-shell::before { display: none; }
+  .topbar {
+    background: rgba(7, 10, 11, .96);
+    border-bottom: 1px solid var(--line);
+  }
+  /* Avoid expensive sticky compositing and keep the tabs visually stable. */
+  .character-subnav {
+    position: relative;
+    top: auto;
+    box-shadow: none;
+    background: rgba(5, 8, 9, .98);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* Only player attribute/status panels are long enough to benefit from
+     skipping off-screen layout and paint. Preserve a reserved layout size. */
+  #view-player-stats > .compact-panel,
+  #view-player-status > .compact-panel {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 220px;
+  }
+  #view-player-stats > .compact-panel:has(.skill-grid) {
+    contain-intrinsic-size: auto 470px;
+  }
+}
