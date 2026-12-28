@@ -2102,3 +2102,49 @@ main{padding-top:8px}
   max-width: none;
   justify-self: stretch;
 }
+
+
+/* BUILD 0.5.116 — tighten vertical rhythm in Status information panels. */
+#view-player-status > .compact-panel {
+  padding: 12px 14px;
+  gap: 9px;
+}
+#view-player-status > .compact-panel > .data-label {
+  margin: 0;
+  line-height: 1.2;
+}
+#view-player-status > .compact-panel > p:not(.source-note) {
+  margin: 2px 0 4px;
+  line-height: 1.4;
+}
+#view-player-status > .compact-panel > .source-note {
+  margin: 4px 0 0;
+  padding-top: 8px;
+  line-height: 1.35;
+}
+#view-player-status #stressEffectResult {
+  gap: 5px;
+  padding: 7px 0;
+  margin: 0;
+}
+#view-player-status #stressEffectResult p {
+  margin: 0;
+  line-height: 1.35;
+}
+#view-player-status #rerollStressEffect {
+  margin: 0;
+}
+#view-player-status #applyDowntime,
+#view-player-status #rollInjury {
+  justify-self: start;
+  margin: 0;
+}
+@media (max-width: 430px) {
+  #view-player-status > .compact-panel {
+    padding: 10px 12px;
+    gap: 7px;
+  }
+  #view-player-status > .compact-panel > .source-note {
+    padding-top: 6px;
+  }
+}
