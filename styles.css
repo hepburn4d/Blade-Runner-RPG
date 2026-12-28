@@ -1708,3 +1708,21 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
     animation: none !important;
   }
 }
+
+
+/* BUILD 0.5.74 — defer off-screen Attributes panels to reduce initial paint work. */
+@media (max-width: 650px) {
+  #view-player-stats > .compact-panel {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 280px;
+  }
+  #view-player-stats > #skillsBasePanel {
+    contain-intrinsic-size: auto 760px;
+  }
+  #view-player-stats > #specialtiesPanel {
+    contain-intrinsic-size: auto 420px;
+  }
+  #view-player-stats > #allocationSummary {
+    contain-intrinsic-size: auto 300px;
+  }
+}
