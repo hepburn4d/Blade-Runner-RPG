@@ -860,7 +860,13 @@
       remove.addEventListener('click',()=>{characterDraft[key].splice(index,1);characterDraft.equippedWeapons=(characterDraft.equippedWeapons||[]).filter(item=>item!==value);persistCharacterDraft();renderSelectionList(id,key,emptyText);refreshCharacterCalculations();refreshInventorySummary();});
       actions.append(remove);head.append(label,actions);card.append(head);
       const details=document.createElement('div');details.className='equipment-details';
-      if(key==='specialties'&&specialtyDescriptions[value]) details.textContent=specialtyDescriptions[value];
+      if(key==='specialties'&&specialtyDescriptions[value]){
+        details.classList.add('specialty-description');
+        const parts=specialtyDescriptions[value].split(/\\n\\s*\\n/);
+        const lead=document.createElement('p');lead.className='specialty-description-lead';lead.textContent=parts.shift()||'';
+        details.append(lead);
+        if(parts.length){const body=document.createElement('p');body.className='specialty-description-body';body.textContent=parts.join(' ');details.append(body);}
+      }
       if(key==='weaponsList'&&weaponData[value]){
         if(value==='PK-D 5223 Blaster'){
           const ammoLabel=document.createElement('label');ammoLabel.className='weapon-ammo-label';ammoLabel.textContent='AMMUNITION';
