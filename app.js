@@ -503,7 +503,8 @@
   function canUpgradeSkill(key){
     const cost=skillUpgradeCost(characterDraft[key]||'D');
     const alreadyUsed=characterDraft.lastSkillUpgradeSlot===currentCampaignSlot();
-    return characterDraft.lifecycle==='active'&&!alreadyUsed&&cost!==null&&cost<=Number(characterDraft['humanity points']||0);
+    const downtimeActive=characterDraft.downtimeUpgradeSlot===currentCampaignSlot();
+    return characterDraft.lifecycle==='active'&&downtimeActive&&!alreadyUsed&&cost!==null&&cost<=Number(characterDraft['humanity points']||0);
   }
   function refreshSkillUpgradeControls(){
     document.querySelectorAll('.attribute-skill-group:not(.vehicle-skill-group)').forEach(panel=>panel.classList.remove('has-upgrade-available'));
@@ -523,6 +524,7 @@
     characterDraft['humanity points']=String(points-cost);characterDraft[key]=next;
     characterDraft.advancementHistory=Array.isArray(characterDraft.advancementHistory)?characterDraft.advancementHistory:[];
     characterDraft.lastSkillUpgradeSlot=currentCampaignSlot();
+    characterDraft.downtimeUpgradeSlot=null;
     characterDraft.advancementHistory.push({type:'skill',skill:key,from:rating,to:next,cost,day:shiftState.day,shift:shifts[shiftState.shift],date:new Date().toISOString()});
     recordCampaignEvent('SKILL ADVANCEMENT',skillLabels[key]+' increased '+rating+' → '+next+' for '+cost+' Humanity Points.');
     persistCharacterDraft();
@@ -598,7 +600,7 @@
     }, 0);
   }
   function applyStartingBaselines() {
-    if (!experienceRules[characterDraft.type === 'Replicant' ? 'Rookie · 0–1 years' : characterDraft.years]) return;
+    if (!experienceRules[characterDraft.years]) return;
     [...attributeKeys].forEach(key => { if (!characterDraft[key]) characterDraft[key] = 'C'; });
     [...skillKeys].forEach(key => { if (!characterDraft[key]) characterDraft[key] = 'D'; });
     document.querySelectorAll('[data-character]').forEach(field => {
@@ -980,6 +982,8 @@
     const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.textContent=(characterDraft.type==='Replicant'?'Replicant: +2 Health. ':'Human: +1 Health. ')+resolveRecovery;
     persistCharacterDraft();refreshPlayerDashboard();
     advanceCampaignShift('Downtime completed: '+healthGain+' Health; '+resolveRecovery,activeCharacterFileId);
+    characterDraft.downtimeUpgradeSlot=currentCampaignSlot();
+    persistCharacterDraft();refreshSkillUpgradeControls();refreshUpgradeBadge();
   });
   const currencyDialog=document.getElementById('currencyDialog');
   const currencyDialogValue=document.getElementById('currencyDialogValue');
@@ -1587,13 +1591,30 @@
   const keyMemoryToggle=document.getElementById('useKeyMemory');
   const keyMemoryStatus=document.getElementById('keyMemoryStatus');
   function refreshKeyMemoryControl(){
-    const session=Number(localStorage.getItem('br-campaign-session')||1),available=characterDraft.keyMemoryUsedSession!==session;
+    const session=Number(localStorage.getItem('br-campaign-session')||1),available=characterDraft.keyMemoryUsedSession!==session&&!!String(characterDraft.memory||'').trim();
     if(keyMemoryToggle){keyMemoryToggle.disabled=!available;keyMemoryToggle.checked=false;}
-    if(keyMemoryStatus)keyMemoryStatus.textContent=available?'AVAILABLE · ONCE PER GAME SESSION':'USED THIS SESSION';
+    if(keyMemoryStatus)keyMemoryStatus.textContent=!String(characterDraft.memory||'').trim()?'ADD A KEY MEMORY TO YOUR PROFILE':available?'AVAILABLE · ONCE PER GAME SESSION':'USED THIS SESSION';
   }
   document.getElementById('newGameSession')?.addEventListener('click',()=>{
     const session=Number(localStorage.getItem('br-campaign-session')||1)+1;localStorage.setItem('br-campaign-session',String(session));
-    recordCampaignEvent('SESSION','New game session started · SESSION '+session,activeCharacterFileId);refreshKeyMemoryControl();
+    recordCampaignEvent('SESSION','New game session started · SESSION '+session,activeCharacterFileId);refreshKeyMemoryControl();refreshSignatureItemUseControl();
+  });
+  const signatureItemButton=document.getElementById('useSignatureItem');
+  function refreshSignatureItemUseControl(){
+    if(!signatureItemButton)return;
+    const session=Number(localStorage.getItem('br-campaign-session')||1);
+    const current=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
+    signatureItemButton.hidden=!String(characterDraft.signatureItem||'').trim()||current<=0||current>=maximum||characterDraft.signatureItemUsedSession===session;
+    signatureItemButton.textContent=characterDraft.signatureItemUsedSession===session?'SIGNATURE ITEM USED THIS SESSION':'USE SIGNATURE ITEM · RECOVER 1 RESOLVE';
+  }
+  signatureItemButton?.addEventListener('click',()=>{
+    const session=Number(localStorage.getItem('br-campaign-session')||1),current=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
+    if(!characterDraft.signatureItem||current<=0||current>=maximum||characterDraft.signatureItemUsedSession===session)return;
+    characterDraft.resolveCurrent=String(Math.min(maximum,current+1));characterDraft.signatureItemUsedSession=session;
+    const field=document.querySelector('[data-character="resolveCurrent"]');if(field)field.value=characterDraft.resolveCurrent;
+    recordCampaignEvent('SIGNATURE ITEM','Interacted with signature item; recovered 1 Resolve.',activeCharacterFileId);
+    persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
+    const note=document.getElementById('recoverySummary');if(note)note.textContent='Signature item used: recover 1 Resolve. No Downtime required.';
   });
   function refreshSpecialtyOptions(){
     if(!specialtySelect)return;
@@ -1627,7 +1648,7 @@
   pushInfoDialog?.addEventListener('click',event=>{if(event.target===pushInfoDialog)pushInfoDialog.close();});
   pushButton?.addEventListener('click',pushActiveRoll);
   document.getElementById('clearRollHistory')?.addEventListener('click',()=>{rollHistory=[];localStorage.removeItem(rollKey);renderRollHistory()});
-  refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();refreshKeyMemoryControl();
+  refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();refreshKeyMemoryControl();refreshSignatureItemUseControl();
   // Report Heat meter: a manual 1–6 tracker from the Asset Pack dial.
   const reportHeatKey='br-player-report-heat';
   const heatMeter=document.getElementById('journalHeatMeter');
@@ -1878,7 +1899,7 @@
     refreshArmorEquipControl();
     refreshStandardGearDetails();
     refreshSignatureItemCustomField();
-    refreshInventorySummary();
+    refreshInventorySummary();refreshKeyMemoryControl();refreshSignatureItemUseControl();
     refreshCurrencyValues();
     refreshConditionUI();
     refreshPlayerDashboard();
