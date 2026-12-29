@@ -298,9 +298,8 @@
     }
     const next=characterFiles[0];
     localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
-    localStorage.setItem('br-player-active-file',next.id);
-    localStorage.setItem(characterKey,JSON.stringify(next.data||{}));
-    location.reload();
+    loadCharacterFileInPlace(next.id);
+    refreshCharacterFileControls();
   });
   refreshCharacterFileControls();
 
