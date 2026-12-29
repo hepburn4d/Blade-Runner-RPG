@@ -52,21 +52,48 @@
 
   // Persistent four-Shift clock.
   const shifts = ['MORNING','DAY','EVENING','NIGHT'];
-  let shiftState = JSON.parse(localStorage.getItem('br-runner-shift') || '{"day":1,"shift":0}');
+  let shiftState = JSON.parse(localStorage.getItem('br-campaign-state') || localStorage.getItem('br-runner-shift') || '{"day":1,"shift":0}');
+  if(!Number.isInteger(shiftState.day)||shiftState.day<1)shiftState.day=1;
+  if(!Number.isInteger(shiftState.shift)||shiftState.shift<0||shiftState.shift>3)shiftState.shift=0;
+  const campaignEventKey='br-campaign-events';
+  let campaignEvents=[];try{campaignEvents=JSON.parse(localStorage.getItem(campaignEventKey)||'[]')}catch(_){campaignEvents=[]}
+  if(!Array.isArray(campaignEvents))campaignEvents=[];
+  function renderCampaignEvents(){
+    const host=document.getElementById('campaignEventFeed');if(!host)return;
+    host.replaceChildren();
+    if(!campaignEvents.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No campaign activity recorded yet.';host.append(empty);return;}
+    campaignEvents.slice(0,30).forEach(event=>{
+      const row=document.createElement('article');row.className='campaign-event-row';
+      const meta=document.createElement('small');meta.textContent='DAY '+String(event.day||1).padStart(2,'0')+' · '+(event.shift||'MORNING')+' · '+(event.type||'EVENT');
+      const detail=document.createElement('p');detail.textContent=event.detail||'';
+      row.append(meta,detail);host.append(row);
+    });
+  }
+  function saveCampaignState(){localStorage.setItem('br-campaign-state',JSON.stringify(shiftState));localStorage.setItem('br-runner-shift',JSON.stringify(shiftState));}
+  function recordCampaignEvent(type,detail,characterId=localStorage.getItem('br-player-active-file')||''){
+    campaignEvents.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type,detail,characterId,day:shiftState.day,shift:shifts[shiftState.shift],createdAt:new Date().toISOString()});
+    campaignEvents=campaignEvents.slice(0,250);localStorage.setItem(campaignEventKey,JSON.stringify(campaignEvents));renderCampaignEvents();
+  }
+  function advanceCampaignShift(reason,characterId=''){
+    shiftState.shift+=1;if(shiftState.shift>3){shiftState.shift=0;shiftState.day+=1;}
+    saveCampaignState();recordCampaignEvent('SHIFT',reason,characterId);renderShift();
+    if(typeof renderSpecialtyRecovery==='function')renderSpecialtyRecovery();
+    if(typeof refreshSkillUpgradeControls==='function')refreshSkillUpgradeControls();
+    if(typeof refreshSignatureItemUseControl==='function')refreshSignatureItemUseControl();
+  }
   function renderShift() {
     const name = document.getElementById('shiftName');
     const day = document.getElementById('shiftDay');
     if (!name || !day) return;
     name.textContent = shifts[shiftState.shift];
     day.textContent = 'DAY ' + String(shiftState.day).padStart(2,'0');
+    const playerTime=document.getElementById('playerShiftReadout');
+    if(playerTime)playerTime.textContent='DAY '+String(shiftState.day).padStart(2,'0')+' · '+shifts[shiftState.shift];
   }
   document.getElementById('nextShift')?.addEventListener('click', () => {
-    shiftState.shift += 1;
-    if (shiftState.shift > 3) { shiftState.shift = 0; shiftState.day += 1; }
-    localStorage.setItem('br-runner-shift', JSON.stringify(shiftState));
-    renderShift();
+    advanceCampaignShift('Shift advanced by Game Runner.');
   });
-  renderShift();
+  renderShift();renderCampaignEvents();
 
   // Small CSV reader supporting quoted fields and escaped quotes.
   function parseCSV(text) {
@@ -488,9 +515,12 @@
   const completeButton=document.getElementById('completeCharacterCreation');
   const specialtyMessage=document.getElementById('specialtyMessage');
   function skillUpgradeCost(rating){return ({D:5,C:10,B:15})[rating]||null;}
+  function currentCampaignSlot(){return shiftState.day+'-'+shiftState.shift;}
   function canUpgradeSkill(key){
     const cost=skillUpgradeCost(characterDraft[key]||'D');
-    return characterDraft.lifecycle==='active'&&cost!==null&&cost<=Number(characterDraft['humanity points']||0);
+    const alreadyUsed=characterDraft.lastSkillUpgradeSlot===currentCampaignSlot();
+    const downtimeActive=characterDraft.downtimeUpgradeSlot===currentCampaignSlot();
+    return characterDraft.lifecycle==='active'&&downtimeActive&&!alreadyUsed&&cost!==null&&cost<=Number(characterDraft['humanity points']||0);
   }
   function refreshSkillUpgradeControls(){
     document.querySelectorAll('.attribute-skill-group:not(.vehicle-skill-group)').forEach(panel=>panel.classList.remove('has-upgrade-available'));
@@ -509,7 +539,10 @@
     const next=({D:'C',C:'B',B:'A'})[rating];
     characterDraft['humanity points']=String(points-cost);characterDraft[key]=next;
     characterDraft.advancementHistory=Array.isArray(characterDraft.advancementHistory)?characterDraft.advancementHistory:[];
-    characterDraft.advancementHistory.push({type:'skill',skill:key,from:rating,to:next,cost,date:new Date().toISOString()});
+    characterDraft.lastSkillUpgradeSlot=currentCampaignSlot();
+    characterDraft.downtimeUpgradeSlot=null;
+    characterDraft.advancementHistory.push({type:'skill',skill:key,from:rating,to:next,cost,day:shiftState.day,shift:shifts[shiftState.shift],date:new Date().toISOString()});
+    recordCampaignEvent('SKILL ADVANCEMENT',skillLabels[key]+' increased '+rating+' → '+next+' for '+cost+' Humanity Points.');
     persistCharacterDraft();
     const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=next;
     refreshCurrencyValues();refreshLifecycleUI();refreshCharacterCalculations();
@@ -565,15 +598,15 @@
   const yearOptions = yearSelect ? [...yearSelect.options].map(option => ({value:option.value,text:option.textContent})) : [];
   function refreshExperienceOptions() {
     if (!yearSelect) return;
-    const replicant = characterDraft.type === 'Replicant';
-    const current = replicant ? 'Rookie · 0–1 years' : (characterDraft.years || yearSelect.value);
+    const current = characterDraft.years || yearSelect.value || 'Rookie · 0–1 years';
     yearSelect.replaceChildren();
-    yearOptions.filter((option,index) => index === 0 || !replicant || option.text === 'Rookie · 0–1 years').forEach(option => {
+    yearOptions.forEach(option => {
       const node = document.createElement('option'); node.value = option.value; node.textContent = option.text; yearSelect.append(node);
     });
     yearSelect.value = current;
-    yearSelect.disabled = replicant || characterDraft.lifecycle==='active' || characterDraft.lifecycle==='retired';
-    if (replicant) { characterDraft.years = current; persistCharacterDraft(); }
+    yearSelect.disabled = characterDraft.lifecycle==='active' || characterDraft.lifecycle==='retired';
+    characterDraft.years=current;
+    persistCharacterDraft();
   }
   function increasesUsed(keys, baseline) {
     return keys.reduce((total,key) => {
@@ -583,7 +616,7 @@
     }, 0);
   }
   function applyStartingBaselines() {
-    if (!experienceRules[characterDraft.type === 'Replicant' ? 'Rookie · 0–1 years' : characterDraft.years]) return;
+    if (!experienceRules[characterDraft.years]) return;
     [...attributeKeys].forEach(key => { if (!characterDraft[key]) characterDraft[key] = 'C'; });
     [...skillKeys].forEach(key => { if (!characterDraft[key]) characterDraft[key] = 'D'; });
     document.querySelectorAll('[data-character]').forEach(field => {
@@ -596,7 +629,7 @@
     const completeAttributes = attributeKeys.every(key => dieSizes[get(key)]);
     const completeSkills = skillKeys.every(key => dieSizes[get(key)]);
     const type = get('type') || 'Human';
-    const years = type === 'Replicant' ? 'Rookie · 0–1 years' : get('years');
+    const years = get('years');
     const rule = experienceRules[years];
     let healthMax = '', resolveMax = '';
     if (completeAttributes) {
@@ -634,8 +667,8 @@
     const skillValid = skillUsed !== null && skillUsed >= 0 && skillUsed <= skillBudget;
     const allRatingsComplete = completeAttributes && completeSkills;
     const isActive = characterDraft.lifecycle === 'active';
-    const allocationValid = !!rule && allRatingsComplete && attributeValid && skillValid && specialtyCount === rule.specialties;
-    const warning = !isActive && !!rule && allRatingsComplete && (!attributeValid || !skillValid || !replicantBonusValid || specialtyCount > rule.specialties);
+    const allocationValid = !!rule && allRatingsComplete && attributeValid && skillValid && attributeUsed === attributeBudget && skillUsed === skillBudget && specialtyCount === rule.specialties;
+    const warning = !isActive && !!rule && allRatingsComplete && (!attributeValid || !skillValid || attributeUsed !== attributeBudget || skillUsed !== skillBudget || !replicantBonusValid || specialtyCount > rule.specialties);
     const badge = document.getElementById('allocationBadge');
     if (badge) {
       badge.textContent = isActive ? 'ACTIVE' : allocationValid ? 'VALID' : warning ? 'CHECK REQUIRED' : 'IN PROGRESS';
@@ -644,7 +677,7 @@
     }
     if (status) {
       status.hidden = isActive || !warning;
-      status.textContent = isActive ? '' : !replicantBonusValid ? 'Replicant bonus: spend the additional increase on Strength or Agility.' : !attributeValid ? 'Attribute increases exceed the starting allowance or rating limits.' : !skillValid ? 'Skill increases exceed the starting allowance.' : specialtyCount > rule.specialties ? 'Too many starting specialties selected.' : '';
+      status.textContent = isActive ? '' : !replicantBonusValid ? 'Replicant bonus: spend the additional increase on Strength or Agility.' : attributeUsed !== attributeBudget ? 'Spend all starting attribute increases before approval.' : skillUsed !== skillBudget ? 'Spend all starting skill increases before approval.' : !attributeValid ? 'Attribute increases exceed the starting allowance or rating limits.' : !skillValid ? 'Skill increases exceed the starting allowance.' : specialtyCount > rule.specialties ? 'Too many starting specialties selected.' : '';
     }
     if (isActive) {
       if (attributeCheck) attributeCheck.textContent = 'LOCKED';
@@ -832,6 +865,7 @@
     const type=document.getElementById('injuryType').value,die=document.getElementById('injuryDie').value,sides=Number(die.slice(1)),roll=dieRoll(sides),entry=injuryTables[type][Math.min(11,roll-1)];
     const instantDeath=entry[1]&&entry[2]==='—'&&entry[3]==='—';const record={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),type,die,roll,name:entry[0],lethal:entry[1],deathSave:entry[2],healing:entry[3],effect:entry[4],status:instantDeath?'dead':'active'};
     characterDraft[injuryKey].push(record);saveInjuries();
+    recordCampaignEvent('CRITICAL INJURY',record.name+' · '+(record.lethal?'Lethal':'Non-lethal')+' · '+record.type+'.',activeCharacterFileId);
     const result=document.getElementById('injuryResult');result.textContent='D'+sides+' · '+roll+' — '+record.name+(record.lethal?' · LETHAL':'');
   });
   document.getElementById('rerollStressEffect')?.addEventListener('click',rerollCriticalStress);
@@ -929,7 +963,8 @@
     if(key==='resolveCurrent')checkStressBreak(previous,Number(characterDraft[key]));
     const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
     if(key==='resolveCurrent'&&Number(characterDraft[key])>0){const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';}
-    persistCharacterDraft();refreshPlayerDashboard();
+    persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
+    recordCampaignEvent('CONDITION CHANGE',(key==='healthCurrent'?'Health':'Resolve')+' adjusted to '+characterDraft[key]+'.',activeCharacterFileId);
   }));
   document.getElementById('downtimeInfoToggle')?.addEventListener('click',()=>{
     const button=document.getElementById('downtimeInfoToggle');
@@ -963,7 +998,10 @@
     if(h)h.value=characterDraft.healthCurrent;if(r)r.value=characterDraft.resolveCurrent;if(rm)rm.value=characterDraft.resolveMax;
     const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';
     const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.textContent=(characterDraft.type==='Replicant'?'Replicant: +2 Health. ':'Human: +1 Health. ')+resolveRecovery;
-    persistCharacterDraft();refreshPlayerDashboard();
+    persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
+    advanceCampaignShift('Downtime completed: '+healthGain+' Health; '+resolveRecovery,activeCharacterFileId);
+    characterDraft.downtimeUpgradeSlot=currentCampaignSlot();
+    persistCharacterDraft();refreshSkillUpgradeControls();refreshUpgradeBadge();
   });
   const currencyDialog=document.getElementById('currencyDialog');
   const currencyDialogValue=document.getElementById('currencyDialogValue');
@@ -1009,7 +1047,7 @@
     if(!Number.isInteger(value)||value<0){currencyDialogValue.focus();return;}
     characterDraft[editingCurrencyKey]=String(value);
     persistCharacterDraft();
-    refreshCurrencyValues();
+    refreshCurrencyValues();refreshBaselineControl();
     currencyDialog.close();
   });
   refreshCurrencyValues();
@@ -1044,7 +1082,7 @@
     maximumDialog.close();
   });
   document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { if(field.dataset.character==='resolveCurrent'){const previous=Number(field.dataset.previousValue??characterDraft.resolveCurrent??0),current=Number(field.value||0);checkStressBreak(previous,current);if(previous<=0&&current>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}} field.dataset.previousValue=field.value; refreshCharacterCalculations(); refreshPlayerDashboard(); }));
-  document.querySelector('[data-character="type"]')?.addEventListener('change', () => { refreshExperienceOptions(); refreshArchetypes(); refreshCharacterCalculations(); });
+  document.querySelector('[data-character="type"]')?.addEventListener('change', () => { refreshExperienceOptions(); refreshArchetypes(); refreshCharacterCalculations(); refreshBaselineControl(); });
   yearSelect?.addEventListener('change', () => { characterDraft.years = yearSelect.value; applyStartingBaselines(); refreshCharacterCalculations(); });
   refreshExperienceOptions();
   applyStartingBaselines();
@@ -1282,7 +1320,7 @@
     } else if(characterDraft[key].includes(value))return;
     if(key==='weaponsList'&&characterDraft.weaponsList.length>=3){const message=document.getElementById('weaponMessage');if(message)message.textContent='Weapon limit reached. Remove a weapon before adding another.';return;}
     characterDraft[key].push(value);
-    persistCharacterDraft();select.value='';renderSelectionList(listId,key,emptyText);refreshCharacterCalculations();refreshInventorySummary();
+    persistCharacterDraft();select.value='';renderSelectionList(listId,key,emptyText);if(key==='specialties')renderSpecialtyRecovery();refreshCharacterCalculations();refreshInventorySummary();
   }
   document.getElementById('addSpecialty')?.addEventListener('click',()=>{
     if(characterDraft.lifecycle==='active'){
@@ -1295,7 +1333,7 @@
       characterDraft.advancementHistory=Array.isArray(characterDraft.advancementHistory)?characterDraft.advancementHistory:[];
       characterDraft.advancementHistory.push({type:'specialty',specialty:value,cost:5,shift:'LAPD Training Grounds',date:new Date().toISOString()});
       persistCharacterDraft();select.value='';refreshSpecialtyAddControl();
-      renderSelectionList('specialtyList','specialties','No specialties selected.');refreshCharacterCalculations();
+      renderSelectionList('specialtyList','specialties','No specialties selected.');renderSpecialtyRecovery();refreshCharacterCalculations();
       refreshCurrencyValues();
       if(specialtyMessage)specialtyMessage.textContent=value+' learned. 5 Promotion Points spent; record one Shift at the LAPD Training Grounds.';
       return;
@@ -1330,6 +1368,7 @@
     refreshSignatureItemCustomField();
     persistCharacterDraft();
     refreshInventorySummary();
+    refreshSignatureItemUseControl();
   });
   signatureItemDescription?.addEventListener('input',refreshInventorySummary);
   refreshSignatureItemCustomField();
@@ -1380,11 +1419,11 @@
     host.querySelectorAll('.armor-equip-toggle').forEach(button=>button.remove());
     if(!characterDraft.armor)return;
     const button=document.createElement('button');button.type='button';button.className='outline-button equip-toggle armor-equip-toggle';button.textContent=characterDraft.armorEquipped?'UNEQUIP ARMOUR':'EQUIP ARMOUR';
-    button.addEventListener('click',()=>{characterDraft.armorEquipped=!characterDraft.armorEquipped;persistCharacterDraft();refreshArmorEquipControl();refreshInventorySummary();});
+    button.addEventListener('click',()=>{characterDraft.armorEquipped=!characterDraft.armorEquipped;persistCharacterDraft();refreshArmorEquipControl();refreshInventorySummary();refreshRollPreview();});
     host.append(button);
   }
-  document.querySelector('[data-character="armor"]')?.addEventListener('change',()=>{characterDraft.armor=document.querySelector('[data-character="armor"]').value;characterDraft.armorEquipped=false;refreshArmorDetails();refreshArmorEquipControl();refreshInventorySummary();});
-  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshArmorDetails();refreshArmorEquipControl();refreshStandardGearDetails();refreshCharacterCalculations();refreshInventorySummary();
+  document.querySelector('[data-character="armor"]')?.addEventListener('change',()=>{characterDraft.armor=document.querySelector('[data-character="armor"]').value;characterDraft.armorEquipped=false;refreshArmorDetails();refreshArmorEquipControl();refreshInventorySummary();refreshRollPreview();});
+  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');renderSpecialtyRecovery();refreshBaselineControl();refreshArmorDetails();refreshArmorEquipControl();refreshStandardGearDetails();refreshCharacterCalculations();refreshInventorySummary();
 
   // Player skill roller, following Core Rulebook Base Dice and pushing rules.
   const dieByRating={A:12,B:10,C:8,D:6};
@@ -1405,8 +1444,9 @@
   const rollWeaponStats=document.getElementById('rollWeaponStats');
   const rangeOrder=['Engaged','Short','Medium','Long','Extreme'];
   function equippedWeaponChoices(skill){
-    const names=[...(characterDraft.weaponsList||[])].filter(name=>(characterDraft.equippedWeapons||[]).includes(name)&&getWeaponProfile(name)&&getWeaponProfile(name).damage!=='—');
-    return names.filter(name=>skill==='firearms'?getWeaponProfile(name).max!=='—':getWeaponProfile(name).max==='—');
+    const names=[...(characterDraft.weaponsList||[]),...(characterDraft.standardGear||[]).filter(name=>['PK-D Blaster','PK-D 5223 Blaster','.357 Subcompact'].includes(name))];
+    const unique=[...new Set(names)].filter(name=>(characterDraft.equippedWeapons||[]).includes(name)&&getWeaponProfile(name)&&getWeaponProfile(name).damage!=='—');
+    return unique.filter(name=>skill==='firearms'?getWeaponProfile(name).max!=='—':getWeaponProfile(name).max==='—');
   }
   function refreshRollWeapon(){
     if(!rollWeaponControls||!rollWeaponSelect)return;
@@ -1478,6 +1518,20 @@
     const pushControls=document.createElement('div');pushControls.className='roll-push-controls';pushControls.append(pushButton,pushInfoButton);pushControls.hidden=false;
     const resultRow=document.createElement('div');resultRow.className='roll-result-row';resultRow.append(dice,pushControls);
     rollResult.append(title,resultRow,cost);
+    const session=Number(localStorage.getItem('br-campaign-session')||1);
+    const hasMemory=['memoryWhen','memoryWho','memoryWhere','memoryWhat','memoryFeeling','memory'].some(key=>String(characterDraft[key]||'').trim());
+    if(!activeRoll.keyMemoryUsed&&activeRoll.pushes===0&&hasMemory&&characterDraft.keyMemoryUsedSession!==session){
+      const memoryButton=document.createElement('button');memoryButton.type='button';memoryButton.className='outline-button key-memory-use-button';memoryButton.textContent='USE KEY MEMORY · ADD D'+Math.min(activeRoll.attributeDie,activeRoll.skillDie);
+      memoryButton.addEventListener('click',()=>{
+        if(!activeRoll||activeRoll.keyMemoryUsed||activeRoll.pushes>0||characterDraft.keyMemoryUsedSession===session)return;
+        const sides=Math.min(activeRoll.attributeDie,activeRoll.skillDie);
+        activeRoll.dice.push({sides,kind:'key-memory',value:dieRoll(sides)});
+        activeRoll.keyMemoryUsed=true;characterDraft.keyMemoryUsedSession=session;
+        recordCampaignEvent('KEY MEMORY','Key Memory invoked after the initial roll; added D'+sides+'.',activeCharacterFileId);
+        persistCharacterDraft();refreshKeyMemoryControl();renderRollResult();
+      });
+      rollResult.append(memoryButton);
+    }
     if(activeRoll.weapon){const weapon=document.createElement('p');weapon.className='roll-weapon-outcome';weapon.textContent=activeRoll.weapon.name+' · DAMAGE '+activeRoll.weapon.damage+' · CRIT '+activeRoll.weapon.crit+' · '+activeRoll.weapon.type+' · '+activeRoll.weapon.range+' RANGE'+(activeRoll.weapon.outOfRange?' · DISADVANTAGE: BEYOND MAX RANGE':'');rollResult.append(weapon);}
     pushButton.disabled=!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.selected&&d.value!==1);
     pushButton.textContent=activeRoll.pushes>=activeRoll.maxPushes?'PUSH LIMIT REACHED':'PUSH ROLL';
@@ -1500,17 +1554,19 @@
       const effect=(injury.effect||'').toLowerCase();
       return effect.includes('disadvantage to all '+skill+' rolls')||effect.includes('disadvantage to '+skillNames[skill])||(effect.includes('disadvantage to ')&&effect.includes(skillNames[skill]));
     });
+    const armorSkills={'Police Heavy Duty Street Gear':['mobility','stealth','observation','connections','manipulation'],'Police Undershirt Armor':['mobility','stealth'],'Police Multi-Tool Bracer':['stealth']};
+    const armorPenalty=!!characterDraft.armorEquipped&&!!armorSkills[characterDraft.armor]?.includes(skill);
     const stressName=(stressRoll?.name||'').toLowerCase();
     const blocked=['to live in fear','too bad she won’t live','no choice, pal','twice as quit','time to die','more human than human','i’ve seen things'];
     const stressBlocked=blocked.includes(stressName);
     const shakes=stressName==='shakes? me too';
-    return {injuryPenalty,stressBlocked,shakes};
+    return {injuryPenalty,armorPenalty,stressBlocked,shakes};
   }
   function rollInitial(){
     const p=poolRatings(),conditions=rollCondition();
     let advantages=(rollModifier.value==='advantage'?1:0)+(specialtySelect?.value?1:0);
-    let disadvantages=(rollModifier.value==='disadvantage'?1:0)+(conditions.injuryPenalty||conditions.shakes?1:0);
-    const selectedWeapon=rollWeaponControls&&!rollWeaponControls.hidden?weaponData[rollWeaponSelect?.value]:null;
+    let disadvantages=(rollModifier.value==='disadvantage'?1:0)+(conditions.injuryPenalty||conditions.armorPenalty||conditions.shakes?1:0);
+    const selectedWeapon=rollWeaponControls&&!rollWeaponControls.hidden?getWeaponProfile(rollWeaponSelect?.value):null;
     const selectedWeaponName=rollWeaponSelect?.value||'';
     const selectedRange=rollWeaponRange?.value||'Engaged';
     const maxRangeIndex=selectedWeapon?rangeOrder.indexOf(selectedWeapon.max):-1;
@@ -1522,8 +1578,8 @@
     if(modifier==='disadvantage')dice.splice(p.attributeDie<=p.skillDie?0:1,1);
     dice=dice.map(d=>({...d,value:dieRoll(d.sides)}));
     const type=p.skill==='driving'?'manual':characterDraft.type==='Replicant'?'stress':(p.attribute==='strength'||p.attribute==='agility'?'damage':'stress');
-    activeRoll={skill:p.skill,dice,pushes:0,maxPushes:conditions.shakes?0:(characterDraft.type==='Replicant'?2:1),costType:type,cost:0,attribute:p.attribute,canPush:!conditions.shakes,weapon:selectedWeapon?{name:selectedWeaponName,...selectedWeapon,range:selectedRange,outOfRange}:null};
-    renderRollResult();saveRollHistory();
+    activeRoll={skill:p.skill,dice,pushes:0,maxPushes:conditions.shakes?0:(characterDraft.type==='Replicant'?2:1),costType:type,cost:0,attribute:p.attribute,attributeDie:p.attributeDie,skillDie:p.skillDie,canPush:!conditions.shakes,keyMemoryUsed:false,weapon:selectedWeapon?{name:selectedWeaponName,...selectedWeapon,range:selectedRange,outOfRange}:null};
+    renderRollResult();saveRollHistory();refreshKeyMemoryControl();
   }
   function pushActiveRoll(){
     if(!activeRoll||activeRoll.pushes>=activeRoll.maxPushes)return;
@@ -1539,12 +1595,18 @@
       const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
       persistCharacterDraft();
       refreshPlayerDashboard();
+      recordCampaignEvent('PUSH CONSEQUENCE',cost+' '+(activeRoll.costType==='damage'?'Health':'Resolve')+' lost from pushing '+rollName(activeRoll.skill)+'.',activeCharacterFileId);refreshSignatureItemUseControl();
     }
     selectedDice.forEach(d=>{
       d.value=dieRoll(d.sides);
       d.selected=false;
     });
     activeRoll.pushes++;activeRoll.cost+=cost;
+    if(activeRoll.keyMemoryUsed&&successes(activeRoll.dice)===0&&activeRoll.pushes>=activeRoll.maxPushes){
+      const before=Number(characterDraft.resolveCurrent||0);characterDraft.resolveCurrent=String(Math.max(0,before-1));
+      checkStressBreak(before,Number(characterDraft.resolveCurrent));const field=document.querySelector('[data-character="resolveCurrent"]');if(field)field.value=characterDraft.resolveCurrent;
+      recordCampaignEvent('KEY MEMORY CONSEQUENCE','Key Memory roll failed after pushing; 1 Resolve lost.',activeCharacterFileId);persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
+    }
     renderRollResult();saveRollHistory();
   }
   const specialtyAdvantages={
@@ -1557,6 +1619,34 @@
     'Kickbacks':{skills:['connections'],description:'Buying or selling on the black market'}
   };
   const specialtySelect=document.getElementById('rollSpecialty');
+  const keyMemoryStatus=document.getElementById('keyMemoryStatus');
+  function refreshKeyMemoryControl(){
+    const session=Number(localStorage.getItem('br-campaign-session')||1),hasMemory=['memoryWhen','memoryWho','memoryWhere','memoryWhat','memoryFeeling','memory'].some(key=>String(characterDraft[key]||'').trim()),available=characterDraft.keyMemoryUsedSession!==session&&hasMemory;
+    if(keyMemoryStatus)keyMemoryStatus.textContent=!hasMemory?'ADD A KEY MEMORY TO YOUR PROFILE':available?'AVAILABLE · ONCE PER GAME SESSION':'USED THIS SESSION';
+  }
+  document.querySelectorAll('#personalHistoryEditor [data-character]').forEach(field=>field.addEventListener('input',refreshKeyMemoryControl));
+  document.getElementById('newGameSession')?.addEventListener('click',()=>{
+    const session=Number(localStorage.getItem('br-campaign-session')||1)+1;localStorage.setItem('br-campaign-session',String(session));
+    if((characterDraft.specialties||[]).includes('Sycophant')){characterDraft['promotion points']=String(Number(characterDraft['promotion points']||0)+1);recordCampaignEvent('SESSION AWARD','Sycophant: +1 Promotion Point for the completed session.',activeCharacterFileId);persistCharacterDraft();refreshCurrencyValues();}
+    recordCampaignEvent('SESSION','New game session started · SESSION '+session,activeCharacterFileId);refreshKeyMemoryControl();refreshSignatureItemUseControl();
+  });
+  const signatureItemButton=document.getElementById('useSignatureItem');
+  function refreshSignatureItemUseControl(){
+    if(!signatureItemButton)return;
+    const session=Number(localStorage.getItem('br-campaign-session')||1);
+    const current=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
+    signatureItemButton.hidden=!String(characterDraft.signatureItem||'').trim()||current<=0||current>=maximum||characterDraft.signatureItemUsedSession===session;
+    signatureItemButton.textContent=characterDraft.signatureItemUsedSession===session?'SIGNATURE ITEM USED THIS SESSION':'USE SIGNATURE ITEM · RECOVER 1 RESOLVE';
+  }
+  signatureItemButton?.addEventListener('click',()=>{
+    const session=Number(localStorage.getItem('br-campaign-session')||1),current=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
+    if(!characterDraft.signatureItem||current<=0||current>=maximum||characterDraft.signatureItemUsedSession===session)return;
+    characterDraft.resolveCurrent=String(Math.min(maximum,current+1));characterDraft.signatureItemUsedSession=session;
+    const field=document.querySelector('[data-character="resolveCurrent"]');if(field)field.value=characterDraft.resolveCurrent;
+    recordCampaignEvent('SIGNATURE ITEM','Interacted with signature item; recovered 1 Resolve.',activeCharacterFileId);
+    persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
+    const note=document.getElementById('recoverySummary');if(note)note.textContent='Signature item used: recover 1 Resolve. No Downtime required.';
+  });
   function refreshSpecialtyOptions(){
     if(!specialtySelect)return;
     const skill=rollSkill?.value||'close combat',current=specialtySelect.value;
@@ -1589,7 +1679,103 @@
   pushInfoDialog?.addEventListener('click',event=>{if(event.target===pushInfoDialog)pushInfoDialog.close();});
   pushButton?.addEventListener('click',pushActiveRoll);
   document.getElementById('clearRollHistory')?.addEventListener('click',()=>{rollHistory=[];localStorage.removeItem(rollKey);renderRollHistory()});
-  refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();
+  refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();refreshKeyMemoryControl();refreshSignatureItemUseControl();
+  // Rulebook-backed once-per-Shift recovery specialties.
+  const specialtyRecoveryHost=document.getElementById('specialtyRecoveryControls');
+  function renderSpecialtyRecovery(){
+    if(!specialtyRecoveryHost)return;
+    specialtyRecoveryHost.replaceChildren();
+    const owned=['Counselor','Hip Flask','Origami','Smokes'].filter(name=>(characterDraft.specialties||[]).includes(name));
+    if(!owned.length){const p=document.createElement('p');p.className='muted';p.textContent='No personal recovery specialties selected.';specialtyRecoveryHost.append(p);return;}
+    const uses=characterDraft.specialtyRecoveryUses||{};
+    owned.forEach(name=>{
+      const used=uses[name]===currentCampaignSlot();
+      if(name==='Counselor'){
+        const targets=characterFiles.filter(file=>file.id!==activeCharacterFileId&&file.data&&file.data.lifecycle==='active'&&Number(file.data.resolveCurrent||0)<Number(file.data.resolveMax||0));
+        const select=document.createElement('select');select.setAttribute('aria-label','Character to help with Counselor');
+        select.append(new Option(targets.length?'Select a character':'No character needs Resolve recovery',''));
+        targets.forEach(file=>select.append(new Option(file.name||'Unnamed Runner',file.id)));
+        const button=document.createElement('button');button.type='button';button.className='outline-button';button.textContent=used?'COUNSELOR · USED THIS SHIFT':'COUNSELOR · RECOVER 1 RESOLVE FOR ANOTHER RUNNER';
+        button.disabled=used||!targets.length;
+        button.addEventListener('click',()=>{
+          const target=characterFiles.find(file=>file.id===select.value),data=target?.data;
+          if(uses.Counselor===currentCampaignSlot()||!data||Number(data.resolveCurrent||0)>=Number(data.resolveMax||0))return;
+          data.resolveCurrent=String(Math.min(Number(data.resolveMax||0),Number(data.resolveCurrent||0)+1));
+          if(Number(data.resolveCurrent)>0){data.stressEffects='';data.stressRoll=null;}
+          characterDraft.specialtyRecoveryUses=characterDraft.specialtyRecoveryUses||{};
+          characterDraft.specialtyRecoveryUses.Counselor=currentCampaignSlot();
+          localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
+          recordCampaignEvent('COUNSELOR',characterDraft.name+' helped '+(target.name||'another Runner')+' recover 1 Resolve.',activeCharacterFileId);
+          persistCharacterDraft();renderSpecialtyRecovery();
+        });
+        specialtyRecoveryHost.append(select,button);return;
+      }
+      const button=document.createElement('button');button.type='button';button.className='outline-button';button.textContent=used?name.toUpperCase()+' · USED THIS SHIFT':name.toUpperCase()+' · RECOVER 1 RESOLVE';
+      button.disabled=used||Number(characterDraft.resolveCurrent||0)>=Number(characterDraft.resolveMax||0);
+      button.addEventListener('click',()=>{
+        const current=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
+        if(uses[name]===currentCampaignSlot()||current>=maximum)return;
+        characterDraft.resolveCurrent=String(Math.min(maximum,current+1));
+        characterDraft.specialtyRecoveryUses=characterDraft.specialtyRecoveryUses||{};
+        characterDraft.specialtyRecoveryUses[name]=currentCampaignSlot();
+        if(current<=0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}
+        const field=document.querySelector('[data-character="resolveCurrent"]');if(field)field.value=characterDraft.resolveCurrent;
+        recordCampaignEvent('SPECIALTY RECOVERY',name+' used to recover 1 Resolve.',activeCharacterFileId);
+        persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();renderSpecialtyRecovery();
+      });
+      specialtyRecoveryHost.append(button);
+    });
+  }
+  renderSpecialtyRecovery();
+
+  // Replicant Post-Traumatic Baseline Test, Core Rulebook p. 177.
+  const baselinePanel=document.getElementById('baselinePanel');
+  const baselineButton=document.getElementById('runBaselineTest');
+  const baselineResult=document.getElementById('baselineResult');
+  function refreshBaselineControl(){
+    const isReplicant=characterDraft.type==='Replicant';
+    const triggered=characterDraft.lifecycle==='active'&&(Number(characterDraft['promotion points']||0)<=0||Number(characterDraft.resolveCurrent||0)<=0);
+    if(baselinePanel)baselinePanel.hidden=!isReplicant;
+    if(baselineButton)baselineButton.disabled=!triggered||characterDraft.lifecycle==='retired';
+    if(baselineButton)baselineButton.textContent=triggered?'TAKE BASELINE TEST':'AVAILABLE AT ZERO PROMOTION POINTS OR WHEN BROKEN BY STRESS';
+  }
+  baselineButton?.addEventListener('click',()=>{
+    if(characterDraft.type!=='Replicant'||characterDraft.lifecycle!=='active'||(Number(characterDraft['promotion points']||0)>0&&Number(characterDraft.resolveCurrent||0)>0))return;
+    const insightDie=dieByRating[characterDraft.insight||'D']||6,empathyDie=dieByRating[characterDraft.empathy||'C']||8,resolve=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
+    const modifier=resolve>=maximum?'advantage':resolve<maximum/2?'disadvantage':'normal';
+    let dice=[{sides:empathyDie,value:dieRoll(empathyDie)},{sides:insightDie,value:dieRoll(insightDie)}];
+    if(modifier==='advantage'){const sides=Math.min(empathyDie,insightDie);dice.push({sides,value:dieRoll(sides)});}
+    if(modifier==='disadvantage')dice.splice(empathyDie<=insightDie?0:1,1);
+    const success=dice.some(die=>die.value>=6),diceText=dice.map(die=>'D'+die.sides+' '+die.value).join(' / '),failures=Number(characterDraft.baselineTestFailures||0);
+    advanceCampaignShift('Replicant Baseline Test completed at LAPD.',activeCharacterFileId);
+    if(success){
+      characterDraft['promotion points']=String(Number(characterDraft['promotion points']||0)+1);
+      characterDraft.baselineTestFailures=0;
+      baselineResult.textContent='SUCCESS · INSIGHT D'+insightDie+' + EMPATHY D'+empathyDie+' · '+diceText+' · +1 Promotion Point. Failure escalation reset.';
+    }else{
+      characterDraft['humanity points']=String(Number(characterDraft['humanity points']||0)+1);
+      characterDraft['promotion points']=String(Math.max(0,Number(characterDraft['promotion points']||0)-1));
+      characterDraft.baselineTestFailures=failures+1;
+      if(characterDraft.baselineTestFailures===1){
+        baselineResult.textContent='FAILURE · INSIGHT D'+insightDie+' + EMPATHY D'+empathyDie+' · '+diceText+' · +1 Humanity Point, −1 Promotion Point. Verbal warning.';
+      }else if(characterDraft.baselineTestFailures===2){
+        characterDraft.resolveMax=String(Math.max(0,maximum-1));
+        characterDraft.resolveMaxOverride=Number(characterDraft.resolveMax);
+        characterDraft.resolveCurrent=String(Number(characterDraft.resolveMax));
+        characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;
+        characterDraft.permanentResolveLoss=Number(characterDraft.permanentResolveLoss||0)+1;
+        baselineResult.textContent='SECOND FAILURE · +1 Humanity Point, −1 Promotion Point. Recalibration required: one additional Shift; all stress cleared and maximum Resolve permanently reduced by 1.';
+        advanceCampaignShift('Mandatory Replicant recalibration completed; maximum Resolve permanently reduced by 1.',activeCharacterFileId);
+      }else{
+        characterDraft.lifecycle='retired';characterDraft.permanentStress=true;
+        baselineResult.textContent='THIRD FAILURE · Immediate retirement. +1 Humanity Point and −1 Promotion Point.';
+      }
+    }
+    recordCampaignEvent('BASELINE TEST',baselineResult.textContent,activeCharacterFileId);
+    persistCharacterDraft();refreshSignatureItemUseControl();refreshCurrencyValues();refreshConditionUI();refreshPlayerDashboard();refreshLifecycleUI();renderStressEffect();refreshBaselineControl();
+  });
+  refreshBaselineControl();
+
   // Report Heat meter: a manual 1–6 tracker from the Asset Pack dial.
   const reportHeatKey='br-player-report-heat';
   const heatMeter=document.getElementById('journalHeatMeter');
@@ -1669,11 +1855,14 @@
     const caseName = storyCaseName?.value.trim(), body = storyBody?.value.trim();
     if (!caseName || !body) { (!caseName ? storyCaseName : storyBody)?.focus(); return; }
     localStorage.setItem(storyCaseNameKey,caseName);
-    storyEntries.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), caseName, day:Number(storyDay?.value||1), shift:Number(storyShift?.value||1), body, createdAt: new Date().toISOString()});
+    storyEntries.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), caseName, day:shiftState.day, shift:shiftState.shift+1, body, createdAt: new Date().toISOString()});
+    recordCampaignEvent('JOURNAL ENTRY',caseName+': '+body.slice(0,160),activeCharacterFileId);
     localStorage.setItem(storyKey, JSON.stringify(storyEntries));
     storyBody.value = ''; renderStoryEntries();
   });
   renderStoryEntries();
+  if(storyDay)storyDay.disabled=true;
+  if(storyShift)storyShift.disabled=true;
 
   // Keep secondary character-sheet sections accessible without forcing long scrolls.
   function makeDisclosure(panel, defaultOpen = false) {
@@ -1833,11 +2022,12 @@
     renderSelectionList('specialtyList','specialties','No specialties selected.');
     renderSelectionList('gearList','additionalGear','No additional gear recorded.');
     renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');
+    renderSpecialtyRecovery();refreshBaselineControl();
     refreshArmorDetails();
     refreshArmorEquipControl();
     refreshStandardGearDetails();
     refreshSignatureItemCustomField();
-    refreshInventorySummary();
+    refreshInventorySummary();refreshKeyMemoryControl();refreshSignatureItemUseControl();
     refreshCurrencyValues();
     refreshConditionUI();
     refreshPlayerDashboard();
