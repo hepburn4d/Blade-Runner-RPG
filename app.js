@@ -1518,6 +1518,20 @@
     const pushControls=document.createElement('div');pushControls.className='roll-push-controls';pushControls.append(pushButton,pushInfoButton);pushControls.hidden=false;
     const resultRow=document.createElement('div');resultRow.className='roll-result-row';resultRow.append(dice,pushControls);
     rollResult.append(title,resultRow,cost);
+    const session=Number(localStorage.getItem('br-campaign-session')||1);
+    const hasMemory=['memoryWhen','memoryWho','memoryWhere','memoryWhat','memoryFeeling','memory'].some(key=>String(characterDraft[key]||'').trim());
+    if(!activeRoll.keyMemoryUsed&&activeRoll.pushes===0&&hasMemory&&characterDraft.keyMemoryUsedSession!==session){
+      const memoryButton=document.createElement('button');memoryButton.type='button';memoryButton.className='outline-button key-memory-use-button';memoryButton.textContent='USE KEY MEMORY · ADD D'+Math.min(activeRoll.attributeDie,activeRoll.skillDie);
+      memoryButton.addEventListener('click',()=>{
+        if(!activeRoll||activeRoll.keyMemoryUsed||activeRoll.pushes>0||characterDraft.keyMemoryUsedSession===session)return;
+        const sides=Math.min(activeRoll.attributeDie,activeRoll.skillDie);
+        activeRoll.dice.push({sides,kind:'key-memory',value:dieRoll(sides)});
+        activeRoll.keyMemoryUsed=true;characterDraft.keyMemoryUsedSession=session;
+        recordCampaignEvent('KEY MEMORY','Key Memory invoked after the initial roll; added D'+sides+'.',activeCharacterFileId);
+        persistCharacterDraft();refreshKeyMemoryControl();renderRollResult();
+      });
+      rollResult.append(memoryButton);
+    }
     if(activeRoll.weapon){const weapon=document.createElement('p');weapon.className='roll-weapon-outcome';weapon.textContent=activeRoll.weapon.name+' · DAMAGE '+activeRoll.weapon.damage+' · CRIT '+activeRoll.weapon.crit+' · '+activeRoll.weapon.type+' · '+activeRoll.weapon.range+' RANGE'+(activeRoll.weapon.outOfRange?' · DISADVANTAGE: BEYOND MAX RANGE':'');rollResult.append(weapon);}
     pushButton.disabled=!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.selected&&d.value!==1);
     pushButton.textContent=activeRoll.pushes>=activeRoll.maxPushes?'PUSH LIMIT REACHED':'PUSH ROLL';
@@ -1550,7 +1564,7 @@
   }
   function rollInitial(){
     const p=poolRatings(),conditions=rollCondition();
-    let advantages=(rollModifier.value==='advantage'?1:0)+(specialtySelect?.value?1:0)+(document.getElementById('useKeyMemory')?.checked?1:0);
+    let advantages=(rollModifier.value==='advantage'?1:0)+(specialtySelect?.value?1:0);
     let disadvantages=(rollModifier.value==='disadvantage'?1:0)+(conditions.injuryPenalty||conditions.armorPenalty||conditions.shakes?1:0);
     const selectedWeapon=rollWeaponControls&&!rollWeaponControls.hidden?weaponData[rollWeaponSelect?.value]:null;
     const selectedWeaponName=rollWeaponSelect?.value||'';
@@ -1564,11 +1578,8 @@
     if(modifier==='disadvantage')dice.splice(p.attributeDie<=p.skillDie?0:1,1);
     dice=dice.map(d=>({...d,value:dieRoll(d.sides)}));
     const type=p.skill==='driving'?'manual':characterDraft.type==='Replicant'?'stress':(p.attribute==='strength'||p.attribute==='agility'?'damage':'stress');
-    const keyMemoryUsed=!!document.getElementById('useKeyMemory')?.checked;
-    if(keyMemoryUsed){characterDraft.keyMemoryUsedSession=Number(localStorage.getItem('br-campaign-session')||1);const toggle=document.getElementById('useKeyMemory');if(toggle)toggle.checked=false;}
-    activeRoll={skill:p.skill,dice,pushes:0,maxPushes:conditions.shakes?0:(characterDraft.type==='Replicant'?2:1),costType:type,cost:0,attribute:p.attribute,canPush:!conditions.shakes,keyMemoryUsed,weapon:selectedWeapon?{name:selectedWeaponName,...selectedWeapon,range:selectedRange,outOfRange}:null};
-    if(keyMemoryUsed)recordCampaignEvent('KEY MEMORY','Key Memory used for advantage on '+rollName(p.skill)+'.',activeCharacterFileId);
-    renderRollResult();saveRollHistory();persistCharacterDraft();refreshKeyMemoryControl();
+    activeRoll={skill:p.skill,dice,pushes:0,maxPushes:conditions.shakes?0:(characterDraft.type==='Replicant'?2:1),costType:type,cost:0,attribute:p.attribute,attributeDie:p.attributeDie,skillDie:p.skillDie,canPush:!conditions.shakes,keyMemoryUsed:false,weapon:selectedWeapon?{name:selectedWeaponName,...selectedWeapon,range:selectedRange,outOfRange}:null};
+    renderRollResult();saveRollHistory();refreshKeyMemoryControl();
   }
   function pushActiveRoll(){
     if(!activeRoll||activeRoll.pushes>=activeRoll.maxPushes)return;
@@ -1608,11 +1619,9 @@
     'Kickbacks':{skills:['connections'],description:'Buying or selling on the black market'}
   };
   const specialtySelect=document.getElementById('rollSpecialty');
-  const keyMemoryToggle=document.getElementById('useKeyMemory');
   const keyMemoryStatus=document.getElementById('keyMemoryStatus');
   function refreshKeyMemoryControl(){
     const session=Number(localStorage.getItem('br-campaign-session')||1),hasMemory=['memoryWhen','memoryWho','memoryWhere','memoryWhat','memoryFeeling','memory'].some(key=>String(characterDraft[key]||'').trim()),available=characterDraft.keyMemoryUsedSession!==session&&hasMemory;
-    if(keyMemoryToggle){keyMemoryToggle.disabled=!available;keyMemoryToggle.checked=false;}
     if(keyMemoryStatus)keyMemoryStatus.textContent=!hasMemory?'ADD A KEY MEMORY TO YOUR PROFILE':available?'AVAILABLE · ONCE PER GAME SESSION':'USED THIS SESSION';
   }
   document.querySelectorAll('#personalHistoryEditor [data-character]').forEach(field=>field.addEventListener('input',refreshKeyMemoryControl));
