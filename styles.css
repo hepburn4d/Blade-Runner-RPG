@@ -4453,7 +4453,7 @@ body:has(#view-player-city-map.active){
 /* BUILD 0.5.211 — keep the date control inside the Identity form's right edge. */
 .identity-basics.player-form > label.birth-date-field {
   box-sizing: border-box !important;
-  width: calc(100% - 18px) !important;
+  width: calc(100% - 22px) !important;
   max-width: calc(100% - 18px) !important;
   justify-self: start !important;
   margin-right: 0 !important;
