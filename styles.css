@@ -3705,3 +3705,45 @@ main{padding-top:8px}
   display:block;
   margin-top:0;
 }
+
+
+/* BUILD 0.5.180 — unify all primary Identity form controls to the compact 44px height. */
+.identity-basics.player-form > label:not(.birth-date-field) > input,
+.identity-basics.player-form > label:not(.birth-date-field) > select,
+.identity-basics.player-form > .form-pair > label > select,
+.identity-basics.player-form > .form-pair > label .field-with-info > select{
+  box-sizing:border-box !important;
+  height:44px !important;
+  min-height:44px !important;
+  max-height:44px !important;
+}
+.identity-basics.player-form > .form-pair .field-with-info{
+  height:44px !important;
+  min-height:44px !important;
+  max-height:44px !important;
+  align-items:stretch !important;
+}
+.identity-basics.player-form > .form-pair .field-with-info > .info-link{
+  height:44px !important;
+  min-height:44px !important;
+  max-height:44px !important;
+  width:44px !important;
+  min-width:44px !important;
+  max-width:44px !important;
+}
+.identity-basics.player-form > label.birth-date-field{
+  height:44px !important;
+  min-height:44px !important;
+  max-height:44px !important;
+}
+.identity-basics.player-form > label.birth-date-field > input[type="date"]{
+  box-sizing:border-box !important;
+  height:44px !important;
+  min-height:44px !important;
+  max-height:44px !important;
+  line-height:44px !important;
+}
+.identity-basics.player-form > label.birth-date-field > input[type="date"]::-webkit-date-and-time-value{
+  height:44px !important;
+  line-height:44px !important;
+}
