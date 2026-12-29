@@ -2070,8 +2070,31 @@
       target.style.left=clamp(tx,0,cityStage.clientWidth)+'px';
       target.style.top=clamp(ty,0,cityStage.clientHeight)+'px';
       const showTarget=ns>os+.001;
-      if(showTarget){target.style.width='78%';target.style.height='68%';target.classList.add('active');flash.classList.remove('flicker');void flash.offsetWidth;flash.classList.add('flicker');}else{target.classList.remove('active');flash.classList.remove('flicker');}
-      let frame=0;const step=()=>{const t=frame/8;scale=os+(ns-os)*t;x=ox+(nx-ox)*t;y=oy+(ny-oy)*t;if(showTarget){target.style.width=(78-34*t)+'%';target.style.height=(68-30*t)+'%';}paint();cityStage.classList.toggle('map-glitch-frame',frame%2===0);if(frame++<8)setTimeout(step,83);else{scale=ns;x=nx;y=ny;paint();target.classList.remove('active');cityStage.classList.remove('map-glitch-frame');busy=false;}};step();
+      if(showTarget){
+        target.style.width='78%';target.style.height='68%';
+        target.style.transform='translate(-50%,-50%) scale(1)';
+        target.classList.add('active');
+        flash.classList.remove('flicker');void flash.offsetWidth;flash.classList.add('flicker');
+      }else{
+        target.classList.remove('active');
+        flash.classList.remove('flicker');
+      }
+      const duration=650;
+      let startedAt=null;
+      const step=now=>{
+        if(startedAt===null)startedAt=now;
+        const raw=Math.min(1,(now-startedAt)/duration);
+        const t=1-Math.pow(1-raw,3);
+        scale=os+(ns-os)*t;x=ox+(nx-ox)*t;y=oy+(ny-oy)*t;
+        if(showTarget)target.style.transform='translate(-50%,-50%) scale('+(1-.44*t)+','+(1-.44*t)+')';
+        paint();
+        if(raw<1){requestAnimationFrame(step);return;}
+        scale=ns;x=nx;y=ny;paint();
+        target.classList.remove('active');
+        target.style.transform='translate(-50%,-50%)';
+        busy=false;
+      };
+      requestAnimationFrame(step);
     }
     function zoomAt(cx,cy,factor){
       const r=cityStage.getBoundingClientRect(),px=cx-r.left-r.width/2,py=cy-r.top-r.height/2,n=clamp(scale*factor,MIN_ZOOM,MAX_ZOOM),ratio=n/scale;
