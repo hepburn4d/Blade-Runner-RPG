@@ -1592,11 +1592,11 @@
   const keyMemoryToggle=document.getElementById('useKeyMemory');
   const keyMemoryStatus=document.getElementById('keyMemoryStatus');
   function refreshKeyMemoryControl(){
-    const session=Number(localStorage.getItem('br-campaign-session')||1),available=characterDraft.keyMemoryUsedSession!==session&&!!String(characterDraft.memory||'').trim();
+    const session=Number(localStorage.getItem('br-campaign-session')||1),hasMemory=['memoryWhen','memoryWho','memoryWhere','memoryWhat','memoryFeeling','memory'].some(key=>String(characterDraft[key]||'').trim()),available=characterDraft.keyMemoryUsedSession!==session&&hasMemory;
     if(keyMemoryToggle){keyMemoryToggle.disabled=!available;keyMemoryToggle.checked=false;}
-    if(keyMemoryStatus)keyMemoryStatus.textContent=!String(characterDraft.memory||'').trim()?'ADD A KEY MEMORY TO YOUR PROFILE':available?'AVAILABLE · ONCE PER GAME SESSION':'USED THIS SESSION';
+    if(keyMemoryStatus)keyMemoryStatus.textContent=!hasMemory?'ADD A KEY MEMORY TO YOUR PROFILE':available?'AVAILABLE · ONCE PER GAME SESSION':'USED THIS SESSION';
   }
-  document.querySelector('[data-character="memory"]')?.addEventListener('input',refreshKeyMemoryControl);
+  document.querySelectorAll('#personalHistoryEditor [data-character]').forEach(field=>field.addEventListener('input',refreshKeyMemoryControl));
   document.getElementById('newGameSession')?.addEventListener('click',()=>{
     const session=Number(localStorage.getItem('br-campaign-session')||1)+1;localStorage.setItem('br-campaign-session',String(session));
     recordCampaignEvent('SESSION','New game session started · SESSION '+session,activeCharacterFileId);refreshKeyMemoryControl();refreshSignatureItemUseControl();
@@ -1692,27 +1692,27 @@
   }
   baselineButton?.addEventListener('click',()=>{
     if(characterDraft.type!=='Replicant'||(Number(characterDraft['promotion points']||0)>0&&Number(characterDraft.resolveCurrent||0)>0))return;
-    const insightDie=dieByRating[characterDraft.insight||'D']||6,resolve=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
+    const insightDie=dieByRating[characterDraft.insight||'D']||6,empathyDie=dieByRating[characterDraft.empathy||'C']||8,resolve=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
     const modifier=resolve>=maximum?'advantage':resolve<maximum/2?'disadvantage':'normal';
-    let dice=[dieRoll(insightDie),dieRoll(insightDie)];
-    if(modifier==='advantage')dice.push(dieRoll(insightDie));
-    if(modifier==='disadvantage')dice.splice(0,1);
-    const success=dice.some(value=>value>=6),failures=Number(characterDraft.baselineTestFailures||0);
+    let dice=[{sides:empathyDie,value:dieRoll(empathyDie)},{sides:insightDie,value:dieRoll(insightDie)}];
+    if(modifier==='advantage'){const sides=Math.min(empathyDie,insightDie);dice.push({sides,value:dieRoll(sides)});}
+    if(modifier==='disadvantage')dice.splice(empathyDie<=insightDie?0:1,1);
+    const success=dice.some(die=>die.value>=6),diceText=dice.map(die=>'D'+die.sides+' '+die.value).join(' / '),failures=Number(characterDraft.baselineTestFailures||0);
     advanceCampaignShift('Replicant Baseline Test completed at LAPD.',activeCharacterFileId);
     if(success){
       characterDraft['promotion points']=String(Number(characterDraft['promotion points']||0)+1);
       characterDraft.baselineTestFailures=0;
-      baselineResult.textContent='SUCCESS · INSIGHT D'+insightDie+' '+dice.join(' / ')+' · +1 Promotion Point. Failure escalation reset.';
+      baselineResult.textContent='SUCCESS · INSIGHT D'+insightDie+' + EMPATHY D'+empathyDie+' · '+diceText+' · +1 Promotion Point. Failure escalation reset.';
     }else{
       characterDraft['humanity points']=String(Number(characterDraft['humanity points']||0)+1);
       characterDraft['promotion points']=String(Math.max(0,Number(characterDraft['promotion points']||0)-1));
       characterDraft.baselineTestFailures=failures+1;
       if(characterDraft.baselineTestFailures===1){
-        baselineResult.textContent='FAILURE · INSIGHT D'+insightDie+' '+dice.join(' / ')+' · +1 Humanity Point, −1 Promotion Point. Verbal warning.';
+        baselineResult.textContent='FAILURE · INSIGHT D'+insightDie+' + EMPATHY D'+empathyDie+' · '+diceText+' · +1 Humanity Point, −1 Promotion Point. Verbal warning.';
       }else if(characterDraft.baselineTestFailures===2){
         characterDraft.resolveMax=String(Math.max(0,maximum-1));
         characterDraft.resolveMaxOverride=Number(characterDraft.resolveMax);
-        characterDraft.resolveCurrent=String(Math.min(Number(characterDraft.resolveCurrent||0),Number(characterDraft.resolveMax)));
+        characterDraft.resolveCurrent=String(Number(characterDraft.resolveMax));
         characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;
         characterDraft.permanentResolveLoss=Number(characterDraft.permanentResolveLoss||0)+1;
         baselineResult.textContent='SECOND FAILURE · +1 Humanity Point, −1 Promotion Point. Recalibration required: one additional Shift; all stress cleared and maximum Resolve permanently reduced by 1.';
