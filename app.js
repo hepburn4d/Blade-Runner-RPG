@@ -282,14 +282,6 @@
     localStorage.setItem(characterKey,JSON.stringify(next.data||{}));
     location.reload();
   });
-  document.getElementById('selectCharacterFile')?.addEventListener('change',event=>{
-    persistCharacterDraft();
-    const selected=characterFiles.find(file=>file.id===event.target.value);
-    if(!selected)return;
-    localStorage.setItem('br-player-active-file',selected.id);
-    localStorage.setItem(characterKey,JSON.stringify(selected.data||{}));
-    location.reload();
-  });
   refreshCharacterFileControls();
 
   document.querySelectorAll('[data-character]').forEach(field => {
@@ -1767,5 +1759,77 @@
   document.getElementById('closePlayerReference')?.addEventListener('click',()=>referenceDialog?.close());
   referenceCategoryPicker?.addEventListener('change',()=>{playerReferenceCategory=referenceCategoryPicker.value;renderPlayerReference();});
   document.querySelectorAll('[data-reference-open]').forEach(button=>button.addEventListener('click',()=>openPlayerReference(button.dataset.referenceOpen)));
+
+  // Switch character files in place; do not reload the application.
+  function loadCharacterFileInPlace(fileId){
+    if(fileId===activeCharacterFileId)return;
+    persistCharacterDraft();
+    const selected=characterFiles.find(file=>file.id===fileId);
+    if(!selected)return;
+
+    activeCharacterFileId=selected.id;
+    activeCharacterFile=selected;
+    characterDraft=selected.data&&typeof selected.data==='object'?selected.data:{};
+    characterDraft.permanentResolveLoss=Number(characterDraft.permanentResolveLoss||0);
+    if(!characterDraft.weaponAmmo||typeof characterDraft.weaponAmmo!=='object')characterDraft.weaponAmmo={};
+    if(!characterDraft.weaponAmmo['PK-D 5223 Blaster'])characterDraft.weaponAmmo['PK-D 5223 Blaster']='.44 Caseless';
+    if(!Array.isArray(characterDraft.specialties))characterDraft.specialties=[];
+    if(!Array.isArray(characterDraft.additionalGear))characterDraft.additionalGear=[];
+    if(!Array.isArray(characterDraft.weaponsList))characterDraft.weaponsList=[];
+    if(!Array.isArray(characterDraft.equippedWeapons))characterDraft.equippedWeapons=[];
+    if(!Array.isArray(characterDraft.standardGear))characterDraft.standardGear=[];
+    if(!Array.isArray(characterDraft[injuryKey]))characterDraft[injuryKey]=[];
+
+    localStorage.setItem('br-player-active-file',selected.id);
+    localStorage.setItem(characterKey,JSON.stringify(characterDraft));
+
+    // Restore every character field, adding saved legacy/custom select values where needed.
+    document.querySelectorAll('[data-character]').forEach(field=>{
+      const key=field.dataset.character;
+      const value=characterDraft[key]===undefined||characterDraft[key]===null?'':String(characterDraft[key]);
+      if(field.tagName==='SELECT'&&value&&![...field.options].some(option=>option.value===value)){
+        const option=document.createElement('option');option.value=value;option.textContent=value;field.append(option);
+      }
+      field.value=value;
+    });
+
+    refreshCharacterFileControls();
+    refreshArchetypes();
+    refreshReplicantIdentity(false);
+    refreshBirthDateType();
+    refreshExperienceOptions();
+    applyStartingBaselines();
+    refreshLifecycleUI();
+    refreshCharacterCalculations();
+
+    // Rebuild character-dependent history, condition, inventory and picker displays.
+    stressRoll=characterDraft.stressRoll||null;
+    renderPersonalHistory();
+    renderStressEffect();
+    renderInjuries();
+    renderSelectionList('specialtyList','specialties','No specialties selected.');
+    renderSelectionList('gearList','additionalGear','No additional gear recorded.');
+    renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');
+    refreshArmorDetails();
+    refreshArmorEquipControl();
+    refreshStandardGearDetails();
+    refreshSignatureItemCustomField();
+    refreshInventorySummary();
+    refreshCurrencyValues();
+    refreshConditionUI();
+    refreshPlayerDashboard();
+    refreshSpecialtyAddControl();
+    refreshGearAddControl();
+    refreshWeaponAddControl();
+    refreshRollPreview();
+    refreshSpecialtyOptions();
+
+    if(rollResult)rollResult.hidden=true;
+    activeRoll=null;
+    renderReportHeat();
+  }
+  document.getElementById('selectCharacterFile')?.addEventListener('change',event=>{
+    loadCharacterFileInPlace(event.target.value);
+  });
 
 })();
