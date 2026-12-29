@@ -4543,3 +4543,11 @@ body:has(#view-player-city-map.active){
   height: 100% !important;
   cursor: pointer !important;
 }
+
+
+/* BUILD 0.5.216 — give the integrated Birth / Incept Date control the same full-width field treatment as other inputs. */
+.identity-basics.player-form > label.birth-date-field {
+  border: 1px solid var(--line-soft) !important;
+  border-radius: 0 !important;
+  background: rgba(0,0,0,.42) !important;
+}
