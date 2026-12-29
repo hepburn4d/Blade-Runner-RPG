@@ -1573,6 +1573,28 @@
   pushButton?.addEventListener('click',pushActiveRoll);
   document.getElementById('clearRollHistory')?.addEventListener('click',()=>{rollHistory=[];localStorage.removeItem(rollKey);renderRollHistory()});
   refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();
+  // Report Heat meter: a manual 1–6 tracker from the Asset Pack dial.
+  const reportHeatKey='br-player-report-heat';
+  const heatMeter=document.getElementById('journalHeatMeter');
+  const heatValue=document.getElementById('journalHeatValue');
+  let reportHeat=Number(localStorage.getItem(reportHeatKey)||1);
+  if(!Number.isInteger(reportHeat)||reportHeat<1||reportHeat>6)reportHeat=1;
+  function renderReportHeat(){
+    heatMeter?.querySelectorAll('[data-heat-level]').forEach(button=>{
+      const active=Number(button.dataset.heatLevel)===reportHeat;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+    if(heatValue)heatValue.textContent=String(reportHeat).padStart(2,'0')+' / 06';
+  }
+  heatMeter?.addEventListener('click',event=>{
+    const button=event.target.closest('[data-heat-level]');
+    if(!button)return;
+    reportHeat=Number(button.dataset.heatLevel);
+    localStorage.setItem(reportHeatKey,String(reportHeat));
+    renderReportHeat();
+  });
+  renderReportHeat();
   // Player journal: case-file name persists; each entry records its in-world day and shift.
   const storyKey = 'br-player-story-journal';
   const storyCaseNameKey = 'br-player-story-case-name';
