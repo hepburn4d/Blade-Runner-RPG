@@ -4938,3 +4938,15 @@ body:has(#view-player-city-map.active){
   #view-player-city-map .city-map-zoom-readout{top:8px;right:8px;}
   #view-player-city-map .city-map-overlay-controls{left:8px;bottom:8px;}
 }
+
+
+/* BUILD 0.5.287 — align the RESET button's top edge precisely with the zoom readout. */
+#view-player-city-map .city-map-reset{
+  top:10px!important;
+  margin-top:0!important;
+  transform:translateY(0)!important;
+  align-self:start;
+}
+@media(max-width:380px){
+  #view-player-city-map .city-map-reset{top:8px!important;}
+}
