@@ -4716,3 +4716,27 @@ body:has(#view-player-city-map.active){
 
 /* BUILD 0.5.259 — crop 7% from the top and 5% from the bottom of the city map viewport. */
 #cityMapStage img{top:-7%;height:113.636%;transform:translate3d(-50%,0,0) scale(1)}
+
+
+/* BUILD 0.5.260 — align Key Memory and Signature Item timestamps to the right of their buttons. */
+.key-memory-control-row,.signature-item-control-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+}
+.key-memory-control-row .key-memory-use-button,
+.signature-item-control-row #useSignatureItem{
+  flex:1 1 auto;
+  min-width:0;
+}
+.key-memory-last-used,.signature-item-last-used{
+  flex:0 0 auto;
+  margin:0;
+  text-align:right;
+  white-space:nowrap;
+  font-size:10px;
+  line-height:1.25;
+  opacity:.72;
+}
