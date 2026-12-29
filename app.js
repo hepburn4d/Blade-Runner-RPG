@@ -945,6 +945,14 @@
     characterDraft.standardGearMigrated=true;
   }
   populatePicker('specialtyPicker',specialtyOptions);populatePicker('gearPicker',additionalGearOptions);populatePicker('weaponPicker',weaponOptions);populatePicker('armorPicker',Object.keys(armorData));
+  // Picker options are rebuilt after the general character restore; reapply the saved armour afterwards.
+  const armorPicker=document.getElementById('armorPicker');
+  if(armorPicker&&characterDraft.armor){
+    if(![...armorPicker.options].some(option=>option.value===characterDraft.armor)){
+      const savedArmorOption=document.createElement('option');savedArmorOption.value=characterDraft.armor;savedArmorOption.textContent=characterDraft.armor;armorPicker.append(savedArmorOption);
+    }
+    armorPicker.value=characterDraft.armor;
+  }
   const pkd5223AmmoProfiles={
     '.44 Caseless':'PK-D 5223 Blaster · .44 Caseless',
     'Sonic Round':'PK-D 5223 Blaster · Sonic Round',
