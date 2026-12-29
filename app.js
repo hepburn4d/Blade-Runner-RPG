@@ -424,6 +424,8 @@
       badge.textContent=String(total);
       badge.hidden=total===0;
       badge.setAttribute('aria-hidden',String(total===0));
+      if(total===0)badge.style.setProperty('display','none','important');
+      else badge.style.removeProperty('display');
     });
   }
   function refreshLifecycleUI(){
@@ -699,16 +701,18 @@
     document.querySelectorAll('.character-subnav button[data-character-tab]').forEach(button=>{
       button.style.setProperty('display','flex','important');
       button.style.setProperty('flex-direction','column','important');
-      button.style.setProperty('align-items','center','important');
+      const isStatus=button.dataset.characterTab==='player-status';
+      button.style.setProperty('align-items',isStatus?'stretch':'center','important');
       button.style.setProperty('justify-content','center','important');
-      button.style.setProperty('text-align','center','important');
+      button.style.setProperty('text-align',isStatus?'left':'center','important');
       button.style.setProperty('gap','4px','important');
-      button.style.setProperty('padding','8px 4px','important');
+      button.style.setProperty('padding',isStatus?'8px 10px':'8px 4px','important');
       button.style.setProperty('min-height','68px','important');
       button.querySelectorAll(':scope > span:not(.nav-vitals), :scope > strong').forEach(label=>{
         label.style.setProperty('display','block','important');
         label.style.setProperty('width','100%','important');
-        label.style.setProperty('text-align','center','important');
+        label.style.setProperty('text-align',isStatus?'left':'center','important');
+        label.style.setProperty('text-align-last',isStatus?'left':'center','important');
         label.style.setProperty('align-self','stretch','important');
         label.style.setProperty('margin','0','important');
       });
@@ -719,9 +723,10 @@
       const meters=button.querySelector('.nav-vitals');
       if(meters){
         meters.style.setProperty('display','grid','important');
-        meters.style.setProperty('width','76%','important');
+        meters.style.setProperty('width',isStatus?'100%':'76%','important');
+        meters.style.setProperty('max-width',isStatus?'none':'76px','important');
         meters.style.setProperty('gap','3px','important');
-        meters.style.setProperty('margin','3px auto 0','important');
+        meters.style.setProperty('margin',isStatus?'3px 0 0':'3px auto 0','important');
         const hp=healthMax>0?Math.max(0,Math.min(100,health/healthMax*100)):0;
         const rp=resolveMax>0?Math.max(0,Math.min(100,resolve/resolveMax*100)):0;
         const healthLine=meters.querySelector('.nav-vital-health');
