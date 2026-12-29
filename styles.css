@@ -2887,3 +2887,9 @@ main{padding-top:8px}
   margin-top: 0;
   margin-bottom: 0;
 }
+
+
+/* BUILD 0.5.145 — keep the result panel completely absent until a roll exists. */
+#view-player-dice .roll-result-panel[hidden] {
+  display: none !important;
+}
