@@ -3607,3 +3607,24 @@ main{padding-top:8px}
   max-height:none !important;
   preserveAspectRatio:xMidYMid meet;
 }
+
+
+/* BUILD 0.5.175 — correct condition colours and anchor indicators to the right edge. */
+.character-subnav button[data-character-tab="player-status"]{
+  position:relative !important;
+}
+.character-subnav button[data-character-tab="player-status"] .nav-critical-indicators{
+  position:absolute !important;
+  left:auto !important;
+  right:5px !important;
+  inset-inline-start:auto !important;
+  inset-inline-end:5px !important;
+  top:4px !important;
+  margin:0 !important;
+  transform:none !important;
+  justify-content:flex-end !important;
+  flex-direction:row !important;
+  width:auto !important;
+}
+.character-subnav .nav-critical-injury{color:#df514d !important}
+.character-subnav .nav-critical-stress{color:#f2f0e9 !important}
