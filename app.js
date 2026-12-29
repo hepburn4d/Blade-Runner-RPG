@@ -1256,7 +1256,7 @@
     activeRoll.dice.forEach((d,index)=>{
       const chip=document.createElement('button');
       chip.type='button';
-      chip.className='roll-die'+(d.value===1?' is-one':d.value>=6?' is-success':'')+(d.selected?' is-selected':'');
+      chip.className='roll-die die-d'+d.sides+(d.value===1?' is-one':d.value>=6?' is-success':'')+(d.selected?' is-selected':'');
       chip.disabled=d.value===1||!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes;
       chip.setAttribute('aria-pressed',String(!!d.selected));
       chip.setAttribute('aria-label','D'+d.sides+' showing '+d.value+(d.value===1?', locked and cannot be pushed':d.selected?', selected to push':', select to push'));
