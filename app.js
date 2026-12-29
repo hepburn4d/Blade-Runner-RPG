@@ -643,6 +643,13 @@
       if(injury.lethal){const save=document.createElement('p');save.className='source-note';save.textContent='Lethal injury: death save due '+injury.deathSave+'. A successful MEDICAL AID roll extends the death-save interval; follow the Core Rulebook timing.';card.append(save);if(injury.deathSave!=='—'){const deathButton=document.createElement('button');deathButton.type='button';deathButton.className='outline-button';deathButton.textContent='ROLL DEATH SAVE';deathButton.addEventListener('click',()=>rollDeathSave(injury));card.append(deathButton);if(injury.deathSaveFailed&&Number(characterDraft.healthCurrent||0)>0&&Number(characterDraft.resolveCurrent||0)>0){const pushDeath=document.createElement('button');pushDeath.type='button';pushDeath.className='outline-button';pushDeath.textContent='PUSH DEATH SAVE';pushDeath.addEventListener('click',()=>rollDeathSave(injury,true));card.append(pushDeath);}if(injury.deathSaveResult){const result=document.createElement('p');result.textContent='Last death save: '+injury.deathSaveResult;card.append(result);}}}
       host.append(card);
     });
+    document.querySelectorAll('.character-subnav .nav-vitals').forEach(indicator=>{
+      const healthPct=healthMax>0?Math.max(0,Math.min(100,health/healthMax*100)):0;
+      const resolvePct=resolveMax>0?Math.max(0,Math.min(100,resolve/resolveMax*100)):0;
+      indicator.querySelector('.nav-vital-health')?.style.setProperty('--vital-level',healthPct+'%');
+      indicator.querySelector('.nav-vital-resolve')?.style.setProperty('--vital-level',resolvePct+'%');
+      indicator.classList.toggle('is-depleted',healthMax>0&&health<=0||resolveMax>0&&resolve<=0);
+    });
     updateStatusTabAlert();
   }
   function saveInjuries(){localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderInjuries();}
