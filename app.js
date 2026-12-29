@@ -2171,15 +2171,15 @@
       target.style.left=clamp(tx,0,cityStage.clientWidth)+'px';
       target.style.top=clamp(ty,0,cityStage.clientHeight)+'px';
       const showTarget=ns>os+.001;
+      // The targeting boxes only appear while zooming in; the scan flash plays in both directions.
       if(showTarget){
         target.style.width='78%';target.style.height='68%';
         target.style.transform='translate(-50%,-50%) scale(1)';
         target.classList.add('active');
-        flash.classList.remove('flicker');void flash.offsetWidth;flash.classList.add('flicker');
       }else{
         target.classList.remove('active');
-        flash.classList.remove('flicker');
       }
+      flash.classList.remove('flicker');void flash.offsetWidth;flash.classList.add('flicker');
       // Use identical, visibly stepped timing on touch and desktop instead of a continuous easing curve.
       const zoomRatio=Math.max(ns,os)/Math.max(.001,Math.min(ns,os));
       const stages=clamp(Math.ceil(Math.log(zoomRatio)/Math.log(1.35)),2,5);
@@ -2189,7 +2189,7 @@
         stage++;
         const t=stage/stages;
         scale=os+(ns-os)*t;x=ox+(nx-ox)*t;y=oy+(ny-oy)*t;
-        if(showTarget)target.style.transform='translate(-50%,-50%) scale('+(1-.44*t)+','+(1-.44*t)+')';
+        if(showTarget)target.style.transform='translate(-50%,-50%) scale('+(1-.72*t)+','+(1-.72*t)+')';
         paint();
         if(stage<stages){setTimeout(step,stageDuration);return;}
         scale=ns;x=nx;y=ny;paint();
