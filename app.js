@@ -52,7 +52,21 @@
 
   // Persistent four-Shift clock.
   const shifts = ['MORNING','DAY','EVENING','NIGHT'];
-  let shiftState = JSON.parse(localStorage.getItem('br-runner-shift') || '{"day":1,"shift":0}');
+  let shiftState = JSON.parse(localStorage.getItem('br-campaign-state') || localStorage.getItem('br-runner-shift') || '{"day":1,"shift":0}');
+  if(!Number.isInteger(shiftState.day)||shiftState.day<1)shiftState.day=1;
+  if(!Number.isInteger(shiftState.shift)||shiftState.shift<0||shiftState.shift>3)shiftState.shift=0;
+  const campaignEventKey='br-campaign-events';
+  let campaignEvents=[];try{campaignEvents=JSON.parse(localStorage.getItem(campaignEventKey)||'[]')}catch(_){campaignEvents=[]}
+  if(!Array.isArray(campaignEvents))campaignEvents=[];
+  function saveCampaignState(){localStorage.setItem('br-campaign-state',JSON.stringify(shiftState));localStorage.setItem('br-runner-shift',JSON.stringify(shiftState));}
+  function recordCampaignEvent(type,detail,characterId=localStorage.getItem('br-player-active-file')||''){
+    campaignEvents.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type,detail,characterId,day:shiftState.day,shift:shifts[shiftState.shift],createdAt:new Date().toISOString()});
+    campaignEvents=campaignEvents.slice(0,250);localStorage.setItem(campaignEventKey,JSON.stringify(campaignEvents));
+  }
+  function advanceCampaignShift(reason,characterId=''){
+    shiftState.shift+=1;if(shiftState.shift>3){shiftState.shift=0;shiftState.day+=1;}
+    saveCampaignState();recordCampaignEvent('SHIFT',reason,characterId);renderShift();
+  }
   function renderShift() {
     const name = document.getElementById('shiftName');
     const day = document.getElementById('shiftDay');
@@ -61,10 +75,7 @@
     day.textContent = 'DAY ' + String(shiftState.day).padStart(2,'0');
   }
   document.getElementById('nextShift')?.addEventListener('click', () => {
-    shiftState.shift += 1;
-    if (shiftState.shift > 3) { shiftState.shift = 0; shiftState.day += 1; }
-    localStorage.setItem('br-runner-shift', JSON.stringify(shiftState));
-    renderShift();
+    advanceCampaignShift('Shift advanced by Game Runner.');
   });
   renderShift();
 
@@ -488,9 +499,11 @@
   const completeButton=document.getElementById('completeCharacterCreation');
   const specialtyMessage=document.getElementById('specialtyMessage');
   function skillUpgradeCost(rating){return ({D:5,C:10,B:15})[rating]||null;}
+  function currentCampaignSlot(){return shiftState.day+'-'+shiftState.shift;}
   function canUpgradeSkill(key){
     const cost=skillUpgradeCost(characterDraft[key]||'D');
-    return characterDraft.lifecycle==='active'&&cost!==null&&cost<=Number(characterDraft['humanity points']||0);
+    const alreadyUsed=characterDraft.lastSkillUpgradeSlot===currentCampaignSlot();
+    return characterDraft.lifecycle==='active'&&!alreadyUsed&&cost!==null&&cost<=Number(characterDraft['humanity points']||0);
   }
   function refreshSkillUpgradeControls(){
     document.querySelectorAll('.attribute-skill-group:not(.vehicle-skill-group)').forEach(panel=>panel.classList.remove('has-upgrade-available'));
@@ -509,7 +522,9 @@
     const next=({D:'C',C:'B',B:'A'})[rating];
     characterDraft['humanity points']=String(points-cost);characterDraft[key]=next;
     characterDraft.advancementHistory=Array.isArray(characterDraft.advancementHistory)?characterDraft.advancementHistory:[];
-    characterDraft.advancementHistory.push({type:'skill',skill:key,from:rating,to:next,cost,date:new Date().toISOString()});
+    characterDraft.lastSkillUpgradeSlot=currentCampaignSlot();
+    characterDraft.advancementHistory.push({type:'skill',skill:key,from:rating,to:next,cost,day:shiftState.day,shift:shifts[shiftState.shift],date:new Date().toISOString()});
+    recordCampaignEvent('SKILL ADVANCEMENT',skillLabels[key]+' increased '+rating+' → '+next+' for '+cost+' Humanity Points.');
     persistCharacterDraft();
     const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=next;
     refreshCurrencyValues();refreshLifecycleUI();refreshCharacterCalculations();
@@ -565,15 +580,15 @@
   const yearOptions = yearSelect ? [...yearSelect.options].map(option => ({value:option.value,text:option.textContent})) : [];
   function refreshExperienceOptions() {
     if (!yearSelect) return;
-    const replicant = characterDraft.type === 'Replicant';
-    const current = replicant ? 'Rookie · 0–1 years' : (characterDraft.years || yearSelect.value);
+    const current = characterDraft.years || yearSelect.value || 'Rookie · 0–1 years';
     yearSelect.replaceChildren();
-    yearOptions.filter((option,index) => index === 0 || !replicant || option.text === 'Rookie · 0–1 years').forEach(option => {
+    yearOptions.forEach(option => {
       const node = document.createElement('option'); node.value = option.value; node.textContent = option.text; yearSelect.append(node);
     });
     yearSelect.value = current;
-    yearSelect.disabled = replicant || characterDraft.lifecycle==='active' || characterDraft.lifecycle==='retired';
-    if (replicant) { characterDraft.years = current; persistCharacterDraft(); }
+    yearSelect.disabled = characterDraft.lifecycle==='active' || characterDraft.lifecycle==='retired';
+    characterDraft.years=current;
+    persistCharacterDraft();
   }
   function increasesUsed(keys, baseline) {
     return keys.reduce((total,key) => {
@@ -596,7 +611,7 @@
     const completeAttributes = attributeKeys.every(key => dieSizes[get(key)]);
     const completeSkills = skillKeys.every(key => dieSizes[get(key)]);
     const type = get('type') || 'Human';
-    const years = type === 'Replicant' ? 'Rookie · 0–1 years' : get('years');
+    const years = get('years');
     const rule = experienceRules[years];
     let healthMax = '', resolveMax = '';
     if (completeAttributes) {
@@ -964,6 +979,7 @@
     const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';
     const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.textContent=(characterDraft.type==='Replicant'?'Replicant: +2 Health. ':'Human: +1 Health. ')+resolveRecovery;
     persistCharacterDraft();refreshPlayerDashboard();
+    advanceCampaignShift('Downtime completed: '+healthGain+' Health; '+resolveRecovery,activeCharacterFileId);
   });
   const currencyDialog=document.getElementById('currencyDialog');
   const currencyDialogValue=document.getElementById('currencyDialogValue');
@@ -1380,10 +1396,10 @@
     host.querySelectorAll('.armor-equip-toggle').forEach(button=>button.remove());
     if(!characterDraft.armor)return;
     const button=document.createElement('button');button.type='button';button.className='outline-button equip-toggle armor-equip-toggle';button.textContent=characterDraft.armorEquipped?'UNEQUIP ARMOUR':'EQUIP ARMOUR';
-    button.addEventListener('click',()=>{characterDraft.armorEquipped=!characterDraft.armorEquipped;persistCharacterDraft();refreshArmorEquipControl();refreshInventorySummary();});
+    button.addEventListener('click',()=>{characterDraft.armorEquipped=!characterDraft.armorEquipped;persistCharacterDraft();refreshArmorEquipControl();refreshInventorySummary();refreshRollPreview();});
     host.append(button);
   }
-  document.querySelector('[data-character="armor"]')?.addEventListener('change',()=>{characterDraft.armor=document.querySelector('[data-character="armor"]').value;characterDraft.armorEquipped=false;refreshArmorDetails();refreshArmorEquipControl();refreshInventorySummary();});
+  document.querySelector('[data-character="armor"]')?.addEventListener('change',()=>{characterDraft.armor=document.querySelector('[data-character="armor"]').value;characterDraft.armorEquipped=false;refreshArmorDetails();refreshArmorEquipControl();refreshInventorySummary();refreshRollPreview();});
   renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshArmorDetails();refreshArmorEquipControl();refreshStandardGearDetails();refreshCharacterCalculations();refreshInventorySummary();
 
   // Player skill roller, following Core Rulebook Base Dice and pushing rules.
@@ -1405,8 +1421,9 @@
   const rollWeaponStats=document.getElementById('rollWeaponStats');
   const rangeOrder=['Engaged','Short','Medium','Long','Extreme'];
   function equippedWeaponChoices(skill){
-    const names=[...(characterDraft.weaponsList||[])].filter(name=>(characterDraft.equippedWeapons||[]).includes(name)&&getWeaponProfile(name)&&getWeaponProfile(name).damage!=='—');
-    return names.filter(name=>skill==='firearms'?getWeaponProfile(name).max!=='—':getWeaponProfile(name).max==='—');
+    const names=[...(characterDraft.weaponsList||[]),...(characterDraft.standardGear||[]).filter(name=>['PK-D Blaster','.357 Subcompact'].includes(name))];
+    const unique=[...new Set(names)].filter(name=>(characterDraft.equippedWeapons||[]).includes(name)&&getWeaponProfile(name)&&getWeaponProfile(name).damage!=='—');
+    return unique.filter(name=>skill==='firearms'?getWeaponProfile(name).max!=='—':getWeaponProfile(name).max==='—');
   }
   function refreshRollWeapon(){
     if(!rollWeaponControls||!rollWeaponSelect)return;
@@ -1500,16 +1517,18 @@
       const effect=(injury.effect||'').toLowerCase();
       return effect.includes('disadvantage to all '+skill+' rolls')||effect.includes('disadvantage to '+skillNames[skill])||(effect.includes('disadvantage to ')&&effect.includes(skillNames[skill]));
     });
+    const armorSkills={'Police Heavy Duty Street Gear':['mobility','stealth','observation','connections','manipulation'],'Police Undershirt Armor':['mobility','stealth'],'Police Multi-Tool Bracer':['stealth']};
+    const armorPenalty=!!characterDraft.armorEquipped&&!!armorSkills[characterDraft.armor]?.includes(skill);
     const stressName=(stressRoll?.name||'').toLowerCase();
     const blocked=['to live in fear','too bad she won’t live','no choice, pal','twice as quit','time to die','more human than human','i’ve seen things'];
     const stressBlocked=blocked.includes(stressName);
     const shakes=stressName==='shakes? me too';
-    return {injuryPenalty,stressBlocked,shakes};
+    return {injuryPenalty,armorPenalty,stressBlocked,shakes};
   }
   function rollInitial(){
     const p=poolRatings(),conditions=rollCondition();
-    let advantages=(rollModifier.value==='advantage'?1:0)+(specialtySelect?.value?1:0);
-    let disadvantages=(rollModifier.value==='disadvantage'?1:0)+(conditions.injuryPenalty||conditions.shakes?1:0);
+    let advantages=(rollModifier.value==='advantage'?1:0)+(specialtySelect?.value?1:0)+(document.getElementById('useKeyMemory')?.checked?1:0);
+    let disadvantages=(rollModifier.value==='disadvantage'?1:0)+(conditions.injuryPenalty||conditions.armorPenalty||conditions.shakes?1:0);
     const selectedWeapon=rollWeaponControls&&!rollWeaponControls.hidden?weaponData[rollWeaponSelect?.value]:null;
     const selectedWeaponName=rollWeaponSelect?.value||'';
     const selectedRange=rollWeaponRange?.value||'Engaged';
@@ -1522,8 +1541,11 @@
     if(modifier==='disadvantage')dice.splice(p.attributeDie<=p.skillDie?0:1,1);
     dice=dice.map(d=>({...d,value:dieRoll(d.sides)}));
     const type=p.skill==='driving'?'manual':characterDraft.type==='Replicant'?'stress':(p.attribute==='strength'||p.attribute==='agility'?'damage':'stress');
-    activeRoll={skill:p.skill,dice,pushes:0,maxPushes:conditions.shakes?0:(characterDraft.type==='Replicant'?2:1),costType:type,cost:0,attribute:p.attribute,canPush:!conditions.shakes,weapon:selectedWeapon?{name:selectedWeaponName,...selectedWeapon,range:selectedRange,outOfRange}:null};
-    renderRollResult();saveRollHistory();
+    const keyMemoryUsed=!!document.getElementById('useKeyMemory')?.checked;
+    if(keyMemoryUsed){characterDraft.keyMemoryUsedSession=Number(localStorage.getItem('br-campaign-session')||1);const toggle=document.getElementById('useKeyMemory');if(toggle)toggle.checked=false;}
+    activeRoll={skill:p.skill,dice,pushes:0,maxPushes:conditions.shakes?0:(characterDraft.type==='Replicant'?2:1),costType:type,cost:0,attribute:p.attribute,canPush:!conditions.shakes,keyMemoryUsed,weapon:selectedWeapon?{name:selectedWeaponName,...selectedWeapon,range:selectedRange,outOfRange}:null};
+    if(keyMemoryUsed)recordCampaignEvent('KEY MEMORY','Key Memory used for advantage on '+rollName(p.skill)+'.',activeCharacterFileId);
+    renderRollResult();saveRollHistory();persistCharacterDraft();refreshKeyMemoryControl();
   }
   function pushActiveRoll(){
     if(!activeRoll||activeRoll.pushes>=activeRoll.maxPushes)return;
@@ -1545,6 +1567,11 @@
       d.selected=false;
     });
     activeRoll.pushes++;activeRoll.cost+=cost;
+    if(activeRoll.keyMemoryUsed&&successes(activeRoll.dice)===0&&activeRoll.pushes>=activeRoll.maxPushes){
+      const before=Number(characterDraft.resolveCurrent||0);characterDraft.resolveCurrent=String(Math.max(0,before-1));
+      checkStressBreak(before,Number(characterDraft.resolveCurrent));const field=document.querySelector('[data-character="resolveCurrent"]');if(field)field.value=characterDraft.resolveCurrent;
+      recordCampaignEvent('KEY MEMORY CONSEQUENCE','Key Memory roll failed after pushing; 1 Resolve lost.',activeCharacterFileId);persistCharacterDraft();refreshPlayerDashboard();
+    }
     renderRollResult();saveRollHistory();
   }
   const specialtyAdvantages={
@@ -1557,6 +1584,17 @@
     'Kickbacks':{skills:['connections'],description:'Buying or selling on the black market'}
   };
   const specialtySelect=document.getElementById('rollSpecialty');
+  const keyMemoryToggle=document.getElementById('useKeyMemory');
+  const keyMemoryStatus=document.getElementById('keyMemoryStatus');
+  function refreshKeyMemoryControl(){
+    const session=Number(localStorage.getItem('br-campaign-session')||1),available=characterDraft.keyMemoryUsedSession!==session;
+    if(keyMemoryToggle){keyMemoryToggle.disabled=!available;keyMemoryToggle.checked=false;}
+    if(keyMemoryStatus)keyMemoryStatus.textContent=available?'AVAILABLE · ONCE PER GAME SESSION':'USED THIS SESSION';
+  }
+  document.getElementById('newGameSession')?.addEventListener('click',()=>{
+    const session=Number(localStorage.getItem('br-campaign-session')||1)+1;localStorage.setItem('br-campaign-session',String(session));
+    recordCampaignEvent('SESSION','New game session started · SESSION '+session,activeCharacterFileId);refreshKeyMemoryControl();
+  });
   function refreshSpecialtyOptions(){
     if(!specialtySelect)return;
     const skill=rollSkill?.value||'close combat',current=specialtySelect.value;
@@ -1589,7 +1627,7 @@
   pushInfoDialog?.addEventListener('click',event=>{if(event.target===pushInfoDialog)pushInfoDialog.close();});
   pushButton?.addEventListener('click',pushActiveRoll);
   document.getElementById('clearRollHistory')?.addEventListener('click',()=>{rollHistory=[];localStorage.removeItem(rollKey);renderRollHistory()});
-  refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();
+  refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();refreshKeyMemoryControl();
   // Report Heat meter: a manual 1–6 tracker from the Asset Pack dial.
   const reportHeatKey='br-player-report-heat';
   const heatMeter=document.getElementById('journalHeatMeter');
@@ -1669,11 +1707,14 @@
     const caseName = storyCaseName?.value.trim(), body = storyBody?.value.trim();
     if (!caseName || !body) { (!caseName ? storyCaseName : storyBody)?.focus(); return; }
     localStorage.setItem(storyCaseNameKey,caseName);
-    storyEntries.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), caseName, day:Number(storyDay?.value||1), shift:Number(storyShift?.value||1), body, createdAt: new Date().toISOString()});
+    storyEntries.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), caseName, day:shiftState.day, shift:shiftState.shift+1, body, createdAt: new Date().toISOString()});
+    recordCampaignEvent('JOURNAL ENTRY',caseName+': '+body.slice(0,160),activeCharacterFileId);
     localStorage.setItem(storyKey, JSON.stringify(storyEntries));
     storyBody.value = ''; renderStoryEntries();
   });
   renderStoryEntries();
+  if(storyDay)storyDay.disabled=true;
+  if(storyShift)storyShift.disabled=true;
 
   // Keep secondary character-sheet sections accessible without forcing long scrolls.
   function makeDisclosure(panel, defaultOpen = false) {
