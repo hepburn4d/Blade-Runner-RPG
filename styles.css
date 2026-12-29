@@ -4710,3 +4710,6 @@ body:has(#view-player-city-map.active){
 
 /* BUILD 0.5.249 — concise recovery feedback with clear red emphasis for permanent Resolve loss. */
 #view-player-status .recovery-feedback .recovery-loss{color:#e45a52;font-weight:700;text-shadow:0 0 8px rgba(190,48,42,.18)}
+
+/* BUILD 0.5.257 — full-width critical injury action. */
+#rollInjury{display:block;width:100%;box-sizing:border-box}
