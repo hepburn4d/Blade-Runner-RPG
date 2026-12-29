@@ -967,7 +967,7 @@
     const healthGain=characterDraft.type==='Replicant'?2:1;
     characterDraft.healthCurrent=String(Math.min(healthMax,Number(characterDraft.healthCurrent||0)+healthGain));
     const previousResolve=Number(characterDraft.resolveCurrent||0);
-    let resolveRecovery='No Resolve recovered.';
+    let resolveRecovery='Max Resolve';
     if(previousResolve<resolveMax){
       const empathyDie=dieByRating[characterDraft.empathy||'C']||8,resolveCheck=dieRoll(empathyDie);
       if(resolveCheck===1){
