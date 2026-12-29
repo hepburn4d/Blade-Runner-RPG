@@ -4713,3 +4713,6 @@ body:has(#view-player-city-map.active){
 
 /* BUILD 0.5.257 — full-width critical injury action. */
 #rollInjury{display:block;width:100%;box-sizing:border-box}
+
+/* BUILD 0.5.259 — crop 7% from the top and 5% from the bottom of the city map viewport. */
+#cityMapStage img{top:-7%;height:113.636%;transform:translate3d(-50%,0,0) scale(1)}
