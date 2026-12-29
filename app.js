@@ -197,7 +197,7 @@
     persistCharacterDraft();
     const id='file-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
     const fresh=Object.fromEntries([...document.querySelectorAll('[data-character]')].map(field=>[field.dataset.character,'']));
-    Object.assign(fresh,{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant','Detective Special Spinner'],weaponsList:['PK-D Blaster'],injuryRecords:[],stressEffects:[],advancementHistory:[]});
+    Object.assign(fresh,{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant','Detective Special Spinner'],weaponsList:['PK-D 5223 Blaster'],injuryRecords:[],stressEffects:[],advancementHistory:[]});
     characterFiles.push({id,name:'Untitled file',data:fresh});
     localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
     localStorage.setItem('br-player-active-file',id);
@@ -209,7 +209,7 @@
     characterFiles=characterFiles.filter(file=>file.id!==activeCharacterFileId);
     if(!characterFiles.length){
       const id='file-'+Date.now();
-      characterFiles=[{id,name:'Untitled file',data:{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant','Detective Special Spinner'],weaponsList:['PK-D Blaster']}}];
+      characterFiles=[{id,name:'Untitled file',data:{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant','Detective Special Spinner'],weaponsList:['PK-D 5223 Blaster']}}];
     }
     const next=characterFiles[0];
     localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
@@ -928,15 +928,19 @@
   if(!Array.isArray(characterDraft.additionalGear))characterDraft.additionalGear=[];
   if(typeof characterDraft.weaponsList==='string')characterDraft.weaponsList=characterDraft.weaponsList.split(/[;,\n]/).map(x=>x.trim()).filter(Boolean);
   if(!Array.isArray(characterDraft.weaponsList))characterDraft.weaponsList=[];
+  // Migrate the old generic sidearm label to the actual weapon catalogue entry.
+  characterDraft.weaponsList=characterDraft.weaponsList.map(name=>name==='PK-D Blaster'?'PK-D 5223 Blaster':name);
+  characterDraft.equippedWeapons=(Array.isArray(characterDraft.equippedWeapons)?characterDraft.equippedWeapons:[]).map(name=>name==='PK-D Blaster'?'PK-D 5223 Blaster':name);
   if(!Array.isArray(characterDraft.equippedWeapons))characterDraft.equippedWeapons=[];
   characterDraft.armorEquipped=!!characterDraft.armorEquipped;
-  if(!Array.isArray(characterDraft.standardGear))characterDraft.standardGear=['Badge','PK-D Blaster','Knowledge Integration Assistant','Detective Special Spinner'];
+  if(!Array.isArray(characterDraft.standardGear))characterDraft.standardGear=['Badge','PK-D 5223 Blaster','Knowledge Integration Assistant','Detective Special Spinner'];
   // One-time migration: move legacy LAPD standard issue into the normal gear and weapon lists.
   if(!characterDraft.standardGearMigrated){
     const legacy=[...characterDraft.standardGear];
-    const sidearm=legacy.find(name=>['PK-D Blaster','.357 Subcompact'].includes(name));
-    if(sidearm&&!characterDraft.weaponsList.includes(sidearm))characterDraft.weaponsList.unshift(sidearm);
-    legacy.filter(name=>!['PK-D Blaster','.357 Subcompact'].includes(name)).forEach(name=>{if(!characterDraft.additionalGear.includes(name))characterDraft.additionalGear.push(name);});
+    const sidearm=legacy.find(name=>['PK-D Blaster','PK-D 5223 Blaster','.357 Subcompact'].includes(name));
+    const canonicalSidearm=sidearm==='PK-D Blaster'?'PK-D 5223 Blaster':sidearm;
+    if(canonicalSidearm&&!characterDraft.weaponsList.includes(canonicalSidearm))characterDraft.weaponsList.unshift(canonicalSidearm);
+    legacy.filter(name=>!['PK-D Blaster','PK-D 5223 Blaster','.357 Subcompact'].includes(name)).forEach(name=>{if(!characterDraft.additionalGear.includes(name))characterDraft.additionalGear.push(name);});
     characterDraft.standardGear=[];
     characterDraft.standardGearMigrated=true;
   }
