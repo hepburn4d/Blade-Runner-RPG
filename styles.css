@@ -3582,3 +3582,28 @@ main{padding-top:8px}
 }
 .character-subnav .nav-critical-stress{color:#df514d !important}
 .character-subnav .nav-critical-injury{color:#f2f0e9 !important}
+
+
+/* BUILD 0.5.174 — keep result symbols at a consistent full-die size. */
+#view-player-dice .roll-die > .roll-symbol{
+  position:absolute !important;
+  inset:5% !important;
+  top:5% !important;
+  left:5% !important;
+  right:5% !important;
+  bottom:5% !important;
+  width:90% !important;
+  height:90% !important;
+  transform:none !important;
+  display:grid !important;
+  place-items:center !important;
+  overflow:visible !important;
+}
+#view-player-dice .roll-die > .roll-symbol svg{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  preserveAspectRatio:xMidYMid meet;
+}
