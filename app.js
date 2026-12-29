@@ -315,10 +315,21 @@
   }
   function refreshReplicantIdentity(generateIfNeeded=false){
     const isReplicant=document.querySelector('[data-character="type"]')?.value==='Replicant';
-    if(replicantNicknameField)replicantNicknameField.hidden=!isReplicant;
-    if(!isReplicant)return;
+    const nameLine=document.querySelector('.identity-name-line');
     const designationPattern=/^[A-Z]{2}\\d-\\d\\.\\d{2}$/;
+    if(replicantNicknameField)replicantNicknameField.hidden=!isReplicant;
+    nameLine?.classList.toggle('is-replicant',isReplicant);
+    if(characterNameField)characterNameField.placeholder=isReplicant?'Serial designation':'Enter your name';
+    if(!isReplicant){
+      if(generateIfNeeded&&characterNameField&&designationPattern.test(characterNameField.value.trim())){
+        characterNameField.value=characterDraft.humanName||'';
+        characterDraft.name=characterNameField.value;
+        persistCharacterDraft();
+      }
+      return;
+    }
     if(generateIfNeeded&&characterNameField&&!designationPattern.test(characterNameField.value.trim())){
+      characterDraft.humanName=characterNameField.value.trim();
       characterNameField.value=generateReplicantDesignation();
       characterDraft.name=characterNameField.value;
       persistCharacterDraft();
