@@ -1538,12 +1538,11 @@
     rollResult.append(title,resultRow,cost);
     const session=Number(localStorage.getItem('br-campaign-session')||1);
     const memoryButton=document.createElement('button');memoryButton.type='button';memoryButton.className='outline-button key-memory-use-button';
-    const memoryAvailable=!activeRoll.keyMemoryUsed&&activeRoll.pushes===0&&characterDraft.keyMemoryUsedSession!==session;
-    memoryButton.textContent='USE KEY MEMORY · ADD D'+Math.min(activeRoll.attributeDie,activeRoll.skillDie)+' (ONCE PER GAME SESSION)';
-    memoryButton.disabled=!memoryAvailable;
-    memoryButton.title=memoryAvailable?'Use your Key Memory to gain an advantage on this skill roll.':'Key Memory is unavailable for this roll or has already been used this session.';
+    memoryButton.textContent='USE KEY MEMORY · ADD D'+Math.min(activeRoll.attributeDie,activeRoll.skillDie);
+    memoryButton.disabled=false;
+    memoryButton.title='Use your Key Memory to add a die to this skill roll.';
     memoryButton.addEventListener('click',()=>{
-      if(!activeRoll||activeRoll.keyMemoryUsed||activeRoll.pushes>0||characterDraft.keyMemoryUsedSession===session)return;
+      if(!activeRoll)return;
       const sides=Math.min(activeRoll.attributeDie,activeRoll.skillDie);
       const usedAt=new Date();
       activeRoll.dice.push({sides,kind:'key-memory',value:dieRoll(sides)});
