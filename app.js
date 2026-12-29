@@ -740,8 +740,6 @@
       if(track){track.setAttribute('aria-valuemax',String(maximum));track.setAttribute('aria-valuenow',String(Math.max(0,Math.min(maximum,current))));track.setAttribute('aria-valuetext',current+' of '+maximum);}
       if(card){card.classList.toggle('is-depleted',maximum>0&&current<=0);card.classList.toggle('is-low',maximum>0&&current/maximum<=.25);}
     });
-    const recovery=document.getElementById('recoverySummary');
-    if(recovery)recovery.textContent=(characterDraft.type==='Replicant'?'Replicant recovery: +2 Health':'Human recovery: +1 Health')+' and +1 Resolve per Shift of Downtime. Critical injuries are not automatically cleared.';
     document.querySelectorAll('.character-subnav button[data-character-tab]').forEach(button=>{
       button.style.setProperty('display','flex','important');
       button.style.setProperty('flex-direction','column','important');
@@ -817,6 +815,14 @@
     if(key==='resolveCurrent'&&Number(characterDraft[key])>0){const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';}
     persistCharacterDraft();refreshPlayerDashboard();
   }));
+  document.getElementById('downtimeInfoToggle')?.addEventListener('click',()=>{
+    const button=document.getElementById('downtimeInfoToggle');
+    const panel=document.getElementById('downtimeInfo');
+    if(!button||!panel)return;
+    const expanded=button.getAttribute('aria-expanded')==='true';
+    button.setAttribute('aria-expanded',String(!expanded));
+    panel.hidden=expanded;
+  });
   document.getElementById('applyDowntime')?.addEventListener('click',()=>{
     const healthMax=Number(characterDraft.healthMax||0),resolveMax=Number(characterDraft.resolveMax||0);
     const healthGain=characterDraft.type==='Replicant'?2:1;
