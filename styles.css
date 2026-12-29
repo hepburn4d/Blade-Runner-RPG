@@ -4747,7 +4747,7 @@ body:has(#view-player-city-map.active){
 }
 
 
-/* BUILD 0.5.272 — subtle top-aligned artwork for the Player KIT panels. */
+/* BUILD 0.5.273 — subtle top-aligned artwork for the Player KIT panels. */
 .kit-art-panel{
   position:relative;
   isolation:isolate;
@@ -4770,6 +4770,7 @@ body:has(#view-player-city-map.active){
 .gear-art-panel{background-image:url('./assets/textures/gear.png');}
 .vehicle-art-panel{background-image:url('./assets/textures/spinner.png');}
 .weapon-art-panel{background-image:url('./assets/textures/gun.png');}
+.armor-art-panel{background-image:url('./assets/textures/armor.png');}
 @media(max-width:430px){
   .kit-art-panel{background-size:auto 116px;}
 }
