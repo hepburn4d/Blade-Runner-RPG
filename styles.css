@@ -2915,3 +2915,34 @@ main{padding-top:8px}
   background: rgba(150,42,42,.20) !important;
   box-shadow: 0 0 12px rgba(235,85,75,.16);
 }
+
+
+/* BUILD 0.5.148 — compact journal delete action in the entry header. */
+.story-entry-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.story-entry-header > strong {
+  min-width: 0;
+}
+.story-entry-header .delete-entry-button {
+  flex: 0 0 auto;
+  justify-self: auto;
+  margin: 0;
+  padding: 7px 10px;
+  min-height: 0;
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .story-entry-header .delete-entry-button {
+    padding: 6px 8px;
+    font-size: 8px;
+    letter-spacing: .7px;
+  }
+}
