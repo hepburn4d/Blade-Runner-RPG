@@ -1776,6 +1776,17 @@
     recordCampaignEvent('BASELINE TEST',baselineResult.textContent,activeCharacterFileId);
     persistCharacterDraft();refreshSignatureItemUseControl();refreshCurrencyValues();refreshConditionUI();refreshPlayerDashboard();refreshLifecycleUI();renderStressEffect();refreshBaselineControl();
   });
+  document.getElementById('resetBaselineTest')?.addEventListener('click',()=>{
+    characterDraft.baselineTestFailures=0;
+    characterDraft.lifecycle='active';
+    characterDraft.permanentStress=false;
+    if(baselineResult)baselineResult.textContent='Baseline test tally reset.';
+    persistCharacterDraft();
+    refreshBaselineControl();
+    refreshLifecycleUI();
+    refreshPlayerDashboard();
+    recordCampaignEvent('BASELINE TEST RESET','Baseline test failure tally manually reset.',activeCharacterFileId);
+  });
   refreshBaselineControl();
 
   // Report Heat meter: a manual 1–6 tracker from the Asset Pack dial.
