@@ -4676,3 +4676,9 @@ body:has(#view-player-city-map.active){
   border:0;
   background:transparent;
 }
+
+
+/* BUILD 0.5.245 — tighten status spacing, center downtime feedback, and ensure hidden baseline panel stays hidden. */
+#view-player-status .condition-state{padding-bottom:4px!important;margin-bottom:4px!important}
+#view-player-status .recovery-feedback{text-align:center;width:100%;margin:8px 0 0!important}
+#view-player-status .baseline-panel[hidden]{display:none!important}
