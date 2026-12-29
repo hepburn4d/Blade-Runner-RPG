@@ -945,8 +945,8 @@
     const previous=current;
     if(key==='resolveCurrent'&&delta>0&&current<max){
       const empathyDie=dieByRating[characterDraft.empathy||'C']||8,check=dieRoll(empathyDie),note=document.getElementById('recoverySummary');
-      if(check===1){characterDraft.permanentResolveLoss+=1;characterDraft.resolveMax=String(Math.max(0,max-1));characterDraft.resolveCurrent=String(Math.min(current,Number(characterDraft.resolveMax)));if(Number(characterDraft.resolveMax)===0&&stressRoll){characterDraft.permanentStress=true;characterDraft.stressEffects=(characterDraft.stressEffects||'')+' · PERMANENT';}const maxField=document.querySelector('[data-character="resolveMax"]');if(maxField)maxField.value=characterDraft.resolveMax;if(note)note.textContent='Resolve recovery roll: D'+empathyDie+' = 1. The point is permanently lost; maximum Resolve reduced by 1.';}
-      else{characterDraft[key]=String(Math.min(max,current+1));if(note)note.textContent='Resolve recovery roll: D'+empathyDie+' = '+check+'. Recover 1 Resolve.';if(current<=0&&Number(characterDraft[key])>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}}
+      if(check===1){characterDraft.permanentResolveLoss+=1;characterDraft.resolveMax=String(Math.max(0,max-1));characterDraft.resolveCurrent=String(Math.min(current,Number(characterDraft.resolveMax)));if(Number(characterDraft.resolveMax)===0&&stressRoll){characterDraft.permanentStress=true;characterDraft.stressEffects=(characterDraft.stressEffects||'')+' · PERMANENT';}const maxField=document.querySelector('[data-character="resolveMax"]');if(maxField)maxField.value=characterDraft.resolveMax;if(note)note.innerHTML='<span class="recovery-loss">-1 Max Resolve (D'+empathyDie+'[1])</span>';}
+      else{characterDraft[key]=String(Math.min(max,current+1));if(note)note.textContent='+1 Resolve (D'+empathyDie+'['+check+'])';if(current<=0&&Number(characterDraft[key])>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}}
     }else characterDraft[key]=String(Math.max(0,Math.min(max,current+delta)));
     if(key==='resolveCurrent')checkStressBreak(previous,Number(characterDraft[key]));
     const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
@@ -974,18 +974,18 @@
         characterDraft.permanentResolveLoss+=1;
         characterDraft.resolveMax=String(Math.max(0,resolveMax-1));
         characterDraft.resolveCurrent=String(Math.min(previousResolve,Number(characterDraft.resolveMax)));
-        resolveRecovery='Resolve recovery roll: D'+empathyDie+' = 1. The point is permanently lost; maximum Resolve reduced by 1.'+(Number(characterDraft.resolveMax)===0?' Your final Resolve point is gone: this critical stress effect is permanent and the character is retired.':'');
+        resolveRecovery='<span class="recovery-loss">-1 Max Resolve (D'+empathyDie+'[1])</span>';
         if(Number(characterDraft.resolveMax)===0&&stressRoll){characterDraft.permanentStress=true;characterDraft.stressEffects=(characterDraft.stressEffects||'')+' · PERMANENT';}
       }else{
         characterDraft.resolveCurrent=String(Math.min(resolveMax,previousResolve+1));
-        resolveRecovery='Resolve recovery roll: D'+empathyDie+' = '+resolveCheck+'. Recover 1 Resolve.';
+        resolveRecovery='+1 Resolve (D'+empathyDie+'['+resolveCheck+'])';
         if(previousResolve<=0&&Number(characterDraft.resolveCurrent)>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}
       }
     }
     const h=document.querySelector('[data-character="healthCurrent"]'),r=document.querySelector('[data-character="resolveCurrent"]'),rm=document.querySelector('[data-character="resolveMax"]');
     if(h)h.value=characterDraft.healthCurrent;if(r)r.value=characterDraft.resolveCurrent;if(rm)rm.value=characterDraft.resolveMax;
     const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';
-    const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.textContent=(characterDraft.type==='Replicant'?'Replicant: +2 Health. ':'Human: +1 Health. ')+resolveRecovery;
+    const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.innerHTML=(characterDraft.type==='Replicant'?'+2 Health, ':'+1 Health, ')+resolveRecovery;
     persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
     recordCampaignEvent('DOWNTIME','Recovery completed: '+healthGain+' Health; '+resolveRecovery,activeCharacterFileId);
     characterDraft.downtimeUpgradeSlot=currentCampaignSlot();
