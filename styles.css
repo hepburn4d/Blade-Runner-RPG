@@ -4745,3 +4745,31 @@ body:has(#view-player-city-map.active){
   line-height:1.25;
   opacity:.72;
 }
+
+
+/* BUILD 0.5.272 — subtle top-aligned artwork for the Player KIT panels. */
+.kit-art-panel{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-color:rgba(5,7,8,.72);
+  background-repeat:no-repeat;
+  background-position:right top;
+  background-size:auto 138px;
+}
+.kit-art-panel::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(5,7,8,.97) 0%,rgba(5,7,8,.86) 52%,rgba(5,7,8,.42) 100%),
+             linear-gradient(180deg,rgba(5,7,8,.12) 0%,rgba(5,7,8,.66) 100%);
+}
+.kit-art-panel>*{position:relative}
+.gear-art-panel{background-image:url('./assets/textures/gear.png');}
+.vehicle-art-panel{background-image:url('./assets/textures/spinner.png');}
+.weapon-art-panel{background-image:url('./assets/textures/gun.png');}
+@media(max-width:430px){
+  .kit-art-panel{background-size:auto 116px;}
+}
