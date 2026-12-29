@@ -2893,3 +2893,10 @@ main{padding-top:8px}
 #view-player-dice .roll-result-panel[hidden] {
   display: none !important;
 }
+
+
+/* BUILD 0.5.146 — show two side-by-side eyes for a 10+ double success. */
+#view-player-dice .roll-die .roll-symbol-double {
+  width: 88%;
+  height: 46%;
+}
