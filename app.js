@@ -752,6 +752,7 @@
   }
   function checkStressBreak(previous,current){
     if(previous>0&&current<=0)rollCriticalStress();
+    if(typeof refreshBaselineControl==='function')refreshBaselineControl();
   }
   const injuryKey='injuryRecords';
   if(!Array.isArray(characterDraft[injuryKey]))characterDraft[injuryKey]=[];
