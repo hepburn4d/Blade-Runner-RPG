@@ -245,8 +245,8 @@
   const birthDateDefaults={Human:'1990-01-01',Replicant:'2036-01-01'};
   function normaliseBirthDate(value){
     if(!value)return '';
-    if(/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return value;
-    const match=value.match(/^(\\d{1,2})\\s+([A-Za-z]+)\\s+(\\d{4})$/);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(value))return value;
+    const match=value.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
     if(!match)return '';
     const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
     const month=months.findIndex(name=>name.toLowerCase()===match[2].toLowerCase());
@@ -965,7 +965,7 @@
       const details=document.createElement('div');details.className='equipment-details';
       if(key==='specialties'&&specialtyDescriptions[value]){
         details.classList.add('specialty-description');
-        const parts=specialtyDescriptions[value].split(/\\n\\s*\\n/);
+        const parts=specialtyDescriptions[value].split(/\\n\s*\\n/);
         const lead=document.createElement('p');lead.className='specialty-description-lead';lead.textContent=parts.shift()||'';
         details.append(lead);
         if(parts.length){const body=document.createElement('p');body.className='specialty-description-body';body.textContent=parts.join(' ');details.append(body);}
