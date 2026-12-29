@@ -1158,7 +1158,7 @@
     characterDraft.standardGear=[];
     characterDraft.standardGearMigrated=true;
   }
-  populatePicker('specialtyPicker',specialtyOptions);populatePicker('gearPicker',additionalGearOptions);populatePicker('weaponPicker',weaponOptions);populatePicker('armorPicker',Object.keys(armorData));
+  populatePicker('specialtyPicker',specialtyOptions);populatePicker('gearPicker',[...additionalGearOptions].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'})));populatePicker('weaponPicker',[...weaponOptions].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'})));populatePicker('armorPicker',Object.keys(armorData));
   // Picker options are rebuilt after the general character restore; reapply the saved armour afterwards.
   const armorPicker=document.getElementById('armorPicker');
   if(armorPicker&&characterDraft.armor){
