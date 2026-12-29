@@ -1074,7 +1074,7 @@
     refreshPlayerDashboard();
   });
   document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { if(field.dataset.character==='resolveCurrent'){const previous=Number(field.dataset.previousValue??characterDraft.resolveCurrent??0),current=Number(field.value||0);checkStressBreak(previous,current);if(previous<=0&&current>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}} field.dataset.previousValue=field.value; refreshCharacterCalculations(); refreshPlayerDashboard(); }));
-  document.querySelector('[data-character="type"]')?.addEventListener('change', () => { refreshExperienceOptions(); refreshArchetypes(); refreshCharacterCalculations(); refreshBaselineControl(); });
+  document.querySelector('[data-character="type"]')?.addEventListener('change', event => { characterDraft.type=event.currentTarget.value; refreshExperienceOptions(); refreshArchetypes(); refreshCharacterCalculations(); refreshBaselineControl(); refreshPlayerDashboard(); persistCharacterDraft(); });
   yearSelect?.addEventListener('change', () => { characterDraft.years = yearSelect.value; applyStartingBaselines(); refreshCharacterCalculations(); });
   refreshExperienceOptions();
   applyStartingBaselines();
