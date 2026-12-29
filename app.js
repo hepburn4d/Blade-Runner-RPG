@@ -183,9 +183,7 @@
       icon.className='profile-picture-icon';
       icon.setAttribute('aria-hidden','true');
       const prompt=document.createElement('span');
-      prompt.className='profile-picture-prompt';
-      prompt.innerHTML='SELECT<br>PORTRAIT';
-      portraitButton.append(icon,prompt);
+      portraitButton.append(icon);
       portraitButton.classList.remove('has-portrait');
     }
   }
