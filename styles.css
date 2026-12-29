@@ -4288,3 +4288,60 @@ body:has(#view-player-city-map.active){
 @media(prefers-reduced-motion:reduce){
   .city-map-view.active{animation:none}
 }
+
+
+/* BUILD 0.5.202 — map-edge pan limits, compact title spacing and solid controls. */
+#view-player-city-map.active{
+  grid-template-rows:auto minmax(0,1fr);
+  gap:3px;
+  padding-top:calc(env(safe-area-inset-top) + 7px);
+}
+.city-map-topbar{min-height:0;align-items:center;padding-bottom:2px}
+.city-map-topbar>div{min-width:0}
+.city-map-topbar .data-label{margin:0;line-height:1.15}
+.city-map-topbar h1{margin-top:2px;line-height:.92}
+.city-map-topbar>.city-map-close{
+  width:48px;height:48px;min-width:48px;min-height:48px;
+  padding:0;display:grid;place-items:center;
+  font:500 19px/1 'Barlow Condensed',Arial,sans-serif;
+}
+.city-map-stage{overscroll-behavior:none;touch-action:none}
+.city-map-stage img{transform:translate(-50%,-50%) scale(1.6)}
+.city-map-target{width:clamp(46px,12vw,90px);height:clamp(38px,9vw,70px);margin:0}
+.city-map-zoom-readout{
+  position:absolute;z-index:6;top:9px;right:9px;
+  padding:8px 10px;
+  border:1px solid rgba(151,183,181,.48);
+  background:rgba(4,10,12,.9);
+  color:var(--secondary);
+  font:500 10px/1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.3px;font-variant-numeric:tabular-nums;
+  pointer-events:none;
+}
+.city-map-overlay-controls{
+  left:10px;right:10px;bottom:10px;
+  align-items:flex-end;
+}
+.city-map-overlay-controls .city-map-zoom-buttons{gap:8px}
+.city-map-overlay-controls button{
+  background-color:rgba(4,10,12,.94)!important;
+  background-image:none!important;
+  opacity:1!important;
+  color:var(--accent)!important;
+  -webkit-appearance:none;appearance:none;
+  transition:background-color .12s,border-color .12s;
+}
+.city-map-overlay-controls button:active,
+.city-map-overlay-controls button:focus,
+.city-map-overlay-controls button:focus-visible{
+  background-color:rgba(4,10,12,.98)!important;
+  opacity:1!important;
+}
+.city-map-overlay-controls .city-map-reset{
+  margin-left:auto;
+  font-size:26px;
+}
+@media(max-width:380px){
+  .city-map-topbar>.city-map-close{width:44px;height:44px;min-width:44px;min-height:44px}
+  .city-map-zoom-readout{top:7px;right:7px}
+}
