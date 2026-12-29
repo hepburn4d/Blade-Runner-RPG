@@ -4737,9 +4737,9 @@ body:has(#view-player-city-map.active){
 .key-memory-last-used,.signature-item-last-used{
   display:block;
   flex:0 0 auto;
-  align-self:flex-start;
+  align-self:stretch;
   margin:0;
-  text-align:left;
+  text-align:right;
   white-space:normal;
   font-size:10px;
   line-height:1.25;
