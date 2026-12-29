@@ -3942,3 +3942,8 @@ main{padding-top:8px}
 @media(max-width:380px){
   .identity-basics .identity-name-line{gap:6px}
 }
+
+
+/* BUILD 0.5.187 — restore the full-width Human name field when switching from Replicant. */
+.identity-basics .identity-name-line:not(.is-replicant){grid-template-columns:minmax(0,1fr)}
+.identity-basics .identity-name-line.is-replicant{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
