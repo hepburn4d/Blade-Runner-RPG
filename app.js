@@ -1537,19 +1537,20 @@
     const resultRow=document.createElement('div');resultRow.className='roll-result-row';resultRow.append(dice,pushControls);
     rollResult.append(title,resultRow,cost);
     const session=Number(localStorage.getItem('br-campaign-session')||1);
-    const hasMemory=['memoryWhen','memoryWho','memoryWhere','memoryWhat','memoryFeeling','memory'].some(key=>String(characterDraft[key]||'').trim());
-    if(!activeRoll.keyMemoryUsed&&activeRoll.pushes===0&&hasMemory&&characterDraft.keyMemoryUsedSession!==session){
-      const memoryButton=document.createElement('button');memoryButton.type='button';memoryButton.className='outline-button key-memory-use-button';memoryButton.textContent='USE KEY MEMORY · ADD D'+Math.min(activeRoll.attributeDie,activeRoll.skillDie);
-      memoryButton.addEventListener('click',()=>{
-        if(!activeRoll||activeRoll.keyMemoryUsed||activeRoll.pushes>0||characterDraft.keyMemoryUsedSession===session)return;
-        const sides=Math.min(activeRoll.attributeDie,activeRoll.skillDie);
-        activeRoll.dice.push({sides,kind:'key-memory',value:dieRoll(sides)});
-        activeRoll.keyMemoryUsed=true;characterDraft.keyMemoryUsedSession=session;
-        recordCampaignEvent('KEY MEMORY','Key Memory invoked after the initial roll; added D'+sides+'.',activeCharacterFileId);
-        persistCharacterDraft();refreshKeyMemoryControl();renderRollResult();
-      });
-      rollResult.append(memoryButton);
-    }
+    const memoryButton=document.createElement('button');memoryButton.type='button';memoryButton.className='outline-button key-memory-use-button';
+    const memoryAvailable=!activeRoll.keyMemoryUsed&&activeRoll.pushes===0&&characterDraft.keyMemoryUsedSession!==session;
+    memoryButton.textContent='USE KEY MEMORY · ADD D'+Math.min(activeRoll.attributeDie,activeRoll.skillDie)+' (ONCE PER GAME SESSION)';
+    memoryButton.disabled=!memoryAvailable;
+    memoryButton.title=memoryAvailable?'Use your Key Memory to gain an advantage on this skill roll.':'Key Memory is unavailable for this roll or has already been used this session.';
+    memoryButton.addEventListener('click',()=>{
+      if(!activeRoll||activeRoll.keyMemoryUsed||activeRoll.pushes>0||characterDraft.keyMemoryUsedSession===session)return;
+      const sides=Math.min(activeRoll.attributeDie,activeRoll.skillDie);
+      activeRoll.dice.push({sides,kind:'key-memory',value:dieRoll(sides)});
+      activeRoll.keyMemoryUsed=true;characterDraft.keyMemoryUsedSession=session;
+      recordCampaignEvent('KEY MEMORY','Key Memory invoked after the initial roll; added D'+sides+'.',activeCharacterFileId);
+      persistCharacterDraft();refreshKeyMemoryControl();renderRollResult();
+    });
+    rollResult.append(memoryButton);
     if(activeRoll.weapon){const weapon=document.createElement('p');weapon.className='roll-weapon-outcome';weapon.textContent=activeRoll.weapon.name+' · DAMAGE '+activeRoll.weapon.damage+' · CRIT '+activeRoll.weapon.crit+' · '+activeRoll.weapon.type+' · '+activeRoll.weapon.range+' RANGE'+(activeRoll.weapon.outOfRange?' · DISADVANTAGE: BEYOND MAX RANGE':'');rollResult.append(weapon);}
     pushButton.disabled=!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.selected&&d.value!==1);
     pushButton.textContent=activeRoll.pushes>=activeRoll.maxPushes?'PUSH LIMIT REACHED':'PUSH ROLL';
