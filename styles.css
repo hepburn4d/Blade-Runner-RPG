@@ -4383,7 +4383,7 @@ body:has(#view-player-city-map.active){
 }
 .identity-basics.player-form > .birth-date-field > input[type="date"] {
   position: relative;
-  left: -8px;
+  left: -12px;
   width: calc(100% + 8px) !important;
   max-width: none !important;
 }
