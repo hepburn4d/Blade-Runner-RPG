@@ -1148,13 +1148,15 @@
       chip.append(type,value);
       if(d.value===1||d.value>=6){
         const symbol=document.createElement('span');
-        symbol.className='roll-symbol '+(d.value===1?'roll-symbol-unicorn':'roll-symbol-eye');
+        symbol.className='roll-symbol '+(d.value===1?'roll-symbol-unicorn':d.value>=10?'roll-symbol-eye roll-symbol-double':'roll-symbol-eye');
         symbol.setAttribute('role','img');
         symbol.setAttribute('aria-label',d.value===1?'One face: stress or damage consequence when pushing':'Success'+(d.value>=10?' — counts as two successes':''));
         symbol.title=d.value===1?'The 1 face. A 1 rolled when pushing causes stress or damage.':(d.value>=10?'Two successes':'One success');
         symbol.innerHTML=d.value===1
           ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 16 5.1 9.1 7.1 9.7 8.9 3.3 10.4 7.1 16.8 2.1 13.8 9.3 11.4 15.7 7.2 13.2Z M6.1 12.8 4.2 18 M10.2 14.2 10.1 18 M13.1 12.5 15.1 17.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter"/></svg>'
-          : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10C5 4.1 15 4.1 18.5 10 15 15.9 5 15.9 1.5 10Z" fill="none" stroke="currentColor" stroke-width="1.45"/><path d="M11.6 6.1c-3.2-.4-5.6 1.5-5.6 4.1 0 2.1 1.7 3.7 3.8 3.7-1.1-.8-1.2-2-.5-2.9.8-1.1 2.2-1.1 3-.2.6-1.9.2-3.6-.7-4.7Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>'+(d.value>=10?'<em>×2</em>':'');
+          : (d.value>=10
+            ? '<svg viewBox="0 0 40 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M1 10C4.5 4.2 14.5 4.2 18 10 14.5 15.8 4.5 15.8 1 10Z" stroke-width="1.35"/><path d="M11.2 6.2c-3-.4-5.2 1.4-5.2 3.8 0 2 1.6 3.5 3.5 3.5-1-.8-1.1-1.9-.5-2.8.7-1 2-1 2.8-.2.6-1.7.2-3.3-.6-4.3Z" stroke-width="1.25"/><path d="M22 10c3.5-5.8 13.5-5.8 17 0-3.5 5.8-13.5 5.8-17 0Z" stroke-width="1.35"/><path d="M32.2 6.2c-3-.4-5.2 1.4-5.2 3.8 0 2 1.6 3.5 3.5 3.5-1-.8-1.1-1.9-.5-2.8.7-1 2-1 2.8-.2.6-1.7.2-3.3-.6-4.3Z" stroke-width="1.25"/></g></svg>'
+            : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10C5 4.1 15 4.1 18.5 10 15 15.9 5 15.9 1.5 10Z" fill="none" stroke="currentColor" stroke-width="1.45"/><path d="M11.6 6.1c-3.2-.4-5.6 1.5-5.6 4.1 0 2.1 1.7 3.7 3.8 3.7-1.1-.8-1.2-2-.5-2.9.8-1.1 2.2-1.1 3-.2.6-1.9.2-3.6-.7-4.7Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>');
         chip.append(symbol);
       }
       dice.append(chip);
