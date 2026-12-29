@@ -3628,3 +3628,36 @@ main{padding-top:8px}
 }
 .character-subnav .nav-critical-injury{color:#df514d !important}
 .character-subnav .nav-critical-stress{color:#f2f0e9 !important}
+
+
+/* BUILD 0.5.176 — pin critical crosses inside the status tab's top-right corner. */
+.character-subnav button[data-character-tab="player-status"]{position:relative !important;overflow:visible !important}
+.character-subnav button[data-character-tab="player-status"] > .nav-critical-indicators{
+  position:absolute !important;
+  inset:4px 6px auto auto !important;
+  left:auto !important;right:6px !important;
+  display:grid !important;
+  grid-auto-flow:column !important;
+  grid-auto-columns:12px !important;
+  grid-template-rows:15px !important;
+  align-items:center !important;
+  justify-items:center !important;
+  justify-content:end !important;
+  gap:2px !important;
+  width:max-content !important;
+  height:15px !important;
+  margin:0 !important;padding:0 !important;
+  z-index:20 !important;
+  pointer-events:none !important;
+  transform:none !important;
+}
+.character-subnav button[data-character-tab="player-status"] > .nav-critical-indicators[hidden]{display:none !important}
+.character-subnav button[data-character-tab="player-status"] > .nav-critical-indicators i{
+  display:block !important;
+  width:12px !important;height:15px !important;
+  margin:0 !important;padding:0 !important;
+  font:700 17px/15px Arial,sans-serif !important;
+  text-align:center !important;
+}
+.character-subnav .nav-critical-injury{color:#df514d !important}
+.character-subnav .nav-critical-stress{color:#f2f0e9 !important}
