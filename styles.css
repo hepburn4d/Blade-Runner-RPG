@@ -2946,3 +2946,17 @@ main{padding-top:8px}
     letter-spacing: .7px;
   }
 }
+
+
+/* BUILD 0.5.149 — visually remove redundant identity labels while retaining accessible names. */
+.identity-basics .visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
