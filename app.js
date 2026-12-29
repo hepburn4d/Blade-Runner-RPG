@@ -1550,11 +1550,12 @@
       recordCampaignEvent('KEY MEMORY','Key Memory invoked after the initial roll; added D'+sides+'. Last used '+usedAt.toLocaleString()+'.',activeCharacterFileId);
       persistCharacterDraft();refreshKeyMemoryControl();renderRollResult();
     });
-    rollResult.append(memoryButton);
+    const memoryControlRow=document.createElement('div');memoryControlRow.className='key-memory-control-row';
+    memoryControlRow.append(memoryButton);
     const memoryStamp=document.createElement('small');memoryStamp.className='key-memory-last-used';
     const lastMemoryUse=characterDraft.keyMemoryLastUsedAt?new Date(characterDraft.keyMemoryLastUsedAt):null;
     memoryStamp.textContent=lastMemoryUse&&!Number.isNaN(lastMemoryUse.getTime())?'LAST USED '+lastMemoryUse.toLocaleString(undefined,{weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'NOT USED YET';
-    rollResult.append(memoryStamp);
+    memoryControlRow.append(memoryStamp);rollResult.append(memoryControlRow);
     if(activeRoll.weapon){const weapon=document.createElement('p');weapon.className='roll-weapon-outcome';weapon.textContent=activeRoll.weapon.name+' · DAMAGE '+activeRoll.weapon.damage+' · CRIT '+activeRoll.weapon.crit+' · '+activeRoll.weapon.type+' · '+activeRoll.weapon.range+' RANGE'+(activeRoll.weapon.outOfRange?' · DISADVANTAGE: BEYOND MAX RANGE':'');rollResult.append(weapon);}
     pushButton.disabled=!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.selected&&d.value!==1);
     pushButton.textContent=activeRoll.pushes>=activeRoll.maxPushes?'PUSH LIMIT REACHED':'PUSH ROLL';
@@ -1665,7 +1666,10 @@
     signatureItemButton.disabled=!hasItem||current<=0||current>=maximum;
     signatureItemButton.title='Recover 1 Resolve by interacting with your Signature Item.';
     let signatureStamp=document.getElementById('signatureItemLastUsed');
-    if(!signatureStamp){signatureStamp=document.createElement('small');signatureStamp.id='signatureItemLastUsed';signatureStamp.className='signature-item-last-used';signatureItemButton.insertAdjacentElement('afterend',signatureStamp);}
+    let signatureControlRow=document.getElementById('signatureItemControlRow');
+    if(!signatureControlRow){signatureControlRow=document.createElement('div');signatureControlRow.id='signatureItemControlRow';signatureControlRow.className='signature-item-control-row';signatureItemButton.parentNode.insertBefore(signatureControlRow,signatureItemButton);signatureControlRow.append(signatureItemButton);}
+    if(!signatureStamp){signatureStamp=document.createElement('small');signatureStamp.id='signatureItemLastUsed';signatureStamp.className='signature-item-last-used';}
+    if(signatureStamp.parentNode!==signatureControlRow)signatureControlRow.append(signatureStamp);
     signatureStamp.textContent=stamp?'LAST USED '+stamp:'NOT USED YET';
     signatureStamp.hidden=!hasItem;
     signatureItemButton.disabled=!hasItem||current<=0||current>=maximum;
