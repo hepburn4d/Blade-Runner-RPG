@@ -1034,7 +1034,7 @@
       card.classList.toggle('is-equipped',!!equipped);
       card.classList.toggle('is-signature-item',!!weaponData[name]&&category!=='SIGNATURE');
       const info=document.createElement('div');info.className='inventory-item-info';
-      const type=document.createElement('small');type.textContent=category;
+      const type=document.createElement('small');type.textContent=category==='SIGNATURE'?'SIGNATURE ITEM':category;
       const title=document.createElement('strong');title.textContent=name;
       info.append(type,title);card.append(info);host.append(card);
     });
