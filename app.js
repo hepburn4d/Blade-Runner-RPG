@@ -74,9 +74,7 @@
     campaignEvents.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type,detail,characterId,day:shiftState.day,shift:shifts[shiftState.shift],createdAt:new Date().toISOString()});
     campaignEvents=campaignEvents.slice(0,250);localStorage.setItem(campaignEventKey,JSON.stringify(campaignEvents));renderCampaignEvents();
   }
-  function advanceCampaignShift(reason,characterId=''){
-    shiftState.shift+=1;if(shiftState.shift>3){shiftState.shift=0;shiftState.day+=1;}
-    saveCampaignState();recordCampaignEvent('SHIFT',reason,characterId);renderShift();
+  function refreshCampaignClockDependents(){
     if(typeof renderSpecialtyRecovery==='function')renderSpecialtyRecovery();
     if(typeof refreshSkillUpgradeControls==='function')refreshSkillUpgradeControls();
     if(typeof refreshSignatureItemUseControl==='function')refreshSignatureItemUseControl();
@@ -87,12 +85,7 @@
     if (!name || !day) return;
     name.textContent = shifts[shiftState.shift];
     day.textContent = 'DAY ' + String(shiftState.day).padStart(2,'0');
-    const playerTime=document.getElementById('playerShiftReadout');
-    if(playerTime)playerTime.textContent='DAY '+String(shiftState.day).padStart(2,'0')+' · '+shifts[shiftState.shift];
   }
-  document.getElementById('nextShift')?.addEventListener('click', () => {
-    advanceCampaignShift('Shift advanced by Game Runner.');
-  });
   renderShift();renderCampaignEvents();
 
   // Small CSV reader supporting quoted fields and escaped quotes.
@@ -999,7 +992,7 @@
     const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';
     const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.textContent=(characterDraft.type==='Replicant'?'Replicant: +2 Health. ':'Human: +1 Health. ')+resolveRecovery;
     persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
-    advanceCampaignShift('Downtime completed: '+healthGain+' Health; '+resolveRecovery,activeCharacterFileId);
+    recordCampaignEvent('DOWNTIME','Recovery completed: '+healthGain+' Health; '+resolveRecovery,activeCharacterFileId);
     characterDraft.downtimeUpgradeSlot=currentCampaignSlot();
     persistCharacterDraft();refreshSkillUpgradeControls();refreshUpgradeBadge();
   });
@@ -1751,7 +1744,6 @@
     if(modifier==='advantage'){const sides=Math.min(empathyDie,insightDie);dice.push({sides,value:dieRoll(sides)});}
     if(modifier==='disadvantage')dice.splice(empathyDie<=insightDie?0:1,1);
     const success=dice.some(die=>die.value>=6),diceText=dice.map(die=>'D'+die.sides+' '+die.value).join(' / '),failures=Number(characterDraft.baselineTestFailures||0);
-    advanceCampaignShift('Replicant Baseline Test completed at LAPD.',activeCharacterFileId);
     if(success){
       characterDraft['promotion points']=String(Number(characterDraft['promotion points']||0)+1);
       characterDraft.baselineTestFailures=0;
@@ -1769,7 +1761,7 @@
         characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;
         characterDraft.permanentResolveLoss=Number(characterDraft.permanentResolveLoss||0)+1;
         baselineResult.textContent='SECOND FAILURE · +1 Humanity Point, −1 Promotion Point. Recalibration required: one additional Shift; all stress cleared and maximum Resolve permanently reduced by 1.';
-        advanceCampaignShift('Mandatory Replicant recalibration completed; maximum Resolve permanently reduced by 1.',activeCharacterFileId);
+        recordCampaignEvent('RECALIBRATION','Mandatory Replicant recalibration completed; maximum Resolve permanently reduced by 1.',activeCharacterFileId);
       }else{
         characterDraft.lifecycle='retired';characterDraft.permanentStress=true;
         baselineResult.textContent='THIRD FAILURE · Immediate retirement. +1 Humanity Point and −1 Promotion Point.';
@@ -1866,12 +1858,24 @@
     localStorage.setItem(storyKey, JSON.stringify(storyEntries));
     storyBody.value = ''; renderStoryEntries();
   });
-  if(storyDay){
-    const maxDay=Math.max(7,shiftState.day,...storyEntries.map(entry=>Number(entry.day)||1));
+  function refreshStoryDayOptions(){
+    if(!storyDay)return;
+    const selected=Math.max(1,Number(storyDay.value)||shiftState.day);
+    const maxDay=Math.max(7,shiftState.day+7,selected,...storyEntries.map(entry=>Number(entry.day)||1));
     storyDay.replaceChildren(...Array.from({length:maxDay},(_,i)=>{const option=document.createElement('option');option.value=String(i+1);option.textContent='Day '+(i+1);return option;}));
-    storyDay.value=String(shiftState.day);
+    storyDay.value=String(selected);
   }
+  if(storyDay)storyDay.value=String(shiftState.day);
   if(storyShift)storyShift.value=String(shiftState.shift+1);
+  refreshStoryDayOptions();
+  storyDay?.addEventListener('change',()=>{
+    shiftState.day=Math.max(1,Number(storyDay.value)||1);
+    saveCampaignState();renderShift();refreshStoryDayOptions();refreshCampaignClockDependents();
+  });
+  storyShift?.addEventListener('change',()=>{
+    shiftState.shift=Math.min(3,Math.max(0,(Number(storyShift.value)||1)-1));
+    saveCampaignState();renderShift();refreshCampaignClockDependents();
+  });
   renderStoryEntries();
 
   // Keep secondary character-sheet sections accessible without forcing long scrolls.
