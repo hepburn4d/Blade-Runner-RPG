@@ -389,7 +389,7 @@
     if(lifecycleMessage)lifecycleMessage.textContent=active?'CHARACTER ACTIVE · Starting allocations approved.':retired?'CHARACTER RETIRED':'Complete all starting allocations to approve this character.';
     refreshSkillUpgradeControls();
     refreshUpgradeBadge();
-    document.querySelectorAll('[data-character]').forEach(field=>{const key=field.dataset.character;if(attributeKeys.includes(key)||skillKeys.includes(key)||key==='type'||key==='years')field.disabled=active||retired;});
+    document.querySelectorAll('[data-character]').forEach(field=>{const key=field.dataset.character;if(attributeKeys.includes(key)||skillKeys.includes(key)||key==='years')field.disabled=active||retired;});
     const sp=document.getElementById('specialtyPicker'),ab=document.getElementById('addSpecialty');
     if(sp)sp.disabled=retired;if(ab)ab.disabled=retired;
   }
@@ -409,7 +409,7 @@
       const node = document.createElement('option'); node.value = option.value; node.textContent = option.text; yearSelect.append(node);
     });
     yearSelect.value = current;
-    yearSelect.disabled = replicant;
+    yearSelect.disabled = replicant || characterDraft.lifecycle==='active' || characterDraft.lifecycle==='retired';
     if (replicant) { characterDraft.years = current; persistCharacterDraft(); }
   }
   function increasesUsed(keys, baseline) {
