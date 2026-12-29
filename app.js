@@ -625,6 +625,8 @@
     const activeStress=!!stressRoll&&Number(characterDraft.resolveCurrent||0)<=0;
     const activeInjury=(characterDraft[injuryKey]||[]).some(injury=>!['healed','dead'].includes(injury.status||'active'));
     statusTabs.forEach(statusTab=>{
+      statusTab.style.setProperty('position','relative','important');
+      statusTab.style.setProperty('overflow','visible','important');
       statusTab.classList.toggle('has-critical-condition',activeStress||activeInjury);
       statusTab.setAttribute('aria-label',[
         'Status',
@@ -639,6 +641,21 @@
         statusTab.append(indicators);
       }
       indicators.replaceChildren();
+      indicators.style.setProperty('position','absolute','important');
+      indicators.style.setProperty('top','4px','important');
+      indicators.style.setProperty('right','6px','important');
+      indicators.style.setProperty('left','auto','important');
+      indicators.style.setProperty('inset','4px 6px auto auto','important');
+      indicators.style.setProperty('display','grid','important');
+      indicators.style.setProperty('grid-auto-flow','column','important');
+      indicators.style.setProperty('grid-auto-columns','12px','important');
+      indicators.style.setProperty('gap','2px','important');
+      indicators.style.setProperty('width','max-content','important');
+      indicators.style.setProperty('height','15px','important');
+      indicators.style.setProperty('margin','0','important');
+      indicators.style.setProperty('padding','0','important');
+      indicators.style.setProperty('z-index','10','important');
+      indicators.style.setProperty('pointer-events','none','important');
       if(activeInjury){
         const mark=document.createElement('i');
         mark.className='nav-critical-injury';
