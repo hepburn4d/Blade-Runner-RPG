@@ -1727,9 +1727,18 @@
   function refreshBaselineControl(){
     const isReplicant=characterDraft.type==='Replicant';
     const triggered=characterDraft.lifecycle==='active'&&(Number(characterDraft['promotion points']||0)<=0||Number(characterDraft.resolveCurrent||0)<=0);
+    const failures=Math.max(0,Math.min(3,Number(characterDraft.baselineTestFailures||0)));
     if(baselinePanel)baselinePanel.hidden=!isReplicant;
     if(baselineButton)baselineButton.disabled=!triggered||characterDraft.lifecycle==='retired';
     if(baselineButton)baselineButton.textContent=triggered?'TAKE BASELINE TEST':'AVAILABLE AT ZERO PROMOTION POINTS OR WHEN BROKEN BY STRESS';
+    const tallies=document.getElementById('baselineTallies');
+    if(tallies){
+      [...tallies.children].forEach((tally,index)=>tally.classList.toggle('filled',index<failures));
+      tallies.setAttribute('aria-label','Baseline test failures: '+failures+' of 3');
+    }
+    const retirementAlert=document.getElementById('baselineRetirementAlert');
+    if(retirementAlert)retirementAlert.hidden=failures<3;
+    if(baselinePanel)baselinePanel.classList.toggle('baseline-retired',failures>=3);
   }
   baselineButton?.addEventListener('click',()=>{
     if(characterDraft.type!=='Replicant'||characterDraft.lifecycle!=='active'||(Number(characterDraft['promotion points']||0)>0&&Number(characterDraft.resolveCurrent||0)>0))return;
