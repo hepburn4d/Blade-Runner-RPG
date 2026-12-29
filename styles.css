@@ -4716,24 +4716,31 @@ body:has(#view-player-city-map.active){
 
 
 
-/* BUILD 0.5.260 — align Key Memory and Signature Item timestamps to the right of their buttons. */
+/* BUILD 0.5.268 — full-width action buttons with usage timestamps beneath. */
 .key-memory-control-row,.signature-item-control-row{
   display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:5px;
   width:100%;
 }
 .key-memory-control-row .key-memory-use-button,
 .signature-item-control-row #useSignatureItem{
-  flex:1 1 auto;
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  flex:0 0 auto;
   min-width:0;
 }
 .key-memory-last-used,.signature-item-last-used{
+  display:block;
   flex:0 0 auto;
+  align-self:flex-start;
   margin:0;
-  text-align:right;
-  white-space:nowrap;
+  text-align:left;
+  white-space:normal;
   font-size:10px;
   line-height:1.25;
   opacity:.72;
