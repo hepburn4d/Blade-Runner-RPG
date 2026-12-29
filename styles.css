@@ -3516,3 +3516,38 @@ main{padding-top:8px}
 /* BUILD 0.5.171 — remove empty upgrade badges and reinforce character-file persistence. */
 .character-subnav .upgrade-notification[hidden],
 .character-subnav .upgrade-notification[aria-hidden="true"]{display:none !important}
+
+
+/* BUILD 0.5.172 — restore centred face artwork and use symmetrical faceted die silhouettes. */
+#view-player-dice .roll-die{
+  position:relative !important;display:grid !important;grid-template-rows:1fr !important;place-items:center !important;
+  overflow:hidden !important;isolation:isolate !important;border:0 !important;background-color:rgba(130,160,160,.12) !important;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.55));clip-path:none !important;
+}
+#view-player-dice .roll-die::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(30deg,transparent 49.3%,rgba(255,255,255,.055) 49.7% 50.3%,transparent 50.7%),
+    linear-gradient(150deg,rgba(255,255,255,.15) 0 24.5%,transparent 25% 49.5%,rgba(0,0,0,.16) 50% 74.5%,transparent 75%),
+    linear-gradient(90deg,rgba(255,255,255,.055),transparent 48%,rgba(0,0,0,.12));
+}
+#view-player-dice .roll-die.die-d6{clip-path:polygon(0 0,100% 0,100% 100%,0 100%) !important;background-color:rgba(130,160,160,.13) !important}
+#view-player-dice .roll-die.die-d8{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%) !important;background-color:rgba(130,160,160,.13) !important}
+#view-player-dice .roll-die.die-d10{clip-path:polygon(50% 0,79% 12%,100% 39%,91% 76%,50% 100%,9% 76%,0 39%,21% 12%) !important;background-color:rgba(130,160,160,.13) !important}
+#view-player-dice .roll-die.die-d12{clip-path:polygon(50% 0,75% 7%,93% 25%,100% 50%,93% 75%,75% 93%,50% 100%,25% 93%,7% 75%,0 50%,7% 25%,25% 7%) !important;background-color:rgba(130,160,160,.13) !important}
+#view-player-dice .roll-die > small{position:absolute !important;top:8px !important;left:0 !important;right:0 !important;z-index:3 !important;width:100% !important;text-align:center !important}
+#view-player-dice .roll-die > strong{position:relative !important;z-index:2 !important;align-self:center !important;justify-self:center !important;margin-top:5px !important}
+#view-player-dice .roll-die > .roll-symbol{
+  position:absolute !important;top:50% !important;left:50% !important;right:auto !important;bottom:auto !important;
+  display:block !important;width:76% !important;height:76% !important;transform:translate(-50%,-50%) !important;
+  z-index:1 !important;opacity:.15 !important;pointer-events:none !important;color:var(--text,#edf4f2) !important;
+}
+#view-player-dice .roll-die > .roll-symbol svg{display:block !important;width:100% !important;height:100% !important}
+#view-player-dice .roll-die.is-success > .roll-symbol{opacity:.16 !important;color:var(--accent) !important}
+#view-player-dice .roll-die.is-one > .roll-symbol{opacity:.18 !important;color:#e18b82 !important}
+#view-player-dice .roll-die.is-success{background-color:rgba(221,238,237,.13) !important}
+#view-player-dice .roll-die.is-one{background-color:rgba(163,78,78,.12) !important}
+#view-player-dice .roll-die.is-selected{filter:drop-shadow(0 0 1px #e5c84b) drop-shadow(0 0 3px rgba(229,200,75,.75)) !important}
+#view-player-dice .roll-die.is-selected::before{
+  background:linear-gradient(30deg,transparent 49.3%,rgba(229,200,75,.12) 49.7% 50.3%,transparent 50.7%),linear-gradient(150deg,rgba(255,255,255,.16) 0 24.5%,transparent 25% 49.5%,rgba(0,0,0,.13) 50% 74.5%,transparent 75%);
+}
