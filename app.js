@@ -1652,17 +1652,22 @@
   const signatureItemButton=document.getElementById('useSignatureItem');
   function refreshSignatureItemUseControl(){
     if(!signatureItemButton)return;
-    const session=Number(localStorage.getItem('br-campaign-session')||1);
     const current=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
-    signatureItemButton.hidden=!String(characterDraft.signatureItem||'').trim()||current<=0||current>=maximum||characterDraft.signatureItemUsedSession===session;
-    signatureItemButton.textContent=characterDraft.signatureItemUsedSession===session?'SIGNATURE ITEM USED THIS SESSION':'USE SIGNATURE ITEM · RECOVER 1 RESOLVE';
+    const hasItem=!!String(characterDraft.signatureItem||'').trim();
+    const lastUsed=characterDraft.signatureItemLastUsedAt?new Date(characterDraft.signatureItemLastUsedAt):null;
+    const stamp=lastUsed&&!Number.isNaN(lastUsed.getTime())?lastUsed.toLocaleString(undefined,{weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+    signatureItemButton.hidden=!hasItem||current<=0||current>=maximum;
+    signatureItemButton.textContent='USE SIGNATURE ITEM · RECOVER 1 RESOLVE'+(stamp?' · LAST USED '+stamp:'');
+    signatureItemButton.disabled=!hasItem||current<=0||current>=maximum;
+    signatureItemButton.title=stamp?'Last used '+stamp:'No previous use recorded.';
   }
   signatureItemButton?.addEventListener('click',()=>{
-    const session=Number(localStorage.getItem('br-campaign-session')||1),current=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
-    if(!characterDraft.signatureItem||current<=0||current>=maximum||characterDraft.signatureItemUsedSession===session)return;
-    characterDraft.resolveCurrent=String(Math.min(maximum,current+1));characterDraft.signatureItemUsedSession=session;
+    const current=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
+    if(!characterDraft.signatureItem||current<=0||current>=maximum)return;
+    characterDraft.resolveCurrent=String(Math.min(maximum,current+1));
+    characterDraft.signatureItemLastUsedAt=new Date().toISOString();
     const field=document.querySelector('[data-character="resolveCurrent"]');if(field)field.value=characterDraft.resolveCurrent;
-    recordCampaignEvent('SIGNATURE ITEM','Interacted with signature item; recovered 1 Resolve.',activeCharacterFileId);
+    recordCampaignEvent('SIGNATURE ITEM','Interacted with signature item; recovered 1 Resolve. Last used '+new Date(characterDraft.signatureItemLastUsedAt).toLocaleString()+'.',activeCharacterFileId);
     persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
     const note=document.getElementById('recoverySummary');if(note)note.textContent='Signature item used: recover 1 Resolve. No Downtime required.';
   });
