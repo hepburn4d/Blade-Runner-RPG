@@ -3260,3 +3260,53 @@ main{padding-top:8px}
   .weapon-spec-cell { padding: 9px 8px; }
   .weapon-spec-value { font-size: 14px; }
 }
+
+
+/* BUILD 0.5.94 — balanced profile navigation and live status indicators. */
+.character-subnav button{
+  min-height:68px;
+  padding:9px 5px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  text-align:center;
+}
+.character-subnav button > span:first-child{
+  display:block;
+  width:100%;
+  font:400 10px/1.15 'Barlow Condensed',sans-serif;
+  letter-spacing:1.35px;
+  text-align:center;
+}
+.character-subnav button > strong{
+  display:block;
+  width:100%;
+  font:500 19px/1.05 'Barlow Condensed',sans-serif;
+  letter-spacing:2px;
+  text-align:center;
+  color:var(--text,#eee);
+}
+.character-subnav button.active > strong{color:var(--accent)}
+.character-subnav .nav-vitals{
+  display:grid;
+  width:72%;
+  max-width:72px;
+  gap:3px;
+  margin-top:3px;
+}
+.character-subnav .nav-vitals i{
+  display:block;
+  height:2px;
+  width:100%;
+  background:linear-gradient(to right,var(--accent) 0 var(--vital-level,0%),rgba(160,180,180,.18) var(--vital-level,0%) 100%);
+  opacity:.75;
+}
+.character-subnav .nav-vitals.is-depleted i{background:linear-gradient(to right,#c46b61 0 var(--vital-level,0%),rgba(160,180,180,.18) var(--vital-level,0%) 100%)}
+@media(max-width:650px){
+  .character-subnav button{min-height:66px;padding:8px 3px 7px;gap:3px}
+  .character-subnav button > span:first-child{font-size:10px;letter-spacing:1.1px}
+  .character-subnav button > strong{font-size:18px;letter-spacing:1.7px}
+  .character-subnav .nav-vitals{width:68%;gap:3px}
+}
