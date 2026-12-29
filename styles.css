@@ -4573,3 +4573,5 @@ body:has(#view-player-city-map.active){
 .campaign-event-row:first-child{border-top:0}
 .campaign-event-row small{display:block;color:var(--muted,#9aa3ad);font-size:9px;letter-spacing:1.1px}
 .campaign-event-row p{margin:5px 0 0;font-size:12px;line-height:1.45}
+
+.specialty-recovery-panel #specialtyRecoveryControls select{width:100%;min-height:42px;margin:4px 0 8px}
