@@ -952,7 +952,22 @@
   const currencyDialogValue=document.getElementById('currencyDialogValue');
   let editingCurrencyKey='';
   function refreshCurrencyValues(){
-    document.querySelectorAll('[data-edit-currency]').forEach(button=>{const key=button.dataset.editCurrency;button.textContent=String(Number(characterDraft[key]||0));});
+    document.querySelectorAll('[data-edit-currency]').forEach(button=>{
+      const key=button.dataset.editCurrency;
+      const value=Math.max(0,Number(characterDraft[key]||0));
+      button.replaceChildren();
+      const track=document.createElement('span');
+      track.className='currency-point-track';
+      track.setAttribute('aria-hidden','true');
+      for(let i=0;i<20;i++){
+        const square=document.createElement('span');
+        square.className='currency-point-square'+(i<Math.min(value,20)?' filled':'');
+        track.append(square);
+      }
+      button.append(track);
+      button.setAttribute('aria-label',(key==='promotion points'?'Promotion Points':key==='humanity points'?'Humanity Points':'Chinyen Points')+': '+value+'. Activate to edit.');
+      button.title=value+' points — tap to edit';
+    });
     refreshSkillUpgradeControls();
     refreshUpgradeBadge();
   }
