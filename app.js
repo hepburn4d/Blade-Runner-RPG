@@ -545,7 +545,7 @@
     const promotion=Number(characterDraft['promotion points']||0);
     let availableSkills=0,availableSpecialties=0;
     if(active){
-      availableSkills=skillKeys.some(key=>skillUpgradeCost(characterDraft[key]||'D')!==null&&skillUpgradeCost(characterDraft[key]||'D')<=humanity)?1:0;
+      availableSkills=skillKeys.some(key=>canUpgradeSkill(key))?1:0;
       const picker=document.getElementById('specialtyPicker');
       if(promotion>=5&&picker){
         const owned=Array.isArray(characterDraft.specialties)?characterDraft.specialties:[];
