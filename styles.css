@@ -4375,3 +4375,9 @@ body:has(#view-player-city-map.active){
   touch-action:manipulation;
 }
 .city-map-overlay-controls button[hidden]{display:none!important}
+
+
+/* BUILD 0.5.206 — align Birth Date / Incept Date row 4px to the right. */
+.identity-basics.player-form > .birth-date-field {
+  transform: translateX(4px);
+}
