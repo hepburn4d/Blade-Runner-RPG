@@ -3359,3 +3359,50 @@ main{padding-top:8px}
  .character-subnav button > strong{font-size:19px !important;letter-spacing:1.7px !important}
  .character-subnav .nav-vitals{width:70% !important}
 }
+
+
+/* BUILD 0.5.167 — refine profile tab alignment and upgrade badge visibility. */
+.character-subnav button[data-character-tab="player-profile"],
+.character-subnav button[data-character-tab="player-stats"],
+.character-subnav button[data-character-tab="player-gear"]{
+  align-items:center !important;
+  text-align:center !important;
+}
+.character-subnav button[data-character-tab="player-profile"] > span:first-child,
+.character-subnav button[data-character-tab="player-profile"] > strong,
+.character-subnav button[data-character-tab="player-stats"] > span:first-child,
+.character-subnav button[data-character-tab="player-stats"] > strong,
+.character-subnav button[data-character-tab="player-gear"] > span:first-child,
+.character-subnav button[data-character-tab="player-gear"] > strong{
+  text-align:center !important;
+  text-align-last:center !important;
+}
+.character-subnav button[data-character-tab="player-status"]{
+  align-items:stretch !important;
+  text-align:left !important;
+  padding-left:10px !important;
+  padding-right:10px !important;
+}
+.character-subnav button[data-character-tab="player-status"] > span:first-child,
+.character-subnav button[data-character-tab="player-status"] > strong{
+  width:100% !important;
+  text-align:left !important;
+  text-align-last:left !important;
+}
+.character-subnav button[data-character-tab="player-status"] .nav-vitals{
+  width:100% !important;
+  max-width:none !important;
+  margin:3px 0 0 !important;
+}
+.character-subnav .upgrade-notification[hidden]{
+  display:none !important;
+}
+.character-subnav .upgrade-notification{
+  font-weight:800 !important;
+  font-size:12px !important;
+  line-height:19px !important;
+  color:#081012 !important;
+}
+@media(max-width:650px){
+  .character-subnav button[data-character-tab="player-status"]{padding-left:8px !important;padding-right:8px !important}
+}
