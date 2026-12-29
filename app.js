@@ -1006,15 +1006,21 @@
       characterDraft.specialties.push(value);characterDraft['promotion points']=String(points-5);
       characterDraft.advancementHistory=Array.isArray(characterDraft.advancementHistory)?characterDraft.advancementHistory:[];
       characterDraft.advancementHistory.push({type:'specialty',specialty:value,cost:5,shift:'LAPD Training Grounds',date:new Date().toISOString()});
-      localStorage.setItem(characterKey,JSON.stringify(characterDraft));select.value='';
+      localStorage.setItem(characterKey,JSON.stringify(characterDraft));select.value='';refreshSpecialtyAddControl();
       renderSelectionList('specialtyList','specialties','No specialties selected.');refreshCharacterCalculations();
       refreshCurrencyValues();
       if(specialtyMessage)specialtyMessage.textContent=value+' learned. 5 Promotion Points spent; record one Shift at the LAPD Training Grounds.';
       return;
     }
     if(specialtyMessage)specialtyMessage.textContent='';
-    addSelected('specialtyPicker','specialties','specialtyList','No specialties selected.');
+    addSelected('specialtyPicker','specialties','specialtyList','No specialties selected.');refreshSpecialtyAddControl();
   });
+  function refreshSpecialtyAddControl(){
+    const picker=document.getElementById('specialtyPicker'),button=document.getElementById('addSpecialty');
+    if(button)button.hidden=!picker?.value;
+  }
+  document.getElementById('specialtyPicker')?.addEventListener('change',refreshSpecialtyAddControl);
+  refreshSpecialtyAddControl();
   function refreshGearAddControl(){
     const picker=document.getElementById('gearPicker'),button=document.getElementById('addGear');
     if(button)button.hidden=!picker?.value;
