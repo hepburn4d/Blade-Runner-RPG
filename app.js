@@ -77,6 +77,9 @@
   function advanceCampaignShift(reason,characterId=''){
     shiftState.shift+=1;if(shiftState.shift>3){shiftState.shift=0;shiftState.day+=1;}
     saveCampaignState();recordCampaignEvent('SHIFT',reason,characterId);renderShift();
+    if(typeof renderSpecialtyRecovery==='function')renderSpecialtyRecovery();
+    if(typeof refreshSkillUpgradeControls==='function')refreshSkillUpgradeControls();
+    if(typeof refreshSignatureItemUseControl==='function')refreshSignatureItemUseControl();
   }
   function renderShift() {
     const name = document.getElementById('shiftName');
@@ -960,7 +963,7 @@
     if(key==='resolveCurrent')checkStressBreak(previous,Number(characterDraft[key]));
     const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
     if(key==='resolveCurrent'&&Number(characterDraft[key])>0){const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';}
-    persistCharacterDraft();refreshPlayerDashboard();
+    persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
     recordCampaignEvent('CONDITION CHANGE',(key==='healthCurrent'?'Health':'Resolve')+' adjusted to '+characterDraft[key]+'.',activeCharacterFileId);
   }));
   document.getElementById('downtimeInfoToggle')?.addEventListener('click',()=>{
@@ -995,7 +998,7 @@
     if(h)h.value=characterDraft.healthCurrent;if(r)r.value=characterDraft.resolveCurrent;if(rm)rm.value=characterDraft.resolveMax;
     const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';
     const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.textContent=(characterDraft.type==='Replicant'?'Replicant: +2 Health. ':'Human: +1 Health. ')+resolveRecovery;
-    persistCharacterDraft();refreshPlayerDashboard();
+    persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
     advanceCampaignShift('Downtime completed: '+healthGain+' Health; '+resolveRecovery,activeCharacterFileId);
     characterDraft.downtimeUpgradeSlot=currentCampaignSlot();
     persistCharacterDraft();refreshSkillUpgradeControls();refreshUpgradeBadge();
@@ -1581,7 +1584,7 @@
       const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
       persistCharacterDraft();
       refreshPlayerDashboard();
-      recordCampaignEvent('PUSH CONSEQUENCE',cost+' '+(activeRoll.costType==='damage'?'Health':'Resolve')+' lost from pushing '+rollName(activeRoll.skill)+'.',activeCharacterFileId);
+      recordCampaignEvent('PUSH CONSEQUENCE',cost+' '+(activeRoll.costType==='damage'?'Health':'Resolve')+' lost from pushing '+rollName(activeRoll.skill)+'.',activeCharacterFileId);refreshSignatureItemUseControl();
     }
     selectedDice.forEach(d=>{
       d.value=dieRoll(d.sides);
@@ -1591,7 +1594,7 @@
     if(activeRoll.keyMemoryUsed&&successes(activeRoll.dice)===0&&activeRoll.pushes>=activeRoll.maxPushes){
       const before=Number(characterDraft.resolveCurrent||0);characterDraft.resolveCurrent=String(Math.max(0,before-1));
       checkStressBreak(before,Number(characterDraft.resolveCurrent));const field=document.querySelector('[data-character="resolveCurrent"]');if(field)field.value=characterDraft.resolveCurrent;
-      recordCampaignEvent('KEY MEMORY CONSEQUENCE','Key Memory roll failed after pushing; 1 Resolve lost.',activeCharacterFileId);persistCharacterDraft();refreshPlayerDashboard();
+      recordCampaignEvent('KEY MEMORY CONSEQUENCE','Key Memory roll failed after pushing; 1 Resolve lost.',activeCharacterFileId);persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
     }
     renderRollResult();saveRollHistory();
   }
@@ -1615,6 +1618,7 @@
   document.querySelectorAll('#personalHistoryEditor [data-character]').forEach(field=>field.addEventListener('input',refreshKeyMemoryControl));
   document.getElementById('newGameSession')?.addEventListener('click',()=>{
     const session=Number(localStorage.getItem('br-campaign-session')||1)+1;localStorage.setItem('br-campaign-session',String(session));
+    if((characterDraft.specialties||[]).includes('Sycophant')){characterDraft['promotion points']=String(Number(characterDraft['promotion points']||0)+1);recordCampaignEvent('SESSION AWARD','Sycophant: +1 Promotion Point for the completed session.',activeCharacterFileId);persistCharacterDraft();refreshCurrencyValues();}
     recordCampaignEvent('SESSION','New game session started · SESSION '+session,activeCharacterFileId);refreshKeyMemoryControl();refreshSignatureItemUseControl();
   });
   const signatureItemButton=document.getElementById('useSignatureItem');
@@ -1688,7 +1692,7 @@
         if(current<=0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}
         const field=document.querySelector('[data-character="resolveCurrent"]');if(field)field.value=characterDraft.resolveCurrent;
         recordCampaignEvent('SPECIALTY RECOVERY',name+' used to recover 1 Resolve.',activeCharacterFileId);
-        persistCharacterDraft();refreshPlayerDashboard();renderSpecialtyRecovery();
+        persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();renderSpecialtyRecovery();
       });
       specialtyRecoveryHost.append(button);
     });
@@ -1701,13 +1705,13 @@
   const baselineResult=document.getElementById('baselineResult');
   function refreshBaselineControl(){
     const isReplicant=characterDraft.type==='Replicant';
-    const triggered=Number(characterDraft['promotion points']||0)<=0||Number(characterDraft.resolveCurrent||0)<=0;
+    const triggered=characterDraft.lifecycle==='active'&&(Number(characterDraft['promotion points']||0)<=0||Number(characterDraft.resolveCurrent||0)<=0);
     if(baselinePanel)baselinePanel.hidden=!isReplicant;
     if(baselineButton)baselineButton.disabled=!triggered||characterDraft.lifecycle==='retired';
     if(baselineButton)baselineButton.textContent=triggered?'TAKE BASELINE TEST':'AVAILABLE AT ZERO PROMOTION POINTS OR WHEN BROKEN BY STRESS';
   }
   baselineButton?.addEventListener('click',()=>{
-    if(characterDraft.type!=='Replicant'||(Number(characterDraft['promotion points']||0)>0&&Number(characterDraft.resolveCurrent||0)>0))return;
+    if(characterDraft.type!=='Replicant'||characterDraft.lifecycle!=='active'||(Number(characterDraft['promotion points']||0)>0&&Number(characterDraft.resolveCurrent||0)>0))return;
     const insightDie=dieByRating[characterDraft.insight||'D']||6,empathyDie=dieByRating[characterDraft.empathy||'C']||8,resolve=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
     const modifier=resolve>=maximum?'advantage':resolve<maximum/2?'disadvantage':'normal';
     let dice=[{sides:empathyDie,value:dieRoll(empathyDie)},{sides:insightDie,value:dieRoll(insightDie)}];
@@ -1739,7 +1743,7 @@
       }
     }
     recordCampaignEvent('BASELINE TEST',baselineResult.textContent,activeCharacterFileId);
-    persistCharacterDraft();refreshCurrencyValues();refreshConditionUI();refreshPlayerDashboard();refreshLifecycleUI();renderStressEffect();refreshBaselineControl();
+    persistCharacterDraft();refreshSignatureItemUseControl();refreshCurrencyValues();refreshConditionUI();refreshPlayerDashboard();refreshLifecycleUI();renderStressEffect();refreshBaselineControl();
   });
   refreshBaselineControl();
 
