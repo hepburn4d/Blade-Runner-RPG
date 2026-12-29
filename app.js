@@ -1297,7 +1297,7 @@
       const body = document.createElement('p'); body.textContent = entry.body;
       const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'outline-button'; remove.textContent = 'DELETE ENTRY';
       remove.addEventListener('click', () => { storyEntries = storyEntries.filter(item => item.id !== entry.id); localStorage.setItem(storyKey, JSON.stringify(storyEntries)); renderStoryEntries(); });
-      article.append(meta,title,body,remove); storyList.append(article);
+      article.append(title,meta,body,remove); storyList.append(article);
     });
   }
   document.getElementById('saveStoryEntry')?.addEventListener('click', () => {
