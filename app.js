@@ -677,7 +677,7 @@
     }
     if (status) {
       status.hidden = isActive || !warning;
-      status.textContent = isActive ? '' : !replicantBonusValid ? 'Replicant bonus: spend the additional increase on Strength or Agility.' : !attributeValid ? 'Attribute increases exceed the starting allowance or rating limits.' : !skillValid ? 'Skill increases exceed the starting allowance.' : specialtyCount > rule.specialties ? 'Too many starting specialties selected.' : '';
+      status.textContent = isActive ? '' : !replicantBonusValid ? 'Replicant bonus: spend the additional increase on Strength or Agility.' : attributeUsed !== attributeBudget ? 'Spend all starting attribute increases before approval.' : skillUsed !== skillBudget ? 'Spend all starting skill increases before approval.' : !attributeValid ? 'Attribute increases exceed the starting allowance or rating limits.' : !skillValid ? 'Skill increases exceed the starting allowance.' : specialtyCount > rule.specialties ? 'Too many starting specialties selected.' : '';
     }
     if (isActive) {
       if (attributeCheck) attributeCheck.textContent = 'LOCKED';
@@ -1566,7 +1566,7 @@
     const p=poolRatings(),conditions=rollCondition();
     let advantages=(rollModifier.value==='advantage'?1:0)+(specialtySelect?.value?1:0);
     let disadvantages=(rollModifier.value==='disadvantage'?1:0)+(conditions.injuryPenalty||conditions.armorPenalty||conditions.shakes?1:0);
-    const selectedWeapon=rollWeaponControls&&!rollWeaponControls.hidden?weaponData[rollWeaponSelect?.value]:null;
+    const selectedWeapon=rollWeaponControls&&!rollWeaponControls.hidden?getWeaponProfile(rollWeaponSelect?.value):null;
     const selectedWeaponName=rollWeaponSelect?.value||'';
     const selectedRange=rollWeaponRange?.value||'Engaged';
     const maxRangeIndex=selectedWeapon?rangeOrder.indexOf(selectedWeapon.max):-1;
