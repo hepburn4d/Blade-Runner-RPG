@@ -1248,9 +1248,19 @@
     rollResult.replaceChildren();
     const title=document.createElement('strong');title.className='roll-total';title.textContent=successes(activeRoll.dice)+' SUCCESS'+(successes(activeRoll.dice)===1?'':'ES');
     const dice=document.createElement('div');dice.className='roll-dice';
-    activeRoll.dice.forEach(d=>{
-      const chip=document.createElement('span');
-      chip.className='roll-die'+(d.value===1?' is-one':d.value>=6?' is-success':'');
+    activeRoll.dice.forEach((d,index)=>{
+      const chip=document.createElement('button');
+      chip.type='button';
+      chip.className='roll-die'+(d.value===1?' is-one':d.value>=6?' is-success':'')+(d.selected?' is-selected':'');
+      chip.disabled=d.value===1||!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes;
+      chip.setAttribute('aria-pressed',String(!!d.selected));
+      chip.setAttribute('aria-label','D'+d.sides+' showing '+d.value+(d.value===1?', locked and cannot be pushed':d.selected?', selected to push':', select to push'));
+      chip.title=d.value===1?'A 1 cannot be rerolled when pushing.':d.selected?'Selected for the next push.':'Select this die to reroll when pushing.';
+      chip.addEventListener('click',()=>{
+        if(!activeRoll||d.value===1||!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes)return;
+        d.selected=!d.selected;
+        renderRollResult();
+      });
       const type=document.createElement('small');type.textContent='D'+d.sides;
       const value=document.createElement('strong');value.textContent=String(d.value);
       chip.append(type,value);
@@ -1274,7 +1284,7 @@
     const resultRow=document.createElement('div');resultRow.className='roll-result-row';resultRow.append(dice,pushControls);
     rollResult.append(title,resultRow,cost);
     if(activeRoll.weapon){const weapon=document.createElement('p');weapon.className='roll-weapon-outcome';weapon.textContent=activeRoll.weapon.name+' · DAMAGE '+activeRoll.weapon.damage+' · CRIT '+activeRoll.weapon.crit+' · '+activeRoll.weapon.type+' · '+activeRoll.weapon.range+' RANGE'+(activeRoll.weapon.outOfRange?' · DISADVANTAGE: BEYOND MAX RANGE':'');rollResult.append(weapon);}
-    pushButton.disabled=!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.value!==1&&(d.value<6||((d.sides>=10)&&d.value<10)));
+    pushButton.disabled=!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.selected&&d.value!==1);
     pushButton.textContent=activeRoll.pushes>=activeRoll.maxPushes?'PUSH LIMIT REACHED':'PUSH ROLL';
   }
   function renderRollHistory(){
@@ -1322,6 +1332,8 @@
   }
   function pushActiveRoll(){
     if(!activeRoll||activeRoll.pushes>=activeRoll.maxPushes)return;
+    const selectedDice=activeRoll.dice.filter(d=>d.selected&&d.value!==1);
+    if(!selectedDice.length)return;
     const ones=activeRoll.dice.filter(d=>d.value===1).length;
     const cost=ones;
     if(cost&&activeRoll.costType!=='manual'){
@@ -1333,10 +1345,9 @@
       localStorage.setItem(characterKey,JSON.stringify(characterDraft));
       refreshPlayerDashboard();
     }
-    activeRoll.dice.forEach(d=>{
-      if(d.value===1)return;
-      if(d.value>=6&&!(d.sides>=10&&d.value<10))return;
+    selectedDice.forEach(d=>{
       d.value=dieRoll(d.sides);
+      d.selected=false;
     });
     activeRoll.pushes++;activeRoll.cost+=cost;
     renderRollResult();saveRollHistory();
