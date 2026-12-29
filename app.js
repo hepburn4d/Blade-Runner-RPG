@@ -2183,7 +2183,7 @@
       // Use identical, visibly stepped timing on touch and desktop instead of a continuous easing curve.
       const zoomRatio=Math.max(ns,os)/Math.max(.001,Math.min(ns,os));
       const stages=clamp(Math.ceil(Math.log(zoomRatio)/Math.log(1.35)),2,5);
-      const stageDuration=125;
+      const stageDuration=250;
       let stage=0;
       const step=()=>{
         stage++;
