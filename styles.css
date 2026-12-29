@@ -3855,3 +3855,55 @@ main{padding-top:8px}
 .portrait-picker-heading{align-items:flex-start}
 .portrait-picker-heading h2{margin:0;padding-top:2px}
 .portrait-picker-close{align-self:flex-start;margin:0}
+
+
+/* BUILD 0.5.184 — forensic fingerprint strip beneath the Key Memory block. */
+.replicant-fingerprint-strip{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:0;
+  width:100%;
+  margin:10px 0 18px;
+  border:1px solid rgba(151,183,181,.62);
+  background:rgba(5,12,13,.52);
+  box-shadow:inset 0 0 18px rgba(66,126,126,.07);
+}
+.fingerprint-cell{
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  overflow:hidden;
+  border-right:1px solid rgba(151,183,181,.52);
+}
+.fingerprint-cell:last-child{border-right:0}
+.fingerprint-code{
+  display:flex;
+  min-height:27px;
+  align-items:center;
+  justify-content:center;
+  border-bottom:1px solid rgba(151,183,181,.52);
+  color:#b9c7c2;
+  font:500 11px/1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.2em;
+  text-align:center;
+}
+.fingerprint-cell img{
+  display:block;
+  width:100%;
+  height:clamp(76px,21vw,118px);
+  object-fit:contain;
+  object-position:center;
+  padding:5px 2px;
+  opacity:.82;
+  mix-blend-mode:screen;
+  filter:sepia(.12) hue-rotate(125deg) saturate(.72) brightness(1.05);
+}
+@media(min-width:600px){
+  .replicant-fingerprint-strip{margin-top:12px;margin-bottom:22px}
+  .fingerprint-code{min-height:31px;font-size:13px}
+  .fingerprint-cell img{height:132px;padding:7px 5px}
+}
+@media(max-width:360px){
+  .fingerprint-code{min-height:24px;font-size:9px;letter-spacing:.12em}
+  .fingerprint-cell img{height:70px;padding:4px 1px}
+}
