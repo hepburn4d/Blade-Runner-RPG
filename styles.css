@@ -3845,3 +3845,13 @@ main{padding-top:8px}
 .portrait-picker-actions{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
 .portrait-picker-actions .outline-button{flex:1;min-height:40px;font-size:11px}
 @media(max-width:380px){.portrait-picker-shell{padding:12px}.portrait-picker-grid{gap:6px}}
+
+
+/* BUILD 0.5.183 — icon-only empty portrait tile and top-aligned dialog close control. */
+.identity-basics .profile-picture-placeholder{gap:0}
+.identity-basics .profile-picture-icon{width:34px;height:34px}
+.identity-basics .profile-picture-icon::before{left:12px}
+.identity-basics .profile-picture-icon::after{left:7px}
+.portrait-picker-heading{align-items:flex-start}
+.portrait-picker-heading h2{margin:0;padding-top:2px}
+.portrait-picker-close{align-self:flex-start;margin:0}
