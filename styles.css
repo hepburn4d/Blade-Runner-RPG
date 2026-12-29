@@ -4950,3 +4950,12 @@ body:has(#view-player-city-map.active){
 @media(max-width:380px){
   #view-player-city-map .city-map-reset{top:8px!important;}
 }
+
+
+/* BUILD 0.5.288 — status tab uses the former REPORT line's larger white label treatment. */
+.character-subnav button[data-character-tab="player-status"] > strong{
+  color:#fff !important;
+  font-size:1.3em !important;
+  line-height:1 !important;
+  letter-spacing:1.1px !important;
+}
