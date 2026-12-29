@@ -1139,7 +1139,25 @@
     rollResult.replaceChildren();
     const title=document.createElement('strong');title.className='roll-total';title.textContent=successes(activeRoll.dice)+' SUCCESS'+(successes(activeRoll.dice)===1?'':'ES');
     const dice=document.createElement('div');dice.className='roll-dice';
-    activeRoll.dice.forEach(d=>{const chip=document.createElement('span');chip.className='roll-die'+(d.value===1?' is-one':d.value>=6?' is-success':'');const type=document.createElement('small');type.textContent='D'+d.sides;const value=document.createElement('strong');value.textContent=String(d.value);chip.append(type,value);dice.append(chip)});
+    activeRoll.dice.forEach(d=>{
+      const chip=document.createElement('span');
+      chip.className='roll-die'+(d.value===1?' is-one':d.value>=6?' is-success':'');
+      const type=document.createElement('small');type.textContent='D'+d.sides;
+      const value=document.createElement('strong');value.textContent=String(d.value);
+      chip.append(type,value);
+      if(d.value===1||d.value>=6){
+        const symbol=document.createElement('span');
+        symbol.className='roll-symbol '+(d.value===1?'roll-symbol-unicorn':'roll-symbol-eye');
+        symbol.setAttribute('role','img');
+        symbol.setAttribute('aria-label',d.value===1?'One face: stress or damage consequence when pushing':'Success'+(d.value>=10?' — counts as two successes':''));
+        symbol.title=d.value===1?'The 1 face. A 1 rolled when pushing causes stress or damage.':(d.value>=10?'Two successes':'One success');
+        symbol.innerHTML=d.value===1
+          ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 16 5.1 9.1 7.1 9.7 8.9 3.3 10.4 7.1 16.8 2.1 13.8 9.3 11.4 15.7 7.2 13.2Z M6.1 12.8 4.2 18 M10.2 14.2 10.1 18 M13.1 12.5 15.1 17.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter"/></svg>'
+          : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10C5 4.1 15 4.1 18.5 10 15 15.9 5 15.9 1.5 10Z" fill="none" stroke="currentColor" stroke-width="1.45"/><path d="M11.6 6.1c-3.2-.4-5.6 1.5-5.6 4.1 0 2.1 1.7 3.7 3.8 3.7-1.1-.8-1.2-2-.5-2.9.8-1.1 2.2-1.1 3-.2.6-1.9.2-3.6-.7-4.7Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>'+(d.value>=10?'<em>×2</em>':'');
+        chip.append(symbol);
+      }
+      dice.append(chip);
+    });
     const cost=document.createElement('p');cost.className='roll-cost';cost.textContent=activeRoll.pushes?(activeRoll.costType==='manual'?'Driving push: resolve vehicle consequences with the Game Runner.':'Push cost applied: '+activeRoll.cost+' '+activeRoll.costType+'.'):'';
     const pushControls=document.createElement('div');pushControls.className='roll-push-controls';pushControls.append(pushButton,pushInfoButton);pushControls.hidden=false;
     const resultRow=document.createElement('div');resultRow.className='roll-result-row';resultRow.append(dice,pushControls);
