@@ -186,6 +186,13 @@
   // Character portraits are individual files; each character stores only its selected filename.
   const portraitFiles=Array.from({length:16},(_,index)=>'portrait-'+String(index+1).padStart(2,'0')+'.webp');
   const portraitBase='./assets/textures/';
+  // Start fetching the small, fixed portrait set in the background so the picker is ready when opened.
+  const portraitImageCache=new Map(portraitFiles.map(filename=>{
+    const image=new Image();
+    image.decoding='async';
+    image.src=portraitBase+filename;
+    return [filename,image];
+  }));
   const portraitButton=document.getElementById('openPortraitPicker');
   const portraitDialog=document.getElementById('portraitPickerDialog');
   const portraitGrid=document.getElementById('portraitPickerGrid');
@@ -196,6 +203,7 @@
     if(filename){
       const image=document.createElement('img');
       image.src=portraitBase+filename;
+      image.decoding='async';
       image.alt='Selected character portrait';
       image.className='profile-picture-image';
       portraitButton.append(image);
@@ -221,7 +229,8 @@
       const image=document.createElement('img');
       image.src=portraitBase+filename;
       image.alt='';
-      image.loading='lazy';
+      image.loading='eager';
+      image.decoding='async';
       option.append(image);
       option.addEventListener('click',()=>{
         characterDraft.profilePortrait=filename;
