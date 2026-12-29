@@ -3925,3 +3925,20 @@ main{padding-top:8px}
   aspect-ratio:1 / 1;
 }
 #portraitPickerTitle:focus{outline:none}
+
+
+/* BUILD 0.5.186 — single-line Replicant serial designation and nickname fields. */
+.identity-basics .identity-name-line{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:8px;
+  min-width:0;
+}
+.identity-basics .identity-name-line>label{display:block;min-width:0}
+.identity-basics .identity-nickname-field[hidden]{display:none!important}
+.identity-basics .identity-primary-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.identity-basics .identity-type-field{display:block;min-width:0}
+.identity-basics .identity-name-line input{width:100%;min-width:0}
+@media(max-width:380px){
+  .identity-basics .identity-name-line{gap:6px}
+}
