@@ -3432,3 +3432,26 @@ main{padding-top:8px}
   filter:grayscale(1);
   cursor:not-allowed;
 }
+
+
+/* BUILD 0.5.169 — force zero badge hidden and align status label with meters. */
+.character-subnav .upgrade-notification[hidden],
+.character-subnav .upgrade-notification[aria-hidden="true"]{
+  display:none !important;
+}
+.character-subnav button[data-character-tab="player-status"]{
+  align-items:stretch !important;
+  text-align:left !important;
+  padding-left:10px !important;
+  padding-right:10px !important;
+}
+.character-subnav button[data-character-tab="player-status"] > span:first-child,
+.character-subnav button[data-character-tab="player-status"] > strong{
+  text-align:left !important;
+  text-align-last:left !important;
+}
+.character-subnav button[data-character-tab="player-status"] .nav-vitals{
+  width:100% !important;
+  max-width:none !important;
+  margin:3px 0 0 !important;
+}
