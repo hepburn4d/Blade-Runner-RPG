@@ -1595,6 +1595,14 @@
     renderReportHeat();
   });
   renderReportHeat();
+  const heatInfoDialog=document.getElementById('heatInfoDialog');
+  document.getElementById('heatInfoToggle')?.addEventListener('click',()=>{
+    if(heatInfoDialog&&!heatInfoDialog.open)heatInfoDialog.showModal();
+  });
+  document.getElementById('closeHeatInfo')?.addEventListener('click',()=>heatInfoDialog?.close());
+  heatInfoDialog?.addEventListener('click',event=>{
+    if(event.target===heatInfoDialog)heatInfoDialog.close();
+  });
   // Player journal: case-file name persists; each entry records its in-world day and shift.
   const storyKey = 'br-player-story-journal';
   const storyCaseNameKey = 'br-player-story-case-name';
