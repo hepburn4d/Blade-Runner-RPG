@@ -1202,7 +1202,7 @@
           ammoLabel.append(ammo);details.append(ammoLabel);
         }
         const d=getWeaponProfile(value)||weaponData[value];
-        [['DAMAGE',d.damage],['CRIT DIE',d.crit],['TYPE',d.type],['MIN RANGE',d.min],['MAX RANGE',d.max],['AVAILABILITY',d.availability],['COST',d.cost]].forEach(([k,v])=>{
+        [['DAMAGE',d.damage],['CRIT DIE',d.crit],['TYPE',d.type],['COST',d.cost],['MIN RANGE',d.min],['MAX RANGE',d.max],['AVAILABILITY',d.availability]].forEach(([k,v])=>{
           const cell=document.createElement('div');cell.className='weapon-spec-cell';
           const title=document.createElement('span');title.className='weapon-spec-label';title.textContent=k;
           const result=document.createElement('strong');result.className='weapon-spec-value';result.textContent=String(v??'—');
@@ -1345,7 +1345,7 @@
       equip.addEventListener('click',()=>{characterDraft.equippedWeapons=characterDraft.equippedWeapons.includes(sidearm)?characterDraft.equippedWeapons.filter(item=>item!==sidearm):[...characterDraft.equippedWeapons,sidearm];persistCharacterDraft();refreshStandardGearDetails();refreshInventorySummary();});
       host.append(equip);
       if(sidearm==='.357 Subcompact'){
-        const d=weaponData[sidearm];host.append(detailLine('DAMAGE',d.damage),detailLine('CRIT DIE',d.crit),detailLine('TYPE',d.type),detailLine('RANGE',d.min+'–'+d.max),detailLine('AVAILABILITY',d.availability),detailLine('COST',d.cost));
+        const d=weaponData[sidearm];host.append(detailLine('DAMAGE',d.damage),detailLine('CRIT DIE',d.crit),detailLine('TYPE',d.type),detailLine('COST',d.cost),detailLine('RANGE',d.min+'–'+d.max),detailLine('AVAILABILITY',d.availability));
         if(d.notes)host.append(detailLine('NOTES',d.notes));
       } else {
         host.append(detailLine('PLATFORM','Standard issue blaster; weapon profile depends on ammunition.'));
