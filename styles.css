@@ -3406,3 +3406,29 @@ main{padding-top:8px}
 @media(max-width:650px){
   .character-subnav button[data-character-tab="player-status"]{padding-left:8px !important;padding-right:8px !important}
 }
+
+
+/* BUILD 0.5.168 — selectable individual dice for pushed rolls. */
+#view-player-dice .roll-die{
+  appearance:none;
+  -webkit-appearance:none;
+  font:inherit;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+#view-player-dice .roll-die:disabled{
+  cursor:default;
+  opacity:1;
+}
+#view-player-dice .roll-die.is-selected,
+#view-player-dice .roll-die.is-selected.is-success{
+  border:2px solid #e5c84b !important;
+  box-shadow:inset 0 0 0 1px rgba(229,200,75,.18),0 0 7px rgba(229,200,75,.18);
+  color:#f2df83;
+}
+#view-player-dice .roll-die.is-one{cursor:not-allowed}
+#view-player-dice .roll-push-controls #pushDice:disabled{
+  opacity:.48;
+  filter:grayscale(1);
+  cursor:not-allowed;
+}
