@@ -1136,6 +1136,7 @@
   function successes(dice){return dice.reduce((n,d)=>n+(d.value>=10?2:d.value>=6?1:0),0)}
   function renderRollResult(){
     if(!activeRoll||!rollResult)return;
+    rollResult.hidden=false;
     rollResult.replaceChildren();
     const title=document.createElement('strong');title.className='roll-total';title.textContent=successes(activeRoll.dice)+' SUCCESS'+(successes(activeRoll.dice)===1?'':'ES');
     const dice=document.createElement('div');dice.className='roll-dice';
@@ -1260,10 +1261,10 @@
   document.getElementById('vehicleDie')?.addEventListener('change',refreshRollPreview);
   document.getElementById('rollDice')?.addEventListener('click',()=>{
     if(Number(characterDraft.healthCurrent||0)<=0||Number(characterDraft.resolveCurrent||0)<=0){
-      rollResult.replaceChildren();const p=document.createElement('p');p.textContent='You are Broken and cannot make skill rolls until you recover.';rollResult.append(p);return;
+      rollResult.hidden=false;rollResult.replaceChildren();const p=document.createElement('p');p.textContent='You are Broken and cannot make skill rolls until you recover.';rollResult.append(p);return;
     }
-    if(characterDraft.permanentStress){rollResult.replaceChildren();const p=document.createElement('p');p.textContent='This character has permanently lost their final Resolve point and is retired from service.';rollResult.append(p);return;}
-    if(rollCondition().stressBlocked){rollResult.replaceChildren();const p=document.createElement('p');p.textContent='Your current critical stress effect prevents skill rolls. Recover Resolve to clear the effect.';rollResult.append(p);return;}
+    if(characterDraft.permanentStress){rollResult.hidden=false;rollResult.replaceChildren();const p=document.createElement('p');p.textContent='This character has permanently lost their final Resolve point and is retired from service.';rollResult.append(p);return;}
+    if(rollCondition().stressBlocked){rollResult.hidden=false;rollResult.replaceChildren();const p=document.createElement('p');p.textContent='Your current critical stress effect prevents skill rolls. Recover Resolve to clear the effect.';rollResult.append(p);return;}
     rollInitial();
   });
   const pushInfoDialog=document.getElementById('pushInfoDialog');
