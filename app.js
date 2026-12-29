@@ -2155,7 +2155,7 @@
   const cityStage=document.getElementById('cityMapStage'), cityImage=document.getElementById('cityMapImage');
   if(cityStage&&cityImage){
     const target=document.getElementById('cityMapTarget'),flash=document.getElementById('cityMapFlash'),readout=document.getElementById('cityMapReadout'),zoomInButton=document.getElementById('cityMapZoomIn'),zoomOutButton=document.getElementById('cityMapZoomOut');
-    const MIN_ZOOM=2.6,MAX_ZOOM=8;
+    const MIN_ZOOM=2.6,MAX_ZOOM=10;
     let scale=MIN_ZOOM,x=0,y=0,busy=false,down=null,moved=false;
     const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
     function limits(){
