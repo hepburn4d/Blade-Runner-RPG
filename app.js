@@ -1405,7 +1405,30 @@
   }
   document.querySelectorAll('[data-standard-gear]').forEach(field=>field.addEventListener('change',refreshStandardGearDetails));
 
-  document.querySelector('[data-character="archetype"]')?.addEventListener('change',()=>{characterDraft.archetype=document.querySelector('[data-character="archetype"]').value;});
+  const archetypeGuidance={
+    Analyst:{attribute:'intelligence',skills:['observation','medical aid','tech']},
+    Cityspeaker:{attribute:'empathy',skills:['mobility','connections','insight']},
+    Doxie:{attribute:'agility',skills:['close combat','mobility','manipulation']},
+    Enforcer:{attribute:'strength',skills:['close combat','stamina','firearms']},
+    Fixer:{attribute:'empathy',skills:['connections','manipulation','insight']},
+    Inspector:{attribute:'agility',skills:['firearms','observation','connections']},
+    Skimmer:{attribute:'empathy',skills:['firearms','connections','manipulation']}
+  };
+  function refreshArchetypeHighlights(){
+    const guidance=archetypeGuidance[characterDraft.archetype];
+    document.querySelectorAll('.attribute-skill-group').forEach(group=>{
+      group.classList.toggle('archetype-key-attribute',!!guidance&&group.querySelector('[data-character="'+(guidance?.attribute||'')+'"]')!==null);
+    });
+    document.querySelectorAll('[data-skill-row]').forEach(row=>{
+      row.classList.toggle('archetype-key-skill',!!guidance&&guidance.skills.includes(row.dataset.skillRow));
+    });
+  }
+  document.querySelector('[data-character="archetype"]')?.addEventListener('change',()=>{
+    characterDraft.archetype=document.querySelector('[data-character="archetype"]').value;
+    refreshArchetypeHighlights();
+    persistCharacterDraft();
+  });
+  refreshArchetypeHighlights();
   function refreshArmorEquipControl(){
     const host=document.getElementById('armorDetails');if(!host)return;
     host.querySelectorAll('.armor-equip-toggle').forEach(button=>button.remove());
