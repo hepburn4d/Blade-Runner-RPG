@@ -1292,8 +1292,8 @@
     }
     [...storyEntries].reverse().forEach(entry => {
       const article = document.createElement('article'); article.className = 'story-entry';
-      const meta = document.createElement('div'); meta.className = 'story-entry-meta'; meta.textContent = 'DAY '+(entry.day||1)+' · SHIFT '+(entry.shift||1)+' · '+new Date(entry.createdAt).toLocaleString();
-      const title = document.createElement('strong'); title.textContent = entry.caseName || 'Untitled case file';
+      const title = document.createElement('strong'); title.textContent = 'DAY '+(entry.day||1)+' · SHIFT '+(entry.shift||1);
+      const meta = document.createElement('div'); meta.className = 'story-entry-meta'; meta.textContent = (entry.caseName || 'Untitled case file')+' · '+new Date(entry.createdAt).toLocaleString('en-GB');
       const body = document.createElement('p'); body.textContent = entry.body;
       const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'outline-button'; remove.textContent = 'DELETE ENTRY';
       remove.addEventListener('click', () => { storyEntries = storyEntries.filter(item => item.id !== entry.id); localStorage.setItem(storyKey, JSON.stringify(storyEntries)); renderStoryEntries(); });
