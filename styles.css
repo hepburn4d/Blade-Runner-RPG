@@ -2632,3 +2632,43 @@ main{padding-top:8px}
   width: 100%;
   min-width: 0;
 }
+
+
+/* BUILD 0.5.138 — full-width character currency stepper and neutral dialog focus. */
+#currencyDialog {
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  box-sizing: border-box;
+}
+#currencyDialog .maximum-dialog-form {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#currencyDialog .currency-stepper {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: 10px;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+#currencyDialog .currency-stepper > input {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+#currencyDialog .currency-stepper > button {
+  width: 48px;
+  min-width: 48px;
+}
+#currencyDialogTitle:focus {
+  outline: none;
+}
+@media (max-width: 420px) {
+  #currencyDialog .currency-stepper {
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    max-width: none;
+  }
+}
