@@ -1852,7 +1852,7 @@
       if(busy)return;busy=true;const os=scale,ox=x,oy=y;target.classList.add('active');flash.classList.remove('flicker');void flash.offsetWidth;flash.classList.add('flicker');
       let frame=0;const step=()=>{const t=frame/8;scale=os+(ns-os)*t;x=ox+(nx-ox)*t;y=oy+(ny-oy)*t;paint();cityStage.classList.toggle('map-glitch-frame',frame%2===0);if(frame++<8)setTimeout(step,55);else{scale=ns;x=nx;y=ny;paint();target.classList.remove('active');cityStage.classList.remove('map-glitch-frame');busy=false;}};step();
     }
-    function zoomAt(cx,cy,factor){const r=cityStage.getBoundingClientRect(),px=cx-r.left-r.width/2,py=cy-r.top-r.height/2,n=clamp(scale*factor,1,8),ratio=n/scale;transition(n,px-(px-x)*ratio,py-(py-y)*ratio);}
+    function zoomAt(cx,cy,factor){const r=cityStage.getBoundingClientRect(),px=cx-r.left-r.width/2,py=cy-r.top-r.height/2,n=clamp(scale*factor,1.6,8),ratio=n/scale;transition(n,px-(px-x)*ratio,py-(py-y)*ratio);}
     cityStage.addEventListener('click',e=>{if(busy||moved||e.target.closest('button'))return;if(scale>7.5)transition(1.6,0,0);else zoomAt(e.clientX,e.clientY,2.15);});
     const activePointers=new Map();let pinchStart=0,pinchScale=1;
     cityStage.addEventListener('pointerdown',e=>{
