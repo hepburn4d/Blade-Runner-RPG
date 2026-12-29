@@ -29,7 +29,7 @@
       view.setAttribute('aria-hidden', active ? 'false' : 'true');
     });
     navItems.forEach(item => {
-      const active = item.dataset.view === name || (item.dataset.view === 'player-profile' && ['player-profile','player-stats','player-gear','player-status'].includes(name));
+      const active = item.dataset.view === name || (item.dataset.view === 'player-profile' && ['player-profile','player-stats','player-gear','player-status'].includes(name)) || (item.dataset.view === 'player-more' && name === 'player-city-map');
       item.classList.toggle('active', active);
       if (active) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
@@ -1854,9 +1854,19 @@
     }
     function zoomAt(cx,cy,factor){const r=cityStage.getBoundingClientRect(),px=cx-r.left-r.width/2,py=cy-r.top-r.height/2,n=clamp(scale*factor,1,8),ratio=n/scale;transition(n,px-(px-x)*ratio,py-(py-y)*ratio);}
     cityStage.addEventListener('click',e=>{if(busy||moved)return;if(scale>7.5)transition(1,0,0);else zoomAt(e.clientX,e.clientY,2.15);});
-    cityStage.addEventListener('pointerdown',e=>{if(busy)return;moved=false;down={id:e.pointerId,x:e.clientX,y:e.clientY,mx:x,my:y};cityStage.setPointerCapture(e.pointerId);});
-    cityStage.addEventListener('pointermove',e=>{if(!down||down.id!==e.pointerId||busy)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>7)moved=true;if(moved){x=down.mx+dx;y=down.my+dy;paint();}});
-    const end=()=>{down=null;};cityStage.addEventListener('pointerup',end);cityStage.addEventListener('pointercancel',end);
+    const activePointers=new Map();let pinchStart=0,pinchScale=1;
+    cityStage.addEventListener('pointerdown',e=>{
+      if(busy)return;cityStage.setPointerCapture(e.pointerId);activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(activePointers.size===1){moved=false;down={id:e.pointerId,x:e.clientX,y:e.clientY,mx:x,my:y};}
+      else if(activePointers.size===2){const pts=[...activePointers.values()];pinchStart=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);pinchScale=scale;down=null;}
+    });
+    cityStage.addEventListener('pointermove',e=>{
+      if(!activePointers.has(e.pointerId)||busy)return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(activePointers.size===2){const pts=[...activePointers.values()],dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);if(pinchStart>0&&Math.abs(dist-pinchStart)>3){moved=true;const next=clamp(pinchScale*dist/pinchStart,1,8);scale=next;paint();}}
+      else if(down&&down.id===e.pointerId){const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>7)moved=true;if(moved){x=down.mx+dx;y=down.my+dy;paint();}}
+    });
+    const endPointer=e=>{activePointers.delete(e.pointerId);if(activePointers.size<2)pinchStart=0;if(!activePointers.size)down=null;};
+    cityStage.addEventListener('pointerup',endPointer);cityStage.addEventListener('pointercancel',endPointer);
     cityStage.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.2:.84);},{passive:false});
     const center=()=>{const r=cityStage.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];};
     document.getElementById('cityMapZoomIn')?.addEventListener('click',()=>{const [a,b]=center();zoomAt(a,b,1.5);});
