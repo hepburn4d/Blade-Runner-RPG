@@ -4140,13 +4140,13 @@ html,body{
 .city-map-topbar h1{font-size:clamp(27px,7vw,42px);margin-top:4px;letter-spacing:2px}
 .city-map-topbar h1 em{color:var(--secondary)}
 .city-map-stage{position:relative;min-height:0;overflow:hidden;background:#05090b;border:1px solid var(--line);touch-action:pan-x pan-y;cursor:crosshair;isolation:isolate}
-.city-map-stage img{position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:contain;max-width:none;transform:translate3d(-50%,-50%,0) scale(1);transform-origin:center;user-select:none;-webkit-user-drag:none;will-change:transform}
+.city-map-stage img{position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:contain;max-width:none;transform:translate3d(-50%,-50%,0) scale(1);transform-origin:center;user-select:none;-webkit-user-drag:none;image-rendering:auto;}
 .city-map-target{position:absolute;left:50%;top:50%;width:42%;height:38%;transform:translate(-50%,-50%);border:1px solid rgba(145,226,216,.9);box-shadow:0 0 14px rgba(105,206,200,.35);opacity:0;pointer-events:none;z-index:3}
 .city-map-target.active{opacity:1;animation:mapTargetPulse .25s steps(2,end) infinite}
 .city-map-scanline{position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(145,210,204,.035) 4px);mix-blend-mode:screen}
 .city-map-flash{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;background:rgba(167,238,227,.2)}
 .city-map-flash.flicker{animation:mapFlash .32s steps(2,end)}
-.city-map-stage.map-glitch-frame img{filter:brightness(1.16) contrast(1.15) saturate(1.15)}
+.city-map-stage.map-glitch-frame{box-shadow:inset 0 0 0 1px rgba(167,238,227,.6),inset 0 0 28px rgba(120,218,210,.1)}
 .city-map-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--secondary);font-size:8px;letter-spacing:1.4px}
 .city-map-controls>div{display:flex;gap:6px}.city-map-controls button{min-width:38px;padding:8px}
 .city-map-hint{margin:0;color:var(--muted);font-size:8px;letter-spacing:1.3px;text-align:center}
@@ -4154,3 +4154,16 @@ html,body{
 @keyframes mapTargetPulse{0%,100%{opacity:1}50%{opacity:.25}}
 @media(max-width:650px){.city-map-view{height:calc(100dvh - 108px);gap:8px}.city-map-stage{min-height:300px}.city-map-topbar h1{font-size:29px}}
 @media(prefers-reduced-motion:reduce){.city-map-flash.flicker,.city-map-target.active{animation:none}}
+
+/* BUILD 0.5.200 — slower targeting transition, in-map controls and sharper source rendering. */
+.city-map-overlay-controls{
+  position:absolute;z-index:5;left:9px;right:9px;bottom:9px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 8px;border:1px solid rgba(151,183,181,.42);
+  background:rgba(4,9,11,.82);backdrop-filter:blur(5px);
+  color:var(--secondary);font-size:8px;letter-spacing:1.25px;
+}
+.city-map-overlay-controls>div{display:flex;gap:5px}
+.city-map-overlay-controls button{min-width:36px;min-height:34px;padding:6px 9px;background:rgba(6,13,15,.9)}
+.city-map-stage img{backface-visibility:visible;-webkit-backface-visibility:visible}
+@media(max-width:380px){.city-map-overlay-controls{left:6px;right:6px;bottom:6px;padding:5px}.city-map-overlay-controls button{min-width:32px;padding:5px 7px}.city-map-overlay-controls{font-size:7px}}
