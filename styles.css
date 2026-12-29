@@ -4565,3 +4565,11 @@ body:has(#view-player-city-map.active){
 .specialty-recovery-panel #specialtyRecoveryControls{display:grid;gap:7px;margin-top:10px}
 .baseline-panel{border-color:rgba(190,160,90,.38)}
 .baseline-panel #baselineResult{margin-top:10px;line-height:1.5}
+
+.player-campaign-clock{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin-bottom:12px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(255,255,255,.025)}
+.player-campaign-clock strong{font-size:12px;letter-spacing:1.4px;text-align:right}
+.campaign-event-feed{display:grid;gap:0;margin-top:8px}
+.campaign-event-row{padding:10px 0;border-top:1px solid var(--line,rgba(255,255,255,.1))}
+.campaign-event-row:first-child{border-top:0}
+.campaign-event-row small{display:block;color:var(--muted,#9aa3ad);font-size:9px;letter-spacing:1.1px}
+.campaign-event-row p{margin:5px 0 0;font-size:12px;line-height:1.45}
