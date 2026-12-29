@@ -727,7 +727,7 @@
     editingCurrencyKey=button.dataset.editCurrency;
     document.getElementById('currencyDialogTitle').textContent='Edit '+({'promotion points':'Promotion Points','humanity points':'Humanity Points','chinyen points':'Chinyen Points'}[editingCurrencyKey]||'Currency');
     currencyDialogValue.value=String(Number(characterDraft[editingCurrencyKey]||0));
-    if(typeof currencyDialog.showModal==='function')currencyDialog.showModal();
+    if(typeof currencyDialog.showModal==='function'){currencyDialog.showModal();document.getElementById('currencyDialogTitle')?.focus({preventScroll:true});}
   }));
   document.getElementById('decreaseCurrency')?.addEventListener('click',()=>{
     const current=Number(currencyDialogValue.value);
