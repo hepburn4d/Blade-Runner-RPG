@@ -646,9 +646,11 @@
     document.querySelectorAll('.character-subnav .nav-vitals').forEach(indicator=>{
       const healthPct=healthMax>0?Math.max(0,Math.min(100,health/healthMax*100)):0;
       const resolvePct=resolveMax>0?Math.max(0,Math.min(100,resolve/resolveMax*100)):0;
-      indicator.querySelector('.nav-vital-health')?.style.setProperty('--vital-level',healthPct+'%');
-      indicator.querySelector('.nav-vital-resolve')?.style.setProperty('--vital-level',resolvePct+'%');
-      indicator.classList.toggle('is-depleted',healthMax>0&&health<=0||resolveMax>0&&resolve<=0);
+      const healthBar=indicator.querySelector('.nav-vital-health b');
+      const resolveBar=indicator.querySelector('.nav-vital-resolve b');
+      if(healthBar)healthBar.style.width=healthPct+'%';
+      if(resolveBar)resolveBar.style.width=resolvePct+'%';
+      indicator.classList.toggle('is-depleted',(healthMax>0&&health<=0)||(resolveMax>0&&resolve<=0));
     });
     updateStatusTabAlert();
   }
