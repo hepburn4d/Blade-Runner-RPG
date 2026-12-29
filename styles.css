@@ -4120,3 +4120,15 @@ html,body{
   min-width:0;
   box-sizing:border-box;
 }
+
+/* BUILD 0.5.198 — Heat help icon sits within the existing heading row. */
+.journal-heat-info{width:21px;height:21px;min-width:21px;margin:0;font-size:13px;flex:0 0 21px}
+.heat-info-dialog{width:min(560px,calc(100% - 24px));max-height:min(86dvh,760px)}
+.heat-info-intro{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.heat-info-levels{display:grid;gap:0}
+.heat-info-levels article{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid rgba(151,183,181,.18)}
+.heat-info-number{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(151,183,181,.3);color:var(--text);font:600 13px/1 'Barlow Condensed',Arial,sans-serif}
+.heat-info-number.heat-1{color:#9acb9c}.heat-info-number.heat-2{color:#a9c78e}.heat-info-number.heat-3{color:#c4c58a}.heat-info-number.heat-4{color:#d7a47b}.heat-info-number.heat-5{color:#d98270}.heat-info-number.heat-6{color:#e16f68}
+.heat-info-levels strong{display:block;color:var(--text);font:600 12px/1.2 'Barlow Condensed',Arial,sans-serif;letter-spacing:.12em}
+.heat-info-levels p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+.heat-info-dialog .source-note{margin:0}
