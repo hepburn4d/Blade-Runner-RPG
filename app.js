@@ -239,6 +239,45 @@
     if(key==='resolveCurrent')field.dataset.previousValue=field.value;
   });
 
+  // Keep legacy text dates when upgrading, then supply a sensible default for the selected character type.
+  const birthDateField=document.querySelector('[data-character="birthDate"]');
+  const birthDateLabel=document.getElementById('birthDateLabel');
+  const birthDateDefaults={Human:'1990-01-01',Replicant:'2036-01-01'};
+  function normaliseBirthDate(value){
+    if(!value)return '';
+    if(/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return value;
+    const match=value.match(/^(\\d{1,2})\\s+([A-Za-z]+)\\s+(\\d{4})$/);
+    if(!match)return '';
+    const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const month=months.findIndex(name=>name.toLowerCase()===match[2].toLowerCase());
+    if(month<0)return '';
+    const day=Number(match[1]),year=Number(match[3]);
+    const date=new Date(Date.UTC(year,month,day));
+    if(date.getUTCFullYear()!==year||date.getUTCMonth()!==month||date.getUTCDate()!==day)return '';
+    return year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+  }
+  function refreshBirthDateType(){
+    const type=document.querySelector('[data-character="type"]')?.value||'';
+    if(birthDateLabel)birthDateLabel.textContent=type==='Replicant'?'Incept Date':'Birth Date';
+    if(!birthDateField||!birthDateDefaults[type])return;
+    const current=normaliseBirthDate(birthDateField.value||characterDraft.birthDate||'');
+    if(!current||Object.values(birthDateDefaults).includes(current)){
+      birthDateField.value=birthDateDefaults[type];
+      characterDraft.birthDate=birthDateField.value;
+      persistCharacterDraft();
+    }else if(birthDateField.value!==current){
+      birthDateField.value=current;
+      characterDraft.birthDate=current;
+      persistCharacterDraft();
+    }
+  }
+  if(birthDateField){
+    const migrated=normaliseBirthDate(characterDraft.birthDate||'');
+    if(migrated){birthDateField.value=migrated;characterDraft.birthDate=migrated;}
+    birthDateField.addEventListener('change',()=>{characterDraft.birthDate=birthDateField.value;persistCharacterDraft();});
+  }
+  document.querySelector('[data-character="type"]')?.addEventListener('change',refreshBirthDateType);
+  refreshBirthDateType();
   refreshArchetypes(); // Re-filter the list after restoring the saved Human/Replicant type.
   // Personal history: keep the Core Rulebook prompts for editing, but present saved details as a readable character biography.
   const personalHistoryPanel=document.getElementById('personalHistoryPanel');
