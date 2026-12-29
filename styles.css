@@ -3998,3 +3998,48 @@ main{padding-top:8px}
 }
 .signature-item-custom textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}
 .signature-item-custom .source-note{margin:0}
+
+
+/* BUILD 0.5.192 — compact manual Heat meter above the case file report. */
+.journal-heat-panel{
+  margin:0 0 12px;
+  padding:9px 11px 10px;
+  border:1px solid var(--line-soft,rgba(151,183,181,.38));
+  background:rgba(0,0,0,.32);
+}
+.journal-heat-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
+.journal-heat-heading output{
+  color:var(--text,#e7e9e5);
+  font:600 11px/1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.14em;
+  font-variant-numeric:tabular-nums;
+}
+.journal-heat-scale{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:5px;
+}
+.journal-heat-step{
+  min-width:0;
+  height:27px;
+  padding:0;
+  border:1px solid rgba(151,183,181,.38);
+  border-radius:0;
+  background:rgba(151,183,181,.055);
+  color:var(--muted,#aab6b4);
+  font:600 12px/1 'Barlow Condensed',Arial,sans-serif;
+  cursor:pointer;
+}
+.journal-heat-step.active{
+  border-color:rgba(210,112,101,.95);
+  background:linear-gradient(180deg,rgba(173,69,62,.5),rgba(112,39,37,.32));
+  color:#f0c2ba;
+  box-shadow:inset 0 -2px 0 rgba(226,103,91,.95),0 0 8px rgba(180,64,58,.12);
+}
+.journal-heat-step:focus-visible{outline:1px solid var(--accent,#8bcac3);outline-offset:2px}
