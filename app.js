@@ -1678,7 +1678,9 @@
     if(!specialtyRecoveryHost)return;
     specialtyRecoveryHost.replaceChildren();
     const owned=['Counselor','Hip Flask','Origami','Smokes'].filter(name=>(characterDraft.specialties||[]).includes(name));
-    if(!owned.length){const p=document.createElement('p');p.className='muted';p.textContent='No personal recovery specialties selected.';specialtyRecoveryHost.append(p);return;}
+    const recoveryPanel=specialtyRecoveryHost.closest('.specialty-recovery-panel');
+    if(recoveryPanel)recoveryPanel.hidden=!owned.length;
+    if(!owned.length)return;
     const uses=characterDraft.specialtyRecoveryUses||{};
     owned.forEach(name=>{
       const used=uses[name]===currentCampaignSlot();
