@@ -3551,3 +3551,34 @@ main{padding-top:8px}
 #view-player-dice .roll-die.is-selected::before{
   background:linear-gradient(30deg,transparent 49.3%,rgba(229,200,75,.12) 49.7% 50.3%,transparent 50.7%),linear-gradient(150deg,rgba(255,255,255,.16) 0 24.5%,transparent 25% 49.5%,rgba(0,0,0,.13) 50% 74.5%,transparent 75%);
 }
+
+
+/* BUILD 0.5.173 — fixed-position critical condition markers on Status / Report tabs. */
+.character-subnav button[data-character-tab="player-status"]{position:relative !important}
+.character-subnav button[data-character-tab="player-status"] .nav-critical-indicators{
+  position:absolute !important;
+  top:4px !important;
+  right:5px !important;
+  z-index:5 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:2px !important;
+  width:auto !important;
+  height:15px !important;
+  margin:0 !important;
+  padding:0 !important;
+  pointer-events:none !important;
+}
+.character-subnav button[data-character-tab="player-status"] .nav-critical-indicators[hidden]{display:none !important}
+.character-subnav .nav-critical-indicators i{
+  display:block !important;
+  font:700 17px/14px Arial,sans-serif !important;
+  font-style:normal !important;
+  text-align:center !important;
+  width:11px !important;
+  height:14px !important;
+  text-shadow:0 0 4px rgba(0,0,0,.9) !important;
+}
+.character-subnav .nav-critical-stress{color:#df514d !important}
+.character-subnav .nav-critical-injury{color:#f2f0e9 !important}
