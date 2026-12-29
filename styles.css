@@ -4706,3 +4706,7 @@ body:has(#view-player-city-map.active){
 }
 #weaponList .weapon-spec-grid .weapon-spec-label{color:#c99b96}
 #weaponList .weapon-spec-grid .weapon-spec-value{color:#f0e5df}
+
+
+/* BUILD 0.5.249 — concise recovery feedback with clear red emphasis for permanent Resolve loss. */
+#view-player-status .recovery-feedback .recovery-loss{color:#e45a52;font-weight:700;text-shadow:0 0 8px rgba(190,48,42,.18)}
