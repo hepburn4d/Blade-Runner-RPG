@@ -1004,11 +1004,15 @@
       const track=document.createElement('span');
       track.className='currency-point-track';
       track.setAttribute('aria-hidden','true');
-      for(let i=0;i<20;i++){
+      const isChinyen=key==='chinyen points';
+      const squareCount=isChinyen?value:20;
+      for(let i=0;i<squareCount;i++){
         const square=document.createElement('span');
-        square.className='currency-point-square'+(i<Math.min(value,20)?' filled':'');
+        square.className='currency-point-square'+(i<value?' filled':'');
         track.append(square);
       }
+      track.classList.toggle('currency-point-track-chinyen',isChinyen);
+      track.classList.toggle('currency-point-track-character',!isChinyen);
       button.append(track);
       button.setAttribute('aria-label',(key==='promotion points'?'Promotion Points':key==='humanity points'?'Humanity Points':'Chinyen Points')+': '+value+'. Activate to edit.');
       button.title=value+' points — tap to edit';
@@ -1966,7 +1970,7 @@
   makeDisclosure(profilePanels[1], false);
   const gearView = document.getElementById('view-player-gear');
   if (gearView) {
-    [...gearView.querySelectorAll('.compact-panel.player-form')].forEach(panel => makeDisclosure(panel, false));
+    [...gearView.querySelectorAll('.compact-panel.player-form:not(.currency-panel)')].forEach(panel => makeDisclosure(panel, false));
   }
   // Status tools stay permanently visible for quick access; only their order is managed in the markup.
 
