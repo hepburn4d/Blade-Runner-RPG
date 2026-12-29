@@ -327,9 +327,14 @@
     const home=get('home'),appearance=get('appearance');
     if(home||appearance){
       const section=document.createElement('section');section.className='personal-history-section';
-      const heading=document.createElement('span');heading.className='personal-history-kicker';heading.textContent='HOME & APPEARANCE';section.append(heading);
-      if(home)addHistoryText(section,home,'personal-history-detail-value');
-      if(appearance)addHistoryText(section,appearance,'personal-history-free-text');
+      if(home){
+        const homeHeading=document.createElement('span');homeHeading.className='personal-history-kicker';homeHeading.textContent='HOME';section.append(homeHeading);
+        addHistoryText(section,home,'personal-history-detail-value');
+      }
+      if(appearance){
+        const appearanceHeading=document.createElement('span');appearanceHeading.className='personal-history-kicker';appearanceHeading.textContent='APPEARANCE';section.append(appearanceHeading);
+        addHistoryText(section,appearance,'personal-history-free-text');
+      }
       details.append(section);
     }
     const editing=!personalHistoryEditor.hidden;
