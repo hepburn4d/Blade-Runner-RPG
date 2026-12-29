@@ -4377,13 +4377,13 @@ body:has(#view-player-city-map.active){
 .city-map-overlay-controls button[hidden]{display:none!important}
 
 
-/* BUILD 0.5.206 — align Birth Date / Incept Date row 4px to the right. */
+/* BUILD 0.5.208 — move the date input 4px left while retaining its wider hit area. */
 .identity-basics.player-form > .birth-date-field {
   transform: translateX(4px);
 }
 .identity-basics.player-form > .birth-date-field > input[type="date"] {
   position: relative;
-  left: -4px;
+  left: -8px;
   width: calc(100% + 8px) !important;
   max-width: none !important;
 }
