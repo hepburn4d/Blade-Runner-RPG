@@ -347,10 +347,24 @@
     if(date.getUTCFullYear()!==year||date.getUTCMonth()!==month||date.getUTCDate()!==day)return '';
     return year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
   }
+  function formatIdentityDate(value){
+    if(!value)return '';
+    const parts=value.split('-').map(Number);
+    if(parts.length!==3||!parts.every(Number.isFinite))return '';
+    const date=new Date(parts[0],parts[1]-1,parts[2]);
+    return date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}).toUpperCase();
+  }
+  function refreshBirthDateDisplay(){
+    if(!birthDateLabel)return;
+    const type=document.querySelector('[data-character="type"]')?.value||'';
+    const prefix=type==='Replicant'?'INCEPT DATE':'BIRTH DATE';
+    const formatted=formatIdentityDate(birthDateField?.value||'');
+    birthDateLabel.textContent=formatted?prefix+'  ·  '+formatted:'SELECT '+prefix;
+    if(birthDateField)birthDateField.setAttribute('aria-label',prefix);
+  }
   function refreshBirthDateType(){
     const type=document.querySelector('[data-character="type"]')?.value||'';
-    if(birthDateLabel)birthDateLabel.textContent=type==='Replicant'?'Incept Date':'Birth Date';
-    if(!birthDateField||!birthDateDefaults[type])return;
+    if(!birthDateField||!birthDateDefaults[type]){refreshBirthDateDisplay();return;}
     const current=normaliseBirthDate(birthDateField.value||characterDraft.birthDate||'');
     if(!current||Object.values(birthDateDefaults).includes(current)){
       birthDateField.value=birthDateDefaults[type];
@@ -361,11 +375,12 @@
       characterDraft.birthDate=current;
       persistCharacterDraft();
     }
+    refreshBirthDateDisplay();
   }
   if(birthDateField){
     const migrated=normaliseBirthDate(characterDraft.birthDate||'');
     if(migrated){birthDateField.value=migrated;characterDraft.birthDate=migrated;}
-    birthDateField.addEventListener('change',()=>{characterDraft.birthDate=birthDateField.value;persistCharacterDraft();});
+    birthDateField.addEventListener('change',()=>{characterDraft.birthDate=birthDateField.value;persistCharacterDraft();refreshBirthDateDisplay();});
   }
   document.querySelector('[data-character="type"]')?.addEventListener('change',refreshBirthDateType);
   refreshBirthDateType();
