@@ -4789,3 +4789,16 @@ body:has(#view-player-city-map.active){
 @media(max-width:430px){
   .kit-art-panel{background-size:auto 116px;}
 }
+
+
+/* BUILD 0.5.278 — currency grids: 5×4 character points, open-ended 10-column Chinyen. */
+#view-player-stats .currency-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+#view-player-stats .currency-card{gap:10px;}
+#view-player-stats .currency-value{min-height:0;height:auto;aspect-ratio:1.35 / 1;padding:14px;}
+#view-player-stats .currency-point-track-character{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:none;}
+#view-player-gear .currency-panel .currency-grid{grid-template-columns:minmax(0,1fr);}
+#view-player-gear .currency-panel .currency-card{gap:10px;}
+#view-player-gear .currency-panel .currency-value{min-height:0;height:auto;padding:14px;justify-content:stretch;}
+#view-player-gear .currency-point-track-chinyen{grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:auto;grid-template-rows:none;gap:5px;width:100%;max-width:none;}
+#view-player-gear .currency-point-track-chinyen .currency-point-square{aspect-ratio:1/1;}
+@media(max-width:390px){#view-player-stats .currency-grid{gap:10px;}#view-player-stats .currency-point-track-character{gap:5px;}#view-player-gear .currency-point-track-chinyen{gap:4px;}}
