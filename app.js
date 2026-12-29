@@ -1142,7 +1142,8 @@
     activeRoll.dice.forEach(d=>{const chip=document.createElement('span');chip.className='roll-die'+(d.value===1?' is-one':d.value>=6?' is-success':'');const type=document.createElement('small');type.textContent='D'+d.sides;const value=document.createElement('strong');value.textContent=String(d.value);chip.append(type,value);dice.append(chip)});
     const cost=document.createElement('p');cost.className='roll-cost';cost.textContent=activeRoll.pushes?(activeRoll.costType==='manual'?'Driving push: resolve vehicle consequences with the Game Runner.':'Push cost applied: '+activeRoll.cost+' '+activeRoll.costType+'.'):'';
     const pushControls=document.createElement('div');pushControls.className='roll-push-controls';pushControls.append(pushButton,pushInfoButton);pushControls.hidden=false;
-    rollResult.append(title,dice,cost,pushControls);
+    const resultRow=document.createElement('div');resultRow.className='roll-result-row';resultRow.append(dice,pushControls);
+    rollResult.append(title,resultRow,cost);
     if(activeRoll.weapon){const weapon=document.createElement('p');weapon.className='roll-weapon-outcome';weapon.textContent=activeRoll.weapon.name+' · DAMAGE '+activeRoll.weapon.damage+' · CRIT '+activeRoll.weapon.crit+' · '+activeRoll.weapon.type+' · '+activeRoll.weapon.range+' RANGE'+(activeRoll.weapon.outOfRange?' · DISADVANTAGE: BEYOND MAX RANGE':'');rollResult.append(weapon);}
     pushButton.disabled=!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.value!==1&&(d.value<6||((d.sides>=10)&&d.value<10)));
     pushButton.textContent=activeRoll.pushes>=activeRoll.maxPushes?'PUSH LIMIT REACHED':'PUSH ROLL';
