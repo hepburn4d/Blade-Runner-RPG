@@ -4132,3 +4132,25 @@ html,body{
 .heat-info-levels strong{display:block;color:var(--text);font:600 12px/1.2 'Barlow Condensed',Arial,sans-serif;letter-spacing:.12em}
 .heat-info-levels p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
 .heat-info-dialog .source-note{margin:0}
+
+/* BUILD 0.5.199 — Los Angeles map viewer and cinematic zoom. */
+.city-map-view{height:calc(100dvh - 112px);min-height:420px;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px}
+.city-map-view.active{display:grid}
+.city-map-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.city-map-topbar h1{font-size:clamp(27px,7vw,42px);margin-top:4px;letter-spacing:2px}
+.city-map-topbar h1 em{color:var(--secondary)}
+.city-map-stage{position:relative;min-height:0;overflow:hidden;background:#05090b;border:1px solid var(--line);touch-action:pan-x pan-y;cursor:crosshair;isolation:isolate}
+.city-map-stage img{position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:contain;max-width:none;transform:translate3d(-50%,-50%,0) scale(1);transform-origin:center;user-select:none;-webkit-user-drag:none;will-change:transform}
+.city-map-target{position:absolute;left:50%;top:50%;width:42%;height:38%;transform:translate(-50%,-50%);border:1px solid rgba(145,226,216,.9);box-shadow:0 0 14px rgba(105,206,200,.35);opacity:0;pointer-events:none;z-index:3}
+.city-map-target.active{opacity:1;animation:mapTargetPulse .25s steps(2,end) infinite}
+.city-map-scanline{position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(145,210,204,.035) 4px);mix-blend-mode:screen}
+.city-map-flash{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;background:rgba(167,238,227,.2)}
+.city-map-flash.flicker{animation:mapFlash .32s steps(2,end)}
+.city-map-stage.map-glitch-frame img{filter:brightness(1.16) contrast(1.15) saturate(1.15)}
+.city-map-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--secondary);font-size:8px;letter-spacing:1.4px}
+.city-map-controls>div{display:flex;gap:6px}.city-map-controls button{min-width:38px;padding:8px}
+.city-map-hint{margin:0;color:var(--muted);font-size:8px;letter-spacing:1.3px;text-align:center}
+@keyframes mapFlash{0%,100%{opacity:0}15%,40%,65%{opacity:.9}28%,55%{opacity:.08}}
+@keyframes mapTargetPulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media(max-width:650px){.city-map-view{height:calc(100dvh - 108px);gap:8px}.city-map-stage{min-height:300px}.city-map-topbar h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.city-map-flash.flicker,.city-map-target.active{animation:none}}
