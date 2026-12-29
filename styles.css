@@ -3698,3 +3698,10 @@ main{padding-top:8px}
 .downtime-info .source-note{font-size:10px;letter-spacing:.08em}
 .recovery-feedback:empty{display:none}
 .recovery-feedback:not(:empty){margin:0 0 10px}
+
+
+/* BUILD 0.5.178 — remove redundant Skill caption beneath SKILL CHECK. */
+#view-player-dice .roll-skill-select{
+  display:block;
+  margin-top:0;
+}
