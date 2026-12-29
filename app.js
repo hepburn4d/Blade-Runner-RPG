@@ -1292,7 +1292,7 @@
     if(!rollPreview)return;
     const p=poolRatings(),vehicle= p.skill==='driving';
     const wrap=document.getElementById('vehicleDieWrap');if(wrap)wrap.hidden=!vehicle;
-    rollPreview.textContent=(vehicle?'VEHICLE MANEUVERABILITY':'ATTRIBUTE '+p.attribute.toUpperCase())+' D'+p.attributeDie+'  +  '+rollName(p.skill)+' D'+p.skillDie;
+    rollPreview.textContent=(vehicle?'VEHICLE MANEUVERABILITY':p.attribute.toUpperCase())+' D'+p.attributeDie+'  +  '+rollName(p.skill)+' D'+p.skillDie;
     refreshRollWeapon();
   }
   function dieRoll(sides){return Math.floor(Math.random()*sides)+1}
