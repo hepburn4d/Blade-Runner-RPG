@@ -2155,7 +2155,7 @@
   const cityStage=document.getElementById('cityMapStage'), cityImage=document.getElementById('cityMapImage');
   if(cityStage&&cityImage){
     const target=document.getElementById('cityMapTarget'),flash=document.getElementById('cityMapFlash'),readout=document.getElementById('cityMapReadout'),zoomInButton=document.getElementById('cityMapZoomIn'),zoomOutButton=document.getElementById('cityMapZoomOut');
-    const MIN_ZOOM=1.6,MAX_ZOOM=8;
+    const MIN_ZOOM=2.6,MAX_ZOOM=8;
     let scale=MIN_ZOOM,x=0,y=0,busy=false,down=null,moved=false;
     const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
     function limits(){
@@ -2180,22 +2180,24 @@
         target.classList.remove('active');
         flash.classList.remove('flicker');
       }
-      const duration=650;
-      let startedAt=null;
-      const step=now=>{
-        if(startedAt===null)startedAt=now;
-        const raw=Math.min(1,(now-startedAt)/duration);
-        const t=1-Math.pow(1-raw,3);
+      // Use identical, visibly stepped timing on touch and desktop instead of a continuous easing curve.
+      const zoomRatio=Math.max(ns,os)/Math.max(.001,Math.min(ns,os));
+      const stages=clamp(Math.ceil(Math.log(zoomRatio)/Math.log(1.35)),2,5);
+      const stageDuration=125;
+      let stage=0;
+      const step=()=>{
+        stage++;
+        const t=stage/stages;
         scale=os+(ns-os)*t;x=ox+(nx-ox)*t;y=oy+(ny-oy)*t;
         if(showTarget)target.style.transform='translate(-50%,-50%) scale('+(1-.44*t)+','+(1-.44*t)+')';
         paint();
-        if(raw<1){requestAnimationFrame(step);return;}
+        if(stage<stages){setTimeout(step,stageDuration);return;}
         scale=ns;x=nx;y=ny;paint();
         target.classList.remove('active');
         target.style.transform='translate(-50%,-50%)';
         busy=false;
       };
-      requestAnimationFrame(step);
+      setTimeout(step,stageDuration);
     }
     function zoomAt(cx,cy,factor){
       const r=cityStage.getBoundingClientRect(),px=cx-r.left-r.width/2,py=cy-r.top-r.height/2,n=clamp(scale*factor,MIN_ZOOM,MAX_ZOOM),ratio=n/scale;
