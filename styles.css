@@ -2835,3 +2835,55 @@ main{padding-top:8px}
 #view-player-dice .roll-die.is-success .roll-symbol {
   color: var(--accent);
 }
+
+
+/* BUILD 0.5.144 — use die symbols as subtle face watermarks and align action controls. */
+#view-player-dice .roll-die {
+  overflow: hidden;
+  isolation: isolate;
+}
+#view-player-dice .roll-die small,
+#view-player-dice .roll-die strong {
+  position: relative;
+  z-index: 1;
+}
+#view-player-dice .roll-die .roll-symbol {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: 76%;
+  height: 76%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  opacity: .13;
+}
+#view-player-dice .roll-die .roll-symbol em {
+  display: none;
+}
+#view-player-dice .roll-die.is-success {
+  border-color: #dce8e8;
+  color: #edf4f2;
+  background: rgba(221,238,237,.10);
+}
+#view-player-dice .roll-die.is-success .roll-symbol {
+  color: #edf4f2;
+  opacity: .14;
+}
+#view-player-dice .roll-die.is-one .roll-symbol {
+  color: #e18b82;
+  opacity: .16;
+}
+#view-player-dice .roll-result-row .roll-push-controls {
+  align-items: center;
+  justify-content: center;
+}
+#view-player-dice .roll-result-row .roll-push-controls #pushDice,
+#view-player-dice .roll-result-row .roll-push-controls .info-link {
+  box-sizing: border-box;
+  height: 48px;
+  min-height: 48px;
+  align-self: center;
+  margin-top: 0;
+  margin-bottom: 0;
+}
