@@ -4139,7 +4139,7 @@ html,body{
 .city-map-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .city-map-topbar h1{font-size:clamp(27px,7vw,42px);margin-top:4px;letter-spacing:2px}
 .city-map-topbar h1 em{color:var(--secondary)}
-.city-map-stage{position:relative;min-height:0;overflow:hidden;background:#05090b;border:1px solid var(--line);touch-action:pan-x pan-y;cursor:crosshair;isolation:isolate}
+.city-map-stage{position:relative;min-height:0;overflow:hidden;background:#87e9f3;border:1px solid var(--line);touch-action:pan-x pan-y;cursor:crosshair;isolation:isolate}
 .city-map-stage img{position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:contain;max-width:none;transform:translate3d(-50%,-50%,0) scale(1);transform-origin:center;user-select:none;-webkit-user-drag:none;image-rendering:auto;}
 .city-map-target{position:absolute;left:50%;top:50%;width:42%;height:38%;transform:translate(-50%,-50%);border:1px solid rgba(145,226,216,.9);box-shadow:0 0 14px rgba(105,206,200,.35);opacity:0;pointer-events:none;z-index:3}
 .city-map-target.active{opacity:1;animation:mapTargetPulse .25s steps(2,end) infinite}
