@@ -2900,3 +2900,18 @@ main{padding-top:8px}
   width: 88%;
   height: 46%;
 }
+
+
+/* BUILD 0.5.147 — make journal delete actions visibly destructive. */
+.story-entry .delete-entry-button {
+  border-color: rgba(235,105,105,.72) !important;
+  color: rgba(255,175,170,.94) !important;
+  background: rgba(120,35,35,.10) !important;
+}
+.story-entry .delete-entry-button:hover,
+.story-entry .delete-entry-button:focus-visible {
+  border-color: rgba(255,125,115,.95) !important;
+  color: #ffd0cc !important;
+  background: rgba(150,42,42,.20) !important;
+  box-shadow: 0 0 12px rgba(235,85,75,.16);
+}
