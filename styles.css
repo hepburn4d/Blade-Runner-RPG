@@ -3823,3 +3823,25 @@ main{padding-top:8px}
   .identity-basics.player-form > .identity-top-row{grid-template-columns:minmax(0,1fr) 88px;gap:8px}
   .identity-basics .profile-picture-placeholder{width:88px;height:96px}
 }
+
+
+/* BUILD 0.5.182 — character portrait selection grid and saved profile image. */
+.identity-basics .profile-picture-placeholder{padding:0;overflow:hidden;cursor:pointer;appearance:none;-webkit-appearance:none;color:var(--accent-dim);font:inherit}
+.identity-basics .profile-picture-placeholder:focus-visible,.portrait-option:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.identity-basics .profile-picture-placeholder.has-portrait{border-style:solid}
+.identity-basics .profile-picture-image{display:block;width:100%;height:100%;object-fit:cover}
+.portrait-picker-dialog{width:min(94vw,560px);max-width:560px;max-height:88dvh;padding:0;border:1px solid var(--line);color:var(--text);background:rgba(8,15,16,.98);box-shadow:0 18px 60px rgba(0,0,0,.7)}
+.portrait-picker-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
+.portrait-picker-shell{padding:16px}
+.portrait-picker-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.portrait-picker-heading h2{margin:4px 0 0;font-size:20px;letter-spacing:.12em}
+.portrait-picker-close{width:36px;height:36px;min-width:36px;padding:0;font-size:22px}
+.portrait-picker-intro{margin:10px 0 14px;color:var(--muted);font-size:13px}
+.portrait-picker-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:56dvh;overflow-y:auto;padding:2px}
+.portrait-option{position:relative;display:block;width:100%;aspect-ratio:1;min-width:0;padding:0;overflow:hidden;border:1px solid rgba(150,180,180,.3);border-radius:0;background:#10191a;cursor:pointer}
+.portrait-option img{display:block;width:100%;height:100%;object-fit:cover}
+.portrait-option.selected{border:2px solid #e5c84b;box-shadow:0 0 0 1px rgba(229,200,75,.35)}
+.portrait-option.selected::after{content:"✓";position:absolute;right:5px;top:5px;width:20px;height:20px;display:grid;place-items:center;background:rgba(8,15,16,.88);color:#e5c84b;font-weight:700}
+.portrait-picker-actions{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.portrait-picker-actions .outline-button{flex:1;min-height:40px;font-size:11px}
+@media(max-width:380px){.portrait-picker-shell{padding:12px}.portrait-picker-grid{gap:6px}}
