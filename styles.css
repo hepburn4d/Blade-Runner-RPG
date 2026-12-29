@@ -4350,3 +4350,28 @@ body:has(#view-player-city-map.active){
 .city-map-overlay-controls button[hidden]{display:none!important}
 .city-map-target{width:78%;height:68%;transform:translate(-50%,-50%);transform-origin:center}
 .city-map-flash.flicker{animation-duration:.48s}
+
+
+/* BUILD 0.5.204 — hide zoom-out at minimum and improve bottom-right iOS hit target. */
+.city-map-overlay-controls .city-map-zoom-buttons button[hidden]{display:none!important}
+.city-map-overlay-controls{
+  right:24px;
+  bottom:24px;
+  left:14px;
+  z-index:20;
+  pointer-events:none;
+}
+.city-map-overlay-controls .city-map-zoom-buttons,
+.city-map-overlay-controls>.city-map-reset{pointer-events:auto}
+.city-map-overlay-controls .city-map-reset{
+  position:relative;
+  z-index:22;
+  width:56px;height:56px;min-width:56px;min-height:56px;
+  margin-right:0;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.city-map-overlay-controls .city-map-zoom-buttons button{
+  touch-action:manipulation;
+}
+.city-map-overlay-controls button[hidden]{display:none!important}
