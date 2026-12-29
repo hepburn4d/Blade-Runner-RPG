@@ -4592,3 +4592,15 @@ body:has(#view-player-city-map.active){
 .baseline-retirement-alert[hidden]{display:none}
 .baseline-retirement-alert strong{color:#e34b42;font-size:clamp(18px,5vw,25px);letter-spacing:2px}
 .baseline-retirement-alert span{color:#eee9df;font-size:12px;font-weight:600;letter-spacing:1.8px}
+
+
+/* BUILD 0.5.236 — streamline downtime recovery into a full-width action row. */
+.downtime-recovery-panel{display:block;margin:0 0 12px;padding:0;border:0;background:transparent}
+.downtime-action-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:7px;align-items:stretch;width:100%}
+.downtime-action-row #applyDowntime{width:100%;min-width:0;min-height:44px;height:44px;margin:0}
+.downtime-action-row .downtime-info-toggle{box-sizing:border-box;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;border-radius:0;display:grid;place-items:center}
+.downtime-recovery-panel .downtime-info{margin-top:8px;padding:10px 12px;border:1px solid var(--line-soft);background:rgba(0,0,0,.3)}
+.downtime-recovery-panel .downtime-info p{margin:0 0 7px;font-size:12px;line-height:1.5}
+.downtime-recovery-panel .downtime-info p:last-child{margin-bottom:0}
+.downtime-recovery-panel #recoverySummary{margin:8px 0 0}
+.downtime-recovery-panel #useSignatureItem{width:100%;margin-top:8px}
