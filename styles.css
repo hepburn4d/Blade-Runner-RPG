@@ -2619,3 +2619,16 @@ main{padding-top:8px}
     min-height: 56px;
   }
 }
+
+
+/* BUILD 0.5.137 — let character point steppers use the full dialog width. */
+.currency-dialog .currency-stepper {
+  width: 100%;
+  max-width: none;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: 10px;
+}
+.currency-dialog .currency-stepper > input {
+  width: 100%;
+  min-width: 0;
+}
