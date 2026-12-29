@@ -3074,3 +3074,32 @@ main{padding-top:8px}
   padding-bottom: 6px !important;
   line-height: 1.2 !important;
 }
+
+
+/* BUILD 0.5.158 — match the date control to the neighbouring profile inputs. */
+.identity-basics.player-form > .birth-date-field {
+  display: flex !important;
+  align-items: center !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+.identity-basics.player-form > .birth-date-field > input[type="date"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  flex: 1 1 0% !important;
+  width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  align-self: center !important;
+  margin: 0 !important;
+  padding: 10px 11px !important;
+  line-height: normal !important;
+  font: 12px Barlow, Arial, sans-serif !important;
+}
