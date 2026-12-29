@@ -4575,3 +4575,7 @@ body:has(#view-player-city-map.active){
 .campaign-event-row p{margin:5px 0 0;font-size:12px;line-height:1.45}
 
 .specialty-recovery-panel #specialtyRecoveryControls select{width:100%;min-height:42px;margin:4px 0 8px}
+
+
+/* BUILD 0.5.230 — nudge the Attributes advancement notification for optical alignment. */
+.character-subnav button[data-character-tab="player-stats"] .upgrade-notification{transform:translate(4px,-4px)}
