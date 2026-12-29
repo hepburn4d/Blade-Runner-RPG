@@ -512,8 +512,7 @@
   function canUpgradeSkill(key){
     const cost=skillUpgradeCost(characterDraft[key]||'D');
     const alreadyUsed=characterDraft.lastSkillUpgradeSlot===currentCampaignSlot();
-    const downtimeActive=characterDraft.downtimeUpgradeSlot===currentCampaignSlot();
-    return characterDraft.lifecycle==='active'&&downtimeActive&&!alreadyUsed&&cost!==null&&cost<=Number(characterDraft['humanity points']||0);
+    return characterDraft.lifecycle==='active'&&!alreadyUsed&&cost!==null&&cost<=Number(characterDraft['humanity points']||0);
   }
   function refreshSkillUpgradeControls(){
     document.querySelectorAll('.attribute-skill-group:not(.vehicle-skill-group)').forEach(panel=>panel.classList.remove('has-upgrade-available'));
@@ -533,7 +532,6 @@
     characterDraft['humanity points']=String(points-cost);characterDraft[key]=next;
     characterDraft.advancementHistory=Array.isArray(characterDraft.advancementHistory)?characterDraft.advancementHistory:[];
     characterDraft.lastSkillUpgradeSlot=currentCampaignSlot();
-    characterDraft.downtimeUpgradeSlot=null;
     characterDraft.advancementHistory.push({type:'skill',skill:key,from:rating,to:next,cost,day:shiftState.day,shift:shifts[shiftState.shift],date:new Date().toISOString()});
     recordCampaignEvent('SKILL ADVANCEMENT',skillLabels[key]+' increased '+rating+' → '+next+' for '+cost+' Humanity Points.');
     persistCharacterDraft();
