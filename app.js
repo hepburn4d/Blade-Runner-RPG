@@ -667,8 +667,8 @@
     const skillValid = skillUsed !== null && skillUsed >= 0 && skillUsed <= skillBudget;
     const allRatingsComplete = completeAttributes && completeSkills;
     const isActive = characterDraft.lifecycle === 'active';
-    const allocationValid = !!rule && allRatingsComplete && attributeValid && skillValid && specialtyCount === rule.specialties;
-    const warning = !isActive && !!rule && allRatingsComplete && (!attributeValid || !skillValid || !replicantBonusValid || specialtyCount > rule.specialties);
+    const allocationValid = !!rule && allRatingsComplete && attributeValid && skillValid && attributeUsed === attributeBudget && skillUsed === skillBudget && specialtyCount === rule.specialties;
+    const warning = !isActive && !!rule && allRatingsComplete && (!attributeValid || !skillValid || attributeUsed !== attributeBudget || skillUsed !== skillBudget || !replicantBonusValid || specialtyCount > rule.specialties);
     const badge = document.getElementById('allocationBadge');
     if (badge) {
       badge.textContent = isActive ? 'ACTIVE' : allocationValid ? 'VALID' : warning ? 'CHECK REQUIRED' : 'IN PROGRESS';
@@ -1047,7 +1047,7 @@
     if(!Number.isInteger(value)||value<0){currencyDialogValue.focus();return;}
     characterDraft[editingCurrencyKey]=String(value);
     persistCharacterDraft();
-    refreshCurrencyValues();
+    refreshCurrencyValues();refreshBaselineControl();
     currencyDialog.close();
   });
   refreshCurrencyValues();
@@ -1676,12 +1676,32 @@
   function renderSpecialtyRecovery(){
     if(!specialtyRecoveryHost)return;
     specialtyRecoveryHost.replaceChildren();
-    const owned=['Hip Flask','Origami','Smokes'].filter(name=>(characterDraft.specialties||[]).includes(name));
+    const owned=['Counselor','Hip Flask','Origami','Smokes'].filter(name=>(characterDraft.specialties||[]).includes(name));
     if(!owned.length){const p=document.createElement('p');p.className='muted';p.textContent='No personal recovery specialties selected.';specialtyRecoveryHost.append(p);return;}
     const uses=characterDraft.specialtyRecoveryUses||{};
     owned.forEach(name=>{
-      const used=uses[name]===currentCampaignSlot(),button=document.createElement('button');
-      button.type='button';button.className='outline-button';button.textContent=used?name.toUpperCase()+' · USED THIS SHIFT':name.toUpperCase()+' · RECOVER 1 RESOLVE';
+      const used=uses[name]===currentCampaignSlot();
+      if(name==='Counselor'){
+        const targets=characterFiles.filter(file=>file.id!==activeCharacterFileId&&file.data&&file.data.lifecycle==='active'&&Number(file.data.resolveCurrent||0)<Number(file.data.resolveMax||0));
+        const select=document.createElement('select');select.setAttribute('aria-label','Character to help with Counselor');
+        select.append(new Option(targets.length?'Select a character':'No character needs Resolve recovery',''));
+        targets.forEach(file=>select.append(new Option(file.name||'Unnamed Runner',file.id)));
+        const button=document.createElement('button');button.type='button';button.className='outline-button';button.textContent=used?'COUNSELOR · USED THIS SHIFT':'COUNSELOR · RECOVER 1 RESOLVE FOR ANOTHER RUNNER';
+        button.disabled=used||!targets.length;
+        button.addEventListener('click',()=>{
+          const target=characterFiles.find(file=>file.id===select.value),data=target?.data;
+          if(uses.Counselor===currentCampaignSlot()||!data||Number(data.resolveCurrent||0)>=Number(data.resolveMax||0))return;
+          data.resolveCurrent=String(Math.min(Number(data.resolveMax||0),Number(data.resolveCurrent||0)+1));
+          if(Number(data.resolveCurrent)>0){data.stressEffects='';data.stressRoll=null;}
+          characterDraft.specialtyRecoveryUses=characterDraft.specialtyRecoveryUses||{};
+          characterDraft.specialtyRecoveryUses.Counselor=currentCampaignSlot();
+          localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
+          recordCampaignEvent('COUNSELOR',characterDraft.name+' helped '+(target.name||'another Runner')+' recover 1 Resolve.',activeCharacterFileId);
+          persistCharacterDraft();renderSpecialtyRecovery();
+        });
+        specialtyRecoveryHost.append(select,button);return;
+      }
+      const button=document.createElement('button');button.type='button';button.className='outline-button';button.textContent=used?name.toUpperCase()+' · USED THIS SHIFT':name.toUpperCase()+' · RECOVER 1 RESOLVE';
       button.disabled=used||Number(characterDraft.resolveCurrent||0)>=Number(characterDraft.resolveMax||0);
       button.addEventListener('click',()=>{
         const current=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
