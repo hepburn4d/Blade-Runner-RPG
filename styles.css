@@ -4619,7 +4619,7 @@ body:has(#view-player-city-map.active){
 .archetype-key-attribute .attribute-skill-heading select{border-color:rgba(205,166,91,.75)}
 [data-skill-row].archetype-key-skill label{color:var(--accent,#d2ad68)}
 [data-skill-row].archetype-key-skill select{border-color:rgba(205,166,91,.65)}
-[data-skill-row].archetype-key-skill label:after{content:'KEY SKILL';display:inline-block;margin-left:7px;color:var(--accent,#d2ad68);font-size:8px;letter-spacing:1px;opacity:.85}
+
 
 /* BUILD 0.5.240 — give selected specialty names a distinct header surface. */
 #specialtyList .equipment-entry .selection-row{
@@ -4632,4 +4632,22 @@ body:has(#view-player-city-map.active){
 #specialtyList .equipment-entry .selection-row strong{
   color:#d9e4df;
   text-shadow:0 0 10px rgba(132,184,170,.10);
+}
+
+
+/* BUILD 0.5.241 — keep archetype guidance visual-only and ensure key attribute wins over base panel styling. */
+#view-player-stats .attribute-skill-groups > .attribute-skill-group.archetype-key-attribute{
+  border-color:rgba(205,166,91,.88);
+  background:linear-gradient(145deg,rgba(112,83,39,.24),rgba(8,14,17,.96) 68%);
+  box-shadow:inset 0 0 0 1px rgba(205,166,91,.22),0 0 12px rgba(205,166,91,.07);
+}
+#view-player-stats .attribute-skill-groups > .attribute-skill-group.archetype-key-attribute .attribute-skill-heading{
+  border-bottom-color:rgba(205,166,91,.48);
+}
+#view-player-stats .attribute-skill-groups > .attribute-skill-group.archetype-key-attribute .attribute-skill-heading label{
+  color:#e2c58c;
+}
+#view-player-stats .attribute-skill-groups > .attribute-skill-group.archetype-key-attribute .attribute-skill-heading select{
+  border-color:rgba(205,166,91,.8);
+  box-shadow:0 0 12px rgba(205,166,91,.13);
 }
