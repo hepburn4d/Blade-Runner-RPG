@@ -2705,3 +2705,21 @@ main{padding-top:8px}
 #view-player-dice .roll-result-row .roll-push-controls .info-link {
   flex: 0 0 48px;
 }
+
+
+/* BUILD 0.5.140 — bring character point values closer to their labels. */
+#view-player-profile .currency-card {
+  gap: 4px;
+}
+#view-player-profile .currency-card > span {
+  min-height: 0;
+  line-height: 1.25;
+}
+@media (max-width: 650px) {
+  #view-player-profile .currency-card {
+    gap: 4px;
+  }
+  #view-player-profile .currency-card > span {
+    min-height: 0;
+  }
+}
