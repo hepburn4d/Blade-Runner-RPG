@@ -639,15 +639,15 @@
         statusTab.append(indicators);
       }
       indicators.replaceChildren();
-      if(activeStress){
-        const mark=document.createElement('i');
-        mark.className='nav-critical-stress';
-        mark.textContent='×';
-        indicators.append(mark);
-      }
       if(activeInjury){
         const mark=document.createElement('i');
         mark.className='nav-critical-injury';
+        mark.textContent='×';
+        indicators.append(mark);
+      }
+      if(activeStress){
+        const mark=document.createElement('i');
+        mark.className='nav-critical-stress';
         mark.textContent='×';
         indicators.append(mark);
       }
