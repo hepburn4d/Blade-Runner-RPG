@@ -643,15 +643,6 @@
       if(injury.lethal){const save=document.createElement('p');save.className='source-note';save.textContent='Lethal injury: death save due '+injury.deathSave+'. A successful MEDICAL AID roll extends the death-save interval; follow the Core Rulebook timing.';card.append(save);if(injury.deathSave!=='—'){const deathButton=document.createElement('button');deathButton.type='button';deathButton.className='outline-button';deathButton.textContent='ROLL DEATH SAVE';deathButton.addEventListener('click',()=>rollDeathSave(injury));card.append(deathButton);if(injury.deathSaveFailed&&Number(characterDraft.healthCurrent||0)>0&&Number(characterDraft.resolveCurrent||0)>0){const pushDeath=document.createElement('button');pushDeath.type='button';pushDeath.className='outline-button';pushDeath.textContent='PUSH DEATH SAVE';pushDeath.addEventListener('click',()=>rollDeathSave(injury,true));card.append(pushDeath);}if(injury.deathSaveResult){const result=document.createElement('p');result.textContent='Last death save: '+injury.deathSaveResult;card.append(result);}}}
       host.append(card);
     });
-    document.querySelectorAll('.character-subnav .nav-vitals').forEach(indicator=>{
-      const healthPct=healthMax>0?Math.max(0,Math.min(100,health/healthMax*100)):0;
-      const resolvePct=resolveMax>0?Math.max(0,Math.min(100,resolve/resolveMax*100)):0;
-      const healthBar=indicator.querySelector('.nav-vital-health b');
-      const resolveBar=indicator.querySelector('.nav-vital-resolve b');
-      if(healthBar)healthBar.style.width=healthPct+'%';
-      if(resolveBar)resolveBar.style.width=resolvePct+'%';
-      indicator.classList.toggle('is-depleted',(healthMax>0&&health<=0)||(resolveMax>0&&resolve<=0));
-    });
     updateStatusTabAlert();
   }
   function saveInjuries(){localStorage.setItem(characterKey,JSON.stringify(characterDraft));renderInjuries();}
@@ -704,6 +695,40 @@
     });
     const recovery=document.getElementById('recoverySummary');
     if(recovery)recovery.textContent=(characterDraft.type==='Replicant'?'Replicant recovery: +2 Health':'Human recovery: +1 Health')+' and +1 Resolve per Shift of Downtime. Critical injuries are not automatically cleared.';
+    document.querySelectorAll('.character-subnav button[data-character-tab]').forEach(button=>{
+      button.style.setProperty('display','flex','important');
+      button.style.setProperty('flex-direction','column','important');
+      button.style.setProperty('align-items','center','important');
+      button.style.setProperty('justify-content','center','important');
+      button.style.setProperty('text-align','center','important');
+      button.style.setProperty('gap','4px','important');
+      button.style.setProperty('padding','8px 4px','important');
+      button.style.setProperty('min-height','68px','important');
+      button.querySelectorAll(':scope > span:not(.nav-vitals), :scope > strong').forEach(label=>{
+        label.style.setProperty('display','block','important');
+        label.style.setProperty('width','100%','important');
+        label.style.setProperty('text-align','center','important');
+        label.style.setProperty('align-self','stretch','important');
+        label.style.setProperty('margin','0','important');
+      });
+      const top=button.querySelector(':scope > span:not(.nav-vitals)');
+      const bottom=button.querySelector(':scope > strong');
+      if(top){top.style.setProperty('font-size','12px','important');top.style.setProperty('letter-spacing','1.4px','important');}
+      if(bottom){bottom.style.setProperty('font-size','21px','important');bottom.style.setProperty('letter-spacing','2px','important');}
+      const meters=button.querySelector('.nav-vitals');
+      if(meters){
+        meters.style.setProperty('display','grid','important');
+        meters.style.setProperty('width','76%','important');
+        meters.style.setProperty('gap','3px','important');
+        meters.style.setProperty('margin','3px auto 0','important');
+        const hp=healthMax>0?Math.max(0,Math.min(100,health/healthMax*100)):0;
+        const rp=resolveMax>0?Math.max(0,Math.min(100,resolve/resolveMax*100)):0;
+        const healthLine=meters.querySelector('.nav-vital-health');
+        const resolveLine=meters.querySelector('.nav-vital-resolve');
+        if(healthLine){healthLine.style.setProperty('display','block','important');healthLine.style.setProperty('height','3px','important');healthLine.style.setProperty('width','100%','important');healthLine.style.setProperty('background','linear-gradient(to right, #c46b61 '+hp+'%, rgba(160,180,180,.22) '+hp+'%)','important');}
+        if(resolveLine){resolveLine.style.setProperty('display','block','important');resolveLine.style.setProperty('height','3px','important');resolveLine.style.setProperty('width','100%','important');resolveLine.style.setProperty('background','linear-gradient(to right, #f0eee7 '+rp+'%, rgba(160,180,180,.22) '+rp+'%)','important');}
+      }
+    });
     updateStatusTabAlert();
   }
   function refreshPlayerDashboard() {
