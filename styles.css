@@ -4045,7 +4045,7 @@ main{padding-top:8px}
 .journal-heat-step:focus-visible{outline:1px solid var(--accent,#8bcac3);outline-offset:2px}
 
 
-/* BUILD 0.5.193 — graduated Heat meter: calm green through escalating red. */
+/* BUILD 0.5.196 — Heat colours appear only on the selected level. */
 .journal-heat-step,
 .journal-heat-step:nth-child(1),
 .journal-heat-step:nth-child(2),
@@ -4053,9 +4053,9 @@ main{padding-top:8px}
 .journal-heat-step:nth-child(4),
 .journal-heat-step:nth-child(5),
 .journal-heat-step:nth-child(6){
-  border-color:var(--heat-border,rgba(151,183,181,.5));
-  background:var(--heat-bg,rgba(151,183,181,.055));
-  color:var(--heat-text,var(--muted,#aab6b4));
+  border-color:rgba(151,183,181,.38);
+  background:rgba(151,183,181,.055);
+  color:var(--muted,#aab6b4);
   box-shadow:none;
 }
 .journal-heat-step:nth-child(1){--heat-border:rgba(105,177,139,.65);--heat-bg:rgba(65,137,99,.22);--heat-text:#a9d8b9}
