@@ -2960,3 +2960,44 @@ main{padding-top:8px}
   white-space: nowrap !important;
   border: 0 !important;
 }
+
+
+/* BUILD 0.5.151 — standardise identity field spacing and archetype info control. */
+.identity-basics.player-form {
+  gap: 12px;
+}
+.identity-basics .form-pair {
+  gap: 12px;
+}
+.identity-basics .field-with-info {
+  margin-top: 0 !important;
+  grid-template-columns: minmax(0,1fr) 48px !important;
+  align-items: stretch !important;
+  column-gap: 10px !important;
+}
+.identity-basics .field-with-info > select {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  align-self: stretch !important;
+  min-height: 48px;
+}
+.identity-basics .field-with-info > .info-link {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  align-self: stretch !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  aspect-ratio: 1 / 1;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+.identity-basics + .personal-history-panel {
+  margin-top: 12px;
+}
+.personal-history-panel {
+  gap: 12px;
+}
