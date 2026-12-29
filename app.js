@@ -445,6 +445,16 @@
     personalHistoryReading.hidden=editing;
     editPersonalHistory.hidden=editing;
     if(!editing)renderPersonalHistory();
+    // Move focus before hiding the control that was just pressed. This avoids
+    // iOS Safari recalculating the visual viewport around a hidden focused button.
+    requestAnimationFrame(()=>{
+      if(editing){
+        personalHistoryEditor.setAttribute('tabindex','-1');
+        personalHistoryEditor.focus({preventScroll:true});
+      }else{
+        editPersonalHistory?.focus({preventScroll:true});
+      }
+    });
   }
   editPersonalHistory?.addEventListener('click',()=>setPersonalHistoryEditing(true));
   donePersonalHistory?.addEventListener('click',()=>setPersonalHistoryEditing(false));
