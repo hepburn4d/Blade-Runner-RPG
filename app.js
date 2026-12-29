@@ -620,12 +620,39 @@
   const injuryKey='injuryRecords';
   if(!Array.isArray(characterDraft[injuryKey]))characterDraft[injuryKey]=[];
   function updateStatusTabAlert(){
-    const statusTab=document.querySelector('[data-character-tab="player-status"]');
-    if(!statusTab)return;
-    const activeStress=!!stressRoll&&Number(characterDraft.resolveCurrent)>0===false;
+    const statusTabs=document.querySelectorAll('[data-character-tab="player-status"]');
+    if(!statusTabs.length)return;
+    const activeStress=!!stressRoll&&Number(characterDraft.resolveCurrent||0)<=0;
     const activeInjury=(characterDraft[injuryKey]||[]).some(injury=>!['healed','dead'].includes(injury.status||'active'));
-    statusTab.classList.toggle('has-critical-condition',activeStress||activeInjury);
-    statusTab.setAttribute('aria-label',activeStress||activeInjury?'Status — critical condition recorded':'Status');
+    statusTabs.forEach(statusTab=>{
+      statusTab.classList.toggle('has-critical-condition',activeStress||activeInjury);
+      statusTab.setAttribute('aria-label',[
+        'Status',
+        activeStress?'critical stress effect':'' ,
+        activeInjury?'critical injury':''
+      ].filter(Boolean).join(' — '));
+      let indicators=statusTab.querySelector('.nav-critical-indicators');
+      if(!indicators){
+        indicators=document.createElement('span');
+        indicators.className='nav-critical-indicators';
+        indicators.setAttribute('aria-hidden','true');
+        statusTab.append(indicators);
+      }
+      indicators.replaceChildren();
+      if(activeStress){
+        const mark=document.createElement('i');
+        mark.className='nav-critical-stress';
+        mark.textContent='×';
+        indicators.append(mark);
+      }
+      if(activeInjury){
+        const mark=document.createElement('i');
+        mark.className='nav-critical-injury';
+        mark.textContent='×';
+        indicators.append(mark);
+      }
+      indicators.hidden=!(activeStress||activeInjury);
+    });
   }
   function renderInjuries(){
     const host=document.getElementById('injuryRecords');if(!host){updateStatusTabAlert();return;}host.replaceChildren();
