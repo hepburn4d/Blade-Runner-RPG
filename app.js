@@ -282,7 +282,7 @@
     persistCharacterDraft();
     const id='file-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
     const fresh=Object.fromEntries([...document.querySelectorAll('[data-character]')].map(field=>[field.dataset.character,'']));
-    Object.assign(fresh,{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant','Detective Special Spinner'],weaponsList:['PK-D 5223 Blaster'],injuryRecords:[],stressEffects:[],advancementHistory:[]});
+    Object.assign(fresh,{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant'],currentVehicle:'Detective Special Spinner',weaponsList:['PK-D 5223 Blaster'],injuryRecords:[],stressEffects:[],advancementHistory:[]});
     characterFiles.push({id,name:'Untitled file',data:fresh});
     localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
     loadCharacterFileInPlace(id);
@@ -1140,8 +1140,7 @@
   const gearData = {
     'Badge': 'Individualized, scannable identification. Blade Runners must carry and present it when interacting with the public in service of the law.',
     'Knowledge Integration Assistant': 'Personal data manager linked to the LAPD Mainframe. Includes a bioscanner, an Esper-enabled audio/video recorder and encrypted communications with the precinct.',
-    'Detective Special Spinner': 'Police vehicle assigned as standard-issue equipment.',
-    'Voight-Kampff Machine': 'Portable device used to administer an Empathy Test by monitoring involuntary biological responses.',
+        'Voight-Kampff Machine': 'Portable device used to administer an Empathy Test by monitoring involuntary biological responses.',
     'Baseline Test Machine': 'Machine used to administer the Post-Traumatic Baseline Test required of Replicant Blade Runners.',
     'Police Heavy Duty Street Gear': 'Armor rating B. The wearer suffers disadvantage on MOBILITY, STEALTH, OBSERVATION, CONNECTIONS and MANIPULATION rolls.',
     'Police Undershirt Armor': 'Armor rating C. The wearer suffers disadvantage on MOBILITY and STEALTH rolls.',
@@ -1177,6 +1176,9 @@
   if(!Array.isArray(characterDraft.specialties))characterDraft.specialties=[];
   if(typeof characterDraft.additionalGear==='string')characterDraft.additionalGear=characterDraft.additionalGear.split(/[;,\n]/).map(x=>x.trim()).filter(Boolean);
   if(!Array.isArray(characterDraft.additionalGear))characterDraft.additionalGear=[];
+  const vehicleOptions=['Detective Special Spinner','LAPD Spinner – DMV 137','Spinner Carrier','Spinner Squad Transport','Civilian Ground Car','Civilian Ground Truck','LAPD Spinner Cycle – Detective Special 08-3'];
+  if(!characterDraft.currentVehicle)characterDraft.currentVehicle='Detective Special Spinner';
+  if(characterDraft.additionalGear.includes('Detective Special Spinner'))characterDraft.additionalGear=characterDraft.additionalGear.filter(item=>item!=='Detective Special Spinner');
   if(typeof characterDraft.weaponsList==='string')characterDraft.weaponsList=characterDraft.weaponsList.split(/[;,\n]/).map(x=>x.trim()).filter(Boolean);
   if(!Array.isArray(characterDraft.weaponsList))characterDraft.weaponsList=[];
   // Migrate the old generic sidearm label to the actual weapon catalogue entry.
