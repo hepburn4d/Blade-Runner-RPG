@@ -988,8 +988,9 @@
         if(parts.length){const body=document.createElement('p');body.className='specialty-description-body';body.textContent=parts.join(' ');details.append(body);}
       }
       if(key==='weaponsList'&&weaponData[value]){
+        details.classList.add('weapon-spec-grid');
         if(value==='PK-D 5223 Blaster'){
-          const ammoLabel=document.createElement('label');ammoLabel.className='weapon-ammo-label';ammoLabel.textContent='AMMUNITION';
+          const ammoLabel=document.createElement('label');ammoLabel.className='weapon-ammo-label weapon-spec-full';ammoLabel.textContent='AMMUNITION';
           const ammo=document.createElement('select');ammo.className='weapon-ammo-select';
           Object.keys(pkd5223AmmoProfiles).forEach(optionValue=>ammo.append(new Option(optionValue,optionValue)));
           ammo.value=characterDraft.weaponAmmo?.[value]||'.44 Caseless';
@@ -997,8 +998,18 @@
           ammoLabel.append(ammo);details.append(ammoLabel);
         }
         const d=getWeaponProfile(value)||weaponData[value];
-        [['DAMAGE',d.damage],['CRIT DIE',d.crit],['TYPE',d.type],['MIN RANGE',d.min],['MAX RANGE',d.max],['AVAILABILITY',d.availability],['COST',d.cost]].forEach(([k,v])=>details.append(detailLine(k,v)));
-        if(d.notes)details.append(detailLine('NOTES',d.notes));
+        [['DAMAGE',d.damage],['CRIT DIE',d.crit],['TYPE',d.type],['MIN RANGE',d.min],['MAX RANGE',d.max],['AVAILABILITY',d.availability],['COST',d.cost]].forEach(([k,v])=>{
+          const cell=document.createElement('div');cell.className='weapon-spec-cell';
+          const title=document.createElement('span');title.className='weapon-spec-label';title.textContent=k;
+          const result=document.createElement('strong');result.className='weapon-spec-value';result.textContent=String(v??'—');
+          cell.append(title,result);details.append(cell);
+        });
+        if(d.notes){
+          const notes=document.createElement('div');notes.className='weapon-spec-notes weapon-spec-full';
+          const title=document.createElement('span');title.className='weapon-spec-label';title.textContent='NOTES';
+          const body=document.createElement('p');body.textContent=d.notes;
+          notes.append(title,body);details.append(notes);
+        }
       } else if(key==='additionalGear'&&gearData[value]) details.textContent=gearData[value];
       card.append(details);list.append(card);
     });
