@@ -4604,3 +4604,6 @@ body:has(#view-player-city-map.active){
 .downtime-recovery-panel .downtime-info p:last-child{margin-bottom:0}
 .downtime-recovery-panel #recoverySummary{margin:8px 0 0}
 .downtime-recovery-panel #useSignatureItem{width:100%;margin-top:8px}
+
+/* BUILD 0.5.237 — reset control within the baseline retirement alert. */
+.baseline-retirement-alert #resetBaselineTest{width:min(100%,180px);min-height:38px;margin-top:5px;border-color:rgba(190,48,42,.8);color:#eee9df}
