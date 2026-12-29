@@ -2101,6 +2101,8 @@
     activeCharacterFileId=selected.id;
     activeCharacterFile=selected;
     characterDraft=selected.data&&typeof selected.data==='object'?selected.data:{};
+    // The profile portrait is character-specific; refresh it immediately on file switch.
+    renderCharacterPortrait();
     characterDraft.permanentResolveLoss=Number(characterDraft.permanentResolveLoss||0);
     if(!characterDraft.weaponAmmo||typeof characterDraft.weaponAmmo!=='object')characterDraft.weaponAmmo={};
     if(!characterDraft.weaponAmmo['PK-D 5223 Blaster'])characterDraft.weaponAmmo['PK-D 5223 Blaster']='.44 Caseless';
