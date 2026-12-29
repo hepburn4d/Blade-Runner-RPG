@@ -1576,7 +1576,6 @@
   // Report Heat meter: a manual 1–6 tracker from the Asset Pack dial.
   const reportHeatKey='br-player-report-heat';
   const heatMeter=document.getElementById('journalHeatMeter');
-  const heatValue=document.getElementById('journalHeatValue');
   let reportHeat=Number(localStorage.getItem(reportHeatKey)||1);
   if(!Number.isInteger(reportHeat)||reportHeat<1||reportHeat>6)reportHeat=1;
   function renderReportHeat(){
@@ -1585,7 +1584,6 @@
       button.classList.toggle('active',active);
       button.setAttribute('aria-pressed',String(active));
     });
-    if(heatValue)heatValue.textContent=String(reportHeat).padStart(2,'0')+' / 06';
   }
   heatMeter?.addEventListener('click',event=>{
     const button=event.target.closest('[data-heat-level]');
