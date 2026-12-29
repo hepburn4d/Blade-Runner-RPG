@@ -4088,3 +4088,35 @@ main{padding-top:8px}
 #editPersonalHistory{
   touch-action:manipulation;
 }
+
+
+/* BUILD 0.5.196 — contain Personal History editor width to prevent iOS viewport auto-fit. */
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+#personalHistoryPanel,
+#personalHistoryEditor,
+#personalHistoryReading{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  overflow-x:hidden;
+}
+#personalHistoryEditor>*,
+#personalHistoryEditor .form-pair,
+#personalHistoryEditor label{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+#personalHistoryEditor select,
+#personalHistoryEditor textarea{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
