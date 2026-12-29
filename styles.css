@@ -3984,3 +3984,17 @@ main{padding-top:8px}
   .currency-value{min-height:108px;padding:8px}
   .currency-point-track{gap:4px}
 }
+
+
+/* BUILD 0.5.190 — custom signature item description field. */
+.signature-item-custom{display:grid;gap:7px;margin-top:10px}
+.signature-item-custom[hidden]{display:none!important}
+.signature-item-custom>label{color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.signature-item-custom textarea{
+  width:100%;min-height:54px;resize:vertical;padding:10px 11px;
+  border:1px solid var(--line-soft);border-radius:0;
+  background:rgba(0,0,0,.42);color:var(--text);
+  font:12px Barlow,Arial,sans-serif;line-height:1.45;
+}
+.signature-item-custom textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.signature-item-custom .source-note{margin:0}
