@@ -4491,3 +4491,55 @@ body:has(#view-player-city-map.active){
   left: 4px !important;
   font-size: 13px !important;
 }
+
+
+/* BUILD 0.5.215 — full-width date control with type-aware value prefix. */
+.identity-basics.player-form > label.birth-date-field {
+  position: relative !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  overflow: hidden !important;
+}
+.identity-basics.player-form > label.birth-date-field > span {
+  position: absolute !important;
+  z-index: 1 !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 42px 0 12px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  letter-spacing: .04em !important;
+  color: var(--text,#e8eeee) !important;
+  pointer-events: none !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.identity-basics.player-form > label.birth-date-field > input[type="date"] {
+  position: absolute !important;
+  z-index: 2 !important;
+  inset: 0 !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  opacity: .015 !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.identity-basics.player-form > label.birth-date-field > input[type="date"]::-webkit-calendar-picker-indicator {
+  width: 100% !important;
+  height: 100% !important;
+  cursor: pointer !important;
+}
