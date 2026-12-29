@@ -1657,7 +1657,7 @@
     const lastUsed=characterDraft.signatureItemLastUsedAt?new Date(characterDraft.signatureItemLastUsedAt):null;
     const stamp=lastUsed&&!Number.isNaN(lastUsed.getTime())?lastUsed.toLocaleString(undefined,{weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
     signatureItemButton.hidden=!hasItem||current<=0||current>=maximum;
-    signatureItemButton.textContent='USE SIGNATURE ITEM · RECOVER 1 RESOLVE'+(stamp?' · LAST USED '+stamp:'');
+    signatureItemButton.textContent='USE SIGNATURE ITEM · RECOVER 1 RESOLVE'+(stamp?'\nLAST USED '+stamp:'');
     signatureItemButton.disabled=!hasItem||current<=0||current>=maximum;
     signatureItemButton.title=stamp?'Last used '+stamp:'No previous use recorded.';
   }
