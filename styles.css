@@ -4043,3 +4043,30 @@ main{padding-top:8px}
   box-shadow:inset 0 -2px 0 rgba(226,103,91,.95),0 0 8px rgba(180,64,58,.12);
 }
 .journal-heat-step:focus-visible{outline:1px solid var(--accent,#8bcac3);outline-offset:2px}
+
+
+/* BUILD 0.5.193 — graduated Heat meter: calm green through escalating red. */
+.journal-heat-step,
+.journal-heat-step:nth-child(1),
+.journal-heat-step:nth-child(2),
+.journal-heat-step:nth-child(3),
+.journal-heat-step:nth-child(4),
+.journal-heat-step:nth-child(5),
+.journal-heat-step:nth-child(6){
+  border-color:var(--heat-border,rgba(151,183,181,.5));
+  background:var(--heat-bg,rgba(151,183,181,.055));
+  color:var(--heat-text,var(--muted,#aab6b4));
+  box-shadow:none;
+}
+.journal-heat-step:nth-child(1){--heat-border:rgba(105,177,139,.65);--heat-bg:rgba(65,137,99,.22);--heat-text:#a9d8b9}
+.journal-heat-step:nth-child(2){--heat-border:rgba(130,177,126,.65);--heat-bg:rgba(104,139,83,.24);--heat-text:#c0d8a9}
+.journal-heat-step:nth-child(3){--heat-border:rgba(173,174,112,.65);--heat-bg:rgba(150,132,72,.24);--heat-text:#ded2a1}
+.journal-heat-step:nth-child(4){--heat-border:rgba(195,145,103,.7);--heat-bg:rgba(166,105,60,.27);--heat-text:#e5bd9f}
+.journal-heat-step:nth-child(5){--heat-border:rgba(202,116,96,.75);--heat-bg:rgba(166,72,57,.3);--heat-text:#efb0a4}
+.journal-heat-step:nth-child(6){--heat-border:rgba(222,91,84,.82);--heat-bg:rgba(158,42,43,.36);--heat-text:#f2aaa5}
+.journal-heat-step.active{
+  border-color:var(--heat-text)!important;
+  background:var(--heat-bg)!important;
+  color:#fff!important;
+  box-shadow:inset 0 -2px 0 var(--heat-text),0 0 8px var(--heat-bg)!important;
+}
