@@ -285,9 +285,7 @@
     Object.assign(fresh,{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant','Detective Special Spinner'],weaponsList:['PK-D 5223 Blaster'],injuryRecords:[],stressEffects:[],advancementHistory:[]});
     characterFiles.push({id,name:'Untitled file',data:fresh});
     localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
-    localStorage.setItem('br-player-active-file',id);
-    localStorage.setItem(characterKey,JSON.stringify(fresh));
-    location.reload();
+    loadCharacterFileInPlace(id);
   });
   document.getElementById('deleteCharacterFile')?.addEventListener('click',()=>{
     if(!confirm('Delete this character file? This cannot be undone.'))return;
