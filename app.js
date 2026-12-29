@@ -1404,7 +1404,7 @@
     host.append(button);
   }
   document.querySelector('[data-character="armor"]')?.addEventListener('change',()=>{characterDraft.armor=document.querySelector('[data-character="armor"]').value;characterDraft.armorEquipped=false;refreshArmorDetails();refreshArmorEquipControl();refreshInventorySummary();refreshRollPreview();});
-  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');refreshArmorDetails();refreshArmorEquipControl();refreshStandardGearDetails();refreshCharacterCalculations();refreshInventorySummary();
+  renderSelectionList('specialtyList','specialties','No specialties selected.');renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');renderSpecialtyRecovery();refreshBaselineControl();refreshArmorDetails();refreshArmorEquipControl();refreshStandardGearDetails();refreshCharacterCalculations();refreshInventorySummary();
 
   // Player skill roller, following Core Rulebook Base Dice and pushing rules.
   const dieByRating={A:12,B:10,C:8,D:6};
@@ -1649,6 +1649,82 @@
   pushButton?.addEventListener('click',pushActiveRoll);
   document.getElementById('clearRollHistory')?.addEventListener('click',()=>{rollHistory=[];localStorage.removeItem(rollKey);renderRollHistory()});
   refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();refreshKeyMemoryControl();refreshSignatureItemUseControl();
+  // Rulebook-backed once-per-Shift recovery specialties.
+  const specialtyRecoveryHost=document.getElementById('specialtyRecoveryControls');
+  function renderSpecialtyRecovery(){
+    if(!specialtyRecoveryHost)return;
+    specialtyRecoveryHost.replaceChildren();
+    const owned=['Hip Flask','Origami','Smokes'].filter(name=>(characterDraft.specialties||[]).includes(name));
+    if(!owned.length){const p=document.createElement('p');p.className='muted';p.textContent='No personal recovery specialties selected.';specialtyRecoveryHost.append(p);return;}
+    const uses=characterDraft.specialtyRecoveryUses||{};
+    owned.forEach(name=>{
+      const used=uses[name]===currentCampaignSlot(),button=document.createElement('button');
+      button.type='button';button.className='outline-button';button.textContent=used?name.toUpperCase()+' · USED THIS SHIFT':name.toUpperCase()+' · RECOVER 1 RESOLVE';
+      button.disabled=used||Number(characterDraft.resolveCurrent||0)>=Number(characterDraft.resolveMax||0);
+      button.addEventListener('click',()=>{
+        const current=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
+        if(uses[name]===currentCampaignSlot()||current>=maximum)return;
+        characterDraft.resolveCurrent=String(Math.min(maximum,current+1));
+        characterDraft.specialtyRecoveryUses=characterDraft.specialtyRecoveryUses||{};
+        characterDraft.specialtyRecoveryUses[name]=currentCampaignSlot();
+        if(current<=0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}
+        const field=document.querySelector('[data-character="resolveCurrent"]');if(field)field.value=characterDraft.resolveCurrent;
+        recordCampaignEvent('SPECIALTY RECOVERY',name+' used to recover 1 Resolve.',activeCharacterFileId);
+        persistCharacterDraft();refreshPlayerDashboard();renderSpecialtyRecovery();
+      });
+      specialtyRecoveryHost.append(button);
+    });
+  }
+  renderSpecialtyRecovery();
+
+  // Replicant Post-Traumatic Baseline Test, Core Rulebook p. 177.
+  const baselinePanel=document.getElementById('baselinePanel');
+  const baselineButton=document.getElementById('runBaselineTest');
+  const baselineResult=document.getElementById('baselineResult');
+  function refreshBaselineControl(){
+    const isReplicant=characterDraft.type==='Replicant';
+    const triggered=Number(characterDraft['promotion points']||0)<=0||Number(characterDraft.resolveCurrent||0)<=0;
+    if(baselinePanel)baselinePanel.hidden=!isReplicant;
+    if(baselineButton)baselineButton.disabled=!triggered||characterDraft.lifecycle==='retired';
+    if(baselineButton)baselineButton.textContent=triggered?'TAKE BASELINE TEST':'AVAILABLE AT ZERO PROMOTION POINTS OR WHEN BROKEN BY STRESS';
+  }
+  baselineButton?.addEventListener('click',()=>{
+    if(characterDraft.type!=='Replicant'||(Number(characterDraft['promotion points']||0)>0&&Number(characterDraft.resolveCurrent||0)>0))return;
+    const insightDie=dieByRating[characterDraft.insight||'D']||6,resolve=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
+    const modifier=resolve>=maximum?'advantage':resolve<maximum/2?'disadvantage':'normal';
+    let dice=[dieRoll(insightDie),dieRoll(insightDie)];
+    if(modifier==='advantage')dice.push(dieRoll(insightDie));
+    if(modifier==='disadvantage')dice.splice(0,1);
+    const success=dice.some(value=>value>=6),failures=Number(characterDraft.baselineTestFailures||0);
+    advanceCampaignShift('Replicant Baseline Test completed at LAPD.',activeCharacterFileId);
+    if(success){
+      characterDraft['promotion points']=String(Number(characterDraft['promotion points']||0)+1);
+      characterDraft.baselineTestFailures=0;
+      baselineResult.textContent='SUCCESS · INSIGHT D'+insightDie+' '+dice.join(' / ')+' · +1 Promotion Point. Failure escalation reset.';
+    }else{
+      characterDraft['humanity points']=String(Number(characterDraft['humanity points']||0)+1);
+      characterDraft['promotion points']=String(Math.max(0,Number(characterDraft['promotion points']||0)-1));
+      characterDraft.baselineTestFailures=failures+1;
+      if(characterDraft.baselineTestFailures===1){
+        baselineResult.textContent='FAILURE · INSIGHT D'+insightDie+' '+dice.join(' / ')+' · +1 Humanity Point, −1 Promotion Point. Verbal warning.';
+      }else if(characterDraft.baselineTestFailures===2){
+        characterDraft.resolveMax=String(Math.max(0,maximum-1));
+        characterDraft.resolveMaxOverride=Number(characterDraft.resolveMax);
+        characterDraft.resolveCurrent=String(Math.min(Number(characterDraft.resolveCurrent||0),Number(characterDraft.resolveMax)));
+        characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;
+        characterDraft.permanentResolveLoss=Number(characterDraft.permanentResolveLoss||0)+1;
+        baselineResult.textContent='SECOND FAILURE · +1 Humanity Point, −1 Promotion Point. Recalibration required: one additional Shift; all stress cleared and maximum Resolve permanently reduced by 1.';
+        advanceCampaignShift('Mandatory Replicant recalibration completed; maximum Resolve permanently reduced by 1.',activeCharacterFileId);
+      }else{
+        characterDraft.lifecycle='retired';characterDraft.permanentStress=true;
+        baselineResult.textContent='THIRD FAILURE · Immediate retirement. +1 Humanity Point and −1 Promotion Point.';
+      }
+    }
+    recordCampaignEvent('BASELINE TEST',baselineResult.textContent,activeCharacterFileId);
+    persistCharacterDraft();refreshCurrencyValues();refreshConditionUI();refreshPlayerDashboard();refreshLifecycleUI();renderStressEffect();refreshBaselineControl();
+  });
+  refreshBaselineControl();
+
   // Report Heat meter: a manual 1–6 tracker from the Asset Pack dial.
   const reportHeatKey='br-player-report-heat';
   const heatMeter=document.getElementById('journalHeatMeter');
@@ -1895,6 +1971,7 @@
     renderSelectionList('specialtyList','specialties','No specialties selected.');
     renderSelectionList('gearList','additionalGear','No additional gear recorded.');
     renderSelectionList('weaponList','weaponsList','No additional weapons recorded.');
+    renderSpecialtyRecovery();refreshBaselineControl();
     refreshArmorDetails();
     refreshArmorEquipControl();
     refreshStandardGearDetails();
