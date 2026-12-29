@@ -4754,7 +4754,7 @@ body:has(#view-player-city-map.active){
   overflow:hidden;
   background-color:rgba(5,7,8,.72);
   background-repeat:no-repeat;
-  background-position:right top;
+  background-position:right 10px top 10px;
   background-size:auto 138px;
 }
 .kit-art-panel::before{
@@ -4763,8 +4763,8 @@ body:has(#view-player-city-map.active){
   inset:0;
   z-index:-1;
   pointer-events:none;
-  background:linear-gradient(90deg,rgba(5,7,8,.97) 0%,rgba(5,7,8,.86) 52%,rgba(5,7,8,.42) 100%),
-             linear-gradient(180deg,rgba(5,7,8,.12) 0%,rgba(5,7,8,.66) 100%);
+  background:linear-gradient(90deg,rgba(5,7,8,.72) 0%,rgba(5,7,8,.62) 52%,rgba(5,7,8,.35) 100%),
+             linear-gradient(180deg,rgba(5,7,8,.10) 0%,rgba(5,7,8,.58) 100%);
 }
 .kit-art-panel>*{position:relative}
 .gear-art-panel{background-image:url('./assets/textures/gear.png');}
