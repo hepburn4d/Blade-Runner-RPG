@@ -2760,3 +2760,38 @@ main{padding-top:8px}
 #view-player-dice .roll-result-row .roll-push-controls .info-link {
   flex: 0 0 48px;
 }
+
+
+/* BUILD 0.5.142 — tighten dice result rows and align action buttons precisely. */
+#view-player-dice .roll-result-panel {
+  gap: 5px;
+  padding-top: 10px;
+  padding-bottom: 7px;
+}
+#view-player-dice .roll-result-row {
+  gap: 6px;
+}
+#view-player-dice .roll-result-row .roll-push-controls {
+  align-items: stretch;
+  gap: 8px;
+  margin: 0;
+}
+#view-player-dice .roll-result-row .roll-push-controls #pushDice {
+  height: 48px;
+  min-height: 48px;
+  align-self: stretch;
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: 1;
+}
+#view-player-dice .roll-result-row .roll-push-controls .info-link {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  align-self: stretch;
+  padding: 0;
+  margin: 0;
+}
