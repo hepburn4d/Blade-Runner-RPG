@@ -423,6 +423,7 @@
       if(!badge){badge=document.createElement('span');badge.className='upgrade-notification';badge.setAttribute('aria-label','Available upgrades');tab.append(badge);}
       badge.textContent=String(total);
       badge.hidden=total===0;
+      badge.setAttribute('aria-hidden',String(total===0));
     });
   }
   function refreshLifecycleUI(){
