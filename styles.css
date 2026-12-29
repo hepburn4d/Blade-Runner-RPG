@@ -4377,13 +4377,74 @@ body:has(#view-player-city-map.active){
 .city-map-overlay-controls button[hidden]{display:none!important}
 
 
-/* BUILD 0.5.208 — move the date input 4px left while retaining its wider hit area. */
-.identity-basics.player-form > .birth-date-field {
-  transform: translateX(4px);
+/* BUILD 0.5.210 — restore a consistent compact Identity form grid and align date field edges. */
+.identity-basics.player-form {
+  gap: 8px !important;
 }
-.identity-basics.player-form > .birth-date-field > input[type="date"] {
-  position: relative;
-  left: -12px;
-  width: calc(100% + 8px) !important;
-  max-width: none !important;
+.identity-basics.player-form > .identity-top-row {
+  margin: 0 !important;
+}
+.identity-basics.player-form > .identity-top-row .identity-primary-fields {
+  gap: 8px !important;
+}
+.identity-basics.player-form > .identity-top-row .identity-name-line > label,
+.identity-basics.player-form > .identity-top-row .identity-type-field,
+.identity-basics.player-form > .identity-top-row .identity-primary-fields input,
+.identity-basics.player-form > .identity-top-row .identity-primary-fields select,
+.identity-basics.player-form > .identity-archetype-field,
+.identity-basics.player-form > .identity-archetype-field .field-with-info,
+.identity-basics.player-form > .identity-archetype-field select,
+.identity-basics.player-form > label.birth-date-field,
+.identity-basics.player-form > label.birth-date-field > input[type="date"],
+.identity-basics.player-form > label:not(.birth-date-field) > select {
+  box-sizing: border-box !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+}
+.identity-basics.player-form > .identity-archetype-field .field-with-info {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 44px !important;
+  gap: 8px !important;
+}
+.identity-basics.player-form > label.birth-date-field {
+  display: grid !important;
+  grid-template-columns: 96px minmax(0, 1fr) !important;
+  column-gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  transform: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+.identity-basics.player-form > label.birth-date-field > input[type="date"] {
+  position: static !important;
+  left: auto !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  line-height: 44px !important;
+}
+.identity-basics.player-form > label.birth-date-field > input[type="date"]::-webkit-date-and-time-value {
+  height: 44px !important;
+  line-height: 44px !important;
+}
+.identity-basics.player-form > label:not(.birth-date-field) > select {
+  width: 100% !important;
+}
+.identity-basics.player-form > .identity-top-row .identity-primary-fields input,
+.identity-basics.player-form > .identity-top-row .identity-primary-fields select,
+.identity-basics.player-form > .identity-archetype-field select {
+  width: 100% !important;
+}
+@media (max-width: 420px) {
+  .identity-basics.player-form > label.birth-date-field {
+    grid-template-columns: 96px minmax(0, 1fr) !important;
+    column-gap: 8px !important;
+  }
 }
