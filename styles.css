@@ -3661,3 +3661,40 @@ main{padding-top:8px}
 }
 .character-subnav .nav-critical-injury{color:#df514d !important}
 .character-subnav .nav-critical-stress{color:#f2f0e9 !important}
+
+
+/* BUILD 0.5.177 — compact downtime rules disclosure. */
+.downtime-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+.downtime-heading .data-label{margin:0}
+.downtime-info-toggle{
+  flex:0 0 25px;
+  width:25px;
+  height:25px;
+  min-width:25px;
+  margin:0;
+  font-size:14px;
+}
+.downtime-info-toggle[aria-expanded="true"]{
+  background:rgba(125,220,210,.18);
+  border-color:rgba(125,220,210,.9);
+}
+.downtime-info{
+  margin:0 0 12px;
+  padding:11px 12px;
+  border-left:2px solid rgba(125,220,210,.55);
+  background:rgba(125,220,210,.045);
+  color:var(--text,#dce5e3);
+  font-size:13px;
+  line-height:1.55;
+}
+.downtime-info p{margin:0 0 7px}
+.downtime-info p:last-child{margin-bottom:0}
+.downtime-info .source-note{font-size:10px;letter-spacing:.08em}
+.recovery-feedback:empty{display:none}
+.recovery-feedback:not(:empty){margin:0 0 10px}
