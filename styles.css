@@ -3052,3 +3052,25 @@ main{padding-top:8px}
     letter-spacing: .7px;
   }
 }
+
+
+/* BUILD 0.5.157 — keep the birth/incept date row compact on iOS Safari. */
+.identity-basics.player-form > .birth-date-field {
+  display: flex !important;
+  align-items: center !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+.identity-basics.player-form > .birth-date-field > input[type="date"] {
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  align-self: center !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  line-height: 1.2 !important;
+}
