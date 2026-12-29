@@ -1139,7 +1139,7 @@
     rollResult.replaceChildren();
     const title=document.createElement('strong');title.className='roll-total';title.textContent=successes(activeRoll.dice)+' SUCCESS'+(successes(activeRoll.dice)===1?'':'ES');
     const dice=document.createElement('div');dice.className='roll-dice';
-    activeRoll.dice.forEach(d=>{const chip=document.createElement('span');chip.className='roll-die'+(d.value===1?' is-one':d.value>=6?' is-success':'');chip.textContent='D'+d.sides+' · '+d.value;dice.append(chip)});
+    activeRoll.dice.forEach(d=>{const chip=document.createElement('span');chip.className='roll-die'+(d.value===1?' is-one':d.value>=6?' is-success':'');const type=document.createElement('small');type.textContent='D'+d.sides;const value=document.createElement('strong');value.textContent=String(d.value);chip.append(type,value);dice.append(chip)});
     const cost=document.createElement('p');cost.className='roll-cost';cost.textContent=activeRoll.pushes?(activeRoll.costType==='manual'?'Driving push: resolve vehicle consequences with the Game Runner.':'Push cost applied: '+activeRoll.cost+' '+activeRoll.costType+'.'):'';
     const pushControls=document.createElement('div');pushControls.className='roll-push-controls';pushControls.append(pushButton,pushInfoButton);pushControls.hidden=false;
     rollResult.append(title,dice,cost,pushControls);
