@@ -4607,3 +4607,7 @@ body:has(#view-player-city-map.active){
 
 /* BUILD 0.5.237 — reset control within the baseline retirement alert. */
 .baseline-retirement-alert #resetBaselineTest{width:min(100%,180px);min-height:38px;margin-top:5px;border-color:rgba(190,48,42,.8);color:#eee9df}
+
+
+/* BUILD 0.5.238 — ensure the empty Personal Recovery panel respects its hidden state despite player-form grid styling. */
+.specialty-recovery-panel[hidden]{display:none!important}
