@@ -304,6 +304,29 @@
     if(key==='resolveCurrent')field.dataset.previousValue=field.value;
   });
 
+  // Replicant serial designations use the app's requested AA1-1.11-style convention.
+  const replicantNicknameField=document.getElementById('replicantNicknameField');
+  const characterNameField=document.querySelector('[data-character="name"]');
+  const replicantNicknameInput=document.querySelector('[data-character="nickname"]');
+  function generateReplicantDesignation(){
+    const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const pick=max=>Math.floor(Math.random()*max);
+    return letters[pick(26)]+letters[pick(26)]+pick(10)+'-'+(1+pick(9))+'.'+String(pick(100)).padStart(2,'0');
+  }
+  function refreshReplicantIdentity(generateIfNeeded=false){
+    const isReplicant=document.querySelector('[data-character="type"]')?.value==='Replicant';
+    if(replicantNicknameField)replicantNicknameField.hidden=!isReplicant;
+    if(!isReplicant)return;
+    const designationPattern=/^[A-Z]{2}\\d-\\d\\.\\d{2}$/;
+    if(generateIfNeeded&&characterNameField&&!designationPattern.test(characterNameField.value.trim())){
+      characterNameField.value=generateReplicantDesignation();
+      characterDraft.name=characterNameField.value;
+      persistCharacterDraft();
+    }
+  }
+  document.querySelector('[data-character="type"]')?.addEventListener('change',()=>refreshReplicantIdentity(true));
+  refreshReplicantIdentity(false);
+
   // Keep legacy text dates when upgrading, then supply a sensible default for the selected character type.
   const birthDateField=document.querySelector('[data-character="birthDate"]');
   const birthDateLabel=document.getElementById('birthDateLabel');
