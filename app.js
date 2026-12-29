@@ -160,8 +160,10 @@
   let characterFiles=[];
   try { characterFiles=JSON.parse(localStorage.getItem(characterFilesKey)||'[]'); } catch (_) { characterFiles=[]; }
   if(!Array.isArray(characterFiles))characterFiles=[];
+  const rollStartingChinyen=()=>String(Math.floor(Math.random()*8)+1);
   if(!characterFiles.length){
     const initialId='file-'+Date.now();
+    if(!Object.keys(characterDraft).length)characterDraft['chinyen points']=rollStartingChinyen();
     characterFiles=[{id:initialId,name:characterDraft.name||'Untitled file',data:characterDraft}];
     localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
     localStorage.setItem('br-player-active-file',initialId);
@@ -282,7 +284,7 @@
     persistCharacterDraft();
     const id='file-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
     const fresh=Object.fromEntries([...document.querySelectorAll('[data-character]')].map(field=>[field.dataset.character,'']));
-    Object.assign(fresh,{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant'],currentVehicle:'Detective Special Spinner',weaponsList:['PK-D 5223 Blaster'],injuryRecords:[],stressEffects:[],advancementHistory:[]});
+    Object.assign(fresh,{lifecycle:'creating',permanentResolveLoss:0,'chinyen points':rollStartingChinyen(),specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant'],currentVehicle:'Detective Special Spinner',weaponsList:['PK-D 5223 Blaster'],injuryRecords:[],stressEffects:[],advancementHistory:[]});
     characterFiles.push({id,name:'Untitled file',data:fresh});
     localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
     loadCharacterFileInPlace(id);
@@ -292,7 +294,7 @@
     characterFiles=characterFiles.filter(file=>file.id!==activeCharacterFileId);
     if(!characterFiles.length){
       const id='file-'+Date.now();
-      characterFiles=[{id,name:'Untitled file',data:{lifecycle:'creating',permanentResolveLoss:0,specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant','Detective Special Spinner'],weaponsList:['PK-D 5223 Blaster']}}];
+      characterFiles=[{id,name:'Untitled file',data:{lifecycle:'creating',permanentResolveLoss:0,'chinyen points':rollStartingChinyen(),specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant','Detective Special Spinner'],weaponsList:['PK-D 5223 Blaster']}}];
     }
     const next=characterFiles[0];
     localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
@@ -2151,7 +2153,7 @@
   });
 
 
-  // BUILD 0.5.202 — constrained map bounds and click-position targeting.
+  // BUILD 0.5.277 — roll starting Chinyen for new character files.
   const cityStage=document.getElementById('cityMapStage'), cityImage=document.getElementById('cityMapImage');
   if(cityStage&&cityImage){
     const target=document.getElementById('cityMapTarget'),flash=document.getElementById('cityMapFlash'),readout=document.getElementById('cityMapReadout'),zoomInButton=document.getElementById('cityMapZoomIn'),zoomOutButton=document.getElementById('cityMapZoomOut');
