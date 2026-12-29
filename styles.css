@@ -3907,3 +3907,21 @@ main{padding-top:8px}
   .fingerprint-code{min-height:24px;font-size:9px;letter-spacing:.12em}
   .fingerprint-cell img{height:70px;padding:4px 1px}
 }
+
+
+/* BUILD 0.5.185 — keep initial dialog focus off the close control and compact its hitbox. */
+.portrait-picker-close{
+  box-sizing:border-box;
+  width:29px;
+  height:29px;
+  min-width:29px;
+  min-height:29px;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
+  line-height:1;
+  aspect-ratio:1 / 1;
+}
+#portraitPickerTitle:focus{outline:none}
