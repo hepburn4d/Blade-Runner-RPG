@@ -4662,3 +4662,17 @@ body:has(#view-player-city-map.active){
 }
 #gearList .equipment-entry .selection-row strong{color:#d9e4df;text-shadow:0 0 10px rgba(132,184,170,.10)}
 #currentVehiclePicker{width:100%;}
+
+
+/* BUILD 0.5.244 — present operational condition as a compact status line, not a button. */
+#view-player-status .condition-state{
+  margin:7px 0 5px;
+  padding:5px 2px;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+#view-player-status .condition-state.is-broken{
+  border:0;
+  background:transparent;
+}
