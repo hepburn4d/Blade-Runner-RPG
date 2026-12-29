@@ -1064,7 +1064,7 @@
     maximumDialog.close();
   });
   document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { if(field.dataset.character==='resolveCurrent'){const previous=Number(field.dataset.previousValue??characterDraft.resolveCurrent??0),current=Number(field.value||0);checkStressBreak(previous,current);if(previous<=0&&current>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}} field.dataset.previousValue=field.value; refreshCharacterCalculations(); refreshPlayerDashboard(); }));
-  document.querySelector('[data-character="type"]')?.addEventListener('change', () => { refreshExperienceOptions(); refreshArchetypes(); refreshCharacterCalculations(); });
+  document.querySelector('[data-character="type"]')?.addEventListener('change', () => { refreshExperienceOptions(); refreshArchetypes(); refreshCharacterCalculations(); refreshBaselineControl(); });
   yearSelect?.addEventListener('change', () => { characterDraft.years = yearSelect.value; applyStartingBaselines(); refreshCharacterCalculations(); });
   refreshExperienceOptions();
   applyStartingBaselines();
@@ -1302,7 +1302,7 @@
     } else if(characterDraft[key].includes(value))return;
     if(key==='weaponsList'&&characterDraft.weaponsList.length>=3){const message=document.getElementById('weaponMessage');if(message)message.textContent='Weapon limit reached. Remove a weapon before adding another.';return;}
     characterDraft[key].push(value);
-    persistCharacterDraft();select.value='';renderSelectionList(listId,key,emptyText);refreshCharacterCalculations();refreshInventorySummary();
+    persistCharacterDraft();select.value='';renderSelectionList(listId,key,emptyText);if(key==='specialties')renderSpecialtyRecovery();refreshCharacterCalculations();refreshInventorySummary();
   }
   document.getElementById('addSpecialty')?.addEventListener('click',()=>{
     if(characterDraft.lifecycle==='active'){
@@ -1315,7 +1315,7 @@
       characterDraft.advancementHistory=Array.isArray(characterDraft.advancementHistory)?characterDraft.advancementHistory:[];
       characterDraft.advancementHistory.push({type:'specialty',specialty:value,cost:5,shift:'LAPD Training Grounds',date:new Date().toISOString()});
       persistCharacterDraft();select.value='';refreshSpecialtyAddControl();
-      renderSelectionList('specialtyList','specialties','No specialties selected.');refreshCharacterCalculations();
+      renderSelectionList('specialtyList','specialties','No specialties selected.');renderSpecialtyRecovery();refreshCharacterCalculations();
       refreshCurrencyValues();
       if(specialtyMessage)specialtyMessage.textContent=value+' learned. 5 Promotion Points spent; record one Shift at the LAPD Training Grounds.';
       return;
@@ -1350,6 +1350,7 @@
     refreshSignatureItemCustomField();
     persistCharacterDraft();
     refreshInventorySummary();
+    refreshSignatureItemUseControl();
   });
   signatureItemDescription?.addEventListener('input',refreshInventorySummary);
   refreshSignatureItemCustomField();
@@ -1425,7 +1426,7 @@
   const rollWeaponStats=document.getElementById('rollWeaponStats');
   const rangeOrder=['Engaged','Short','Medium','Long','Extreme'];
   function equippedWeaponChoices(skill){
-    const names=[...(characterDraft.weaponsList||[]),...(characterDraft.standardGear||[]).filter(name=>['PK-D Blaster','.357 Subcompact'].includes(name))];
+    const names=[...(characterDraft.weaponsList||[]),...(characterDraft.standardGear||[]).filter(name=>['PK-D Blaster','PK-D 5223 Blaster','.357 Subcompact'].includes(name))];
     const unique=[...new Set(names)].filter(name=>(characterDraft.equippedWeapons||[]).includes(name)&&getWeaponProfile(name)&&getWeaponProfile(name).damage!=='—');
     return unique.filter(name=>skill==='firearms'?getWeaponProfile(name).max!=='—':getWeaponProfile(name).max==='—');
   }
@@ -1595,6 +1596,7 @@
     if(keyMemoryToggle){keyMemoryToggle.disabled=!available;keyMemoryToggle.checked=false;}
     if(keyMemoryStatus)keyMemoryStatus.textContent=!String(characterDraft.memory||'').trim()?'ADD A KEY MEMORY TO YOUR PROFILE':available?'AVAILABLE · ONCE PER GAME SESSION':'USED THIS SESSION';
   }
+  document.querySelector('[data-character="memory"]')?.addEventListener('input',refreshKeyMemoryControl);
   document.getElementById('newGameSession')?.addEventListener('click',()=>{
     const session=Number(localStorage.getItem('br-campaign-session')||1)+1;localStorage.setItem('br-campaign-session',String(session));
     recordCampaignEvent('SESSION','New game session started · SESSION '+session,activeCharacterFileId);refreshKeyMemoryControl();refreshSignatureItemUseControl();
