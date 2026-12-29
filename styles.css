@@ -3511,3 +3511,8 @@ main{padding-top:8px}
     linear-gradient(145deg,rgba(255,255,255,.19) 0 24%,transparent 24.5% 57%,rgba(0,0,0,.18) 57.5% 100%),
     linear-gradient(0deg,rgba(229,200,75,.12),rgba(229,200,75,.12));
 }
+
+
+/* BUILD 0.5.171 — remove empty upgrade badges and reinforce character-file persistence. */
+.character-subnav .upgrade-notification[hidden],
+.character-subnav .upgrade-notification[aria-hidden="true"]{display:none !important}
