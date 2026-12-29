@@ -58,10 +58,21 @@
   const campaignEventKey='br-campaign-events';
   let campaignEvents=[];try{campaignEvents=JSON.parse(localStorage.getItem(campaignEventKey)||'[]')}catch(_){campaignEvents=[]}
   if(!Array.isArray(campaignEvents))campaignEvents=[];
+  function renderCampaignEvents(){
+    const host=document.getElementById('campaignEventFeed');if(!host)return;
+    host.replaceChildren();
+    if(!campaignEvents.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No campaign activity recorded yet.';host.append(empty);return;}
+    campaignEvents.slice(0,30).forEach(event=>{
+      const row=document.createElement('article');row.className='campaign-event-row';
+      const meta=document.createElement('small');meta.textContent='DAY '+String(event.day||1).padStart(2,'0')+' · '+(event.shift||'MORNING')+' · '+(event.type||'EVENT');
+      const detail=document.createElement('p');detail.textContent=event.detail||'';
+      row.append(meta,detail);host.append(row);
+    });
+  }
   function saveCampaignState(){localStorage.setItem('br-campaign-state',JSON.stringify(shiftState));localStorage.setItem('br-runner-shift',JSON.stringify(shiftState));}
   function recordCampaignEvent(type,detail,characterId=localStorage.getItem('br-player-active-file')||''){
     campaignEvents.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type,detail,characterId,day:shiftState.day,shift:shifts[shiftState.shift],createdAt:new Date().toISOString()});
-    campaignEvents=campaignEvents.slice(0,250);localStorage.setItem(campaignEventKey,JSON.stringify(campaignEvents));
+    campaignEvents=campaignEvents.slice(0,250);localStorage.setItem(campaignEventKey,JSON.stringify(campaignEvents));renderCampaignEvents();
   }
   function advanceCampaignShift(reason,characterId=''){
     shiftState.shift+=1;if(shiftState.shift>3){shiftState.shift=0;shiftState.day+=1;}
@@ -73,11 +84,13 @@
     if (!name || !day) return;
     name.textContent = shifts[shiftState.shift];
     day.textContent = 'DAY ' + String(shiftState.day).padStart(2,'0');
+    const playerTime=document.getElementById('playerShiftReadout');
+    if(playerTime)playerTime.textContent='DAY '+String(shiftState.day).padStart(2,'0')+' · '+shifts[shiftState.shift];
   }
   document.getElementById('nextShift')?.addEventListener('click', () => {
     advanceCampaignShift('Shift advanced by Game Runner.');
   });
-  renderShift();
+  renderShift();renderCampaignEvents();
 
   // Small CSV reader supporting quoted fields and escaped quotes.
   function parseCSV(text) {
@@ -849,6 +862,7 @@
     const type=document.getElementById('injuryType').value,die=document.getElementById('injuryDie').value,sides=Number(die.slice(1)),roll=dieRoll(sides),entry=injuryTables[type][Math.min(11,roll-1)];
     const instantDeath=entry[1]&&entry[2]==='—'&&entry[3]==='—';const record={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),type,die,roll,name:entry[0],lethal:entry[1],deathSave:entry[2],healing:entry[3],effect:entry[4],status:instantDeath?'dead':'active'};
     characterDraft[injuryKey].push(record);saveInjuries();
+    recordCampaignEvent('CRITICAL INJURY',record.name+' · '+(record.lethal?'Lethal':'Non-lethal')+' · '+record.type+'.',activeCharacterFileId);
     const result=document.getElementById('injuryResult');result.textContent='D'+sides+' · '+roll+' — '+record.name+(record.lethal?' · LETHAL':'');
   });
   document.getElementById('rerollStressEffect')?.addEventListener('click',rerollCriticalStress);
@@ -947,6 +961,7 @@
     const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
     if(key==='resolveCurrent'&&Number(characterDraft[key])>0){const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';}
     persistCharacterDraft();refreshPlayerDashboard();
+    recordCampaignEvent('CONDITION CHANGE',(key==='healthCurrent'?'Health':'Resolve')+' adjusted to '+characterDraft[key]+'.',activeCharacterFileId);
   }));
   document.getElementById('downtimeInfoToggle')?.addEventListener('click',()=>{
     const button=document.getElementById('downtimeInfoToggle');
@@ -1566,6 +1581,7 @@
       const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
       persistCharacterDraft();
       refreshPlayerDashboard();
+      recordCampaignEvent('PUSH CONSEQUENCE',cost+' '+(activeRoll.costType==='damage'?'Health':'Resolve')+' lost from pushing '+rollName(activeRoll.skill)+'.',activeCharacterFileId);
     }
     selectedDice.forEach(d=>{
       d.value=dieRoll(d.sides);
