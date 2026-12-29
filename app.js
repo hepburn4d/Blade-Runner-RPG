@@ -1859,14 +1859,20 @@
     const caseName = storyCaseName?.value.trim(), body = storyBody?.value.trim();
     if (!caseName || !body) { (!caseName ? storyCaseName : storyBody)?.focus(); return; }
     localStorage.setItem(storyCaseNameKey,caseName);
-    storyEntries.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), caseName, day:shiftState.day, shift:shiftState.shift+1, body, createdAt: new Date().toISOString()});
+    const entryDay=Math.max(1,Number(storyDay?.value)||shiftState.day);
+    const entryShift=Math.min(4,Math.max(1,Number(storyShift?.value)||shiftState.shift+1));
+    storyEntries.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), caseName, day:entryDay, shift:entryShift, body, createdAt: new Date().toISOString()});
     recordCampaignEvent('JOURNAL ENTRY',caseName+': '+body.slice(0,160),activeCharacterFileId);
     localStorage.setItem(storyKey, JSON.stringify(storyEntries));
     storyBody.value = ''; renderStoryEntries();
   });
+  if(storyDay){
+    const maxDay=Math.max(7,shiftState.day,...storyEntries.map(entry=>Number(entry.day)||1));
+    storyDay.replaceChildren(...Array.from({length:maxDay},(_,i)=>{const option=document.createElement('option');option.value=String(i+1);option.textContent='Day '+(i+1);return option;}));
+    storyDay.value=String(shiftState.day);
+  }
+  if(storyShift)storyShift.value=String(shiftState.shift+1);
   renderStoryEntries();
-  if(storyDay)storyDay.disabled=true;
-  if(storyShift)storyShift.disabled=true;
 
   // Keep secondary character-sheet sections accessible without forcing long scrolls.
   function makeDisclosure(panel, defaultOpen = false) {
