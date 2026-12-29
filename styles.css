@@ -4345,3 +4345,8 @@ body:has(#view-player-city-map.active){
   .city-map-topbar>.city-map-close{width:44px;height:44px;min-width:44px;min-height:44px}
   .city-map-zoom-readout{top:7px;right:7px}
 }
+
+/* BUILD 0.5.203 — hide zoom-in at maximum and slow expanding target flicker. */
+.city-map-overlay-controls button[hidden]{display:none!important}
+.city-map-target{width:78%;height:68%;transform:translate(-50%,-50%);transform-origin:center}
+.city-map-flash.flicker{animation-duration:.48s}
