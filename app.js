@@ -1047,8 +1047,10 @@
     if(!Number.isInteger(value)||value<0){currencyDialogValue.focus();return;}
     characterDraft[editingCurrencyKey]=String(value);
     persistCharacterDraft();
-    refreshCurrencyValues();refreshBaselineControl();
+    // Close immediately after the value is safely stored; UI refreshes must not
+    // leave the dialog open if a secondary refresh encounters an error.
     currencyDialog.close();
+    refreshCurrencyValues();refreshBaselineControl();
   });
   refreshCurrencyValues();
   const maximumDialog=document.getElementById('maximumDialog');
@@ -1077,9 +1079,11 @@
     characterDraft[key]=String(value);
     characterDraft[editingMaximumKey+'Current']=String(Math.min(Number(characterDraft[editingMaximumKey+'Current']||0),value));
     persistCharacterDraft();
+    // The saved value is committed before closing. Keep the close action ahead
+    // of dependent UI refreshes so SAVE always dismisses the dialog.
+    maximumDialog.close();
     refreshConditionUI();
     refreshPlayerDashboard();
-    maximumDialog.close();
   });
   document.querySelectorAll('[data-character]').forEach(field => field.addEventListener('input', () => { if(field.dataset.character==='resolveCurrent'){const previous=Number(field.dataset.previousValue??characterDraft.resolveCurrent??0),current=Number(field.value||0);checkStressBreak(previous,current);if(previous<=0&&current>0){characterDraft.stressEffects='';characterDraft.stressRoll=null;stressRoll=null;renderStressEffect();}} field.dataset.previousValue=field.value; refreshCharacterCalculations(); refreshPlayerDashboard(); }));
   document.querySelector('[data-character="type"]')?.addEventListener('change', () => { refreshExperienceOptions(); refreshArchetypes(); refreshCharacterCalculations(); refreshBaselineControl(); });
