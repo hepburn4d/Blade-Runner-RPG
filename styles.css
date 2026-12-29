@@ -4620,3 +4620,16 @@ body:has(#view-player-city-map.active){
 [data-skill-row].archetype-key-skill label{color:var(--accent,#d2ad68)}
 [data-skill-row].archetype-key-skill select{border-color:rgba(205,166,91,.65)}
 [data-skill-row].archetype-key-skill label:after{content:'KEY SKILL';display:inline-block;margin-left:7px;color:var(--accent,#d2ad68);font-size:8px;letter-spacing:1px;opacity:.85}
+
+/* BUILD 0.5.240 — give selected specialty names a distinct header surface. */
+#specialtyList .equipment-entry .selection-row{
+  margin:0 -9px;
+  padding:10px 9px;
+  background:linear-gradient(100deg,rgba(83,119,116,.20),rgba(45,67,67,.12));
+  border-bottom:1px solid rgba(132,166,158,.24);
+  box-shadow:inset 0 1px 0 rgba(190,218,208,.035);
+}
+#specialtyList .equipment-entry .selection-row strong{
+  color:#d9e4df;
+  text-shadow:0 0 10px rgba(132,184,170,.10);
+}
