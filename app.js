@@ -97,7 +97,7 @@
     const activeSector=locationSectorFilter?.value||'';
     if(locationFilterCurrent)locationFilterCurrent.textContent=activeSector||'ALL SECTORS';
     const activeType=locationTypeFilter?.value||'all';
-    const visibleLocations=runnerLocations.filter(location=>(!activeSector||location.sector===activeSector)&&(activeType==='all'||(activeType==='official'?!!location.official:!location.official)));
+    const visibleLocations=runnerLocations.filter(location=>(!activeSector||location.sector===activeSector)&&(activeType==='hidden'?!!location.hidden:( !location.hidden&&(activeType==='all'||(activeType==='official'?!!location.official:!location.official)))));
     if(!visibleLocations.length){const empty=document.createElement('p');empty.className='muted location-empty';empty.textContent=runnerLocations.length?'No locations found in this sector.':'No locations recorded. Create a location to begin building your city index.';locationList.append(empty);return;}
     visibleLocations.forEach(location=>{
       const card=document.createElement('article');card.className='runner-location-card';
@@ -111,12 +111,6 @@
       subline.append(placeText);
       if(location.sector){const sector=document.createElement('span');sector.textContent=location.sector;subline.append(sector);}
       if(location.official){details.append(place,subline);}else{details.append(environment,place,subline);}top.append(details);
-      const actions=document.createElement('div');actions.className='runner-location-actions';
-      if(!location.official){
-        const remove=document.createElement('button');remove.type='button';remove.className='outline-button danger-outline runner-location-delete';remove.textContent='DELETE';remove.setAttribute('aria-label','Delete '+(location.name||location.place));remove.addEventListener('click',event=>{event.stopPropagation();runnerLocations=runnerLocations.filter(item=>item.id!==location.id);localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));renderRunnerLocations();});actions.append(remove);
-      }
-      const edit=document.createElement('button');edit.type='button';edit.className='outline-button runner-location-edit';edit.textContent='EDIT';edit.setAttribute('aria-label','Edit '+(location.name||location.place));edit.addEventListener('click',event=>{event.stopPropagation();openEditLocation(location.id);});
-      actions.append(edit);top.append(actions);card.append(top);
       const descriptionPanel=document.createElement('div');descriptionPanel.className='runner-location-description';descriptionPanel.hidden=true;
       const toggleLocation=()=>{const expanded=!descriptionPanel.hidden;descriptionPanel.hidden=expanded;top.setAttribute('aria-expanded',String(!expanded));};
       top.addEventListener('click',toggleLocation);
@@ -128,8 +122,21 @@
           descriptionPanel.append(list);
           const source=document.createElement('span');source.className='location-source-tag';source.textContent='CORE RULEBOOK · PP. 226–227';descriptionPanel.append(source);
         }else{const description=document.createElement('p');description.textContent=location.description;descriptionPanel.append(description);}
-        card.append(descriptionPanel);
       }
+      const actions=document.createElement('div');actions.className='runner-location-actions';
+      if(location.official){
+        const visibility=document.createElement('button');visibility.type='button';visibility.className='outline-button runner-location-visibility';visibility.textContent=location.hidden?'SHOW':'HIDE';
+        visibility.setAttribute('aria-label',(location.hidden?'Show ':'Hide ')+(location.name||location.place));
+        visibility.addEventListener('click',event=>{event.stopPropagation();location.hidden=!location.hidden;try{localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));}catch(_){}renderRunnerLocations();});
+        actions.append(visibility);
+      }else{
+        const remove=document.createElement('button');remove.type='button';remove.className='outline-button danger-outline runner-location-delete';remove.textContent='DELETE';remove.setAttribute('aria-label','Delete '+(location.name||location.place));
+        remove.addEventListener('click',event=>{event.stopPropagation();runnerLocations=runnerLocations.filter(item=>item.id!==location.id);localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));renderRunnerLocations();});actions.append(remove);
+        const edit=document.createElement('button');edit.type='button';edit.className='outline-button runner-location-edit';edit.textContent='EDIT';edit.setAttribute('aria-label','Edit '+(location.name||location.place));
+        edit.addEventListener('click',event=>{event.stopPropagation();openEditLocation(location.id);});actions.append(edit);
+      }
+      descriptionPanel.append(actions);
+      card.append(top,descriptionPanel);
       locationList.append(card);
     });
   }
