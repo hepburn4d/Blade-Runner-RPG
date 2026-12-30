@@ -2969,6 +2969,11 @@
           "caseId": "beautiful-little-lies",
           "clueIndex": 2,
           "trigger": "The procurement trail leads to a private memory-service venue."
+        },
+        {
+          "caseId": "familiar-signature",
+          "clueIndex": 2,
+          "trigger": "A procurement amendment carries a maintenance-support signature that resembles the wider access anomaly."
         }
       ],
       "scenes": [
@@ -3345,6 +3350,12 @@
           "clueIndex": 2,
           "kind": "unlocks",
           "text": "The procurement trail names a private memory-service venue."
+        },
+        {
+          "caseId": "familiar-signature",
+          "clueIndex": 2,
+          "kind": "unlocks",
+          "text": "The procurement file contains a maintenance-support signature that resembles the anomalous access pattern. A separate complaint may explain whether it is significant."
         }
       ]
     },
@@ -7979,6 +7990,408 @@
         }
       ],
       "caseLinks": []
+    },
+    {
+      "id": "familiar-signature",
+      "title": "A FAMILIAR SIGNATURE",
+      "subtitle": "A pattern that leads somewhere ordinary",
+      "theme": "PERSONAL CRIMES & EXTORTION",
+      "brief": "A tenant has vanished from a secure apartment block. The access log carries a maintenance-support signature that resembles a pattern found in other investigations. A property manager claims the tenant left voluntarily, but their rent account has continued to move.",
+      "truth": "The building manager, Rafe Kessler, has been using a legitimate building-maintenance credential to enter apartments and copy tenancy records. He fabricated arrears and threatened to expose private information unless tenants paid him. The missing tenant, Nia Sato, went into hiding after refusing to pay. The repeated support signature is a generic building-services token, not Quell's identity and not evidence of a shared architect. This is a local extortion case, not part of the Quiet Archive conspiracy.",
+      "countdown": "Kessler is preparing to wipe the building access logs and move the extorted payment records. Each delay makes the tenant harder to locate and the evidence easier to destroy.",
+      "npcs": [
+        "Nia Sato",
+        "Rafe Kessler",
+        "Dorian Pike"
+      ],
+      "locations": [
+        "Apartment",
+        "Office",
+        "Bar"
+      ],
+      "maps": [
+        "SMALL · APARTMENT MAP",
+        "SMALL · OFFICE MAP",
+        "SMALL · BAR MAP"
+      ],
+      "clues": [
+        [
+          "A maintenance-support signature",
+          "The access record uses a generic building-services token issued to several contractors.",
+          "Apartment",
+          "digital"
+        ],
+        [
+          "A rent ledger",
+          "The tenant's account shows fabricated arrears and payments routed to the building manager.",
+          "Office",
+          "document"
+        ],
+        [
+          "A witness's message",
+          "A bartender confirms Nia is hiding nearby after refusing an extortion demand.",
+          "Bar",
+          "witness"
+        ]
+      ],
+      "leads": [
+        "Compare the access log with the building's contractor register.",
+        "Trace the rent arrears and payment destination.",
+        "Find Nia before Kessler reaches her."
+      ],
+      "final": "Confront Kessler at the property office. Secure the original access and payment records, protect Nia's privacy and decide whether to expose the extortion publicly.",
+      "outcomes": [
+        "Protect Nia and secure the records without releasing private tenant data.",
+        "Publish the extortion evidence, accepting that some tenant information may become public.",
+        "Take the manager's payment ledger as evidence but allow Kessler to escape."
+      ],
+      "next": null,
+      "tags": [
+        "SOLO CASES",
+        "RED HERRING"
+      ],
+      "cardRefs": [],
+      "newspaperRefs": [],
+      "initialSceneIds": [
+        "apartment"
+      ],
+      "finalScene": "property-office",
+      "pacing": {
+        "maxDays": 5,
+        "shiftsPerDay": 4,
+        "locationCosts": {
+          "Apartment": 1,
+          "Office": 1,
+          "Bar": 1
+        }
+      },
+      "countdownEvents": [
+        {
+          "shift": 2,
+          "event": "Kessler begins moving the rent ledger to an off-site storage unit.",
+          "ifIgnored": "The original payment trail becomes harder to recover."
+        },
+        {
+          "shift": 4,
+          "event": "Nia changes her hiding place after a neighbour is questioned.",
+          "ifIgnored": "The witness at the bar becomes the only reliable route to her."
+        },
+        {
+          "shift": 6,
+          "event": "The building's access system schedules an automatic log purge.",
+          "ifIgnored": "The generic maintenance credential can no longer be traced to its user."
+        },
+        {
+          "shift": 8,
+          "event": "Kessler contacts a private security contractor.",
+          "ifIgnored": "The property office becomes a controlled scene."
+        },
+        {
+          "shift": 10,
+          "event": "Kessler prepares to leave the district.",
+          "ifIgnored": "The final confrontation moves to the storage unit and the ledger may be lost."
+        }
+      ],
+      "relationshipChoices": [
+        {
+          "id": "protect-nia",
+          "title": "Protect Nia and keep the tenant records sealed",
+          "summary": "Preserve the evidence while limiting the exposure of other residents. The case may be harder to prosecute publicly, but the people Kessler exploited remain protected.",
+          "effects": [
+            {
+              "npc": "Nia Sato",
+              "delta": 1,
+              "note": "Nia trusts the investigator with her safety and may later provide a discreet witness statement."
+            },
+            {
+              "npc": "Dorian Pike",
+              "delta": 1,
+              "note": "Pike appreciates the protection of tenants and may share other building records."
+            },
+            {
+              "npc": "Rafe Kessler",
+              "delta": -1,
+              "note": "Kessler becomes hostile and may attempt to discredit the investigator."
+            }
+          ]
+        },
+        {
+          "id": "publish-ledger",
+          "title": "Expose the ledger and Kessler's full scheme",
+          "summary": "Make the extortion public and strengthen the prosecution. Other tenants may be identified in the process, and some will resent the loss of privacy.",
+          "effects": [
+            {
+              "npc": "Nia Sato",
+              "delta": -1,
+              "note": "Nia feels exposed, but her anger may make her willing to testify against Kessler."
+            },
+            {
+              "npc": "Dorian Pike",
+              "delta": -1,
+              "note": "Pike becomes guarded about sharing records, though he may leak information if Kessler threatens him."
+            },
+            {
+              "npc": "Rafe Kessler",
+              "delta": -1,
+              "note": "Kessler becomes openly hostile and may use his remaining contacts to obstruct the case."
+            }
+          ]
+        }
+      ],
+      "caseAudit": {
+        "arc": "RED HERRING · A CONVINCING PATTERN WITH AN ORDINARY EXPLANATION",
+        "motiveWeb": "Kessler exploits his legitimate access to the building-services system to fabricate rent arrears and extort tenants. Nia hides because she refused to pay. Dorian Pike knows the building's credential scheme but fears losing his job.",
+        "independentTruth": "The maintenance-support signature is a shared contractor token. It is not a DiJi identity, does not match Quell's service identity and does not connect this extortion case to the Quiet Archive.",
+        "campaignLinks": [
+          "The initial access signature resembles a pattern seen elsewhere, making the file look connected until the contractor register is checked."
+        ],
+        "deliberateDeadEnds": [
+          "The support token is not unique and is not proof of a common operator.",
+          "Nia's disappearance is voluntary concealment from an extortionist, not a staged identity transfer.",
+          "The building manager's access is legitimate in origin but abused for personal gain."
+        ]
+      },
+      "setPieces": [
+        {
+          "sceneId": "bar",
+          "type": "FOOT CHASE",
+          "trigger": "Kessler's runner spots the investigator and bolts through the market with the copied tenant ledger.",
+          "cards": "FOOT CHASE OBSTACLE CARDS · CORE RULEBOOK P. 84 + CHASE MANOEUVRE CARDS · PP. 82–83",
+          "objective": "Recover the ledger without endangering Nia or bystanders.",
+          "after": "If the runner escapes, the payment record and Dorian's statement still identify the storage route."
+        },
+        {
+          "sceneId": "property-office",
+          "type": "COMBAT / CONFRONTATION",
+          "trigger": "Kessler's hired guard blocks access to the original building-services terminal.",
+          "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
+          "objective": "Secure the terminal and protect the tenant records.",
+          "after": "The guard is a paid contractor and may stand down if shown the falsified ledger."
+        }
+      ],
+      "caseLinks": [],
+      "mapScenes": [
+        {
+          "location": "Apartment",
+          "size": "SMALL",
+          "purpose": "Inspect the access log and establish how the missing tenant left.",
+          "setup": "Mark the entrance, tenant door, service panel and building manager's access point.",
+          "objectives": "Recover the access record; identify the credential; establish whether Nia left voluntarily.",
+          "trigger": "A resident notices the enquiry or Kessler attempts to interfere.",
+          "failure": "The access log is incomplete, but the contractor register can identify the token."
+        },
+        {
+          "location": "Office",
+          "size": "SMALL",
+          "purpose": "Trace rent arrears and identify the person receiving the payments.",
+          "setup": "Mark reception, property manager's desk, tenant files and a locked records cabinet.",
+          "objectives": "Compare rent records; recover the original ledger; identify the payment destination.",
+          "trigger": "Kessler tries to remove the ledger or calls private security.",
+          "failure": "A payment stub or tenant copy preserves the essential evidence."
+        },
+        {
+          "location": "Bar",
+          "size": "SMALL",
+          "purpose": "Locate Nia and obtain a witness account.",
+          "setup": "Mark the entrance, bar, booths and service exit.",
+          "objectives": "Find Nia; establish why she is hiding; protect her from Kessler.",
+          "trigger": "A runner recognises the investigator and attempts to flee.",
+          "failure": "The bartender can provide a second route to Nia."
+        }
+      ],
+      "scenes": [
+        {
+          "id": "apartment",
+          "name": "APARTMENT",
+          "short": "The missing tenant's address",
+          "overview": "The apartment is locked but not forcibly entered. A service panel beside the door shows recent access. The building manager insists the tenant left after falling behind on rent.",
+          "npcs": [
+            "Dorian Pike"
+          ],
+          "actions": [
+            {
+              "id": "apartment-token",
+              "title": "Examine the maintenance-support signature",
+              "prompt": "Compare the access log with the building's contractor register. Resolve an appropriate Observation or Tech check using the Core Rulebook.",
+              "success": {
+                "text": "The signature is a generic building-services token issued to several contractors. It resembles the pattern from another case, but it is not unique and cannot identify a single operator.",
+                "clueIndex": 0,
+                "unlocks": [
+                  "property-office",
+                  "bar"
+                ]
+              },
+              "strong": {
+                "text": "You establish that the token is shared across the building-services contractors. A maintenance register shows it was checked out to the property manager on the relevant date.",
+                "clueIndex": 0,
+                "bonusText": "The credential's origin is ordinary; its use still needs explaining.",
+                "unlocks": [
+                  "property-office",
+                  "bar"
+                ]
+              },
+              "failure": {
+                "text": "The log is incomplete, but a paper contractor register preserves the same token and its checkout history.",
+                "clueIndex": 0,
+                "unlocks": [
+                  "property-office",
+                  "bar"
+                ]
+              }
+            },
+            {
+              "id": "apartment-followup",
+              "title": "Check the tenant's departure",
+              "prompt": "Establish whether Nia left voluntarily and whether the rent dispute is genuine. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "A neighbour confirms Nia packed a small bag and left without a struggle. They heard an argument about rent the previous evening.",
+                "unlocks": [
+                  "bar",
+                  "property-office"
+                ]
+              },
+              "strong": {
+                "text": "The neighbour provides a time and a partial message from Nia asking for help. The bar is a likely meeting place.",
+                "bonusText": "The departure was deliberate, not an abduction.",
+                "unlocks": [
+                  "bar",
+                  "property-office"
+                ]
+              },
+              "failure": {
+                "text": "The neighbour is reluctant, but a discarded message gives a second route to the bar.",
+                "alternateText": "A short message in the refuse area names a meeting place.",
+                "unlocks": [
+                  "bar",
+                  "property-office"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "property-office",
+          "name": "PROPERTY OFFICE",
+          "short": "The fabricated rent account",
+          "overview": "The property office contains duplicate rent ledgers and a terminal with the same maintenance-support signature. Kessler's name appears beside several unusual payments.",
+          "npcs": [
+            "Rafe Kessler"
+          ],
+          "requiresClues": [
+            0
+          ],
+          "unlockLead": "The contractor register gives a reason to inspect the property office and compare the credential with the rent account.",
+          "actions": [
+            {
+              "id": "office-ledger",
+              "title": "Trace the rent ledger",
+              "prompt": "Compare the tenant account with payment records and the contractor's access history. Resolve an appropriate Tech or Connections check using the Core Rulebook.",
+              "success": {
+                "text": "The arrears were fabricated. Payments were redirected to an account controlled by Kessler, who used the threat of exposing tenant records to demand more money.",
+                "clueIndex": 1,
+                "unlocks": [
+                  "bar"
+                ]
+              },
+              "strong": {
+                "text": "You recover the original ledger and a payment instruction bearing Kessler's authorisation. The extortion scheme is clear.",
+                "clueIndex": 1,
+                "bonusText": "A second tenant has made a similar payment.",
+                "unlocks": [
+                  "bar"
+                ]
+              },
+              "failure": {
+                "text": "A tenant's copy confirms that the arrears were fabricated and the payments redirected to Kessler.",
+                "clueIndex": 1,
+                "unlocks": [
+                  "bar"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "bar",
+          "name": "BAR",
+          "short": "The witness and missing tenant",
+          "overview": "Dorian's contact has seen Nia. She is hiding nearby after refusing to pay Kessler. A runner watches the entrance and may try to remove the only copied ledger.",
+          "npcs": [
+            "Nia Sato",
+            "Dorian Pike"
+          ],
+          "requiresClues": [
+            0
+          ],
+          "unlockLead": "A neighbour's message and the access log point to a contact at the bar.",
+          "actions": [
+            {
+              "id": "bar-witness",
+              "title": "Find and interview Nia",
+              "prompt": "Locate Nia and establish what Kessler threatened to do. Resolve an appropriate Insight or Manipulation check using the Core Rulebook.",
+              "success": {
+                "text": "Nia confirms that Kessler threatened to expose private tenant records unless she paid. She left voluntarily and is willing to identify the manager.",
+                "clueIndex": 2,
+                "unlocks": [
+                  "property-office"
+                ]
+              },
+              "strong": {
+                "text": "Nia provides the messages and identifies the runner carrying the copied ledger. She agrees to testify if her records are protected.",
+                "clueIndex": 2,
+                "bonusText": "The runner is still nearby.",
+                "unlocks": [
+                  "property-office"
+                ]
+              },
+              "failure": {
+                "text": "Nia will not speak openly, but the bartender confirms the extortion demand and offers the message she left.",
+                "clueIndex": 2,
+                "unlocks": [
+                  "property-office"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "property-office-final",
+          "name": "PROPERTY OFFICE · FINAL CONFRONTATION",
+          "short": "Secure the records and confront Kessler",
+          "overview": "Kessler is preparing to remove the terminal and original ledger. The access log, fabricated arrears and Nia's account establish the extortion scheme.",
+          "npcs": [
+            "Rafe Kessler"
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "actions": [
+            {
+              "id": "property-office-confront",
+              "title": "Confront Kessler and secure the evidence",
+              "prompt": "Choose an approach: expose the ledger, protect Nia, negotiate for the records or intervene before the terminal is wiped. Resolve appropriate checks and any confrontation using the Core Rulebook.",
+              "success": {
+                "text": "Kessler's scheme is established. The original ledger and access register are secured, and Nia can give a protected statement.",
+                "clueIndex": 2,
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You secure the terminal, preserve the tenant records and obtain Kessler's payment instructions without exposing Nia.",
+                "clueIndex": 2,
+                "bonusText": "Kessler's runner offers to testify.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The confrontation is compromised, but a copy of the payment ledger survives and the case can still be closed with a partial outcome.",
+                "clueIndex": 2,
+                "unlocks": []
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "generator": {
