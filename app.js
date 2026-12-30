@@ -1393,7 +1393,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     button.setAttribute('aria-expanded',String(!expanded));
     panel.hidden=expanded;
   });
-  document.getElementById('applyDowntime')?.addEventListener('click',()=>{
+  function applyDowntimeShift(){
     const healthMax=Number(characterDraft.healthMax||0),resolveMax=Number(characterDraft.resolveMax||0);
     const healthGain=characterDraft.type==='Replicant'?2:1;
     characterDraft.healthCurrent=String(Math.min(healthMax,Number(characterDraft.healthCurrent||0)+healthGain));
@@ -1422,7 +1422,9 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     characterDraft.downtimeUpgradeSlot=currentCampaignSlot();
     addShiftRecord('downtime');
     persistCharacterDraft();refreshSkillUpgradeControls();refreshUpgradeBadge();
-  });
+  }
+  document.getElementById('applyDowntime')?.addEventListener('click',applyDowntimeShift);
+  document.getElementById('reportDowntime')?.addEventListener('click',applyDowntimeShift);
   const currencyDialog=document.getElementById('currencyDialog');
   const currencyDialogValue=document.getElementById('currencyDialogValue');
   let editingCurrencyKey='';
