@@ -5550,3 +5550,12 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .case-countdown-event small{display:block;margin-top:5px;font-size:10px;line-height:1.45;color:#d9aa81}
 .case-countdown-event.is-due{border-left-color:var(--accent)}
 .case-countdown-event.is-due>strong,.case-countdown-event.is-due p{color:var(--text)}
+
+/* BUILD 0.5.368 — pinned red-string case connection board */
+.case-list{position:relative;isolation:isolate;row-gap:18px}
+.case-list-card{position:relative;z-index:1}
+.case-red-string-layer{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none}
+.case-red-string{fill:none;stroke:#a51f27;stroke-width:2.2;stroke-linecap:round;opacity:.88;filter:drop-shadow(0 0 2px rgba(180,25,35,.45));stroke-dasharray:1;animation:case-string-draw .9s ease-out both;animation-delay:var(--string-delay,0s)}
+.case-string-pin{position:absolute;z-index:2;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2b9a8 0 12%,#9f1d25 30%,#4d0c12 78%);border:1px solid #d66a64;box-shadow:0 1px 3px #000,0 0 4px rgba(194,40,45,.4);pointer-events:none}
+@keyframes case-string-draw{from{stroke-dasharray:0 1200}to{stroke-dasharray:1200 0}}
+@media(max-width:600px){.case-list{row-gap:20px}.case-red-string{stroke-width:2.5}}
