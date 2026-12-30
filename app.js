@@ -1891,7 +1891,39 @@
   const reportHeatKey='br-player-report-heat';
   const heatValue=document.getElementById('reportHeatValue');
   const heatDialog=document.getElementById('reportHeatDialog');
-  let reportHeat=Number(characterDraft.reportHeat||loc  // Player journal: entries are created in a focused dialog; case-file name persists between entries.
+  let reportHeat=Number(characterDraft.reportHeat||localStorage.getItem(reportHeatKey)||1);
+  if(!Number.isInteger(reportHeat)||reportHeat<1||reportHeat>6)reportHeat=1;
+  function renderReportHeat(){
+    if(heatValue)heatValue.textContent=String(reportHeat);
+    heatDialog?.querySelectorAll('[data-report-heat]').forEach(button=>{
+      const active=Number(button.dataset.reportHeat)===reportHeat;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+  }
+  heatValue?.addEventListener('click',()=>{if(heatDialog&&!heatDialog.open)heatDialog.showModal();});
+  document.getElementById('closeReportHeat')?.addEventListener('click',()=>heatDialog?.close());
+  heatDialog?.addEventListener('click',event=>{
+    if(event.target===heatDialog){heatDialog.close();return;}
+    const button=event.target.closest('[data-report-heat]');
+    if(!button)return;
+    reportHeat=Number(button.dataset.reportHeat);
+    characterDraft.reportHeat=reportHeat;
+    localStorage.setItem(reportHeatKey,String(reportHeat));
+    persistCharacterDraft();
+    renderReportHeat();
+    heatDialog.close();
+  });
+  renderReportHeat();
+  const heatInfoDialog=document.getElementById('heatInfoDialog');
+  document.getElementById('heatInfoToggle')?.addEventListener('click',()=>{
+    if(heatInfoDialog&&!heatInfoDialog.open)heatInfoDialog.showModal();
+  });
+  document.getElementById('closeHeatInfo')?.addEventListener('click',()=>heatInfoDialog?.close());
+  heatInfoDialog?.addEventListener('click',event=>{
+    if(event.target===heatInfoDialog)heatInfoDialog.close();
+  });
+  // Player journal: entries are created in a focused dialog; case-file name persists between entries.
   const storyKey='br-player-story-journal',storyCaseNameKey='br-player-story-case-name';
   let storyEntries=[];try{storyEntries=JSON.parse(localStorage.getItem(storyKey)||'[]')}catch(_){storyEntries=[]}
   const storyCaseName=document.getElementById('storyCaseName'),storyDay=document.getElementById('storyDay'),storyShift=document.getElementById('storyShift'),storyBody=document.getElementById('storyBody'),storyList=document.getElementById('storyEntries'),storyDialog=document.getElementById('storyEntryDialog');
@@ -1916,33 +1948,6 @@
   document.getElementById('closeStoryEntry')?.addEventListener('click',()=>storyDialog?.close());
   storyDialog?.addEventListener('click',event=>{if(event.target===storyDialog)storyDialog.close();});
   document.getElementById('saveStoryEntry')?.addEventListener('click',()=>{const caseName=storyCaseName?.value.trim(),body=storyBody?.value.trim();if(!caseName||!body){(!caseName?storyCaseName:storyBody)?.focus();return;}localStorage.setItem(storyCaseNameKey,caseName);const entryDay=Math.max(1,Number(storyDay?.value)||1),entryShift=Math.min(4,Math.max(1,Number(storyShift?.value)||1));storyEntries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),caseName,day:entryDay,shift:entryShift,body,createdAt:new Date().toISOString()});recordCampaignEvent('JOURNAL ENTRY',caseName+': '+body.slice(0,160),activeCharacterFileId);localStorage.setItem(storyKey,JSON.stringify(storyEntries));storyBody.value='';renderStoryEntries();storyDialog?.close();});
-  renderStoryEntries();
-
-ue)||shiftState.day);
-    const entryShift=Math.min(4,Math.max(1,Number(storyShift?.value)||shiftState.shift+1));
-    storyEntries.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), caseName, day:entryDay, shift:entryShift, body, createdAt: new Date().toISOString()});
-    recordCampaignEvent('JOURNAL ENTRY',caseName+': '+body.slice(0,160),activeCharacterFileId);
-    localStorage.setItem(storyKey, JSON.stringify(storyEntries));
-    storyBody.value = ''; renderStoryEntries();
-  });
-  function refreshStoryDayOptions(){
-    if(!storyDay)return;
-    const selected=Math.max(1,Number(storyDay.value)||shiftState.day);
-    const maxDay=Math.max(7,shiftState.day+7,selected,...storyEntries.map(entry=>Number(entry.day)||1));
-    storyDay.replaceChildren(...Array.from({length:maxDay},(_,i)=>{const option=document.createElement('option');option.value=String(i+1);option.textContent='Day '+(i+1);return option;}));
-    storyDay.value=String(selected);
-  }
-  if(storyDay)storyDay.value=String(shiftState.day);
-  if(storyShift)storyShift.value=String(shiftState.shift+1);
-  refreshStoryDayOptions();
-  storyDay?.addEventListener('change',()=>{
-    shiftState.day=Math.max(1,Number(storyDay.value)||1);
-    saveCampaignState();renderShift();refreshStoryDayOptions();refreshCampaignClockDependents();
-  });
-  storyShift?.addEventListener('change',()=>{
-    shiftState.shift=Math.min(3,Math.max(0,(Number(storyShift.value)||1)-1));
-    saveCampaignState();renderShift();refreshCampaignClockDependents();
-  });
   renderStoryEntries();
 
   // Keep secondary character-sheet sections accessible without forcing long scrolls.
