@@ -1930,7 +1930,12 @@
   let reportHeat=Number(characterDraft.reportHeat||localStorage.getItem(reportHeatKey)||1);
   if(!Number.isInteger(reportHeat)||reportHeat<1||reportHeat>6)reportHeat=1;
   function renderReportHeat(){
-    if(heatValue)heatValue.textContent=String(reportHeat);
+    const heatColours=['#b8d99b','#b8cf79','#d1c45e','#d6a34f','#d47b45','#c94b43'];
+    if(heatValue){
+      heatValue.textContent=String(reportHeat);
+      heatValue.style.setProperty('--heat-colour',heatColours[reportHeat-1]);
+      heatValue.setAttribute('aria-label','Change Heat level, currently '+reportHeat+' of 6');
+    }
     heatDialog?.querySelectorAll('[data-report-heat]').forEach(button=>{
       const active=Number(button.dataset.reportHeat)===reportHeat;
       button.classList.toggle('active',active);
