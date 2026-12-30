@@ -2090,14 +2090,18 @@
   const countdownDice=document.getElementById('countdownDice');
   const countdownLastRoll=document.getElementById('countdownLastRoll');
   const countdownResult=document.getElementById('countdownEventResult');
-  let countdownState={stage:0,lastRoll:null,event:null};
-  try{const saved=JSON.parse(localStorage.getItem(countdownKey)||'null');if(saved&&Number.isInteger(saved.stage))countdownState={...countdownState,...saved,stage:Math.max(0,Math.min(7,saved.stage))};}catch(_){}
+  let countdownState={stage:0,misses:0,lastRoll:null,event:null};
+  try{const saved=JSON.parse(localStorage.getItem(countdownKey)||'null');if(saved&&Number.isInteger(saved.stage))countdownState={...countdownState,...saved,stage:Math.max(0,Math.min(7,saved.stage)),misses:Math.max(0,Math.min(8,Number(saved.misses)||0))};}catch(_){}
   function countdownDiceLabel(){return countdownStages[countdownState.stage].map(size=>'D'+size).join(' / ');}
   function renderCountdown(){
     if(countdownDice)countdownDice.textContent=countdownDiceLabel();
-    const status=document.getElementById('countdownStatus');
-    if(status)status.textContent=countdownState.stage===7?'MAXIMUM':'ACTIVE';
-    if(countdownLastRoll)countdownLastRoll.textContent=countdownState.lastRoll||'Awaiting first countdown check.';
+    const progress=document.getElementById('countdownProgress');
+    if(progress){
+      const dots=[...progress.children];
+      dots.forEach((dot,index)=>dot.classList.toggle('filled',index>=8-countdownState.misses));
+      progress.setAttribute('aria-label',countdownState.misses+' of 8 countdown checks without an event');
+    }
+    if(countdownLastRoll)countdownLastRoll.textContent=countdownState.lastRoll||'AWAITING FIRST COUNTDOWN CHECK';
     if(countdownResult){
       const event=countdownState.event;
       countdownResult.hidden=!event;
@@ -2119,17 +2123,17 @@
       countdownState.lastRoll=rollText+' — EVENT TRIGGERED';
       countdownState.event={roll:eventRoll,name:event[0],examples:event[1]};
       countdownState.stage=0;
+      countdownState.misses=0;
     }else{
-      const previous=countdownDiceLabel();
       countdownState.lastRoll=rollText+' — NO EVENT';
       countdownState.event=null;
+      countdownState.misses=Math.min(8,countdownState.misses+1);
       if(countdownState.stage<7)countdownState.stage++;
-      countdownState.lastRoll+=' · TIMER '+previous+' → '+countdownDiceLabel();
     }
     saveCountdown();
   });
   document.getElementById('resetCountdown')?.addEventListener('click',()=>{
-    countdownState={stage:0,lastRoll:'Timer reset to D6.',event:null};saveCountdown();
+    countdownState={stage:0,misses:0,lastRoll:'Timer reset to D6.',event:null};saveCountdown();
   });
   renderCountdown();
 
