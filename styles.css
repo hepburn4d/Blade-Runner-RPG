@@ -5526,3 +5526,15 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .shop-stock-info p{font-size:12px;line-height:1.4;color:var(--muted);margin:5px 0 0}
 .shop-buy,.shop-sell{margin:0;white-space:nowrap;min-height:38px}.shop-buy:disabled{opacity:.35}
 @media(max-width:600px){.shop-stock-row{align-items:flex-start}.shop-stock-info strong{font-size:17px}.shop-stock-info p{font-size:13px}.shop-buy,.shop-sell{font-size:10px;padding:9px}}
+
+
+/* BUILD 0.5.368 — Campaign dossier and relationship decision presentation. */
+.case-campaign-status{margin:12px 0;padding:12px;border:1px solid var(--line-soft);background:rgba(0,0,0,.28)}
+.case-campaign-status>.data-label{display:block;margin-bottom:7px;color:var(--accent)}
+.case-campaign-status>strong{display:block;font:600 14px 'Barlow Condensed';letter-spacing:1px;color:var(--text)}
+.case-campaign-status>p{font-size:11px;line-height:1.45;color:var(--muted)}
+.case-campaign-finding{margin-top:9px;padding-top:8px;border-top:1px solid var(--line-soft)}
+.case-campaign-finding strong{font:500 12px 'Barlow Condensed';letter-spacing:.5px}
+.case-campaign-finding p{margin:4px 0;font-size:11px;line-height:1.45;color:var(--muted)}
+.case-decision-summary{padding:10px;border:1px solid var(--line-soft);background:rgba(0,0,0,.24)}
+.case-decision-summary p{margin:5px 0;font-size:11px;line-height:1.45;color:var(--muted)}
