@@ -2207,6 +2207,19 @@
   heatInfoDialog?.addEventListener('click',event=>{
     if(event.target===heatInfoDialog)heatInfoDialog.close();
   });
+  // Question Check: D10 interpretation from the Core Rulebook reference.
+  const questionCheckButton=document.getElementById('rollQuestionCheck');
+  questionCheckButton?.addEventListener('click',()=>{
+    const roll=Math.floor(Math.random()*10)+1;
+    let outcome='NO';
+    if(roll===1)outcome='EXTREME NO';
+    else if(roll>=6&&roll<=9)outcome='YES';
+    else if(roll===10)outcome='EXTREME YES';
+    document.getElementById('questionCheckOutcome').textContent=outcome;
+    document.getElementById('questionCheckRoll').textContent='D10 · ['+roll+']';
+    document.getElementById('questionCheckResult').hidden=false;
+  });
+
   // Player journal: entries open directly on the narrative field; case-file name persists between entries.
   const storyKey='br-player-story-journal',storyCaseNameKey='br-player-story-case-name';
   let storyEntries=[];try{storyEntries=JSON.parse(localStorage.getItem(storyKey)||'[]')}catch(_){storyEntries=[]}
