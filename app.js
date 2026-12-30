@@ -464,6 +464,9 @@
   function removeLastShift(){
     const history=characterDraft.shiftHistory||[];if(!history.length)return;
     const entry=history[history.length-1];history.pop();
+    if(Number.isInteger(entry.campaignDay)&&Number.isInteger(shifts.indexOf(entry.campaignShift))&&shifts.indexOf(entry.campaignShift)>=0){shiftState.day=Math.max(1,entry.campaignDay);shiftState.shift=shifts.indexOf(entry.campaignShift)}
+    else{shiftState.shift--;if(shiftState.shift<0){shiftState.shift=3;shiftState.day=Math.max(1,shiftState.day-1)}}
+    saveCampaignState();renderShift();window.dispatchEvent(new CustomEvent('br-shift-removed',{detail:{...entry}}));
     if(entry.stressApplied){
       characterDraft.resolveCurrent=String(Math.min(6,Number(characterDraft.resolveCurrent||0)+1));
       const resolveField=document.querySelector('[data-character="resolveCurrent"]');if(resolveField)resolveField.value=characterDraft.resolveCurrent;
@@ -488,7 +491,9 @@
   function addShiftRecord(type,context={}){
     if(!['normal','downtime','baseline'].includes(type))return;if(!Array.isArray(characterDraft.shiftHistory))characterDraft.shiftHistory=[];
     const history=characterDraft.shiftHistory;let consecutive=0;for(let i=history.length-1;i>=0;i--){if(history[i].type==='downtime')break;consecutive++;}
-    const threshold=(characterDraft.specialties||[]).includes('Married to the Job')?4:3,record={type,recordedAt:new Date().toISOString(),stressApplied:false,source:context.source||'player-clock',caseId:context.caseId||'',caseTitle:context.caseTitle||'',location:context.location||''};
+    const threshold=(characterDraft.specialties||[]).includes('Married to the Job')?4:3;
+    let countdownCaseIds=[];try{const caseState=JSON.parse(localStorage.getItem('br-case-workspace-v1')||'{}');if(caseState.mode==='solo'){const completed=caseState.completed||[],cold=caseState.coldCases||[];countdownCaseIds=Object.entries(caseState.progress||{}).filter(([id,progress])=>progress?.countdownStarted&&!completed.includes(id)&&!cold.includes(id)).map(([id])=>id)}}catch(_){}
+    const record={type,recordedAt:new Date().toISOString(),stressApplied:false,source:context.source||'player-clock',caseId:context.caseId||'',caseTitle:context.caseTitle||'',location:context.location||'',countdownCaseIds,countdownEventIndex:Number.isInteger(context.countdownEventIndex)?context.countdownEventIndex:null,visitId:context.visitId||'',campaignDay:shiftState.day,campaignShift:shifts[shiftState.shift]};
     if(type==='downtime'){history.push(record);if(shiftStressNotice){shiftStressNotice.hidden=true;shiftStressNotice.textContent='';}}
     else{
       consecutive++;
@@ -507,7 +512,7 @@ if(context.source==='solo-case-visit')recordCampaignEvent('LOCATION VISIT',(cont
 if(context.source==='solo-event-intervention')recordCampaignEvent('COUNTDOWN INTERVENTION',(context.caseTitle||'CASE')+' · '+(context.location||'EVENT')+' · one additional Shift spent trying to avert the event.',activeCharacterFileId);
 if(context.source==='scene-check-complication')recordCampaignEvent('SCENE COMPLICATION',(context.caseTitle||'CASE')+' · '+(context.location||'LOCATION')+' · one extra Shift spent overcoming a complicated arrival.',activeCharacterFileId);
 const consumedDay=shiftState.day,consumedShift=shifts[shiftState.shift];shiftState.shift++;if(shiftState.shift>=4){shiftState.shift=0;shiftState.day++;}saveCampaignState();renderShift();
-persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEvent('br-shift-recorded',{detail:{type,source:context.source||'player-clock',caseId:context.caseId||'',caseTitle:context.caseTitle||'',location:context.location||'',consumedDay,consumedShift}}));
+persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEvent('br-shift-recorded',{detail:{type,source:context.source||'player-clock',caseId:context.caseId||'',caseTitle:context.caseTitle||'',location:context.location||'',countdownCaseIds:record.countdownCaseIds,countdownEventIndex:record.countdownEventIndex,visitId:record.visitId,consumedDay,consumedShift}}));
   }
   window.addEventListener('br-solo-location-visited',event=>{const detail=event.detail||{};addShiftRecord('normal',{...detail,source:'solo-case-visit'})});
   window.addEventListener('br-solo-extra-shift',event=>{const detail=event.detail||{};addShiftRecord('normal',{...detail,source:detail.source||'solo-event-intervention'})});
