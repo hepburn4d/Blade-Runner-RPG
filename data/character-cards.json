@@ -1,0 +1,288 @@
+{
+  "source": "User-supplied physical card index; source image files are not in this repository yet.",
+  "profiles": [
+    {
+      "name": "Sander Pim",
+      "sourceImage": "IMG_1621.HEIC",
+      "fields": {
+        "function": [
+          "Supplies",
+          "Smuggling"
+        ],
+        "physical_state": "LEV B",
+        "mental_state": "LEV C",
+        "known_address": "Hysteria Hall, 142 Mission Rd., Sector 2"
+      },
+      "type": "PROFILE"
+    },
+    {
+      "name": "Merrily",
+      "sourceImage": "IMG_1622.HEIC",
+      "fields": {
+        "function": [
+          "Streetwise"
+        ],
+        "physical_state": "LEV C",
+        "mental_state": "LEV B",
+        "known_address": "Early Q, 1352 Argyle Avn., Sector 1"
+      },
+      "type": "PROFILE"
+    },
+    {
+      "name": "Aahna \"Ash\" Ashina",
+      "sourceImage": "IMG_1623.HEIC",
+      "fields": {
+        "function": [
+          "Combat",
+          "Recon"
+        ],
+        "physical_state": "LEV B",
+        "mental_state": "LEV A",
+        "known_address": null
+      },
+      "type": "PROFILE"
+    },
+    {
+      "name": "Luv",
+      "sourceImage": "IMG_1624.HEIC",
+      "fields": {
+        "function": [
+          "Combat",
+          "Assassination",
+          "Liaison"
+        ],
+        "physical_state": "LEV A",
+        "mental_state": "LEV A",
+        "known_address": null
+      },
+      "type": "PROFILE"
+    },
+    {
+      "name": "Mikhail Bodrov",
+      "sourceImage": "IMG_1625.HEIC",
+      "fields": {
+        "function": [
+          "Kidnapping",
+          "Trafficking"
+        ],
+        "physical_state": "LEV A",
+        "mental_state": "LEV C",
+        "known_address": null
+      },
+      "type": "PROFILE"
+    },
+    {
+      "name": "Misha",
+      "sourceImage": "IMG_1626.HEIC",
+      "fields": {
+        "function": [
+          "Combat",
+          "Security"
+        ],
+        "physical_state": "LEV A",
+        "mental_state": "LEV D",
+        "known_address": null
+      },
+      "type": "PROFILE"
+    },
+    {
+      "name": "Freysa Sadeghpour",
+      "sourceImage": "IMG_1627.HEIC",
+      "fields": {
+        "function": [
+          "Combat",
+          "Medic",
+          "Engineering"
+        ],
+        "physical_state": "LEV B",
+        "mental_state": null,
+        "known_address": null
+      },
+      "type": "PROFILE"
+    },
+    {
+      "name": "KD7-3.1 \"Plume\"",
+      "sourceImage": "IMG_1628.HEIC",
+      "fields": {
+        "function": [
+          "Seduction",
+          "Manipulation"
+        ],
+        "physical_state": "LEV B",
+        "mental_state": null,
+        "known_address": null
+      },
+      "type": "PROFILE"
+    },
+    {
+      "name": "Gimmick",
+      "sourceImage": "IMG_1629.HEIC",
+      "fields": {
+        "function": [
+          "Weapons & Explosives",
+          "Gambling"
+        ],
+        "physical_state": "LEV B",
+        "mental_state": null,
+        "known_address": null
+      },
+      "type": "PROFILE"
+    },
+    {
+      "name": "KS3-6.7 \"Mariette\"",
+      "sourceImage": "IMG_1630.HEIC",
+      "fields": {
+        "function": [
+          "Seduction",
+          "Assassination"
+        ],
+        "physical_state": "LEV B",
+        "mental_state": null,
+        "known_address": null
+      },
+      "type": "PROFILE"
+    }
+  ],
+  "descriptions": [
+    {
+      "name": "Corgi",
+      "sourceImage": "IMG_1631.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Gaff",
+      "sourceImage": "IMG_1632.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Plume",
+      "sourceImage": "IMG_1633.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "LAPD Commissioner Casper Havelock",
+      "sourceImage": "IMG_1634.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Governor Nyles Phelan",
+      "sourceImage": "IMG_1635.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Vinita Bhaduri",
+      "sourceImage": "IMG_1636.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Sander Pim",
+      "sourceImage": "IMG_1637.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Inspector Crowley",
+      "sourceImage": "IMG_1638.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Filo",
+      "sourceImage": "IMG_1639.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Merrily",
+      "sourceImage": "IMG_1640.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Gimmick",
+      "sourceImage": "IMG_1641.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Mariette",
+      "sourceImage": "IMG_1642.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Szal",
+      "sourceImage": "IMG_1643.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Amara Jhaveri",
+      "sourceImage": "IMG_1644.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Jelle Schylar",
+      "sourceImage": "IMG_1645.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Han Ji Kwon",
+      "sourceImage": "IMG_1646.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Quell",
+      "sourceImage": "IMG_1647.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Freysa Sadeghpour",
+      "sourceImage": "IMG_1648.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Brook Marlowe",
+      "sourceImage": "IMG_1649.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Ángel Arnez",
+      "sourceImage": "IMG_1650.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Xander Piek",
+      "sourceImage": "IMG_1651.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Mikhail Bodrov",
+      "sourceImage": "IMG_1652.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Misha",
+      "sourceImage": "IMG_1653.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Janka Tabor",
+      "sourceImage": "IMG_1654.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Aahna \"Ash\" Ashina",
+      "sourceImage": "IMG_1655.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Aemon Piek",
+      "sourceImage": "IMG_1656.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Bas Lochlan",
+      "sourceImage": "IMG_1657.HEIC",
+      "type": "PERSON DESCRIPTION"
+    },
+    {
+      "name": "Luv",
+      "sourceImage": "IMG_1658.HEIC",
+      "type": "PERSON DESCRIPTION"
+    }
+  ]
+}
