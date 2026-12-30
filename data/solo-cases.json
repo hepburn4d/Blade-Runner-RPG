@@ -1394,7 +1394,10 @@
       "locations": [
         "Mansion",
         "Office",
-        "Courthouse"
+        "Courthouse",
+        "Private Security Office",
+        "Asset Registry",
+        "Executive Residence Annex"
       ],
       "maps": [
         "LARGE · OFFICE MAP",
@@ -1488,6 +1491,33 @@
           "objectives": "Recover evidence, establish access and identify the next lead.",
           "trigger": "An interested party notices the investigation or attempts to interfere.",
           "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Private Security Office",
+          "size": "SMALL",
+          "purpose": "Review the executive's security logs and access history.",
+          "setup": "Mark reception, monitoring room, records terminal and exit.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Asset Registry",
+          "size": "SMALL",
+          "purpose": "Trace the disputed transfer through the official ownership record.",
+          "setup": "Mark public counter, registry terminal, sealed files and chambers.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Executive Residence Annex",
+          "size": "SMALL",
+          "purpose": "Revisit the residence with the new evidence and test the timeline.",
+          "setup": "Mark private study, security panel, service corridor and exit.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
         }
       ],
       "hypothesisQuestions": [
@@ -1518,9 +1548,7 @@
           "name": "MANSION",
           "short": "Mansion investigation",
           "overview": "Mansion is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [
-            "Plume"
-          ],
+          "npcs": [],
           "actions": [
             {
               "id": "mansion-evidence-0",
@@ -1581,9 +1609,7 @@
           "name": "OFFICE",
           "short": "Office investigation",
           "overview": "Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [
-            "Vinita Bhaduri"
-          ],
+          "npcs": [],
           "actions": [
             {
               "id": "office-evidence-1",
@@ -1644,9 +1670,7 @@
           "name": "COURTHOUSE",
           "short": "Courthouse investigation",
           "overview": "Courthouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [
-            "LAPD Commissioner Casper Havelock"
-          ],
+          "npcs": [],
           "actions": [
             {
               "id": "courthouse-evidence-2",
@@ -1655,17 +1679,194 @@
               "success": {
                 "text": "You recover the evidence: The adviser benefits from the disputed assets.",
                 "clueIndex": 2,
-                "unlocks": []
+                "unlocks": [
+                  "private-security-office"
+                ]
               },
               "strong": {
                 "text": "You recover the evidence: The adviser benefits from the disputed assets.",
                 "clueIndex": 2,
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
-                "unlocks": []
+                "unlocks": [
+                  "private-security-office"
+                ]
               },
               "failure": {
                 "text": "The first approach fails and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "private-security-office"
+                ]
+              }
+            },
+            {
+              "id": "courthouse-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "private-security-office"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "private-security-office"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "private-security-office"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "private-security-office",
+          "name": "PRIVATE SECURITY OFFICE",
+          "short": "Private Security Office investigation",
+          "overview": "Private Security Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "private-security-office-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "asset-registry"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "asset-registry"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "asset-registry"
+                ]
+              }
+            },
+            {
+              "id": "private-security-office-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "asset-registry"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "asset-registry"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "asset-registry"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "asset-registry",
+          "name": "ASSET REGISTRY",
+          "short": "Asset Registry investigation",
+          "overview": "Asset Registry is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "asset-registry-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "executive-residence-annex"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "executive-residence-annex"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "executive-residence-annex"
+                ]
+              }
+            },
+            {
+              "id": "asset-registry-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "executive-residence-annex"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "executive-residence-annex"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "executive-residence-annex"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "executive-residence-annex",
+          "name": "EXECUTIVE RESIDENCE ANNEX",
+          "short": "Executive Residence Annex investigation",
+          "overview": "Executive Residence Annex is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "executive-residence-annex-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
                 "unlocks": []
               }
             }
@@ -1676,7 +1877,7 @@
         "mansion",
         "office"
       ],
-      "finalScene": "courthouse"
+      "finalScene": "executive-residence-annex"
     },
     {
       "id": "last-edition",
@@ -2356,7 +2557,12 @@
       "locations": [
         "Sea Wall",
         "Warehouse",
-        "Office"
+        "Office",
+        "Pump Control Station",
+        "Maintenance Barge",
+        "Floodgate Access",
+        "Submerged Service Tunnel",
+        "Pressure Chamber"
       ],
       "maps": [
         "LARGE · SEA WALL MAP",
@@ -2476,6 +2682,51 @@
           "objectives": "Obtain the original record; identify who accessed it; protect the source.",
           "trigger": "A staff member challenges the investigator or access is logged.",
           "failure": "The record is moved; another source must corroborate it."
+        },
+        {
+          "location": "Pump Control Station",
+          "size": "SMALL",
+          "purpose": "Trace the pump activation and interrupt the pressure sequence.",
+          "setup": "Mark control panels, maintenance walkway and emergency controls.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Maintenance Barge",
+          "size": "LARGE",
+          "purpose": "Search the contractor vessel and identify the missing crew.",
+          "setup": "Mark deck, cargo hold, equipment lockers and gangway.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Floodgate Access",
+          "size": "SMALL",
+          "purpose": "Reach the sealed floodgate mechanism.",
+          "setup": "Mark access ladder, control cabinet, gate machinery and retreat route.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Submerged Service Tunnel",
+          "size": "LARGE",
+          "purpose": "Navigate the flooded maintenance route.",
+          "setup": "Mark air pockets, cable trays, access hatches and hazards.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Pressure Chamber",
+          "size": "LARGE",
+          "purpose": "Reach the trapped worker and secure the final physical evidence.",
+          "setup": "Mark chamber door, pressure controls, emergency release and extraction point.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
         }
       ],
       "hypothesisQuestions": [
@@ -2506,9 +2757,7 @@
           "name": "SEA WALL",
           "short": "Sea Wall investigation",
           "overview": "Sea Wall is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [
-            "Merrily"
-          ],
+          "npcs": [],
           "actions": [
             {
               "id": "sea-wall-evidence-0",
@@ -2596,9 +2845,7 @@
           "name": "WAREHOUSE",
           "short": "Warehouse investigation",
           "overview": "Warehouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [
-            "Sander Pim"
-          ],
+          "npcs": [],
           "actions": [
             {
               "id": "warehouse-evidence-2",
@@ -2659,9 +2906,7 @@
           "name": "OFFICE",
           "short": "Office investigation",
           "overview": "Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [
-            "Janka Tabor"
-          ],
+          "npcs": [],
           "actions": [
             {
               "id": "office-evidence-1",
@@ -2670,17 +2915,312 @@
               "success": {
                 "text": "You recover the evidence: The missing workers were recorded as transferred before the incident.",
                 "clueIndex": 1,
-                "unlocks": []
+                "unlocks": [
+                  "pump-control-station"
+                ]
               },
               "strong": {
                 "text": "You recover the evidence: The missing workers were recorded as transferred before the incident.",
                 "clueIndex": 1,
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
-                "unlocks": []
+                "unlocks": [
+                  "pump-control-station"
+                ]
               },
               "failure": {
                 "text": "The first approach fails and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "pump-control-station"
+                ]
+              }
+            },
+            {
+              "id": "office-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "pump-control-station"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "pump-control-station"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "pump-control-station"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "pump-control-station",
+          "name": "PUMP CONTROL STATION",
+          "short": "Pump Control Station investigation",
+          "overview": "Pump Control Station is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "pump-control-station-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "maintenance-barge"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "maintenance-barge"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "maintenance-barge"
+                ]
+              }
+            },
+            {
+              "id": "pump-control-station-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "maintenance-barge"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "maintenance-barge"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "maintenance-barge"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "maintenance-barge",
+          "name": "MAINTENANCE BARGE",
+          "short": "Maintenance Barge investigation",
+          "overview": "Maintenance Barge is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "maintenance-barge-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "floodgate-access"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "floodgate-access"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "floodgate-access"
+                ]
+              }
+            },
+            {
+              "id": "maintenance-barge-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "floodgate-access"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "floodgate-access"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "floodgate-access"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "floodgate-access",
+          "name": "FLOODGATE ACCESS",
+          "short": "Floodgate Access investigation",
+          "overview": "Floodgate Access is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "floodgate-access-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "submerged-service-tunnel"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "submerged-service-tunnel"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "submerged-service-tunnel"
+                ]
+              }
+            },
+            {
+              "id": "floodgate-access-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "submerged-service-tunnel"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "submerged-service-tunnel"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "submerged-service-tunnel"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "submerged-service-tunnel",
+          "name": "SUBMERGED SERVICE TUNNEL",
+          "short": "Submerged Service Tunnel investigation",
+          "overview": "Submerged Service Tunnel is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "submerged-service-tunnel-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "pressure-chamber"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "pressure-chamber"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "pressure-chamber"
+                ]
+              }
+            },
+            {
+              "id": "submerged-service-tunnel-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "pressure-chamber"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "pressure-chamber"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "pressure-chamber"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "pressure-chamber",
+          "name": "PRESSURE CHAMBER",
+          "short": "Pressure Chamber investigation",
+          "overview": "Pressure Chamber is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "pressure-chamber-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
                 "unlocks": []
               }
             }
@@ -2691,7 +3231,7 @@
         "sea-wall",
         "warehouse"
       ],
-      "finalScene": "office"
+      "finalScene": "pressure-chamber"
     },
     {
       "id": "memory-of-someone-else",
@@ -2709,7 +3249,10 @@
       "locations": [
         "Apartment",
         "Workshop",
-        "Clinic"
+        "Clinic",
+        "Memory Archive",
+        "Forensic Lab",
+        "Safehouse"
       ],
       "maps": [
         "SMALL · APARTMENT MAP",
@@ -2835,6 +3378,33 @@
           "objectives": "Recover evidence, establish access and identify the next lead.",
           "trigger": "An interested party notices the investigation or attempts to interfere.",
           "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Memory Archive",
+          "size": "SMALL",
+          "purpose": "Compare implanted memory fragments against preserved source records.",
+          "setup": "Mark archive terminal, isolation booth and data storage.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Forensic Lab",
+          "size": "SMALL",
+          "purpose": "Verify physical evidence against the altered memory record.",
+          "setup": "Mark analysis bench, evidence lockers and workstation.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Safehouse",
+          "size": "SMALL",
+          "purpose": "Locate the witness and establish whether they can be protected.",
+          "setup": "Mark entrance, living area, escape route and surveillance positions.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
         }
       ],
       "hypothesisQuestions": [
@@ -2865,9 +3435,7 @@
           "name": "APARTMENT",
           "short": "Apartment investigation",
           "overview": "Apartment is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [
-            "Freysa Sadeghpour"
-          ],
+          "npcs": [],
           "actions": [
             {
               "id": "apartment-evidence-0",
@@ -2928,9 +3496,7 @@
           "name": "WORKSHOP",
           "short": "Workshop investigation",
           "overview": "Workshop is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [
-            "Aahna \"Ash\" Ashina"
-          ],
+          "npcs": [],
           "actions": [
             {
               "id": "workshop-evidence-1",
@@ -2991,9 +3557,7 @@
           "name": "CLINIC",
           "short": "Clinic investigation",
           "overview": "Clinic is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [
-            "Luv"
-          ],
+          "npcs": [],
           "actions": [
             {
               "id": "clinic-evidence-2",
@@ -3002,17 +3566,194 @@
               "success": {
                 "text": "You recover the evidence: The appointment was booked under a false identity.",
                 "clueIndex": 2,
-                "unlocks": []
+                "unlocks": [
+                  "memory-archive"
+                ]
               },
               "strong": {
                 "text": "You recover the evidence: The appointment was booked under a false identity.",
                 "clueIndex": 2,
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
-                "unlocks": []
+                "unlocks": [
+                  "memory-archive"
+                ]
               },
               "failure": {
                 "text": "The first approach fails and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "memory-archive"
+                ]
+              }
+            },
+            {
+              "id": "clinic-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "memory-archive"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "memory-archive"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "memory-archive"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "memory-archive",
+          "name": "MEMORY ARCHIVE",
+          "short": "Memory Archive investigation",
+          "overview": "Memory Archive is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "memory-archive-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "forensic-lab"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "forensic-lab"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "forensic-lab"
+                ]
+              }
+            },
+            {
+              "id": "memory-archive-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "forensic-lab"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "forensic-lab"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "forensic-lab"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "forensic-lab",
+          "name": "FORENSIC LAB",
+          "short": "Forensic Lab investigation",
+          "overview": "Forensic Lab is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "forensic-lab-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "safehouse"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "safehouse"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "safehouse"
+                ]
+              }
+            },
+            {
+              "id": "forensic-lab-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "safehouse"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "safehouse"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "safehouse"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "safehouse",
+          "name": "SAFEHOUSE",
+          "short": "Safehouse investigation",
+          "overview": "Safehouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "safehouse-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
                 "unlocks": []
               }
             }
@@ -3023,7 +3764,7 @@
         "apartment",
         "workshop"
       ],
-      "finalScene": "clinic"
+      "finalScene": "safehouse"
     },
     {
       "id": "internal-affairs",
@@ -3042,7 +3783,16 @@
       "locations": [
         "LAPD Tower",
         "Courthouse",
-        "Office"
+        "Office",
+        "Records Annex",
+        "Evidence Intake",
+        "Internal Review Suite",
+        "Secure Interview Room",
+        "Archive Sublevel",
+        "Communications Hub",
+        "Parking Structure",
+        "Commissioner's Office",
+        "Evidence Transfer Bay"
       ],
       "maps": [
         "LARGE · LAPD TOWER MAP",
@@ -3138,6 +3888,87 @@
           "objectives": "Obtain the original record; identify who accessed it; protect the source.",
           "trigger": "A staff member challenges the investigator or access is logged.",
           "failure": "The record is moved; another source must corroborate it."
+        },
+        {
+          "location": "Records Annex",
+          "size": "SMALL",
+          "purpose": "Restricted records search and identity verification.",
+          "setup": "Mark public counter, secure stacks, terminal stations and staff access.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Evidence Intake",
+          "size": "SMALL",
+          "purpose": "Evidence chain-of-custody review.",
+          "setup": "Mark intake counter, lockers, processing desk and secure exit.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Internal Review Suite",
+          "size": "SMALL",
+          "purpose": "Formal internal review and witness protection.",
+          "setup": "Mark hearing room, side offices, security desk and exits.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Secure Interview Room",
+          "size": "SMALL",
+          "purpose": "Interview a protected witness or compromised officer.",
+          "setup": "Mark interview room, observation room and secure corridor.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Archive Sublevel",
+          "size": "SMALL",
+          "purpose": "Recover sealed records from a restricted archive.",
+          "setup": "Mark archive aisles, terminal, service lift and emergency exit.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Communications Hub",
+          "size": "SMALL",
+          "purpose": "Trace calls and internal messages.",
+          "setup": "Mark operator desks, relay racks, monitoring terminal and access door.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Parking Structure",
+          "size": "LARGE",
+          "purpose": "Surveillance and tailing in a controlled environment.",
+          "setup": "Mark ramps, stairwells, parked vehicles and exits.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Commissioner's Office",
+          "size": "SMALL",
+          "purpose": "Confront senior command and secure authorisation.",
+          "setup": "Mark reception, private office, secure terminal and corridor.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
+          "location": "Evidence Transfer Bay",
+          "size": "LARGE",
+          "purpose": "Intercept the final movement of compromised evidence.",
+          "setup": "Mark loading bay, transfer vehicle, cover and security checkpoint.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
         }
       ],
       "hypothesisQuestions": [
@@ -3168,9 +3999,7 @@
           "name": "LAPD TOWER",
           "short": "LAPD Tower investigation",
           "overview": "LAPD Tower is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [
-            "Inspector Crowley"
-          ],
+          "npcs": [],
           "actions": [
             {
               "id": "lapd-tower-evidence-0",
@@ -3231,9 +4060,7 @@
           "name": "COURTHOUSE",
           "short": "Courthouse investigation",
           "overview": "Courthouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [
-            "Amara Jhaveri"
-          ],
+          "npcs": [],
           "actions": [
             {
               "id": "courthouse-evidence-1",
@@ -3294,9 +4121,7 @@
           "name": "OFFICE",
           "short": "Office investigation",
           "overview": "Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [
-            "Gaff"
-          ],
+          "npcs": [],
           "actions": [
             {
               "id": "office-evidence-2",
@@ -3305,17 +4130,548 @@
               "success": {
                 "text": "You recover the evidence: A clerk saw the administrator use a dormant credential.",
                 "clueIndex": 2,
-                "unlocks": []
+                "unlocks": [
+                  "records-annex"
+                ]
               },
               "strong": {
                 "text": "You recover the evidence: A clerk saw the administrator use a dormant credential.",
                 "clueIndex": 2,
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
-                "unlocks": []
+                "unlocks": [
+                  "records-annex"
+                ]
               },
               "failure": {
                 "text": "The first approach fails and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "records-annex"
+                ]
+              }
+            },
+            {
+              "id": "office-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "records-annex"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "records-annex"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "records-annex"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "records-annex",
+          "name": "RECORDS ANNEX",
+          "short": "Records Annex investigation",
+          "overview": "Records Annex is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "records-annex-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "evidence-intake"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "evidence-intake"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "evidence-intake"
+                ]
+              }
+            },
+            {
+              "id": "records-annex-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "evidence-intake"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "evidence-intake"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "evidence-intake"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "evidence-intake",
+          "name": "EVIDENCE INTAKE",
+          "short": "Evidence Intake investigation",
+          "overview": "Evidence Intake is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "evidence-intake-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "internal-review-suite"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "internal-review-suite"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "internal-review-suite"
+                ]
+              }
+            },
+            {
+              "id": "evidence-intake-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "internal-review-suite"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "internal-review-suite"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "internal-review-suite"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "internal-review-suite",
+          "name": "INTERNAL REVIEW SUITE",
+          "short": "Internal Review Suite investigation",
+          "overview": "Internal Review Suite is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "internal-review-suite-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "secure-interview-room"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "secure-interview-room"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "secure-interview-room"
+                ]
+              }
+            },
+            {
+              "id": "internal-review-suite-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "secure-interview-room"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "secure-interview-room"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "secure-interview-room"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "secure-interview-room",
+          "name": "SECURE INTERVIEW ROOM",
+          "short": "Secure Interview Room investigation",
+          "overview": "Secure Interview Room is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "secure-interview-room-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "archive-sublevel"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "archive-sublevel"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "archive-sublevel"
+                ]
+              }
+            },
+            {
+              "id": "secure-interview-room-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "archive-sublevel"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "archive-sublevel"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "archive-sublevel"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "archive-sublevel",
+          "name": "ARCHIVE SUBLEVEL",
+          "short": "Archive Sublevel investigation",
+          "overview": "Archive Sublevel is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "archive-sublevel-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "communications-hub"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "communications-hub"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "communications-hub"
+                ]
+              }
+            },
+            {
+              "id": "archive-sublevel-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "communications-hub"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "communications-hub"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "communications-hub"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "communications-hub",
+          "name": "COMMUNICATIONS HUB",
+          "short": "Communications Hub investigation",
+          "overview": "Communications Hub is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "communications-hub-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "parking-structure"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "parking-structure"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "parking-structure"
+                ]
+              }
+            },
+            {
+              "id": "communications-hub-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "parking-structure"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "parking-structure"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "parking-structure"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "parking-structure",
+          "name": "PARKING STRUCTURE",
+          "short": "Parking Structure investigation",
+          "overview": "Parking Structure is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "parking-structure-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "commissioner-s-office"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "commissioner-s-office"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "commissioner-s-office"
+                ]
+              }
+            },
+            {
+              "id": "parking-structure-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "commissioner-s-office"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "commissioner-s-office"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "commissioner-s-office"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "commissioner-s-office",
+          "name": "COMMISSIONER'S OFFICE",
+          "short": "Commissioner's Office investigation",
+          "overview": "Commissioner's Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "commissioner-s-office-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": [
+                  "evidence-transfer-bay"
+                ]
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": [
+                  "evidence-transfer-bay"
+                ]
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": [
+                  "evidence-transfer-bay"
+                ]
+              }
+            },
+            {
+              "id": "commissioner-s-office-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "evidence-transfer-bay"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "evidence-transfer-bay"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "evidence-transfer-bay"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "evidence-transfer-bay",
+          "name": "EVIDENCE TRANSFER BAY",
+          "short": "Evidence Transfer Bay investigation",
+          "overview": "Evidence Transfer Bay is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [],
+          "actions": [
+            {
+              "id": "evidence-transfer-bay-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
                 "unlocks": []
               }
             }
@@ -3326,7 +4682,7 @@
         "lapd-tower",
         "courthouse"
       ],
-      "finalScene": "office"
+      "finalScene": "evidence-transfer-bay"
     },
     {
       "id": "the-last-light",
@@ -3764,6 +5120,24 @@
                 "text": "The first approach fails and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": []
+              }
+            },
+            {
+              "id": "sea-wall-final-stand-off",
+              "title": "FINAL STAND-OFF · STOP THE TRANSFER",
+              "prompt": "Choose the approach. Use Stealth to reach the control point unseen, Manipulation or Connections to turn security or negotiate with Vale, Tech to interrupt the transfer, or the appropriate combat skills if the confrontation becomes violent. Resolve all rolls using the Core Rulebook. Use the Sea Wall map for positioning, cover and the final confrontation.",
+              "success": {
+                "text": "You stop the transfer and reach Vale. Resolve the final outcome: secure the archive, protect the witnesses and take Vale into custody.",
+                "clueIndex": 4
+              },
+              "strong": {
+                "text": "You seize control of the site, stop the transfer and secure the witnesses before the security team can regroup.",
+                "clueIndex": 4,
+                "bonusText": "You recover an intact archive key that can expose the entire network."
+              },
+              "failure": {
+                "text": "The transfer advances and the security team takes position. You can still attempt the objective, but the opposition has the advantage.",
+                "alternateText": "An emergency service route remains open; a final approach is still possible."
               }
             }
           ]
