@@ -5252,3 +5252,13 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .runner-location-description{padding-top:10px}
 .runner-location-description[hidden]{display:none}
 .runner-location-card.official-location-card .runner-location-actions .runner-location-edit{display:none}
+
+
+/* BUILD 0.5.318 — compact default location headers and animated expand indicator. */
+.runner-location-card.official-location-card .runner-location-card-top{gap:2px;min-height:0}
+.runner-location-card.official-location-card .runner-location-card-details{gap:2px}
+.runner-location-card.official-location-card h2{margin-top:0}
+.runner-location-card-top:after{content:'';display:block;grid-column:2;grid-row:1;width:12px;height:2px;margin:0 2px;background:var(--accent);align-self:center;transition:transform .22s ease}
+.runner-location-card-top:before{content:'';display:block;grid-column:2;grid-row:1;width:2px;height:12px;margin:0 7px;background:var(--accent);align-self:center;z-index:1;transition:transform .22s ease,opacity .22s ease}
+.runner-location-card-top[aria-expanded="true"]:before{transform:rotate(90deg);opacity:0}
+@media(prefers-reduced-motion:reduce){.runner-location-card-top:before,.runner-location-card-top:after{transition:none}}
