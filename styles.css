@@ -5200,3 +5200,26 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .personal-history-origin{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line-soft)}
 .personal-history-origin p{margin:6px 0 0;color:var(--secondary);font-size:12px;line-height:1.5}
 #personalHistoryEditor>label:has([data-character="origin"]){margin-bottom:4px}
+
+
+/* BUILD 0.5.314 — unify the read-only personal history as a calm story view. */
+#personalHistoryReading{display:flex;flex-direction:column;gap:16px}
+#personalHistoryReading .personal-history-origin,
+#personalHistoryReading .personal-history-memory,
+#personalHistoryReading .personal-history-details,
+#personalHistoryReading .personal-history-section{display:block}
+#personalHistoryReading .personal-history-origin{margin:0;padding:0 0 13px;border-bottom:1px solid var(--line-soft)}
+#personalHistoryReading .personal-history-kicker{margin:0 0 5px;color:var(--muted);font:500 10px/1.4 Barlow,Arial,sans-serif;letter-spacing:1.3px}
+#personalHistoryReading .personal-history-origin p,
+#personalHistoryReading .personal-history-story,
+#personalHistoryReading .personal-history-section p{margin:0 0 9px;color:var(--text);font:400 14px/1.65 Barlow,Arial,sans-serif;letter-spacing:.01em}
+#personalHistoryReading .personal-history-origin p:last-child,
+#personalHistoryReading .personal-history-story p:last-child,
+#personalHistoryReading .personal-history-section p:last-child{margin-bottom:0}
+#personalHistoryReading .personal-history-memory{padding:0 0 14px;border-bottom:1px solid var(--line-soft)}
+#personalHistoryReading .personal-history-memory h2{margin:0 0 8px;color:var(--text);font:500 17px/1.4 Barlow,Arial,sans-serif;letter-spacing:.01em}
+#personalHistoryReading .personal-history-details{display:grid;gap:15px}
+#personalHistoryReading .personal-history-section{display:block}
+#personalHistoryReading .personal-history-section .personal-history-kicker{margin-bottom:5px}
+#personalHistoryReading .personal-history-free-text{white-space:pre-wrap}
+#personalHistoryReading .personal-history-edit{margin-top:2px}
