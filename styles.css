@@ -5194,3 +5194,9 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .question-check-result>.data-label{grid-column:1/-1}
 .question-check-result strong{color:var(--text);font:600 21px 'Barlow Condensed',Arial,sans-serif;letter-spacing:1.3px}
 .question-check-roll{color:var(--accent);font-size:11px;letter-spacing:1px}
+
+
+/* BUILD 0.5.312 — Blade Runner Origin picklist in personal history. */
+.personal-history-origin{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line-soft)}
+.personal-history-origin p{margin:6px 0 0;color:var(--secondary);font-size:12px;line-height:1.5}
+#personalHistoryEditor>label:has([data-character="origin"]){margin-bottom:4px}
