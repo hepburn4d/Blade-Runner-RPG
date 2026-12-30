@@ -1,5 +1,5 @@
 {
-  "version": "1.1.6",
+  "version": "1.1.7",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -8055,7 +8055,7 @@
       "initialSceneIds": [
         "apartment"
       ],
-      "finalScene": "property-office",
+      "finalScene": "property-office-final",
       "pacing": {
         "maxDays": 5,
         "shiftsPerDay": 4,
@@ -8389,7 +8389,8 @@
                 "unlocks": []
               }
             }
-          ]
+          ],
+          "mapLocation": "Office"
         }
       ]
     }
