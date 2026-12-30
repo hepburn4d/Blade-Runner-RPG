@@ -5026,3 +5026,14 @@ body:has(#view-player-city-map.active){
 .shift-entry-dialog .dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .shift-entry-dialog .dialog-actions button{width:100%;margin:0}
 .danger-outline{border-color:rgba(205,65,58,.85)!important;color:#e56a62!important}
+
+
+/* BUILD 0.5.294 — Heat intensity is shown by the selector's colour. */
+.shift-heat-value{
+  background:var(--heat-colour,#b8d99b)!important;
+  border-color:var(--heat-colour,#b8d99b)!important;
+  color:#101512!important;
+  transition:background-color .22s ease,border-color .22s ease,box-shadow .22s ease;
+  box-shadow:0 0 9px color-mix(in srgb,var(--heat-colour,#b8d99b) 22%,transparent);
+}
+.shift-heat-max{display:none!important}
