@@ -1,4 +1,4 @@
-/* BUILD 0.5.410 — campaign continuity, reader-led approaches and case Heat integration. */
+/* BUILD 0.5.411 — campaign continuity, reader-led approaches and case Heat integration. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations';
