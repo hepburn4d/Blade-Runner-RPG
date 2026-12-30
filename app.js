@@ -591,6 +591,7 @@
   const personalHistoryPanel=document.getElementById('personalHistoryPanel');
   const personalHistoryReading=document.getElementById('personalHistoryReading');
   const personalHistoryEditor=document.getElementById('personalHistoryEditor');
+  const personalHistoryReadingHeading=document.querySelector('.personal-history-reading-heading');
   const editPersonalHistory=document.getElementById('editPersonalHistory');
   const donePersonalHistory=document.getElementById('donePersonalHistory');
   function addHistoryText(parent, value, className){
@@ -651,11 +652,13 @@
     }
     const editing=!personalHistoryEditor.hidden;
     personalHistoryReading.hidden=editing;
+    if(personalHistoryReadingHeading)personalHistoryReadingHeading.hidden=editing;
     editPersonalHistory.hidden=editing;
   }
   function setPersonalHistoryEditing(editing){
     personalHistoryEditor.hidden=!editing;
     personalHistoryReading.hidden=editing;
+    if(personalHistoryReadingHeading)personalHistoryReadingHeading.hidden=editing;
     editPersonalHistory.hidden=editing;
     if(!editing)renderPersonalHistory();
     // Move focus before hiding the control that was just pressed. This avoids
