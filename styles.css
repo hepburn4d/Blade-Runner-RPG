@@ -5829,3 +5829,6 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .countdown-start-chase{width:100%;margin-top:12px}
 .case-start-chase{width:100%;margin:10px 0}
 @media(max-width:360px){.countdown-event-reveals{grid-template-columns:1fr}}
+
+/* BUILD 0.5.412 — align all shift action button heights. */
+.shift-action-row>button{height:44px;min-height:44px;padding:0 12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
