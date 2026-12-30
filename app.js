@@ -61,11 +61,25 @@
   const locationEnvironments=['Abandoned','Bleak','Blocked','Breached','Chaotic','Claustrophobic','Cluttered','Confined','Crowded','Damaged','Dangerous','Dark','Decaying','Empty','Familiar','Garish','Hazy','Hidden','Isolated','Large','Lavish','Luxurious','Maze-like','Neon-lit','Noisy','Open','Rain-soaked','Ruined','Safe','Secret','Silent','Simple','Small','Stinking','Subsurface','Towering'];
   const locationPlaces=['Alley','Apartment','Arcade','Bank','Bar','Bazaar','Casino','Clinic','Club','Construction site','Data Center','Dock','Facility','Factory','Garage','Headquarters','Home','Hospital','Hotel','Lab','Library','Lobby','Monument','Municipal building','Nightclub','Office','Restaurant','Rooftop','Ruin','Safehouse','Shop','Street','Transit hub','Tunnel','Viaduct','Warehouse'];
   const locationStorageKey='br-runner-locations';
+  const officialLocationSeed=[["Sector 1 — Entertainment District","Nightclub Row",["1–2 The Snake Pit","3–4 Early Q","5–6 Metropolis"]],["Sector 1 — Entertainment District","Red Light District",["1–2 Happy Jack’s Casino","3–4 Paradise Evolution","5–6 Kumite"]],["Sector 1 — Entertainment District","Beauty Parlors",["1–2 Bright Eyes Beauty Salon","3–4 Aphrodite","5–6 Roxbox"]],["Sector 1 — Entertainment District","Mid-City",["1–2 Rag Row","3–4 Magazine Mile","5–6 A & B Sports Arena"]],["Sector 2 — Arts District","Hysteria Hall",["1–2 Arcade","3–4 Multiplex","5–6 Crazy Legs Larry Used Autos"]],["Sector 2 — Arts District","University of Los Angeles",["1–2 University Library","3–4 Dean’s Office","5–6 Student Dorms"]],["Sector 2 — Arts District","University of Los Angeles Medical Center",["1–2 Medical Research Lab","3–4 Coma Ward","5–6 Hospital Basement"]],["Sector 4 — Industrial District","Wallace HQ",["1–2 Reception Area","3 Wallace Records Library","4 Memory Vaults","5–6 Executive Suite"]],["Sector 4 — Industrial District","Chinatown",["1–2 Ona Bar","3–4 Shanghai Export & Import","5–6 Hutong Alley"]],["Sector 4 — Industrial District","DNA Row",["1–2 MirrorWare Industries","3–4 Atinko Biowares","5–6 Nekko Corporation"]],["Sector 4 — Industrial District","Hawker’s Circle",["1 Kingston Kitchen","2 Runner Surplus","3 Piss Alley","4 Howey Lee’s","5 Karma Bar","6 Kabukicho Arcade"]],["Sector 4 — Industrial District","Animoid Row",["1 Van Ness Pet Hospital","2 The Fish Ladies","3 Runciters Zoological","4 The Dragonfly","5 Prawn Shop & Aquatic Emporium","6 Abdul Ben Hassan’s Reptiles"]],["Sector 5 — Central District","LAPD Headquarters",["1 Rep Detect Unit","2 Armory","3 Crime Lab","4 Mainframe","5 Morgue","6 Training Grounds"]],["Sector 5 — Central District","City Hall",["1 City Hall Grand Stairs","2 LA Courthouse","3 Press Area","4 Independent Sentinel","5 Mayor’s Office","6 District Attorney’s Office"]],["Sector 5 — Central District","Little Tokyo Shopping District",["1 White Dragon Noodle Bar","2 Burger Burger Burger","3 Shinjuku Alley","4–5 Vending Mall","6 Edo Megastore"]],["Sector 5 — Central District","Bar District",["1–2 Naplopo","3–4 Bibi’s Bar","5–6 Level 44"]],["Sector 5 — Central District","LAPD Housing",["1–2 Burt Jackson Block","3–4 Venderton Gardens","5–6 Black’n’Blue Bar"]],["Sector 9 — Commercial District","Fashion District",["1–2 Razdora Eatery","3–4 Markova Ballroom","5–6 Ogilvy’s Auction"]],["Sector 9 — Commercial District","Financial District",["1–2 LA Stock Exchange","3–4 Walton Gardens","5–6 Shaw Financial"]],["Sector 9 — Commercial District","Grand Central Market",["1–2 Wakasani’s Seafood","3–4 Mumbai Spice Co","5–6 Walter & Knecht Antique Books"]],["Sector 9 — Commercial District","La Central Library",["1–2 Grand Lobby","3–4 Newspaper Archive","5–6 Special Collection Vault"]],["Sector 9 — Commercial District","Retirement Row",["1–2 LA Viaduct","3–4 Abandoned Subway Station","5–6 Crashed Spinner"]],["Sector 12 — LAX Spaceport","LAX",["1–2 Off-World Spaceport Terminal","3 On-World Domestic Terminal","4 Control Tower","5 Customs Office","6 Hotel Madison"]],["Sector 12 — LAX Spaceport","Warehouse District",["1–2 Logistics Hub D","3–4 Maeve’s Bar","5–6 Container Crane 141"]],["Sector 12 — LAX Spaceport","Sea Wall Docks",["1–2 LA Queen, Smuggler Ship","3–4 Sea Wall Watch Station","5–6 Wreck of Empress Sarah"]],["Beyond Downtown","The Energy Empire",["1–2 Protein Farm","3–4 Power Plant","5–6 Transport Hub"]],["Beyond Downtown","Los Angeles Hills",["1–2 Refugee Camp","3–4 Low Income Housing Project","5–6 Abandoned Building Site"]],["Beyond Downtown","Santa Barbara",["1–2 De Vries Mansion","3–4 Jenkins Family Estate","5–6 Abandoned Resort"]],["Beyond Downtown","San Diego Trash Mesa",["1–2 Labor Camp","3–4 Off-Grid R&D Lab","5–6 Scavenge Yard"]],["Beyond Downtown","The Kipple",["1–2 Crashed Transport","3–4 Scavenger Camp","5–6 Waste Processing Station"]]];
+  const officialLocationSeedKey='br-runner-official-locations-p226-227';
+
   let runnerLocations=[];try{runnerLocations=JSON.parse(localStorage.getItem(locationStorageKey)||'[]')}catch(_){runnerLocations=[]}
   if(!Array.isArray(runnerLocations))runnerLocations=[];
+  if(!localStorage.getItem(officialLocationSeedKey)){
+    const existingIds=new Set(runnerLocations.map(item=>item.id));
+    officialLocationSeed.forEach(([sector,area,entries],index)=>{
+      const id='official-p226-227-'+String(index+1).padStart(2,'0');
+      if(!existingIds.has(id))runnerLocations.push({id,name:area,place:area,environment:'DEFAULT LOCATION',sector,description:entries.join('\\n')+'\\n\\nSource: Core Rulebook, pp. 226–227.',official:true});
+    });
+    try{localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));localStorage.setItem(officialLocationSeedKey,'1');}catch(_){}
+  }
+
   runnerLocations.sort((x,y)=>(x.name||x.place||'').localeCompare(y.name||y.place||'',undefined,{sensitivity:'base'}));
   const locationList=document.getElementById('runnerLocationList');
   const locationCount=document.getElementById('locationCount');
+  const locationSectorFilter=document.getElementById('locationSectorFilter');
+  const locationFilterCurrent=document.getElementById('locationFilterCurrent');
   const locationDialog=document.getElementById('createLocationDialog');
   const locationEnvironment=document.getElementById('locationEnvironment');
   const locationPlace=document.getElementById('locationPlace');
@@ -79,9 +93,13 @@
     if(!locationList)return;
     locationList.replaceChildren();
     if(locationCount)locationCount.textContent=runnerLocations.length?(runnerLocations.length+' LOCATION'+(runnerLocations.length===1?'':'S')+' FILED'):'NO LOCATIONS FILED';
-    if(!runnerLocations.length){const empty=document.createElement('p');empty.className='muted location-empty';empty.textContent='No locations recorded. Create a location to begin building your city index.';locationList.append(empty);return;}
-    runnerLocations.forEach(location=>{
+    const activeSector=locationSectorFilter?.value||'';
+    if(locationFilterCurrent)locationFilterCurrent.textContent=activeSector||'ALL SECTORS';
+    const visibleLocations=runnerLocations.filter(location=>!activeSector||location.sector===activeSector);
+    if(!visibleLocations.length){const empty=document.createElement('p');empty.className='muted location-empty';empty.textContent=runnerLocations.length?'No locations found in this sector.':'No locations recorded. Create a location to begin building your city index.';locationList.append(empty);return;}
+    visibleLocations.forEach(location=>{
       const card=document.createElement('article');card.className='runner-location-card';
+      if(location.official)card.classList.add('official-location-card');
       const top=document.createElement('div');top.className='runner-location-card-top';
       const details=document.createElement('div');details.className='runner-location-card-details';
       const environment=document.createElement('span');environment.className='data-label';environment.textContent=location.environment;
@@ -95,10 +113,18 @@
       const remove=document.createElement('button');remove.type='button';remove.className='outline-button danger-outline runner-location-delete';remove.textContent='DELETE';remove.setAttribute('aria-label','Delete '+(location.name||location.place));remove.addEventListener('click',()=>{runnerLocations=runnerLocations.filter(item=>item.id!==location.id);localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));renderRunnerLocations();});
       const edit=document.createElement('button');edit.type='button';edit.className='outline-button runner-location-edit';edit.textContent='EDIT';edit.setAttribute('aria-label','Edit '+(location.name||location.place));edit.addEventListener('click',()=>openEditLocation(location.id));
       actions.append(remove,edit);top.append(actions);card.append(top);
-      if(location.description){const description=document.createElement('p');description.textContent=location.description;card.append(description);}
+      if(location.description){
+        if(location.official){
+          const list=document.createElement('ul');list.className='location-entry-list';
+          location.description.split('\\n').filter(line=>line&&!line.startsWith('Source:')).forEach(line=>{const item=document.createElement('li');item.textContent=line;list.append(item);});
+          card.append(list);
+          const source=document.createElement('span');source.className='location-source-tag';source.textContent='CORE RULEBOOK · PP. 226–227';card.append(source);
+        }else{const description=document.createElement('p');description.textContent=location.description;card.append(description);}
+      }
       locationList.append(card);
     });
   }
+  locationSectorFilter?.addEventListener('change',renderRunnerLocations);
   function openCreateLocation(){
     if(!locationDialog)return;
     editingLocationId=null;
