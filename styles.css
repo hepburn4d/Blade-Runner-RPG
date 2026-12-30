@@ -5182,3 +5182,15 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .downtime-event-primary{margin:12px 0 0;color:var(--text);font-size:13px;line-height:1.55}
 .downtime-event-detail{margin-top:13px;padding-top:12px;border-top:1px solid var(--line-soft)}
 .downtime-event-detail p{margin:7px 0 0;color:var(--secondary);font-size:12px;line-height:1.55}
+
+
+/* BUILD 0.5.311 — Game Runner Question Check. */
+.question-check-panel{margin-top:12px;padding:15px 14px}
+.question-check-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.question-check-heading .source-note{margin:5px 0 0;line-height:1.4}
+.question-check-die{color:var(--accent);font:600 16px 'Barlow Condensed',Arial,sans-serif;letter-spacing:1px}
+.question-check-button{width:100%;min-height:46px;margin-top:14px}
+.question-check-result{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;margin-top:13px;padding:12px;border:1px solid var(--line-soft);background:rgba(0,0,0,.24)}
+.question-check-result>.data-label{grid-column:1/-1}
+.question-check-result strong{color:var(--text);font:600 21px 'Barlow Condensed',Arial,sans-serif;letter-spacing:1.3px}
+.question-check-roll{color:var(--accent);font-size:11px;letter-spacing:1px}
