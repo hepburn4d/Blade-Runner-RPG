@@ -5078,3 +5078,11 @@ dialog[tabindex="-1"]:focus-visible{outline:none;}
   dialog select:focus:not(:focus-visible),
   dialog textarea:focus:not(:focus-visible){outline:none;box-shadow:none;}
 }
+
+
+/* BUILD 0.5.299 — keep modal focus on the dialog surface, not its first action. */
+dialog[tabindex="-1"]{outline:none!important;}
+dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!important;box-shadow:none!important;}
+@media (hover:none), (pointer:coarse){
+  dialog button:focus:not(:focus-visible),dialog input:focus:not(:focus-visible),dialog select:focus:not(:focus-visible),dialog textarea:focus:not(:focus-visible){outline:none!important;box-shadow:none!important;}
+}
