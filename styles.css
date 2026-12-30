@@ -5296,3 +5296,11 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 }
 .runner-location-card-top[aria-expanded="true"]:after{content:'+'!important;transform:rotate(45deg)}
 @media(prefers-reduced-motion:reduce){.runner-location-card-top:after{transition:none}}
+
+
+/* BUILD 0.5.321 — compress Events panels and align Heat info control. */
+.runner-event-heat-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.runner-event-heat-heading .info-link{flex:0 0 auto;margin:0}
+.runner-heat-description::first-letter{font-weight:400!important}
+.downtime-event-heading,.question-check-heading{margin-bottom:9px}
+.downtime-event-panel,.question-check-panel{padding-top:12px;padding-bottom:12px}
