@@ -5327,9 +5327,12 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 @media(prefers-reduced-motion:reduce){.location-filter summary:after{transition:none}}
 
 
-/* BUILD 0.5.324 — Game Runner More archives, NPC files and shared reference entry. */
-.runner-more-grid{grid-template-columns:1fr}
-.runner-more-grid .runner-tile{min-height:94px}
+/* BUILD 0.5.327 — Compact and align the two More menus. */
+.runner-more-grid{grid-template-columns:1fr;gap:12px;border:0}
+.runner-more-grid .runner-tile{min-height:68px;padding:10px 14px;border:1px solid var(--line-soft);gap:0}
+.runner-more-grid .runner-tile small{display:none}
+.player-utilities{padding:0;margin:0;border:0;background:transparent;gap:12px}
+.player-tool-button{min-height:68px;padding:10px 14px}
 .runner-npc-dialog{width:min(560px,calc(100% - 28px));max-height:min(86vh,820px);overflow:visible}
 .runner-npc-dialog .dialog-frame{max-height:min(86vh,820px);overflow-y:auto}
 .runner-create-npc{width:100%;margin:0 0 12px}
