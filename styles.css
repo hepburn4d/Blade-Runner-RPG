@@ -5569,3 +5569,11 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .case-string-key{display:inline-flex;align-items:center;gap:6px}
 .case-string-key:before{content:'';display:inline-block;width:20px;border-top:2px solid}
 .case-string-key-red:before{border-color:#a51f27}.case-string-key-green:before{border-color:#5fae78;border-top-style:dashed}
+
+/* BUILD 0.5.373 — distinct edge-pinned red and green case threads. */
+.case-string-pin{position:absolute;z-index:2;width:7px;height:7px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px rgba(5,8,11,.85)}
+.case-string-pin-red{background:#a51f27;border:1px solid #d66a64}
+.case-string-pin-green{background:#5fae78;border:1px solid #9bd4a9}
+.case-green-string{fill:none;stroke:#5fae78;stroke-width:1.15;stroke-linecap:round;opacity:.96;filter:none;stroke-dasharray:none;pointer-events:none}
+.case-red-string{stroke-width:1.5}
+.case-string-key-green:before{border-top-style:solid}
