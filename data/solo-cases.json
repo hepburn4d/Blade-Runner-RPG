@@ -161,6 +161,194 @@
           "clueIndex": 3,
           "trigger": "The retired identity trail exposes a sealed LAPD internal-affairs reference."
         }
+      ],
+      "initialSceneIds": [
+        "apartment"
+      ],
+      "finalScene": "records-transfer",
+      "scenes": [
+        {
+          "id": "apartment",
+          "name": "APARTMENT",
+          "short": "The sealed crime scene",
+          "overview": "A narrow apartment with the victim's work clothes still laid out. The wall panel beside the desk is newer than the surrounding fittings. A neighbour watches from the opposite doorway.",
+          "npcs": [
+            "Merrily"
+          ],
+          "actions": [
+            {
+              "id": "apartment-panel",
+              "title": "Examine the replaced wall panel",
+              "prompt": "Inspect the damaged panel and surrounding fittings. Resolve an appropriate observation or technical check using the Core Rulebook.",
+              "success": {
+                "text": "You identify tool marks beneath the fresh sealant. The panel was removed and replaced after the victim died. A faint manufacturer mark points to a supplier in the Office records.",
+                "clueIndex": 0,
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "strong": {
+                "text": "You identify the replacement panel and recover a trace of the original mounting compound. The supplier mark is intact, and a small fibre caught behind the frame matches the victim's work clothing.",
+                "clueIndices": [
+                  0
+                ],
+                "bonusText": "The fibre suggests the panel was handled during the staging of the scene.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "failure": {
+                "text": "The panel is damaged further during the search. You cannot establish when it was replaced.",
+                "alternateText": "A fresh delivery label in the refuse chute bears the supplier's district code. The Office may be able to trace it.",
+                "unlocks": [
+                  "office"
+                ]
+              }
+            },
+            {
+              "id": "apartment-neighbour",
+              "title": "Interview the neighbour",
+              "prompt": "The neighbour insists they heard nothing, but their account changes when asked about the building's night sounds. Use an appropriate interrogation or manipulation check.",
+              "success": {
+                "text": "The neighbour recalls a low electrical hum and a brief impact, despite initially claiming silence. Their account places someone inside the apartment after the victim's last recorded message.",
+                "clueIndex": 1,
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "strong": {
+                "text": "The neighbour admits the sound is embedded in a memory they cannot fully trust. They describe a second person leaving with a maintenance case.",
+                "clueIndices": [
+                  1
+                ],
+                "bonusText": "The maintenance case had a distinctive municipal service marking. Check the records at the Office.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "failure": {
+                "text": "The neighbour closes the door and refuses further questions.",
+                "alternateText": "As the door closes, you notice a maintenance access code written on the frame. The building manager can identify the service contractor.",
+                "unlocks": [
+                  "office"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "office",
+          "name": "OFFICE",
+          "short": "Supply records and contractor trail",
+          "overview": "A cramped supplier's office, stacked with delivery ledgers and obsolete terminals. The clerk recognises the victim's name but is reluctant to discuss a disputed delivery.",
+          "npcs": [
+            "Sander Pim"
+          ],
+          "actions": [
+            {
+              "id": "office-ledger",
+              "title": "Trace the replacement panel",
+              "prompt": "Search the delivery ledger or question the clerk about the panel supplier. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "The ledger shows a delivery signed for by a person officially recorded as deceased. The signature was accepted using a retired identity credential.",
+                "clueIndex": 2,
+                "unlocks": [
+                  "lapd-tower"
+                ]
+              },
+              "strong": {
+                "text": "You identify the false signature and the person who authorised the delivery. A copy of the dispatch record includes an internal LAPD reference.",
+                "clueIndices": [
+                  2
+                ],
+                "bonusText": "The clerk quietly provides the dispatch reference before the record is removed.",
+                "unlocks": [
+                  "lapd-tower",
+                  "records-transfer"
+                ]
+              },
+              "failure": {
+                "text": "The clerk refuses to release the ledger and claims the records are confidential.",
+                "alternateText": "A delivery driver remembers the address and the unusual retired-identity authorisation. Their route sheet may still exist.",
+                "unlocks": [
+                  "lapd-tower"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "lapd-tower",
+          "name": "LAPD TOWER",
+          "short": "Retired identity access trace",
+          "overview": "The records floor is quiet. A terminal displays an access warning against the victim's retired credentials. An internal-affairs flag is attached to the file.",
+          "npcs": [
+            "Inspector Crowley"
+          ],
+          "actions": [
+            {
+              "id": "tower-trace",
+              "title": "Recover the archive access trace",
+              "prompt": "Request the access log and establish whether the retired identity was used legitimately. Use an appropriate official procedure and check.",
+              "success": {
+                "text": "The access trace confirms that the victim's credentials were used after their death to enter the archive containing the altered memory records.",
+                "clueIndex": 3,
+                "unlocks": [
+                  "records-transfer"
+                ]
+              },
+              "strong": {
+                "text": "You recover the access trace and identify the contractor account that initiated the archive session. The account points directly to the records-transfer office.",
+                "clueIndices": [
+                  3
+                ],
+                "bonusText": "The audit trail also reveals that the archive purge has been scheduled.",
+                "unlocks": [
+                  "records-transfer"
+                ]
+              },
+              "failure": {
+                "text": "The request is flagged and the records terminal locks the file.",
+                "alternateText": "Inspector Crowley recognises the retired credential pattern and gives you the location of the records-transfer office, but warns that the audit trail may be wiped.",
+                "unlocks": [
+                  "records-transfer"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "records-transfer",
+          "name": "RECORDS-TRANSFER OFFICE",
+          "short": "Final confrontation · restricted archive",
+          "overview": "A contractor is preparing to move the remaining archive fragments. The neighbour's testimony, the false delivery and the retired credential trail converge here. This is the case's final confrontation.",
+          "npcs": [
+            "Inspector Crowley",
+            "Merrily"
+          ],
+          "actions": [
+            {
+              "id": "transfer-confrontation",
+              "title": "Confront the records contractor",
+              "prompt": "Choose an approach: expose the evidence, protect the witness, negotiate for the archive, or intervene before the records are destroyed. Resolve checks and any confrontation using the Core Rulebook.",
+              "success": {
+                "text": "The contractor's account collapses under the combined evidence. You can secure the surviving archive and decide how to protect the witness.",
+                "clueIndex": 4
+              },
+              "strong": {
+                "text": "You secure the archive, establish the contractor's role and preserve the neighbour's testimony without exposing their memory condition.",
+                "clueIndices": [
+                  4
+                ],
+                "bonusText": "The contractor offers the name of the person who ordered the purge. This may seed a future case."
+              },
+              "failure": {
+                "text": "The contractor escapes with part of the archive and the witness is left exposed.",
+                "alternateText": "A partial transfer manifest survives. It gives you a new lead, but the case outcome is compromised."
+              }
+            }
+          ]
+        }
       ]
     },
     {
