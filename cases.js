@@ -55,6 +55,7 @@ function renderHypotheses(p,c,pr){
  const current=currentShiftKey(),list=el('div','case-hypothesis-list');
  if(!pr.hypotheses.length)para(list,'NO HYPOTHESES RECORDED');
  pr.hypotheses.forEach(h=>{
+  if(!h.lastCheck&&Array.isArray(h.checks)&&h.checks.length)h.lastCheck=h.checks[h.checks.length-1];
   const card=el('article','case-hypothesis-card'),dice=h.dice||[6],rating=dice.map(d=>'D'+d).join(' + ');
   const head=el('div','case-hypothesis-heading');head.append(el('span','case-hypothesis-rating',rating));card.append(head);
   const statement=[h.title||'',h.description||''].filter(Boolean).join(' — ');
