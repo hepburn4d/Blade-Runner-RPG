@@ -5160,3 +5160,9 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .runner-heat-description{flex:1;color:#fff;font-size:12px;line-height:1.45;letter-spacing:.1px}
 .runner-heat-description::first-letter{font-weight:700}
 .runner-event-heat-control .shift-heat-row>div{flex:0 0 auto}
+
+
+/* BUILD 0.5.310 — right-to-left countdown check progress dots. */
+.countdown-progress{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;flex:0 0 auto;padding:4px 0}
+.countdown-progress span{display:block;width:7px;height:7px;border:1px solid var(--muted);border-radius:50%;background:transparent;opacity:.75}
+.countdown-progress span.filled{border-color:var(--accent);background:var(--accent);opacity:1;box-shadow:0 0 5px rgba(220,190,110,.35)}
