@@ -67,7 +67,65 @@
         "Expose the witness's memory manipulation and risk destroying their trust.",
         "Secure the records but allow the contractor to escape."
       ],
-      "next": null
+      "next": null,
+      "tags": [
+        "SOLO CASES"
+      ],
+      "cardRefs": [
+        {
+          "name": "Merrily",
+          "type": "PROFILE",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Sander Pim",
+          "type": "PROFILE",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Inspector Crowley",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        }
+      ],
+      "newspaperRefs": [
+        "sentinel-1659"
+      ],
+      "mapScenes": [
+        {
+          "location": "Apartment",
+          "size": "SMALL",
+          "purpose": "Crime-scene search, witness contact or discreet entry.",
+          "setup": "Start at the public entrance; mark the main evidence and adjoining occupied space.",
+          "objectives": "Document the scene; find a physical trace; speak to the occupant or neighbour.",
+          "trigger": "A witness notices interference or the search disturbs evidence.",
+          "failure": "The clue remains available through another route, but time or trust is lost."
+        },
+        {
+          "location": "LAPD Tower",
+          "size": "LARGE",
+          "purpose": "Official records access, internal investigation or confrontation.",
+          "setup": "Mark public reception, restricted offices, records access and lift/stair exits.",
+          "objectives": "Obtain a file; identify an access trail; protect a witness.",
+          "trigger": "A supervisor challenges access or the system logs an unauthorised request.",
+          "failure": "The file is sealed or investigator reported; another official source may exist."
+        },
+        {
+          "location": "Office",
+          "size": "SMALL",
+          "purpose": "Records review, interview or document recovery.",
+          "setup": "Start at reception; use desks and filing areas as evidence zones.",
+          "objectives": "Obtain the original record; identify who accessed it; protect the source.",
+          "trigger": "A staff member challenges the investigator or access is logged.",
+          "failure": "The record is moved; another source must corroborate it."
+        }
+      ],
+      "hypothesisQuestions": [
+        "What happened?",
+        "Who was responsible?",
+        "What were the motive, means and opportunity?",
+        "Which independent evidence supports or contradicts the conclusion?"
+      ]
     },
     {
       "id": "ghosts-machine",
@@ -128,7 +186,62 @@
         "Expose the proxy but lose the engineer's testimony.",
         "Accept a corporate explanation and leave the identity fraud unresolved."
       ],
-      "next": "price-of-freedom"
+      "next": "price-of-freedom",
+      "tags": [
+        "SOLO CASES"
+      ],
+      "cardRefs": [
+        {
+          "name": "Aahna \"Ash\" Ashina",
+          "type": "PROFILE",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Luv",
+          "type": "PROFILE",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Jelle Schylar",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Quell",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        }
+      ],
+      "newspaperRefs": [
+        "sentinel-1660",
+        "sentinel-1661"
+      ],
+      "mapScenes": [
+        {
+          "location": "Workshop",
+          "size": "SMALL",
+          "purpose": "Technical inspection, forensic work or specialist meeting.",
+          "setup": "Use benches and equipment as search zones; mark the relevant device.",
+          "objectives": "Inspect equipment; recover a diagnostic; identify the technician.",
+          "trigger": "Equipment is powered down, a technician arrives or an alarm is raised.",
+          "failure": "Evidence is incomplete; the specialist may become suspicious."
+        },
+        {
+          "location": "Nightclub",
+          "size": "LARGE",
+          "purpose": "Surveillance, social investigation, tailing or confrontation.",
+          "setup": "Start at the public entrance; mark dance floor, booths, service access and exits.",
+          "objectives": "Identify a person of interest; follow a suspect; reach a restricted area.",
+          "trigger": "Security challenges entry or a suspect notices the tail.",
+          "failure": "The target moves elsewhere and the countdown advances."
+        }
+      ],
+      "hypothesisQuestions": [
+        "What happened?",
+        "Who was responsible?",
+        "What were the motive, means and opportunity?",
+        "Which independent evidence supports or contradicts the conclusion?"
+      ]
     },
     {
       "id": "price-of-freedom",
@@ -190,7 +303,70 @@
         "The broker is exposed and the route is lost.",
         "The missing Replicant is returned to the owner against their wishes."
       ],
-      "next": null
+      "next": null,
+      "tags": [
+        "SOLO CASES"
+      ],
+      "cardRefs": [
+        {
+          "name": "Mikhail Bodrov",
+          "type": "PROFILE",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Mariette",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Freysa Sadeghpour",
+          "type": "PROFILE",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Szal",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        }
+      ],
+      "newspaperRefs": [
+        "sentinel-1659"
+      ],
+      "mapScenes": [
+        {
+          "location": "Apartment",
+          "size": "SMALL",
+          "purpose": "Crime-scene search, witness contact or discreet entry.",
+          "setup": "Start at the public entrance; mark the main evidence and adjoining occupied space.",
+          "objectives": "Document the scene; find a physical trace; speak to the occupant or neighbour.",
+          "trigger": "A witness notices interference or the search disturbs evidence.",
+          "failure": "The clue remains available through another route, but time or trust is lost."
+        },
+        {
+          "location": "Bar",
+          "size": "SMALL",
+          "purpose": "Interview, contact meeting, surveillance or hand-off.",
+          "setup": "Start near the entrance; mark the bar, booths and exits.",
+          "objectives": "Identify the contact; obtain a credible account; observe a hand-off.",
+          "trigger": "A contact recognises the investigator or a meeting turns hostile.",
+          "failure": "The contact leaves, but a secondary lead remains."
+        },
+        {
+          "location": "Warehouse",
+          "size": "LARGE",
+          "purpose": "Infiltration, search, pursuit, extraction or confrontation.",
+          "setup": "Start at an entry point; mark cargo lanes, office space, exits and cover.",
+          "objectives": "Locate the manifest or target; secure evidence; extract a person or leave unseen.",
+          "trigger": "A guard spots movement, an alarm activates or the target attempts escape.",
+          "failure": "Opposition is alerted; the objective remains possible at greater risk."
+        }
+      ],
+      "hypothesisQuestions": [
+        "What happened?",
+        "Who was responsible?",
+        "What were the motive, means and opportunity?",
+        "Which independent evidence supports or contradicts the conclusion?"
+      ]
     },
     {
       "id": "dead-air",
@@ -245,7 +421,54 @@
         "Clear the technician but fail to prevent a second incident.",
         "Accept the official account and leave the underlying hazard in place."
       ],
-      "next": null
+      "next": null,
+      "tags": [
+        "SOLO CASES"
+      ],
+      "cardRefs": [
+        {
+          "name": "Gimmick",
+          "type": "PROFILE",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Misha",
+          "type": "PROFILE",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Aemon Piek",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        }
+      ],
+      "newspaperRefs": [],
+      "mapScenes": [
+        {
+          "location": "Factory",
+          "size": "LARGE",
+          "purpose": "Industrial crime-scene investigation, sabotage inquiry or extraction.",
+          "setup": "Mark incident area, control station, maintenance access and worker routes.",
+          "objectives": "Inspect the failed component; recover maintenance evidence; interview a worker.",
+          "trigger": "A supervisor intervenes or an unsafe system is reactivated.",
+          "failure": "Repairs alter the scene; a witness or log becomes the alternate route."
+        },
+        {
+          "location": "Office",
+          "size": "SMALL",
+          "purpose": "Records review, interview or document recovery.",
+          "setup": "Start at reception; use desks and filing areas as evidence zones.",
+          "objectives": "Obtain the original record; identify who accessed it; protect the source.",
+          "trigger": "A staff member challenges the investigator or access is logged.",
+          "failure": "The record is moved; another source must corroborate it."
+        }
+      ],
+      "hypothesisQuestions": [
+        "What happened?",
+        "Who was responsible?",
+        "What were the motive, means and opportunity?",
+        "Which independent evidence supports or contradicts the conclusion?"
+      ]
     },
     {
       "id": "perfect-replacement",
@@ -300,7 +523,50 @@
         "Reveal the treatment publicly and damage the family.",
         "Fail to prove fraud before the asset transfer."
       ],
-      "next": null
+      "next": null,
+      "tags": [
+        "SOLO CASES"
+      ],
+      "cardRefs": [
+        {
+          "name": "Plume",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Vinita Bhaduri",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Casper Havelock",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Aemon Piek",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        }
+      ],
+      "newspaperRefs": [],
+      "mapScenes": [
+        {
+          "location": "Office",
+          "size": "SMALL",
+          "purpose": "Records review, interview or document recovery.",
+          "setup": "Start at reception; use desks and filing areas as evidence zones.",
+          "objectives": "Obtain the original record; identify who accessed it; protect the source.",
+          "trigger": "A staff member challenges the investigator or access is logged.",
+          "failure": "The record is moved; another source must corroborate it."
+        }
+      ],
+      "hypothesisQuestions": [
+        "What happened?",
+        "Who was responsible?",
+        "What were the motive, means and opportunity?",
+        "Which independent evidence supports or contradicts the conclusion?"
+      ]
     },
     {
       "id": "last-edition",
@@ -361,7 +627,50 @@
         "Expose the source's fabrication and preserve the underlying evidence.",
         "Lose the journalist and allow the story to be buried."
       ],
-      "next": null
+      "next": null,
+      "tags": [
+        "SOLO CASES"
+      ],
+      "cardRefs": [
+        {
+          "name": "Gaff",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Brook Marlowe",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Nyles Phelan",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Han Ji Kwon",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        }
+      ],
+      "newspaperRefs": [],
+      "mapScenes": [
+        {
+          "location": "Bar",
+          "size": "SMALL",
+          "purpose": "Interview, contact meeting, surveillance or hand-off.",
+          "setup": "Start near the entrance; mark the bar, booths and exits.",
+          "objectives": "Identify the contact; obtain a credible account; observe a hand-off.",
+          "trigger": "A contact recognises the investigator or a meeting turns hostile.",
+          "failure": "The contact leaves, but a secondary lead remains."
+        }
+      ],
+      "hypothesisQuestions": [
+        "What happened?",
+        "Who was responsible?",
+        "What were the motive, means and opportunity?",
+        "Which independent evidence supports or contradicts the conclusion?"
+      ]
     },
     {
       "id": "beautiful-little-lies",
@@ -416,7 +725,70 @@
         "Rescue the guest but lose the evidence.",
         "Recover the stolen memories but leave the blackmail network intact."
       ],
-      "next": null
+      "next": null,
+      "tags": [
+        "SOLO CASES"
+      ],
+      "cardRefs": [
+        {
+          "name": "Mariette",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Quell",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Szal",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Jelle Schylar",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        }
+      ],
+      "newspaperRefs": [
+        "sentinel-1661"
+      ],
+      "mapScenes": [
+        {
+          "location": "Nightclub",
+          "size": "LARGE",
+          "purpose": "Surveillance, social investigation, tailing or confrontation.",
+          "setup": "Start at the public entrance; mark dance floor, booths, service access and exits.",
+          "objectives": "Identify a person of interest; follow a suspect; reach a restricted area.",
+          "trigger": "Security challenges entry or a suspect notices the tail.",
+          "failure": "The target moves elsewhere and the countdown advances."
+        },
+        {
+          "location": "Workshop",
+          "size": "SMALL",
+          "purpose": "Technical inspection, forensic work or specialist meeting.",
+          "setup": "Use benches and equipment as search zones; mark the relevant device.",
+          "objectives": "Inspect equipment; recover a diagnostic; identify the technician.",
+          "trigger": "Equipment is powered down, a technician arrives or an alarm is raised.",
+          "failure": "Evidence is incomplete; the specialist may become suspicious."
+        },
+        {
+          "location": "Apartment",
+          "size": "SMALL",
+          "purpose": "Crime-scene search, witness contact or discreet entry.",
+          "setup": "Start at the public entrance; mark the main evidence and adjoining occupied space.",
+          "objectives": "Document the scene; find a physical trace; speak to the occupant or neighbour.",
+          "trigger": "A witness notices interference or the search disturbs evidence.",
+          "failure": "The clue remains available through another route, but time or trust is lost."
+        }
+      ],
+      "hypothesisQuestions": [
+        "What happened?",
+        "Who was responsible?",
+        "What were the motive, means and opportunity?",
+        "Which independent evidence supports or contradicts the conclusion?"
+      ]
     },
     {
       "id": "below-waterline",
@@ -477,7 +849,70 @@
         "Save the survivor but lose the evidence.",
         "Secure the evidence while the survivor is lost."
       ],
-      "next": null
+      "next": null,
+      "tags": [
+        "SOLO CASES"
+      ],
+      "cardRefs": [
+        {
+          "name": "Sander Pim",
+          "type": "PROFILE",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Janka Tabor",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Merrily",
+          "type": "PROFILE",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Han Ji Kwon",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        }
+      ],
+      "newspaperRefs": [
+        "sentinel-1660"
+      ],
+      "mapScenes": [
+        {
+          "location": "Sea Wall",
+          "size": "LARGE",
+          "purpose": "Search, rescue, surveillance or timed confrontation.",
+          "setup": "Mark the work zone, access route, machinery and suspected maintenance area.",
+          "objectives": "Find the missing worker; recover evidence; prevent a witness being lost.",
+          "trigger": "A safety crew arrives, a system is activated or the suspect flees.",
+          "failure": "Rescue or evidence recovery becomes harder; pursue the other objective."
+        },
+        {
+          "location": "Warehouse",
+          "size": "LARGE",
+          "purpose": "Infiltration, search, pursuit, extraction or confrontation.",
+          "setup": "Start at an entry point; mark cargo lanes, office space, exits and cover.",
+          "objectives": "Locate the manifest or target; secure evidence; extract a person or leave unseen.",
+          "trigger": "A guard spots movement, an alarm activates or the target attempts escape.",
+          "failure": "Opposition is alerted; the objective remains possible at greater risk."
+        },
+        {
+          "location": "Office",
+          "size": "SMALL",
+          "purpose": "Records review, interview or document recovery.",
+          "setup": "Start at reception; use desks and filing areas as evidence zones.",
+          "objectives": "Obtain the original record; identify who accessed it; protect the source.",
+          "trigger": "A staff member challenges the investigator or access is logged.",
+          "failure": "The record is moved; another source must corroborate it."
+        }
+      ],
+      "hypothesisQuestions": [
+        "What happened?",
+        "Who was responsible?",
+        "What were the motive, means and opportunity?",
+        "Which independent evidence supports or contradicts the conclusion?"
+      ]
     },
     {
       "id": "memory-of-someone-else",
@@ -532,7 +967,61 @@
         "Expose the truth publicly and cause lasting harm.",
         "Retire the wrong person and let the killer escape."
       ],
-      "next": null
+      "next": null,
+      "tags": [
+        "SOLO CASES"
+      ],
+      "cardRefs": [
+        {
+          "name": "Freysa Sadeghpour",
+          "type": "PROFILE",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Luv",
+          "type": "PROFILE",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Aahna \"Ash\" Ashina",
+          "type": "PROFILE",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Quell",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        }
+      ],
+      "newspaperRefs": [
+        "sentinel-1661"
+      ],
+      "mapScenes": [
+        {
+          "location": "Apartment",
+          "size": "SMALL",
+          "purpose": "Crime-scene search, witness contact or discreet entry.",
+          "setup": "Start at the public entrance; mark the main evidence and adjoining occupied space.",
+          "objectives": "Document the scene; find a physical trace; speak to the occupant or neighbour.",
+          "trigger": "A witness notices interference or the search disturbs evidence.",
+          "failure": "The clue remains available through another route, but time or trust is lost."
+        },
+        {
+          "location": "Workshop",
+          "size": "SMALL",
+          "purpose": "Technical inspection, forensic work or specialist meeting.",
+          "setup": "Use benches and equipment as search zones; mark the relevant device.",
+          "objectives": "Inspect equipment; recover a diagnostic; identify the technician.",
+          "trigger": "Equipment is powered down, a technician arrives or an alarm is raised.",
+          "failure": "Evidence is incomplete; the specialist may become suspicious."
+        }
+      ],
+      "hypothesisQuestions": [
+        "What happened?",
+        "Who was responsible?",
+        "What were the motive, means and opportunity?",
+        "Which independent evidence supports or contradicts the conclusion?"
+      ]
     },
     {
       "id": "internal-affairs",
@@ -587,7 +1076,61 @@
         "Clear the officer but fail to identify the source of the leak.",
         "Suppress the evidence to protect LAPD's reputation."
       ],
-      "next": null
+      "next": null,
+      "tags": [
+        "SOLO CASES"
+      ],
+      "cardRefs": [
+        {
+          "name": "Inspector Crowley",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Casper Havelock",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Gaff",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        },
+        {
+          "name": "Ángel Arnez",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true
+        }
+      ],
+      "newspaperRefs": [
+        "sentinel-1659"
+      ],
+      "mapScenes": [
+        {
+          "location": "LAPD Tower",
+          "size": "LARGE",
+          "purpose": "Official records access, internal investigation or confrontation.",
+          "setup": "Mark public reception, restricted offices, records access and lift/stair exits.",
+          "objectives": "Obtain a file; identify an access trail; protect a witness.",
+          "trigger": "A supervisor challenges access or the system logs an unauthorised request.",
+          "failure": "The file is sealed or investigator reported; another official source may exist."
+        },
+        {
+          "location": "Office",
+          "size": "SMALL",
+          "purpose": "Records review, interview or document recovery.",
+          "setup": "Start at reception; use desks and filing areas as evidence zones.",
+          "objectives": "Obtain the original record; identify who accessed it; protect the source.",
+          "trigger": "A staff member challenges the investigator or access is logged.",
+          "failure": "The record is moved; another source must corroborate it."
+        }
+      ],
+      "hypothesisQuestions": [
+        "What happened?",
+        "Who was responsible?",
+        "What were the motive, means and opportunity?",
+        "Which independent evidence supports or contradicts the conclusion?"
+      ]
     }
   ],
   "generator": {
@@ -633,5 +1176,67 @@
       "The suspect is innocent; the real culprit remains unidentified.",
       "The case is solved, but the official report cannot contain the whole truth."
     ]
+  },
+  "newspapers": [
+    {
+      "id": "sentinel-1659",
+      "sourceImage": "IMG_1659.jpeg",
+      "title": "LAPD PROTEST! — RESPONSE TO RISING N-9 DISAPPEARANCES",
+      "smog": "MID-LOW",
+      "temperature": "93°",
+      "topics": [
+        "Replicant Rights Movement",
+        "N-9 disappearances",
+        "RDU recruitment",
+        "LAPD annual report",
+        "Casper Havelock"
+      ],
+      "cases": [
+        "silent-witness",
+        "price-of-freedom",
+        "internal-affairs"
+      ]
+    },
+    {
+      "id": "sentinel-1660",
+      "sourceImage": "IMG_1660.jpeg",
+      "title": "RECORD-BREAKING PROGRESS ON THE SEPULVEDA SEA WALL",
+      "smog": "HIGH",
+      "temperature": "92°",
+      "topics": [
+        "Sea Wall construction",
+        "LAX fugitive",
+        "Wallace Corporation",
+        "public works"
+      ],
+      "cases": [
+        "ghosts-machine",
+        "below-waterline"
+      ]
+    },
+    {
+      "id": "sentinel-1661",
+      "sourceImage": "IMG_1661.jpeg",
+      "title": "COMPLEX COLLAPSES IN SECTOR 4",
+      "smog": "LOW",
+      "temperature": "77°",
+      "topics": [
+        "Sector 4 collapse",
+        "MirrorWare hack",
+        "Replicant Underground",
+        "synthetic technology"
+      ],
+      "cases": [
+        "ghosts-machine",
+        "beautiful-little-lies",
+        "memory-of-someone-else"
+      ]
+    }
+  ],
+  "cardIndexSummary": {
+    "profiles": 10,
+    "personDescriptions": 28,
+    "source": "blade_runner_character_extract.json",
+    "imagesInRepo": false
   }
 }
