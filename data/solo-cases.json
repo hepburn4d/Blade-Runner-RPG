@@ -1,5 +1,5 @@
 {
-  "version": "1.1.2",
+  "version": "1.1.3",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -410,7 +410,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "mapLocation": "Office"
         }
       ],
       "caseAudit": {
@@ -3211,9 +3212,10 @@
           ],
           "unlockLead": "The combined evidence now establishes a reason to investigate COURTHOUSE: An unfinished layout + A meeting receipt.",
           "riskLevel": "high",
-          "riskReason": "The procurement trail reaches a politically protected office; expect security and obstruction.",
+          "riskReason": "The editor's source warns that the procurement amendment is protected by a private security detail and that the courthouse registry has been asked to flag RDU access.",
           "riskAwarenessClues": [
-            2
+            0,
+            1
           ],
           "entryCheck": {
             "type": "approach",
@@ -7747,9 +7749,10 @@
           ],
           "unlockLead": "The combined evidence now establishes a reason to investigate WAREHOUSE: A common identity signature + A suppressed transmission + The architect's access key.",
           "riskLevel": "high",
-          "riskReason": "The transfer manifest places security personnel at the staging site.",
+          "riskReason": "The suppressed transmission and architect's access key identify a transfer operation with a corporate security response waiting at the staging site.",
           "riskAwarenessClues": [
-            3
+            1,
+            2
           ],
           "entryCheck": {
             "type": "approach",
