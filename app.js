@@ -1845,11 +1845,22 @@
   }
   function dieRoll(sides){return Math.floor(Math.random()*sides)+1}
   function successes(dice){return dice.reduce((n,d)=>n+(d.value>=10?2:d.value>=6?1:0),0)}
+  const criticalSuccessRewards = [
+    {name:"OBSERVANT",effect:"Notice an unexpected detail or opening. If you act on it before leaving this scene, gain an advantage on the next relevant skill roll."},
+    {name:"CONFIDENT",effect:"The success steadies you. Recover 1 point of lost Resolve."},
+    {name:"UNNOTICED",effect:"You complete the action with quiet or subtlety. Gain an advantage on your next Stealth roll in this scene."},
+    {name:"INTIMIDATING",effect:"Your success makes an NPC hesitate. Choose one affected NPC; they suffer a disadvantage on their next relevant skill roll this scene."},
+    {name:"IMPRESSIVE",effect:"You make a lasting impression on an NPC who witnessed the action. Once this scene, gain an advantage on Manipulation against that NPC."},
+    {name:"HELPFUL",effect:"Your action creates an opening for an ally or NPC. Choose one; they gain an advantage on their next relevant skill roll this scene."},
+    {name:"QUICK",effect:"You act faster than expected. If someone or something would immediately react to the delay, you complete the action before that reaction."},
+    {name:"LUCKY",effect:"A fortunate break removes one minor obstacle or complication from this scene, as agreed with the Game Runner."},
+  ];
+  function isGeneralCriticalRewardEligible(){return !!activeRoll&&!['close combat','firearms'].includes(activeRoll.skill)}
   function renderRollResult(){
     if(!activeRoll||!rollResult)return;
     rollResult.hidden=false;
     rollResult.replaceChildren();
-    const title=document.createElement('strong');title.className='roll-total';title.textContent=successes(activeRoll.dice)+' SUCCESS'+(successes(activeRoll.dice)===1?'':'ES');
+    const totalSuccesses=successes(activeRoll.dice),generalCritical=isGeneralCriticalRewardEligible()&&totalSuccesses>=2;const title=document.createElement('strong');title.className='roll-total'+(generalCritical?' roll-total-critical':'');title.textContent=totalSuccesses+' SUCCESS'+(totalSuccesses===1?'':'ES')+(generalCritical?' · CRITICAL SUCCESS':'');
     const dice=document.createElement('div');dice.className='roll-dice';
     activeRoll.dice.forEach((d,index)=>{
       const chip=document.createElement('button');
@@ -1889,14 +1900,14 @@
     const session=Number(localStorage.getItem('br-campaign-session')||1);
     const memoryButton=document.createElement('button');memoryButton.type='button';memoryButton.className='outline-button key-memory-use-button';
     memoryButton.textContent='USE KEY MEMORY · ADD D'+Math.min(activeRoll.attributeDie,activeRoll.skillDie);
-    memoryButton.disabled=false;
+    memoryButton.disabled=!!activeRoll.finalized;
     memoryButton.title='Use your Key Memory to add a die to this skill roll.';
     memoryButton.addEventListener('click',()=>{
       if(!activeRoll)return;
       const sides=Math.min(activeRoll.attributeDie,activeRoll.skillDie);
       const usedAt=new Date();
       activeRoll.dice.push({sides,kind:'key-memory',value:dieRoll(sides)});
-      activeRoll.keyMemoryUsed=true;characterDraft.keyMemoryUsedSession=session;characterDraft.keyMemoryLastUsedAt=usedAt.toISOString();
+      activeRoll.keyMemoryUsed=true;activeRoll.criticalReward=null;activeRoll.finalized=false;characterDraft.keyMemoryUsedSession=session;characterDraft.keyMemoryLastUsedAt=usedAt.toISOString();
       recordCampaignEvent('KEY MEMORY','Key Memory invoked after the initial roll; added D'+sides+'. Last used '+usedAt.toLocaleString()+'.',activeCharacterFileId);
       persistCharacterDraft();refreshKeyMemoryControl();renderRollResult();
     });
@@ -1906,8 +1917,23 @@
     const lastMemoryUse=characterDraft.keyMemoryLastUsedAt?new Date(characterDraft.keyMemoryLastUsedAt):null;
     memoryStamp.textContent=lastMemoryUse&&!Number.isNaN(lastMemoryUse.getTime())?'LAST USED '+lastMemoryUse.toLocaleString(undefined,{weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'NOT USED YET';
     memoryControlRow.append(memoryStamp);rollResult.append(memoryControlRow);
+    if(generalCritical){
+      const rewardBox=document.createElement('section');rewardBox.className='critical-success-reward';
+      const label=document.createElement('span');label.className='data-label';label.textContent='OPTIONAL CRITICAL SUCCESS REWARD · D8';rewardBox.append(label);
+      if(activeRoll.criticalReward){
+        const result=document.createElement('strong');result.className='critical-reward-result';result.textContent='D8 · '+activeRoll.criticalReward.roll+'  /  '+activeRoll.criticalReward.name;rewardBox.append(result);
+        const effect=document.createElement('p');effect.textContent=activeRoll.criticalReward.effect;rewardBox.append(effect);
+        const note=document.createElement('small');note.textContent='NOTE THIS EFFECT IF YOU USE IT. The app does not track it. The Game Runner can adapt it to the action and scene.';rewardBox.append(note);
+      }else{
+        const explain=document.createElement('p');explain.textContent='Finish any pushing or Key Memory additions first, then roll once for a situational bonus. This optional table is for non-combat skill checks.';rewardBox.append(explain);
+        const rollBonus=document.createElement('button');rollBonus.type='button';rollBonus.className='outline-button critical-reward-button';rollBonus.textContent='FINISH ROLL · ROLL D8 BONUS';
+        rollBonus.addEventListener('click',()=>{if(!activeRoll||successes(activeRoll.dice)<2||!isGeneralCriticalRewardEligible())return;const roll=dieRoll(8);activeRoll.criticalReward={roll,...criticalSuccessRewards[roll-1]};activeRoll.finalized=true;renderRollResult();saveRollHistory()});
+        rewardBox.append(rollBonus);
+      }
+      rollResult.append(rewardBox);
+    }
     if(activeRoll.weapon){const weapon=document.createElement('p');weapon.className='roll-weapon-outcome';weapon.textContent=activeRoll.weapon.name+' · DAMAGE '+activeRoll.weapon.damage+' · CRIT '+activeRoll.weapon.crit+' · '+activeRoll.weapon.type+' · '+activeRoll.weapon.range+' RANGE'+(activeRoll.weapon.outOfRange?' · DISADVANTAGE: BEYOND MAX RANGE':'');rollResult.append(weapon);}
-    pushButton.disabled=!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.selected&&d.value!==1);
+    pushButton.disabled=!!activeRoll.finalized||!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.selected&&d.value!==1);
     pushButton.textContent=activeRoll.pushes>=activeRoll.maxPushes?'PUSH LIMIT REACHED':'PUSH ROLL';
   }
   function renderRollHistory(){
@@ -1975,7 +2001,7 @@
       d.value=dieRoll(d.sides);
       d.selected=false;
     });
-    activeRoll.pushes++;activeRoll.cost+=cost;
+    activeRoll.pushes++;activeRoll.cost+=cost;activeRoll.criticalReward=null;activeRoll.finalized=false;
     if(activeRoll.keyMemoryUsed&&successes(activeRoll.dice)===0&&activeRoll.pushes>=activeRoll.maxPushes){
       const before=Number(characterDraft.resolveCurrent||0);characterDraft.resolveCurrent=String(Math.max(0,before-1));
       checkStressBreak(before,Number(characterDraft.resolveCurrent));const field=document.querySelector('[data-character="resolveCurrent"]');if(field)field.value=characterDraft.resolveCurrent;
@@ -2511,6 +2537,9 @@
     {category:'Time & Casework',topic:'Three investigation Shifts',page:'071, 218',summary:'Characters need Downtime after three Shifts of investigation.',detail:'After three investigation Shifts, each character needs one Shift of Downtime or starts suffering stress. The Married to the Job specialty changes this threshold to four Shifts.',tags:'downtime stress shifts'},
     {category:'Vehicles',topic:'Vehicle attributes',page:'078',summary:'Vehicle performance is defined by Maneuverability, Hull and Armor.',detail:'Maneuverability is used with Driving; Hull represents structural integrity and Armor provides protection. Vehicle statistics are used in vehicle actions and chases.',tags:'driving hull armor'},
     {category:'Vehicles',topic:'Vehicle chases',page:'081–087',summary:'Chases use manoeuvres and obstacles to resolve pursuit and escape.',detail:'Chase rules cover pursuit, fleeing, cutting off, blocking, ramming and other manoeuvres, with obstacles tailored to aerial and ground vehicles.',tags:'spinner pursuit chase obstacles'}
+  ,
+    {category:'Attributes & Skills',topic:'Critical success rewards · Optional table',source:'OPTIONAL TABLE · RULES BASIS: CORE RULEBOOK P. 054',summary:'An optional D8 reward prompt for critical successes on non-combat skill rolls. The Game Runner may adapt or decline a result if it does not fit the action.',detail:"1 · OBSERVANT: Notice an unexpected detail or opening. If you act on it before leaving this scene, gain an advantage on the next relevant skill roll.\n2 · CONFIDENT: The success steadies you. Recover 1 point of lost Resolve.\n3 · UNNOTICED: You complete the action with quiet or subtlety. Gain an advantage on your next Stealth roll in this scene.\n4 · INTIMIDATING: Your success makes an NPC hesitate. Choose one affected NPC; they suffer a disadvantage on their next relevant skill roll this scene.\n5 · IMPRESSIVE: You make a lasting impression on an NPC who witnessed the action. Once this scene, gain an advantage on Manipulation against that NPC.\n6 · HELPFUL: Your action creates an opening for an ally or NPC. Choose one; they gain an advantage on their next relevant skill roll this scene.\n7 · QUICK: You act faster than expected. If someone or something would immediately react to the delay, you complete the action before that reaction.\n8 · LUCKY: A fortunate break removes one minor obstacle or complication from this scene, as agreed with the Game Runner.",tags:'critical success bonus d8 optional house rule'},
+    {category:'Combat & Chases',topic:'NPC tactics · Optional table',source:'OPTIONAL TABLE · HOUSE RULE',summary:'Roll one D8 for each enemy when a combat encounter begins. Show the result beside their identifying name; use the behaviour below to guide their decisions.',detail:"1 · RECKLESS: Closes distance, ignores caution and prioritises damage.\n2–4 · STRATEGIC: Chooses valuable targets, moves decisively, surrounds and flanks.\n5–7 · CAREFUL: Uses cover, coordinates with allies and attacks when the opportunity is favourable.\n8 · COWARDLY: Stays hidden, looks for a chance to flee and lashes out when cornered.",tags:'npc enemy tactics reckless strategic careful cowardly'}
   ];
   const referenceDialog=document.getElementById('playerReferenceDialog');
   const referenceResults=document.getElementById('playerReferenceResults');
@@ -2523,10 +2552,10 @@
     if(!entries.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No reference entries in this category.';referenceResults.append(empty);return;}
     entries.forEach(entry=>{
       const article=document.createElement('article');article.className='player-reference-entry';
-      const meta=document.createElement('span');meta.className='data-label';meta.textContent=entry.category.toUpperCase()+' · CORE RULEBOOK P. '+entry.page;
+      const meta=document.createElement('span');meta.className='data-label';meta.textContent=entry.source||entry.category.toUpperCase()+' · CORE RULEBOOK P. '+entry.page;
       const title=document.createElement('h3');title.textContent=entry.topic;
       const summary=document.createElement('p');summary.className='reference-entry-summary';summary.textContent=entry.summary;
-      const detail=document.createElement('p');detail.textContent=entry.detail;
+      const detail=document.createElement('p');detail.className='reference-entry-detail';detail.textContent=entry.detail;
       article.append(meta,title,summary,detail);referenceResults.append(article);
     });
   }
