@@ -4999,3 +4999,14 @@ body:has(#view-player-city-map.active){
 .shift-heat-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
 .shift-heat-options .journal-heat-step{height:42px;font-size:17px}
 .shift-heat-options .journal-heat-step.active{border-color:var(--accent);background:rgba(var(--accent-rgb),.28);color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+
+.shift-stress-notice{margin:12px 0 0;padding:10px 12px;border-left:2px solid var(--accent);background:rgba(var(--accent-rgb),.08);color:var(--accent);font-size:10px;line-height:1.5;letter-spacing:1px}
+.shift-stress-notice[hidden]{display:none}
+.shift-block-stress{box-shadow:inset 0 0 0 1px #d8b36a}
+.journal-new-entry-button{margin:18px 0 4px;min-height:52px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 17px}
+.journal-entry-dialog{width:min(470px,calc(100% - 28px));max-height:min(88vh,760px);overflow:auto}
+.journal-entry-dialog .journal-entry-form{display:grid;gap:15px}
+.journal-entry-dialog .journal-entry-form label{display:grid;gap:7px;color:var(--secondary);font-size:9px;letter-spacing:1.5px}
+.journal-entry-dialog .journal-entry-form input,.journal-entry-dialog .journal-entry-form select,.journal-entry-dialog .journal-entry-form textarea{width:100%;box-sizing:border-box}
+.journal-entry-dialog .journal-shift-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.journal-entry-dialog #saveStoryEntry{width:100%;margin-top:4px}
