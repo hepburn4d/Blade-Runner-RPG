@@ -219,6 +219,14 @@ function approachComplications(c,scene){
 function renderInvestigation(p,c,pr){
  if(pr.coldReopenMessage&&!pr.coldReopenShown){const notice=el('section','case-campaign-status');notice.append(el('span','data-label','COLD CASE REOPENED'));para(notice,pr.coldReopenMessage);p.append(notice);pr.coldReopenShown=true;state.progress[c.id]=pr;save()}
  const scenes=Array.isArray(c.scenes)&&c.scenes.length?c.scenes:c.locations.map((name,i)=>({id:'scene-'+i,name,overview:'Investigate this location and follow the leads available here.',actions:c.clues.map((cl,j)=>({id:'clue-'+j,title:cl[0],prompt:'Choose an approach and resolve an appropriate check using the Core Rulebook.',success:{text:cl[1],clueIndex:j},failure:{text:'The primary evidence remains out of reach. Another person or record may provide a different route.',alternateText:'A secondary detail points to another lead.'}})).filter(x=>c.clues[x.success.clueIndex]?.[2]===name)}));
+ if(c.id==='ghosts-machine'&&Array.isArray(pr.unlockedScenes)){
+  const nightclubVisited=(pr.visited||[]).some(name=>normalizeLocationName(name)==='nightclub');
+  const workshop=scenes.find(x=>x.id==='workshop');
+  const alternateLeadResolved=(workshop?.actions||[]).some(action=>(['success','strong','failure'].some(result=>(action[result]?.unlocks||[]).includes('nightclub')))&&!!pr.sceneResults?.[action.id]);
+  if(!(pr.found||[]).includes(2)&&!nightclubVisited&&!alternateLeadResolved&&pr.unlockedScenes.includes('nightclub')){
+   pr.unlockedScenes=pr.unlockedScenes.filter(id=>id!=='nightclub');state.progress[c.id]=pr;save();
+  }
+ }
  const results=pr.sceneResults||(pr.sceneResults={});const unlocked=pr.unlockedScenes||(pr.unlockedScenes=(c.initialSceneIds||scenes.slice(0,Math.min(2,scenes.length)).map(x=>x.id)));evaluateSceneUnlocks(c,pr);
  if(!pr.activeScene||!unlocked.includes(pr.activeScene))pr.activeScene=unlocked[0]||scenes[0]?.id;
  const discoveredScenes=scenes.filter(scene=>unlocked.includes(scene.id));
@@ -352,7 +360,7 @@ function resolveChallenge(c,pr,scene,action,result){
    const relatedId=signal.caseId,wasCold=previouslyColdCases.has(relatedId),isReopen=signal.reopened&&wasCold;
    if(!previouslyUnlockedCases.has(relatedId)||isReopen){
     const current=relatedById.get(relatedId);
-    if(!current||(!current.reason&&signal.reason))relatedById.set(relatedId,{caseId:relatedId,title:get(relatedId)?.title||relatedId,reopened:isReopen,reason:signal.reason});
+    if(!current||(!current.reason&&signal.reason))relatedById.set(relatedId,{caseId:relatedId,title:get(relatedId)?.title||relatedId,reopened:isReopen,reason:isReopen?(state.progress[relatedId]?.coldReopenMessage||signal.reason):signal.reason});
     else if(isReopen)current.reopened=true;
    }
   });
