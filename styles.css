@@ -5372,3 +5372,23 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 
 /* BUILD 0.5.329 — physical case assets and tactical scene deployments. */
 .case-asset-line{font-size:11px!important;padding:7px 0;border-bottom:1px solid var(--line-soft);margin:0!important}.case-map-scene{margin:10px 0;padding:12px;border:1px solid var(--line-soft);background:rgba(0,0,0,.2)}.case-map-scene h3{font:500 17px 'Barlow Condensed';letter-spacing:1px;color:var(--accent);margin:0 0 7px}.case-map-scene p{font-size:11px;line-height:1.45;color:var(--text);margin:5px 0 9px}.case-map-scene .data-label{display:block;margin-top:9px}.case-notes{box-sizing:border-box;width:100%;min-height:90px;resize:vertical;background:rgba(0,0,0,.35);border:1px solid var(--line-soft);color:var(--text);padding:10px;font:12px inherit;margin:7px 0 12px}.case-detail-panel button:disabled{opacity:.45}
+
+/* BUILD 0.5.330 — compact Solo access states, pacing and case library controls. */
+.case-list-card.case-redacted{position:relative;min-height:112px;align-items:center;justify-content:center;overflow:hidden;background:repeating-linear-gradient(135deg,rgba(130,130,130,.07) 0 8px,rgba(0,0,0,.22) 8px 16px);border-color:rgba(180,180,180,.22);cursor:not-allowed}
+.case-list-card.case-redacted:after{content:'REDACTED';position:absolute;left:-8%;right:-8%;top:39%;padding:7px 0;background:rgba(145,25,25,.86);color:#fff;text-align:center;font:700 17px 'Barlow Condensed',Arial,sans-serif;letter-spacing:3px;transform:rotate(-8deg);box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.case-list-card.case-redacted .case-redacted-label{color:#aaa;font:600 14px 'Barlow Condensed';letter-spacing:2px}
+.case-list-card.case-redacted small,.case-list-card.case-redacted .case-card-theme{opacity:.55}
+.case-library-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+.case-library-actions button{min-height:42px;padding:8px 7px;font-size:9px;letter-spacing:1px}
+.case-library-actions button:first-child{grid-column:1/-1}
+.case-title-edit{box-sizing:border-box;width:100%;min-height:44px;margin:7px 0 4px;padding:10px 11px;border:1px solid var(--line-soft);border-radius:0;background:rgba(0,0,0,.35);color:var(--text);font:500 17px 'Barlow Condensed';letter-spacing:1px}
+.case-prompt-actions{display:flex;justify-content:flex-end;margin:4px 0 12px}
+.case-prompt-actions .danger-button{border-color:rgba(190,65,65,.6);color:#e18a82}
+.case-pacing-status{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:11px;border:1px solid var(--line-soft);background:rgba(0,0,0,.25)}
+.case-pacing-status strong{color:var(--accent);font:600 17px 'Barlow Condensed';letter-spacing:1px}
+.case-pacing-status span{color:var(--muted);font-size:9px;letter-spacing:.8px;text-align:right}
+.case-location-cost{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:11px}
+.case-location-cost strong{font-weight:500;color:var(--text)}
+.case-location-cost span{color:var(--accent);white-space:nowrap;font-size:9px;letter-spacing:1px}
+.chief-briefing-button{width:100%;margin:12px 0;border-color:var(--accent);color:var(--accent)}
+@media(max-width:390px){.case-library-actions{grid-template-columns:1fr}.case-library-actions button:first-child{grid-column:auto}.case-pacing-status{align-items:flex-start;flex-direction:column}.case-pacing-status span{text-align:left}}
