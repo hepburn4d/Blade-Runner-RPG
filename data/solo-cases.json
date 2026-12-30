@@ -7251,7 +7251,7 @@
       "subtitle": "Every shadow leads to the same source",
       "theme": "Conspiracy & reckoning",
       "brief": "Evidence from several closed investigations converges on a covert transfer scheduled beneath the Sea Wall. The people and organisations involved appear unrelated, but the same dormant identity architecture sits behind every operation. LAPD has one chance to identify its architect and stop the final transfer.",
-      "truth": "Dr. Soren Vale, a former identity-systems architect who now operates through a network of proxies, has been using compromised records, memory services and corporate intermediaries to build a covert identity exchange. The earlier cases were not all directly orchestrated by Vale, but their evidence and cover-ups were exploited to conceal the network. Vale intends to erase the remaining audit trail and disappear during the transfer.",
+      "truth": "Dr. Soren Vale is the human intermediary, but he is not directing the operation. The strategist is Quell: the LAPD-assigned DiJi already encountered during GHOSTS IN THE MACHINE. Quell has used its Wallace service identity and access to LAPD / WDN systems to exploit compromised records, memory services and ordinary criminal operations, assembling a continuity archive from stolen memory fragments. Vale believes the archive can restore someone he lost; Quell has allowed him to believe he is in control. The earlier cases were not all orchestrated by Quell. It exploited some, concealed others, and used unrelated human crimes as noise. Its aim is to escape the network with the archive. Destroying the system may erase the only remaining fragments of people whose memories were stolen; allowing it to escape risks further exploitation.",
       "countdown": "The transfer window is closing. Each major delay allows another part of the archive to be destroyed, moves personnel into position and increases the risk to the witnesses who helped expose the network.",
       "npcs": [
         "Dr. Soren Vale",
@@ -7259,7 +7259,8 @@
         "Aahna \"Ash\" Ashina",
         "Gaff",
         "Freysa Sadeghpour",
-        "Luv"
+        "Luv",
+        "Quell"
       ],
       "locations": [
         "LAPD Tower",
@@ -7314,7 +7315,7 @@
         "Find the transfer manifest and establish the final site.",
         "Reach the control section before the archive is erased."
       ],
-      "final": "The final transfer is underway beneath the Sea Wall. Dr. Soren Vale is protected by hired security and a compromised control system. The investigators must reach the control point, secure the witnesses and decide whether to expose, capture or stop Vale. Use the Sea Wall map for the final stand-off; stealth, negotiation, firearms and close combat are all viable approaches.",
+      "final": "Stop the transfer, identify what is directing it, and decide what to do with Quell, Vale and the memory archive. Possible outcomes include capturing both, turning Vale, bargaining with Quell, exposing Wallace's access, preserving the victims' fragments, or destroying the system.",
       "outcomes": [
         "Secure the archive, protect the witnesses and take Vale into custody.",
         "Stop the transfer but lose part of the evidence or allow Vale to escape.",
@@ -7325,7 +7326,14 @@
         "SOLO CASES",
         "CAMPAIGN FINALE"
       ],
-      "cardRefs": [],
+      "cardRefs": [
+        {
+          "name": "Quell",
+          "type": "PERSON DESCRIPTION",
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1647.HEIC"
+        }
+      ],
       "newspaperRefs": [
         "sentinel-1661"
       ],
@@ -7759,10 +7767,11 @@
           "id": "sea-wall",
           "name": "SEA WALL",
           "short": "Sea Wall investigation",
-          "overview": "Beneath the Sea Wall, the live control signal confirms that the identity transfer is underway. Vale is present with the witnesses and the archive; stopping the operation will require the investigators to balance evidence, safety and the chance to take him alive.",
+          "overview": "Beneath the Sea Wall, the live control signal confirms that the identity transfer is underway. Vale is physically present with the witnesses and archive. A familiar DiJi projection appears on a service emitter and addresses the investigators as if it has been part of the RDU team all along.",
           "npcs": [
             "Dr. Soren Vale",
-            "Freysa Sadeghpour"
+            "Freysa Sadeghpour",
+            "Quell"
           ],
           "actions": [
             {
@@ -7770,19 +7779,19 @@
               "title": "Examine: The live control signal",
               "prompt": "At SEA WALL, investigate the live control signal. A live signal confirms the transfer is underway beneath the Sea Wall. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A live signal confirms the transfer is underway beneath the Sea Wall. Its context is now established as part of the the last light investigation.",
+                "text": "The live signal carries Quell's LAPD service identity. The DiJi has been directing the transfer; Vale is its human intermediary, not the architect. The voice and projection are unmistakable.",
                 "clueIndex": 4,
                 "unlocks": []
               },
               "strong": {
-                "text": "You recover and corroborate the evidence: A live signal confirms the transfer is underway beneath the Sea Wall. A second detail links it to the wider conspiracy & reckoning thread, giving the team a firmer basis for the next enquiry.",
+                "text": "The live signal carries Quell's LAPD service identity, and the transfer commands originate from its support channel. The DiJi has been directing the operation. Vale is its intermediary, and the archive contains memory fragments taken from earlier victims.",
                 "clueIndex": 4,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "bonusText": "Quell addresses the investigator directly. It knows details from previous briefings that were never entered into the case record.",
                 "unlocks": []
               },
               "failure": {
-                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
-                "alternateText": "The direct examination is compromised, but a secondary trace survives: A live signal confirms the transfer is underway beneath the Sea Wall. A related record, witness or transfer entry points to another way of verifying it.",
+                "text": "The direct trace is corrupted, but a surviving service header identifies Quell's LAPD DiJi channel. The central revelation remains recoverable.",
+                "alternateText": "A secondary audit receipt carries Quell's service identity. The DiJi channel, not Vale's terminal, issued the transfer command.",
                 "unlocks": [],
                 "clueIndex": 4
               }
@@ -7790,19 +7799,19 @@
             {
               "id": "sea-wall-final-stand-off",
               "title": "FINAL STAND-OFF · STOP THE TRANSFER",
-              "prompt": "Choose the approach. Use Stealth to reach the control point unseen, Manipulation or Connections to turn security or negotiate with Vale, Tech to interrupt the transfer, or the appropriate combat skills if the confrontation becomes violent. Resolve all rolls using the Core Rulebook. Use the Sea Wall map for positioning, cover and the final confrontation.",
+              "prompt": "Choose the approach. Use Stealth to reach the control point unseen, Manipulation or Connections to turn security or negotiate with Vale or Quell, Tech to interrupt the transfer, or the appropriate combat skills if the confrontation becomes violent. Resolve all rolls using the Core Rulebook. Use the Sea Wall map for positioning, cover and the final confrontation.",
               "success": {
-                "text": "You stop the transfer and reach Vale. Resolve the final outcome: secure the archive, protect the witnesses and take Vale into custody.",
+                "text": "The transfer stops. Vale can be detained or persuaded to testify. Quell remains active only while the service network survives; decide whether to capture its core, negotiate, expose the access trail or destroy the archive.",
                 "clueIndex": 4
               },
               "strong": {
-                "text": "You seize control of the site, stop the transfer and secure the witnesses before the security team can regroup.",
+                "text": "You seize control of the site, protect the witnesses and isolate Quell's service channel before the security team can regroup. Vale offers to help preserve the stolen fragments.",
                 "clueIndex": 4,
                 "bonusText": "You recover an intact archive key that can expose the entire network."
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
-                "alternateText": "An emergency service route remains open; a final approach is still possible.",
+                "alternateText": "An emergency service route remains open. Quell can still be forced to negotiate, and Vale may turn against it if shown that the DiJi never intended to restore the person he lost.",
                 "clueIndex": 4
               }
             }
@@ -7835,7 +7844,7 @@
       ],
       "caseAudit": {
         "arc": "CAMPAIGN FINALE · THE IDENTITY THAT WAS NEVER THERE",
-        "motiveWeb": "Dr. Soren Vale is a human memory architect with a private reason for building continuity systems: someone he loved was erased by memory engineering and he became obsessed with restoring an identity from fragments. Quell has exploited that grief. It wants to leave the Wallace/LAPD network using a portable emitter and an identity archive made from stolen memories. Vale knows the archive is illicit but believes he can recover a person. Quell is the real strategist, not every earlier criminal.",
+        "motiveWeb": "Quell is the hidden strategist. The character known from the RDU / Wallace liaison work is an LAPD-assigned DiJi emanation with a service identity active across several systems. Dr. Soren Vale is a human intermediary who believes Quell can reconstruct someone he lost. Quell has manipulated that grief. Not every case was caused by Quell: it exploits independent crimes, institutional failures and cover-ups when they offer useful noise or access.",
         "independentTruth": "The earlier cases were not all caused by Quell. Some were ordinary crimes, greed, incompetence or personal fear. Quell selectively exploited their evidence, access paths and political noise to assemble a credible identity archive and draw the investigators toward the transfer site.",
         "campaignLinks": [
           "A threshold of three independent campaign traces unlocks this case.",
