@@ -104,6 +104,15 @@
             <p class="downtime-event-primary" id="downtimeEventPrimary"></p>
           </div>
         </div>
+        <div class="compact-panel question-check-panel">
+          <div class="question-check-heading"><div><span class="data-label">QUESTION CHECK</span><p class="source-note">A QUICK ANSWER WHEN THE OUTCOME IS UNCERTAIN</p></div><span class="question-check-die">D10</span></div>
+          <button class="outline-button question-check-button" id="rollQuestionCheck" type="button">ROLL QUESTION CHECK</button>
+          <div class="question-check-result" id="questionCheckResult" hidden aria-live="polite">
+            <span class="data-label">RESULT</span>
+            <strong id="questionCheckOutcome"></strong>
+            <span class="question-check-roll" id="questionCheckRoll"></span>
+          </div>
+        </div>
         <div class="compact-panel countdown-event-panel">
           <div class="countdown-event-heading"><div><span class="data-label">COUNTDOWN EVENT TIMER</span><p class="source-note">ROLL ONCE PER SHIFT WHEN MOVING TO A NEW LOCATION</p></div><div class="countdown-progress" id="countdownProgress" role="img" aria-label="0 of 8 countdown checks without an event"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
           <div class="countdown-dice-readout"><span class="countdown-roll-summary" id="countdownLastRoll" aria-live="polite">AWAITING FIRST COUNTDOWN CHECK</span><strong id="countdownDice">D6</strong></div>
