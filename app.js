@@ -2198,13 +2198,14 @@
   }));
   document.getElementById('rollDowntimeEvent')?.addEventListener('click',()=>{
     const d12=Math.floor(Math.random()*12)+1;
-    const d8=d12<=8?d12:0;
+    const d8=Math.floor(Math.random()*8)+1;
     document.getElementById('downtimeEventModeLabel').textContent=downtimeMode.toUpperCase()+' EVENT';
     document.getElementById('downtimeEventRoll').textContent='D12 · '+d12;
     document.getElementById('downtimeEventPrimary').textContent=downtimeTables[downtimeMode][d12-1];
     const detail=document.getElementById('downtimeEventDetail');
-    detail.hidden=!d8;
-    if(d8)document.getElementById('downtimeEventDetailText').textContent=downtimeDetails[downtimeMode][d8-1];
+    detail.hidden=false;
+    detail.querySelector('.data-label').textContent='ADDITIONAL INSPIRATION · D8 · '+d8;
+    document.getElementById('downtimeEventDetailText').textContent=downtimeDetails[downtimeMode][d8-1];
     downtimeResult.hidden=false;
   });
 
