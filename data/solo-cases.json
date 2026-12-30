@@ -1,5 +1,5 @@
 {
-  "version": "1.2.2",
+  "version": "1.2.3",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -218,6 +218,15 @@
                 "unlockReasons": {
                   "office": "The evidence points to Sander Pim; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "The evidence is disputed, concealed or requires interpretation. Make a relevant skill roll when the method or outcome is genuinely uncertain.",
+                "suggestedChecks": [
+                  "OBSERVATION",
+                  "TECH"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -257,6 +266,16 @@
                 "unlockReasons": {
                   "office": "The evidence points to Sander Pim; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -311,6 +330,16 @@
                 "unlockReasons": {
                   "lapd-tower": "The evidence points to Inspector Crowley; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -365,6 +394,15 @@
                 "unlockReasons": {
                   "records-transfer": "The evidence points to Merrily; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "The evidence is disputed, concealed or requires interpretation. Make a relevant skill roll when the method or outcome is genuinely uncertain.",
+                "suggestedChecks": [
+                  "TECH",
+                  "OBSERVATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -402,6 +440,16 @@
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A partial transfer manifest survives. It gives you a new lead, but the case outcome is compromised.",
                 "clueIndex": 4
+              },
+              "checkProfile": {
+                "tier": "complicated",
+                "rationale": "Opposition, a deadline or a hazardous environment makes this approach risky. Choose a method; a failed roll should cost time, resources or expose you, not remove an essential clue.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -460,7 +508,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 4,
@@ -476,7 +527,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 6,
@@ -494,7 +548,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 8,
@@ -510,7 +567,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 10,
@@ -528,7 +588,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         }
       ],
       "relationshipChoices": [
@@ -812,6 +875,16 @@
                 "unlockReasons": {
                   "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -848,6 +921,16 @@
                 "unlockReasons": {
                   "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -881,6 +964,16 @@
                 "unlockReasons": {
                   "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -930,6 +1023,16 @@
                 "unlockReasons": {
                   "nightclub": "The evidence points to Jelle Schylar and their connection to this enquiry; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -963,6 +1066,16 @@
                 "unlockReasons": {
                   "nightclub": "The evidence points to Jelle Schylar and their connection to this enquiry; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -1000,6 +1113,16 @@
                 "alternateText": "The direct examination is compromised, but a secondary trace survives: Two unrelated staff use an identical unusual phrase. A related record, witness or transfer entry points to another way of verifying it.",
                 "unlocks": [],
                 "clueIndex": 1
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -1063,7 +1186,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 4,
@@ -1079,7 +1205,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 6,
@@ -1097,7 +1226,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 8,
@@ -1115,7 +1247,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 10,
@@ -1131,7 +1266,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         }
       ],
       "relationshipChoices": [
@@ -1425,6 +1563,16 @@
                 "unlockReasons": {
                   "bar": "The evidence points to Mariette; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -1458,6 +1606,16 @@
                 "unlockReasons": {
                   "bar": "The evidence points to Mariette; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -1507,6 +1665,16 @@
                 "unlockReasons": {
                   "warehouse": "The evidence points to Mikhail Bodrov; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -1543,6 +1711,16 @@
                 "unlockReasons": {
                   "warehouse": "The evidence points to Mikhail Bodrov; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -1576,6 +1754,16 @@
                 "unlockReasons": {
                   "warehouse": "The evidence points to Mikhail Bodrov; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -1612,6 +1800,16 @@
                 "alternateText": "The direct examination is compromised, but a secondary trace survives: One passenger is listed under two identities. A related record, witness or transfer entry points to another way of verifying it.",
                 "unlocks": [],
                 "clueIndex": 2
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -1676,7 +1874,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 4,
@@ -1694,7 +1895,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 6,
@@ -1712,7 +1916,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 8,
@@ -1730,7 +1937,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 10,
@@ -1748,7 +1958,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         }
       ],
       "relationshipChoices": [
@@ -2026,6 +2239,16 @@
                 "unlockReasons": {
                   "office": "The evidence points to Aemon Piek; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -2059,6 +2282,16 @@
                 "unlockReasons": {
                   "office": "The evidence points to Aemon Piek; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -2108,6 +2341,16 @@
                 "unlockReasons": {
                   "power-plant": "The evidence points to Misha; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -2141,6 +2384,16 @@
                 "unlockReasons": {
                   "power-plant": "The evidence points to Misha; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -2177,6 +2430,16 @@
                 "alternateText": "The direct examination is compromised, but a secondary trace survives: A witness saw the supervisor alter the shift record. A related record, witness or transfer entry points to another way of verifying it.",
                 "unlocks": [],
                 "clueIndex": 2
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -2240,7 +2503,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 4,
@@ -2256,7 +2522,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 6,
@@ -2274,7 +2543,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 8,
@@ -2290,7 +2562,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 10,
@@ -2306,7 +2581,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         }
       ],
       "relationshipChoices": [
@@ -2592,6 +2870,16 @@
                 "unlockReasons": {
                   "office": "The evidence points to Vinita Bhaduri; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -2625,6 +2913,16 @@
                 "unlockReasons": {
                   "office": "The evidence points to Vinita Bhaduri; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -2674,6 +2972,16 @@
                 "unlockReasons": {
                   "courthouse": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -2707,6 +3015,16 @@
                 "unlockReasons": {
                   "courthouse": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -2758,6 +3076,16 @@
                 "unlockReasons": {
                   "private-security-office": "The evidence points to Plume; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -2791,6 +3119,16 @@
                 "unlockReasons": {
                   "private-security-office": "The evidence points to Plume; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -2839,6 +3177,16 @@
                 "unlockReasons": {
                   "asset-registry": "The evidence points to Vinita Bhaduri; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "This location is known to be dangerous or watched. The lead may be straightforward, but getting to it without alerting opposition requires a meaningful check.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -2872,6 +3220,16 @@
                 "unlockReasons": {
                   "asset-registry": "The evidence points to Vinita Bhaduri; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "This location is known to be dangerous or watched. The lead may be straightforward, but getting to it without alerting opposition requires a meaningful check.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -2940,6 +3298,16 @@
                 "unlockReasons": {
                   "executive-residence-annex": "The evidence points to Plume and their connection to this enquiry; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -2973,6 +3341,16 @@
                 "unlockReasons": {
                   "executive-residence-annex": "The evidence points to Plume and their connection to this enquiry; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -3012,6 +3390,16 @@
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Plume identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": []
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "This location is known to be dangerous or watched. The lead may be straightforward, but getting to it without alerting opposition requires a meaningful check.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -3078,7 +3466,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 4,
@@ -3096,7 +3487,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 6,
@@ -3114,7 +3508,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 8,
@@ -3132,7 +3529,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 10,
@@ -3150,7 +3550,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         }
       ],
       "relationshipChoices": [
@@ -3417,6 +3820,16 @@
                 "unlockReasons": {
                   "bar": "The receipt places the journalist in a bar under an alias."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -3453,6 +3866,16 @@
                 "unlockReasons": {
                   "bar": "The receipt places the journalist in a bar under an alias."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -3486,6 +3909,16 @@
                 "unlockReasons": {
                   "bar": "The receipt places the journalist in a bar under an alias."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -3535,6 +3968,16 @@
                 "unlockReasons": {
                   "courthouse": "The evidence points to Governor Nyles Phelan; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -3568,6 +4011,16 @@
                 "unlockReasons": {
                   "courthouse": "The evidence points to Governor Nyles Phelan; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -3604,6 +4057,16 @@
                 "alternateText": "The direct examination is compromised, but a secondary trace survives: A legitimate contract contains an unexplained amendment. A related record, witness or transfer entry points to another way of verifying it.",
                 "unlocks": [],
                 "clueIndex": 2
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -3667,7 +4130,10 @@
           "failureModifierSkills": [
             "OBSERVATION",
             "CONNECTIONS"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant OBSERVATION / CONNECTIONS check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 4,
@@ -3685,7 +4151,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 6,
@@ -3703,7 +4172,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 8,
@@ -3721,7 +4193,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 10,
@@ -3739,7 +4214,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         }
       ],
       "relationshipChoices": [
@@ -4014,6 +4492,16 @@
                 "unlockReasons": {
                   "workshop": "The service token and equipment trail point to the private technician; identify who has been accessing the records."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -4050,6 +4538,16 @@
                 "unlockReasons": {
                   "workshop": "The service token and equipment trail point to the private technician; identify who has been accessing the records."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -4083,6 +4581,16 @@
                 "unlockReasons": {
                   "workshop": "The service token and equipment trail point to the private technician; identify who has been accessing the records."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -4133,7 +4641,17 @@
                   "apartment": "The evidence points to Szal; locate or interview them here."
                 }
               },
-              "unlockReasons": {}
+              "unlockReasons": {},
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
+              }
             },
             {
               "id": "workshop-follow-up",
@@ -4167,7 +4685,17 @@
                   "apartment": "The evidence points to Szal; locate or interview them here."
                 }
               },
-              "unlockReasons": {}
+              "unlockReasons": {},
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
+              }
             }
           ],
           "unlockLead": "The gap in the guests' accounts and the service token show that recordings were altered using off-book venue equipment. The token names a private technician; the workshop holds the equipment and maintenance trail.",
@@ -4200,6 +4728,15 @@
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The copy cannot be authenticated on its own, but Szal identifies a second record that can be compared with the nightclub's service token.",
                 "unlocks": []
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "The evidence is disputed, concealed or requires interpretation. Make a relevant skill roll when the method or outcome is genuinely uncertain.",
+                "suggestedChecks": [
+                  "TECH",
+                  "OBSERVATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -4264,7 +4801,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 4,
@@ -4280,7 +4820,10 @@
           "failureModifierSkills": [
             "OBSERVATION",
             "CONNECTIONS"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant OBSERVATION / CONNECTIONS check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 6,
@@ -4298,7 +4841,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 8,
@@ -4314,7 +4860,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 10,
@@ -4330,7 +4879,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         }
       ],
       "relationshipChoices": [
@@ -4671,6 +5223,16 @@
                 "unlockReasons": {
                   "warehouse": "The evidence points to Sander Pim; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -4707,6 +5269,16 @@
                 "unlockReasons": {
                   "warehouse": "The evidence points to Sander Pim; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -4740,6 +5312,16 @@
                 "unlockReasons": {
                   "warehouse": "The evidence points to Sander Pim; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -4789,6 +5371,16 @@
                 "unlockReasons": {
                   "office": "The evidence points to Janka Tabor; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -4822,6 +5414,16 @@
                 "unlockReasons": {
                   "office": "The evidence points to Janka Tabor; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -4873,6 +5475,16 @@
                 "unlockReasons": {
                   "pump-control-station": "The control station's pressure readings do not match the maintenance log."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -4906,6 +5518,16 @@
                 "unlockReasons": {
                   "pump-control-station": "The control station's pressure readings do not match the maintenance log."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -4954,6 +5576,16 @@
                 "unlockReasons": {
                   "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -4987,6 +5619,16 @@
                 "unlockReasons": {
                   "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -5039,6 +5681,16 @@
                 "unlockReasons": {
                   "floodgate-access": "The evidence points to Merrily; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -5072,6 +5724,16 @@
                 "unlockReasons": {
                   "floodgate-access": "The evidence points to Merrily; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -5125,6 +5787,16 @@
                 "unlockReasons": {
                   "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -5158,6 +5830,16 @@
                 "unlockReasons": {
                   "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -5212,6 +5894,16 @@
                 "unlockReasons": {
                   "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "This location is known to be dangerous or watched. The lead may be straightforward, but getting to it without alerting opposition requires a meaningful check.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -5245,6 +5937,16 @@
                 "unlockReasons": {
                   "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "This location is known to be dangerous or watched. The lead may be straightforward, but getting to it without alerting opposition requires a meaningful check.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -5317,6 +6019,16 @@
                 "unlockReasons": {
                   "sea-wall-floodgate-return": "The earlier evidence has drawn attention to the floodgate."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "This location is known to be dangerous or watched. The lead may be straightforward, but getting to it without alerting opposition requires a meaningful check.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -5373,6 +6085,15 @@
               "failure": {
                 "text": "The approach is noticed. Security moves to cover the route, but the maintenance panel remains reachable.",
                 "alternateText": "A service worker's distraction provides another opportunity to get close."
+              },
+              "checkProfile": {
+                "tier": "complicated",
+                "rationale": "Opposition, a deadline or a hazardous environment makes this approach risky. Choose a method; a failed roll should cost time, resources or expose you, not remove an essential clue.",
+                "suggestedChecks": [
+                  "STEALTH",
+                  "OBSERVATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -5389,6 +6110,16 @@
               "failure": {
                 "text": "The panel resists and the alarm is triggered. The route remains accessible, but the opposition is alerted.",
                 "alternateText": "A manual release can still be reached from the maintenance walkway."
+              },
+              "checkProfile": {
+                "tier": "complicated",
+                "rationale": "Opposition, a deadline or a hazardous environment makes this approach risky. Choose a method; a failed roll should cost time, resources or expose you, not remove an essential clue.",
+                "suggestedChecks": [
+                  "OBSERVATION",
+                  "TECH",
+                  "STAMINA"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -5450,7 +6181,10 @@
             "STAMINA",
             "OBSERVATION",
             "TECH"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant STAMINA / OBSERVATION / TECH check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 4,
@@ -5466,7 +6200,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 6,
@@ -5482,7 +6219,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 8,
@@ -5498,7 +6238,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 10,
@@ -5516,7 +6259,10 @@
             "STAMINA",
             "OBSERVATION",
             "TECH"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant STAMINA / OBSERVATION / TECH check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         }
       ],
       "relationshipChoices": [
@@ -5851,6 +6597,16 @@
                 "unlockReasons": {
                   "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -5884,6 +6640,16 @@
                 "unlockReasons": {
                   "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -5933,6 +6699,16 @@
                 "unlockReasons": {
                   "clinic": "The evidence points to Luv; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -5966,6 +6742,16 @@
                 "unlockReasons": {
                   "clinic": "The evidence points to Luv; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -6017,6 +6803,16 @@
                 "unlockReasons": {
                   "memory-archive": "The implant trace suggests that an external service accessed the core-memory system; compare the access record in the archive."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -6050,6 +6846,16 @@
                 "unlockReasons": {
                   "memory-archive": "The implant trace suggests that an external service accessed the core-memory system; compare the access record in the archive."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -6098,6 +6904,16 @@
                 "unlockReasons": {
                   "forensic-lab": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -6131,6 +6947,16 @@
                 "unlockReasons": {
                   "forensic-lab": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -6183,6 +7009,16 @@
                 "unlockReasons": {
                   "safehouse": "The evidence points to Freysa Sadeghpour; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -6216,6 +7052,16 @@
                 "unlockReasons": {
                   "safehouse": "The evidence points to Freysa Sadeghpour; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -6254,6 +7100,16 @@
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The interview becomes too distressing to continue, but Freysa secures a separate route to corroboration through the clinic or forensic record.",
                 "unlocks": []
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -6321,7 +7177,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 4,
@@ -6337,7 +7196,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 6,
@@ -6355,7 +7217,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 8,
@@ -6373,7 +7238,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 10,
@@ -6389,7 +7257,10 @@
           "failureModifierSkills": [
             "OBSERVATION",
             "CONNECTIONS"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant OBSERVATION / CONNECTIONS check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         }
       ],
       "relationshipChoices": [
@@ -6731,6 +7602,16 @@
                 "unlockReasons": {
                   "courthouse": "The evidence points to Amara Jhaveri; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -6764,6 +7645,16 @@
                 "unlockReasons": {
                   "courthouse": "The evidence points to Amara Jhaveri; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -6813,6 +7704,16 @@
                 "unlockReasons": {
                   "office": "The evidence points to Gaff; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -6846,6 +7747,16 @@
                 "unlockReasons": {
                   "office": "The evidence points to Gaff; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -6897,6 +7808,16 @@
                 "unlockReasons": {
                   "records-annex": "The evidence points to Inspector Crowley; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -6930,6 +7851,16 @@
                 "unlockReasons": {
                   "records-annex": "The evidence points to Inspector Crowley; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -6982,6 +7913,16 @@
                 "unlockReasons": {
                   "evidence-intake": "The evidence points to Gaff; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -7015,6 +7956,16 @@
                 "unlockReasons": {
                   "evidence-intake": "The evidence points to Gaff; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -7071,6 +8022,16 @@
                 "unlockReasons": {
                   "internal-review-suite": "The evidence points to Amara Jhaveri; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -7104,6 +8065,16 @@
                 "unlockReasons": {
                   "internal-review-suite": "The evidence points to Amara Jhaveri; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -7166,6 +8137,16 @@
                 "unlockReasons": {
                   "secure-interview-room": "The evidence points to Gaff; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -7199,6 +8180,16 @@
                 "unlockReasons": {
                   "secure-interview-room": "The evidence points to Gaff; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -7261,6 +8252,16 @@
                 "unlockReasons": {
                   "archive-sublevel": "The evidence points to Inspector Crowley; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -7294,6 +8295,16 @@
                 "unlockReasons": {
                   "archive-sublevel": "The evidence points to Inspector Crowley; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -7356,6 +8367,16 @@
                 "unlockReasons": {
                   "communications-hub": "The evidence points to Gaff; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -7389,6 +8410,16 @@
                 "unlockReasons": {
                   "communications-hub": "The evidence points to Gaff; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -7447,6 +8478,16 @@
                 "unlockReasons": {
                   "parking-structure": "The parking structure's access records can test whether the administrator was present when the evidence moved."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -7480,6 +8521,16 @@
                 "unlockReasons": {
                   "parking-structure": "The parking structure's access records can test whether the administrator was present when the evidence moved."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -7542,6 +8593,16 @@
                 "unlockReasons": {
                   "commissioner-s-office": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -7575,6 +8636,16 @@
                 "unlockReasons": {
                   "commissioner-s-office": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -7633,6 +8704,16 @@
                 "unlockReasons": {
                   "evidence-transfer-bay": "The evidence points to Inspector Crowley and their connection to this enquiry; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "This location is known to be dangerous or watched. The lead may be straightforward, but getting to it without alerting opposition requires a meaningful check.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -7666,6 +8747,16 @@
                 "unlockReasons": {
                   "evidence-transfer-bay": "The evidence points to Inspector Crowley and their connection to this enquiry; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "This location is known to be dangerous or watched. The lead may be straightforward, but getting to it without alerting opposition requires a meaningful check.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -7745,6 +8836,16 @@
                 "unlockReasons": {
                   "lapd-tower-archive-return": "The dormant credential evidence gives the investigators a new reason to return to the LAPD Tower."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "This location is known to be dangerous or watched. The lead may be straightforward, but getting to it without alerting opposition requires a meaningful check.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -7809,6 +8910,16 @@
               "failure": {
                 "text": "Security detects the access attempt. The archive remains reachable through a service corridor, but the team is now under scrutiny.",
                 "alternateText": "Crowley provides a brief distraction while Gaff identifies a secondary route."
+              },
+              "checkProfile": {
+                "tier": "complicated",
+                "rationale": "Opposition, a deadline or a hazardous environment makes this approach risky. Choose a method; a failed roll should cost time, resources or expose you, not remove an essential clue.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -7825,6 +8936,15 @@
               "failure": {
                 "text": "The original record is partially corrupted, but a recoverable audit fragment remains.",
                 "alternateText": "A duplicate transfer receipt is located in the adjacent evidence register."
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "The evidence is disputed, concealed or requires interpretation. Make a relevant skill roll when the method or outcome is genuinely uncertain.",
+                "suggestedChecks": [
+                  "TECH",
+                  "OBSERVATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -7899,7 +9019,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 4,
@@ -7917,7 +9040,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 6,
@@ -7935,7 +9061,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 8,
@@ -7951,7 +9080,10 @@
           "failureModifierSkills": [
             "OBSERVATION",
             "CONNECTIONS"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant OBSERVATION / CONNECTIONS check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 10,
@@ -7969,7 +9101,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         }
       ],
       "relationshipChoices": [
@@ -8261,6 +9396,16 @@
                 "unlockReasons": {
                   "independent-sentinel": "The evidence points to Gaff; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -8294,6 +9439,16 @@
                 "unlockReasons": {
                   "independent-sentinel": "The evidence points to Gaff; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -8343,6 +9498,16 @@
                 "unlockReasons": {
                   "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -8376,6 +9541,16 @@
                 "unlockReasons": {
                   "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -8427,6 +9602,16 @@
                 "unlockReasons": {
                   "warehouse": "The evidence points to Luv; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -8460,6 +9645,16 @@
                 "unlockReasons": {
                   "warehouse": "The evidence points to Luv; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "routine",
+                "rationale": "The lead is available through ordinary inspection or an open conversation. No roll is needed unless resistance, danger or uncertainty is introduced.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -8515,6 +9710,16 @@
                 "unlockReasons": {
                   "sea-wall": "The evidence points to Dr. Soren Vale and their connection to this enquiry; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -8548,6 +9753,16 @@
                 "unlockReasons": {
                   "sea-wall": "The evidence points to Dr. Soren Vale and their connection to this enquiry; locate or interview them here."
                 }
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "This location is known to be dangerous or watched. The lead may be straightforward, but getting to it without alerting opposition requires a meaningful check.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -8609,6 +9824,16 @@
                 "alternateText": "A secondary audit receipt carries Quell's service identity. The DiJi channel, not Vale's terminal, issued the transfer command.",
                 "unlocks": [],
                 "clueIndex": 4
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -8628,6 +9853,16 @@
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "An emergency service route remains open. Quell can still be forced to negotiate, and Vale may turn against it if shown that the DiJi never intended to restore the person he lost.",
                 "clueIndex": 4
+              },
+              "checkProfile": {
+                "tier": "complicated",
+                "rationale": "Opposition, a deadline or a hazardous environment makes this approach risky. Choose a method; a failed roll should cost time, resources or expose you, not remove an essential clue.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -8691,7 +9926,10 @@
           "failureModifierSkills": [
             "OBSERVATION",
             "CONNECTIONS"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant OBSERVATION / CONNECTIONS check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 4,
@@ -8709,7 +9947,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 6,
@@ -8725,7 +9966,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 8,
@@ -8743,7 +9987,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 10,
@@ -8761,7 +10008,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         }
       ],
       "relationshipChoices": [
@@ -8950,7 +10200,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 4,
@@ -8968,7 +10221,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 6,
@@ -8984,7 +10240,10 @@
           "failureModifierSkills": [
             "TECH",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant TECH / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 8,
@@ -9002,7 +10261,10 @@
             "CONNECTIONS",
             "INSIGHT",
             "MANIPULATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant CONNECTIONS / INSIGHT / MANIPULATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         },
         {
           "shift": 10,
@@ -9020,7 +10282,10 @@
             "MOBILITY",
             "DRIVING",
             "OBSERVATION"
-          ]
+          ],
+          "futureEffect": "If the event is not averted, the next relevant MOBILITY / DRIVING / OBSERVATION check in this case is at Disadvantage. The consequence is temporary and is consumed by that check.",
+          "successEffect": "The immediate threat is prevented. The countdown continues; later events remain on the clock.",
+          "interventionDescription": "Spend one additional Shift, then resolve a check using the suggested skills. The Game Runner may choose the most appropriate skill for the approach."
         }
       ],
       "relationshipChoices": [
@@ -9169,6 +10434,15 @@
                 "unlocks": [
                   "property-office"
                 ]
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "The evidence is disputed, concealed or requires interpretation. Make a relevant skill roll when the method or outcome is genuinely uncertain.",
+                "suggestedChecks": [
+                  "TECH",
+                  "OBSERVATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             },
             {
@@ -9194,6 +10468,15 @@
                 "unlocks": [
                   "bar"
                 ]
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "The evidence is disputed, concealed or requires interpretation. Make a relevant skill roll when the method or outcome is genuinely uncertain.",
+                "suggestedChecks": [
+                  "OBSERVATION",
+                  "TECH"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -9238,6 +10521,16 @@
                 "unlocks": [
                   "bar"
                 ]
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "The evidence is disputed, concealed or requires interpretation. Make a relevant skill roll when the method or outcome is genuinely uncertain.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -9282,6 +10575,16 @@
                 "unlocks": [
                   "property-office"
                 ]
+              },
+              "checkProfile": {
+                "tier": "challenging",
+                "rationale": "A person has a reason to withhold information or protect someone. Use a social skill if their cooperation is uncertain; Insight can establish how far their account can be trusted.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -9322,6 +10625,16 @@
                 "text": "The confrontation is compromised, but a copy of the payment ledger survives and the case can still be closed with a partial outcome.",
                 "clueIndex": 2,
                 "unlocks": []
+              },
+              "checkProfile": {
+                "tier": "complicated",
+                "rationale": "Opposition, a deadline or a hazardous environment makes this approach risky. Choose a method; a failed roll should cost time, resources or expose you, not remove an essential clue.",
+                "suggestedChecks": [
+                  "CONNECTIONS",
+                  "INSIGHT",
+                  "MANIPULATION"
+                ],
+                "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
               }
             }
           ],
@@ -9570,6 +10883,77 @@
       "totalLocationSlots": 62,
       "shiftsPerDay": 4,
       "note": "Planning estimate, not a mandatory route. Optional locations, repeat visits, countdown interventions and failed ground travel add time."
+    },
+    "soloSceneCheck": {
+      "label": "SCENE CHECK · OPTIONAL SOLO PROCEDURE",
+      "die": "D8",
+      "bands": [
+        {
+          "range": "1",
+          "tier": "complicated",
+          "description": "May require extra time, a different approach, more resources, added risk or Disadvantage."
+        },
+        {
+          "range": "2–5",
+          "tier": "challenging",
+          "description": "One or more relevant skill rolls are needed to proceed."
+        },
+        {
+          "range": "6–7",
+          "tier": "routine",
+          "description": "Probably does not require a skill roll."
+        },
+        {
+          "range": "8",
+          "tier": "favourable",
+          "description": "Probably no roll; if one is needed, roll with Advantage."
+        }
+      ],
+      "complicatedChoices": [
+        "Spend one additional Shift",
+        "Take Disadvantage on the next relevant check",
+        "Change approach or use another resource"
+      ],
+      "ruleStatus": "OPTIONAL SOLO PROCEDURE · INSPIRED BY THE USER-SUPPLIED SCENE CHECK TABLE, NOT AN OFFICIAL CORE RULEBOOK TABLE"
+    },
+    "soloMilestoneRewards": {
+      "promotion": [
+        {
+          "id": "investigation-progress",
+          "points": 1,
+          "label": "Investigation progress",
+          "criteria": "Recovered evidence that made real progress in the investigation. Award once per case."
+        },
+        {
+          "id": "cleared-case",
+          "points": 1,
+          "label": "Cleared case",
+          "criteria": "Successfully concluded the case. This is the small cleared-case bonus, not a large +3 or +5 lump sum."
+        },
+        {
+          "id": "professional-duty",
+          "points": 1,
+          "label": "Professional duty",
+          "criteria": "Once per case, if the player apprehended a suspect, stopped serious harm, protected an officer, preserved/uploaded important evidence or performed another significant duty."
+        }
+      ],
+      "humanity": [
+        {
+          "points": 1,
+          "label": "Compassion",
+          "criteria": "Took a personal risk, made a personal connection, helped someone or tried to talk them down."
+        },
+        {
+          "points": 1,
+          "label": "Personal growth",
+          "criteria": "Interacted meaningfully with a Key Memory or Key Relationship, questioned an order on conscience, played Downtime or learned something that changed their view."
+        }
+      ],
+      "maximumPerCase": {
+        "promotion": 3,
+        "humanity": 2
+      },
+      "ruleStatus": "OPTIONAL SOLO CAMPAIGN PACING · ADAPTED FROM THE SOLO PLAY MILESTONE GUIDANCE; NOT A NEW CORE RULEBOOK AWARD SCHEDULE"
     }
   }
 }
