@@ -5067,3 +5067,14 @@ body:has(#view-player-city-map.active){
   font-size:11px;
   letter-spacing:1.1px;
 }
+
+
+/* BUILD 0.5.298 — dialogs open without transferring focus to their first control. */
+dialog[tabindex="-1"]:focus,
+dialog[tabindex="-1"]:focus-visible{outline:none;}
+@media (hover:none), (pointer:coarse){
+  dialog button:focus:not(:focus-visible),
+  dialog input:focus:not(:focus-visible),
+  dialog select:focus:not(:focus-visible),
+  dialog textarea:focus:not(:focus-visible){outline:none;box-shadow:none;}
+}
