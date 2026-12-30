@@ -5515,3 +5515,14 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .case-entry-gate h3{font-size:23px;margin:8px 0}
 .case-entry-gate p{font-size:15px;line-height:1.55}
 @media(max-width:600px){.case-scene-choice.risk-known-high{border-width:2px}.case-entry-gate{padding:14px}}
+
+/* BUILD 0.5.363 — Blade Runner retail and Field Kit transactions */
+.runner-shop-panel{margin:14px 0;padding:12px;border:1px solid rgba(194,170,117,.45);background:rgba(7,9,10,.55)}
+.shop-balance{padding:11px;border:1px solid var(--line);color:var(--accent);font:500 17px 'Barlow Condensed';letter-spacing:1.5px;text-align:center}
+.shop-intro{font-size:13px;line-height:1.5;color:var(--muted)}
+.shop-stock-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line-soft)}
+.shop-stock-info{min-width:0;flex:1}.shop-stock-info strong{display:block;font:500 17px 'Barlow Condensed';letter-spacing:.5px}
+.shop-stock-info small{display:block;color:var(--accent);font-size:11px;letter-spacing:.7px;margin-top:3px}
+.shop-stock-info p{font-size:12px;line-height:1.4;color:var(--muted);margin:5px 0 0}
+.shop-buy,.shop-sell{margin:0;white-space:nowrap;min-height:38px}.shop-buy:disabled{opacity:.35}
+@media(max-width:600px){.shop-stock-row{align-items:flex-start}.shop-stock-info strong{font-size:17px}.shop-stock-info p{font-size:13px}.shop-buy,.shop-sell{font-size:10px;padding:9px}}
