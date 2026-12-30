@@ -5041,3 +5041,7 @@ body:has(#view-player-city-map.active){
 
 /* BUILD 0.5.295 — simplify the journal entry trigger and focus the narrative field. */
 .journal-new-entry-button{justify-content:center;text-align:center;}
+
+
+/* BUILD 0.5.296 — remove the redundant case-name label and divider in the journal dialog. */
+.journal-entry-dialog .dialog-topline{border-bottom:0;padding-bottom:0;}
