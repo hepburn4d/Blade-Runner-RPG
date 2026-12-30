@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#090d12">
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILE</title>
-  <link rel="stylesheet" href="./styles.css?build=05397">
-  <script src="./app.js?build=05397" defer></script>
-  <script src="./cases.js?build=05397" defer></script>
+  <link rel="stylesheet" href="./styles.css?build=05398">
+  <script src="./app.js?build=05398" defer></script>
+  <script src="./cases.js?build=05398" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -131,14 +131,15 @@
           </div>
         </div>
         <div class="compact-panel countdown-event-panel">
-          <div class="countdown-event-heading"><div><span class="data-label">COUNTDOWN EVENT TIMER</span><p class="source-note">ROLL ONCE PER SHIFT WHEN MOVING TO A NEW LOCATION</p></div><div class="countdown-progress" id="countdownProgress" role="img" aria-label="0 of 8 countdown checks without an event"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+          <div class="countdown-event-heading"><div><span class="data-label">COUNTDOWN EVENT TIMER</span><p class="source-note">OPTIONAL TRAVEL SCENES · ROLL WHEN A JOURNEY NEEDS A BEAT</p></div><div class="countdown-progress" id="countdownProgress" role="img" aria-label="0 of 8 countdown checks without an event"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
           <div class="countdown-dice-readout"><span class="countdown-roll-summary" id="countdownLastRoll" aria-live="polite">AWAITING FIRST COUNTDOWN CHECK</span><strong id="countdownDice">D6</strong></div>
           <button class="outline-button countdown-roll-button" id="rollCountdown" type="button">NEW LOCATION · ROLL TIMER</button>
           <div class="countdown-event-result" id="countdownEventResult" hidden aria-live="polite">
-            <div class="countdown-event-result-top"><span class="data-label">COUNTDOWN EVENT TRIGGERED</span><span id="countdownEventRoll" class="countdown-event-roll"></span></div>
+            <div class="countdown-event-result-top"><span id="countdownEventType" class="countdown-event-type">TRAVEL EVENT</span><span id="countdownEventRoll" class="countdown-event-roll"></span></div>
             <h3 id="countdownEventName"></h3>
-            <p id="countdownEventExamples"></p>
-            <span class="source-note">INSPIRATION · CORE RULEBOOK P. 023</span>
+            <p id="countdownEventSummary" class="countdown-event-summary"></p>
+            <div id="countdownEventDetails" class="countdown-event-details"></div>
+            <span class="source-note">OPTIONAL TRAVEL SCENE · CORE RULEBOOK PP. 215–216 · CASE LEADS MUST REMAIN AVAILABLE.</span>
           </div>
           <button class="text-button countdown-reset-button" id="resetCountdown" type="button">RESET TIMER</button>
         </div>
@@ -289,7 +290,7 @@
         </form>
       </dialog>
       <dialog class="maximum-dialog currency-dialog" id="currencyDialog" aria-labelledby="currencyDialogTitle" tabindex="-1"><form method="dialog" class="maximum-dialog-form"><h2 id="currencyDialogTitle" tabindex="-1">EDIT PROMOTION POINTS</h2><div class="currency-stepper"><button class="outline-button currency-step" id="decreaseCurrency" type="button" aria-label="Decrease amount">−</button><input id="currencyDialogValue" type="number" min="0" step="1" inputmode="numeric" aria-label="Amount"><button class="outline-button currency-step" id="increaseCurrency" type="button" aria-label="Increase amount">+</button></div><div class="maximum-dialog-actions"><button class="outline-button" value="cancel">CANCEL</button><button class="outline-button" id="saveCurrency" type="button">SAVE</button></div></form></dialog>
-      <div class="app-version">BUILD 0.5.397</div>
+      <div class="app-version">BUILD 0.5.398</div>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
