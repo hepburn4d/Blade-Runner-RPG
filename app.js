@@ -69,6 +69,8 @@
   const locationEnvironment=document.getElementById('locationEnvironment');
   const locationPlace=document.getElementById('locationPlace');
   const locationDescription=document.getElementById('locationDescription');
+  const locationName=document.getElementById('locationName');
+  const locationSector=document.getElementById('locationSector');
   function renderRunnerLocations(){
     if(!locationList)return;
     locationList.replaceChildren();
@@ -77,16 +79,23 @@
     runnerLocations.forEach(location=>{
       const card=document.createElement('article');card.className='runner-location-card';
       const top=document.createElement('div');top.className='runner-location-card-top';
+      const details=document.createElement('div');details.className='runner-location-card-details';
       const environment=document.createElement('span');environment.className='data-label';environment.textContent=location.environment;
-      const place=document.createElement('h2');place.textContent=location.place;
-      top.append(environment,place);card.append(top);
+      const place=document.createElement('h2');place.textContent=location.name||location.place;
+      const subline=document.createElement('div');subline.className='runner-location-card-subline';
+      const placeText=document.createElement('span');placeText.textContent=location.name?location.place:'';
+      subline.append(placeText);
+      if(location.sector){const sector=document.createElement('span');sector.textContent=location.sector;subline.append(sector);}
+      details.append(environment,place,subline);top.append(details);
+      const remove=document.createElement('button');remove.type='button';remove.className='outline-button danger-outline runner-location-delete';remove.textContent='DELETE';remove.setAttribute('aria-label','Delete '+(location.name||location.place));remove.addEventListener('click',()=>{runnerLocations=runnerLocations.filter(item=>item.id!==location.id);localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));renderRunnerLocations();});
+      top.append(remove);card.append(top);
       if(location.description){const description=document.createElement('p');description.textContent=location.description;card.append(description);}
       locationList.append(card);
     });
   }
   function openCreateLocation(){
     if(!locationDialog)return;
-    locationEnvironment.value='';locationPlace.value='';locationDescription.value='';
+    locationEnvironment.value='';locationPlace.value='';locationDescription.value='';locationName.value='';locationSector.value='';
     showDialogWithoutControlFocus(locationDialog);
   }
   document.getElementById('openCreateLocation')?.addEventListener('click',openCreateLocation);
@@ -97,9 +106,10 @@
     locationPlace.value=locationPlaces[Math.floor(Math.random()*locationPlaces.length)];
   });
   document.getElementById('saveLocation')?.addEventListener('click',()=>{
-    const environment=locationEnvironment.value.trim(),place=locationPlace.value.trim(),description=locationDescription.value.trim();
+    const environment=locationEnvironment.value.trim(),place=locationPlace.value.trim(),description=locationDescription.value.trim(),name=locationName.value.trim(),sector=locationSector.value;
     if(!environment||!place){(!environment?locationEnvironment:locationPlace).focus();return;}
-    runnerLocations.unshift({id:Date.now().toString(36),environment,place,description,createdAt:new Date().toISOString()});
+    runnerLocations.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,environment,place,sector,description,createdAt:new Date().toISOString()});
+    runnerLocations.sort((x,y)=>(x.name||x.place).localeCompare(y.name||y.place,undefined,{sensitivity:'base'}));
     try{localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));}catch(_){}
     renderRunnerLocations();locationDialog.close();
   });
@@ -108,7 +118,8 @@
   // Return to the exact Game Runner or Player section that opened the city map.
   let mapReturnView='player-more';
   document.getElementById('openRunnerCityMap')?.addEventListener('click',()=>{
-    mapReturnView=document.querySelector('.view.active')?.id?.replace(/^view-/,'')||'runner-locations';
+    mapReturnView='runner-locations';
+    showView('player-city-map');
   });
   document.getElementById('closeCityMap')?.addEventListener('click',()=>showView(mapReturnView));
 
