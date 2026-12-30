@@ -1,5 +1,5 @@
 {
-  "version": "1.1.7",
+  "version": "1.1.8",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -45,7 +45,7 @@
         ],
         [
           "Archive access trace",
-          "A records terminal was accessed using a retired identity.",
+          "A records terminal was accessed using a retired identity. The audit also cites a sealed internal-affairs reference that is still active.",
           "LAPD Tower",
           "digital"
         ],
@@ -306,7 +306,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The replaced panel carries a supplier mark, and the neighbour remembers a maintenance case leaving the apartment. The Office's delivery ledger can identify who supplied the replacement and who signed for it."
         },
         {
           "id": "lapd-tower",
@@ -356,7 +357,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The supply ledger was signed using a retired identity credential. LAPD Tower can trace that credential's access history and establish who used it."
         },
         {
           "id": "records-transfer",
@@ -393,7 +395,7 @@
           "requiresClues": [
             2
           ],
-          "unlockLead": "The first corroborated lead is enough to justify an early visit to RECORDS-TRANSFER OFFICE; further evidence can sharpen the approach.",
+          "unlockLead": "The archive trace shows the victim's retired credentials were used to reach altered memory records. The contractor account resolves to the records-transfer office, where the remaining archive fragments and witness can be found.",
           "riskLevel": "high",
           "riskReason": "The records contractor may attempt to destroy evidence or flee once confronted.",
           "riskAwarenessClues": [
@@ -555,7 +557,7 @@
         ],
         [
           "Maintenance diagnostic",
-          "A diagnostic contains a second active identity profile.",
+          "A diagnostic contains a second active identity profile. Its sync history names the Nightclub's staff communications terminal and a municipal power-maintenance relay.",
           "Workshop",
           "digital"
         ],
@@ -678,7 +680,7 @@
         {
           "caseId": "dead-air",
           "clueIndex": 2,
-          "trigger": "The diagnostic identifies a second anomaly in the city's infrastructure network."
+          "trigger": "The diagnostic's second profile has a municipal power-maintenance relay reference matching the district outage investigated in DEAD AIR."
         }
       ],
       "scenes": [
@@ -881,7 +883,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The badge reader was manually bypassed, and the engineer's message shows a meeting that never happened. Ash's workshop holds the diagnostic hardware and maintenance records needed to identify who handled the access system."
         },
         {
           "id": "nightclub",
@@ -917,9 +920,9 @@
             }
           ],
           "requiresClues": [
-            0
+            2
           ],
-          "unlockLead": "The first corroborated lead is enough to justify an early visit to NIGHTCLUB; further evidence can sharpen the approach.",
+          "unlockLead": "The workshop diagnostic reveals a second active identity profile. Its relay record points to the Nightclub's staff system, where Jelle Schylar is listed as the account contact. The investigators can now test whether the profile is being echoed through the staff.",
           "riskLevel": "high",
           "riskReason": "Staff may be operating under an active impersonation system; the venue is monitored.",
           "riskAwarenessClues": [
@@ -1054,7 +1057,7 @@
           "caseId": "dead-air",
           "clueIndex": 2,
           "kind": "unlocks",
-          "text": "The workshop diagnostic contains a second infrastructure anomaly."
+          "text": "The second profile's service trail includes a municipal power-maintenance relay connected to the DEAD AIR outage."
         }
       ]
     },
@@ -1090,7 +1093,7 @@
         ],
         [
           "A coded payment",
-          "A payment links the owner to a street broker.",
+          "A payment links the owner to a street broker. Its reference code also matches a charge associated with an unauthorised memory service.",
           "Bar",
           "document"
         ],
@@ -1421,7 +1424,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The restraint point shows no sign of forced removal, while the neighbour's account suggests the Replicant left voluntarily. Mariette is believed to meet contacts at the bar and may know the route."
         },
         {
           "id": "warehouse",
@@ -1458,7 +1462,7 @@
           "requiresClues": [
             1
           ],
-          "unlockLead": "The first corroborated lead is enough to justify an early visit to WAREHOUSE; further evidence can sharpen the approach.",
+          "unlockLead": "The coded payment and frightened intermediary trace the owner to a street broker. The warehouse manifest can show whether the Replicant was moved with other cargo and identify Mikhail Bodrov.",
           "riskLevel": "high",
           "riskReason": "The manifest and broker connection indicate an organised trafficking operation with armed protection.",
           "riskAwarenessClues": [
@@ -1627,7 +1631,7 @@
         ],
         [
           "A maintenance note",
-          "A warning was logged, then removed from the official record.",
+          "A warning was logged, then removed from the official record. The archived work-order reference names the Sea Wall pump project.",
           "Office",
           "document"
         ],
@@ -1906,7 +1910,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The fused component's failure pattern does not support deliberate sabotage. The maintenance office holds the shift notes that can show who knew about the fault and when."
         },
         {
           "id": "power-plant",
@@ -1944,7 +1949,7 @@
             0,
             1
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate POWER PLANT: A fused component + A maintenance note.",
+          "unlockLead": "The fused component and the altered maintenance warning both point to the power plant. Its control room and witness can establish who kept a known fault running.",
           "riskLevel": "high",
           "riskReason": "The supervisor may destroy the altered maintenance record and has control of the plant security response.",
           "riskAwarenessClues": [
@@ -2112,7 +2117,7 @@
         ],
         [
           "A concealed transfer",
-          "The adviser benefits from the disputed assets.",
+          "The adviser benefits from the disputed assets. The transfer's approval record also carries a dormant LAPD credential.",
           "Courthouse",
           "document"
         ]
@@ -2399,7 +2404,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The family's account of the executive's changed routine does not fit the timeline. The office's treatment file can establish what intervention occurred and when."
         },
         {
           "id": "courthouse",
@@ -2481,7 +2487,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The treatment records confirm an intervention but do not prove an identity replacement. The court transfer file can show who benefited from the dispute over the executive's assets."
         },
         {
           "id": "private-security-office",
@@ -2565,7 +2572,7 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate PRIVATE SECURITY OFFICE: Treatment records + A concealed transfer.",
+          "unlockLead": "The treatment records show when the executive was absent, while the court file shows the adviser benefited from a concealed transfer. The security access log can test when the adviser entered the residence.",
           "riskLevel": "high",
           "riskReason": "Private security personnel are on site and may obstruct access or detain investigators.",
           "riskAwarenessClues": [
@@ -2666,7 +2673,7 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate ASSET REGISTRY: A changed routine + Treatment records + A concealed transfer."
+          "unlockLead": "The edited security log aligns with the adviser's visits, and the court transfer identifies the adviser as beneficiary. The registry can trace the legal approvals and ownership chain."
         },
         {
           "id": "executive-residence-annex",
@@ -2703,7 +2710,7 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate EXECUTIVE RESIDENCE ANNEX: A changed routine + Treatment records + A concealed transfer.",
+          "unlockLead": "The asset registry confirms that ownership changed after the treatment. The annex holds the executive's private correspondence and duplicate records needed to establish whether the transfer was authorised.",
           "riskLevel": "high",
           "riskReason": "The adviser is likely to be present with private security; this may become an arrest or confrontation.",
           "riskAwarenessClues": [
@@ -2868,7 +2875,7 @@
         ],
         [
           "A procurement record",
-          "A legitimate contract contains an unexplained amendment.",
+          "A legitimate contract contains an unexplained amendment. It funds a private memory-service venue, and its approval chain carries a generic maintenance-support signature.",
           "Courthouse",
           "document"
         ],
@@ -3177,7 +3184,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The removed paragraph and the editor's statement identify a source meeting under an alias; the receipt places the journalist at the bar. Gaff's contacts can verify whether the journalist left voluntarily or was moved."
         },
         {
           "id": "courthouse",
@@ -3215,7 +3223,7 @@
             0,
             1
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate COURTHOUSE: An unfinished layout + A meeting receipt.",
+          "unlockLead": "The deleted paragraph and the alias receipt point to a meeting connected to a procurement amendment. The courthouse holds the filed contract that can identify who authorised it.",
           "riskLevel": "high",
           "riskReason": "The editor's source warns that the procurement amendment is protected by a private security detail and that the courthouse registry has been asked to flag RDU access.",
           "riskAwarenessClues": [
@@ -3396,7 +3404,7 @@
         ],
         [
           "A corrupted cache",
-          "The cache contains copied session metadata and an unauthorised core-memory implant access trace.",
+          "The cache contains copied session metadata and an unauthorised core-memory implant access trace, including a false-recall marker matching a separate confession investigation.",
           "Workshop",
           "digital"
         ]
@@ -3698,7 +3706,8 @@
               },
               "unlockReasons": {}
             }
-          ]
+          ],
+          "unlockLead": "The gap in the guests' accounts and the service token show that recordings were altered using off-book venue equipment. The token names a private technician; the workshop holds the equipment and maintenance trail."
         },
         {
           "id": "apartment",
@@ -3734,7 +3743,7 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate APARTMENT: A repeated gap + A service token + A corrupted cache.",
+          "unlockLead": "The corrupted cache shows copied session metadata and unauthorised implant access. The service token and booking record point to Szal's private address, where duplicate service records were kept.",
           "riskLevel": "high",
           "riskReason": "The technician may be protecting stolen memory data and could attempt to destroy the cache or escape.",
           "riskAwarenessClues": [
@@ -3921,7 +3930,7 @@
         ],
         [
           "A survivor's signal",
-          "A short transmission comes from below the waterline.",
+          "A short transmission comes from below the waterline. Its header fragment includes a journalist's source code.",
           "Sea Wall",
           "recording"
         ]
@@ -4283,7 +4292,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The cut safety line and the survivor's signal point to an unauthorised operation below the Sea Wall. Warehouse delivery records may identify the unapproved pump and who brought it on site."
         },
         {
           "id": "office",
@@ -4365,7 +4375,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The pump arrived outside the approved maintenance schedule. The site office holds revised shift sheets that identify who was recorded as transferred before the incident."
         },
         {
           "id": "pump-control-station",
@@ -4449,7 +4460,7 @@
             0,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate PUMP CONTROL STATION: A cut safety line + A delivery record."
+          "unlockLead": "The cut line and out-of-window pump delivery point to deliberate interference with the water controls. Compare the live pressure readings with the control station's manual override log."
         },
         {
           "id": "maintenance-barge",
@@ -4534,7 +4545,7 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate MAINTENANCE BARGE: A cut safety line + A revised shift sheet + A delivery record."
+          "unlockLead": "The cut line, revised shift record and unapproved pump shipment converge on equipment brought in by the maintenance barge. Inspect its tools, crew statement and missing delivery paperwork."
         },
         {
           "id": "floodgate-access",
@@ -4620,7 +4631,7 @@
             2,
             3
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate FLOODGATE ACCESS: A cut safety line + A revised shift sheet + A delivery record + A survivor's signal."
+          "unlockLead": "The survivor's signal, tampered shift sheet and unapproved pump delivery point to the floodgate route. The mechanism can show whether someone sealed the lower access from this side."
         },
         {
           "id": "submerged-service-tunnel",
@@ -4706,7 +4717,7 @@
             2,
             3
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate SUBMERGED SERVICE TUNNEL: A cut safety line + A revised shift sheet + A delivery record + A survivor's signal.",
+          "unlockLead": "A transmission from below the waterline is now supported by the pump, gate and staffing records. Follow the intermittent signal through the submerged service tunnel.",
           "riskLevel": "high",
           "riskReason": "The route is flooded and unstable; an immediate rescue or hazardous encounter is possible.",
           "riskAwarenessClues": [
@@ -4776,7 +4787,7 @@
             2,
             3
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate PRESSURE CHAMBER: A cut safety line + A revised shift sheet + A delivery record + A survivor's signal.",
+          "unlockLead": "The service tunnel leads to a pressure chamber with a manually secured door and an abnormal pressure cycle. The chamber can establish how the workers were isolated.",
           "riskLevel": "high",
           "riskReason": "The chamber may contain trapped workers and a hostile contractor presence; prepare for a rescue under pressure.",
           "riskAwarenessClues": [
@@ -4855,7 +4866,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "unlockLead": "The pressure chamber records show that the floodgate was reset after the initial incident. Return to the Sea Wall to identify who changed the settings and whether the lower route is still passable."
         }
       ],
       "initialSceneIds": [
@@ -4978,9 +4990,9 @@
       "caseLinks": [
         {
           "caseId": "last-edition",
-          "clueIndex": 1,
+          "clueIndex": 3,
           "kind": "unlocks",
-          "text": "The survivor's transmission carries a journalist's source code."
+          "text": "The survivor's transmission header includes a journalist's source code, giving the team a route into THE LAST EDITION."
         }
       ]
     },
@@ -5012,7 +5024,7 @@
       "clues": [
         [
           "A forensic mismatch",
-          "The physical evidence contradicts one detail in the confession.",
+          "The physical evidence contradicts one detail in the confession. Its sample reference also appears in an executive identity file.",
           "Apartment",
           "forensic"
         ],
@@ -5343,7 +5355,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The physical evidence contradicts a detail in the confession. Ash's workshop holds the diagnostic equipment needed to check for an implant session omitted from the clinic's official records."
         },
         {
           "id": "clinic",
@@ -5425,7 +5438,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The diagnostic reveals an unauthorised alteration to the core-memory implant. The clinic appointment system can identify who booked the session under a false identity and whether the patient was coerced."
         },
         {
           "id": "memory-archive",
@@ -5509,7 +5523,7 @@
             0,
             1
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate MEMORY ARCHIVE: A forensic mismatch + A memory-tool trace."
+          "unlockLead": "The forensic mismatch and unauthorised implant trace suggest a fabricated recall cue. The archive holds copied implant data and provenance records that can confirm what was altered; it is not a copy of anyone's lived memory."
         },
         {
           "id": "forensic-lab",
@@ -5594,7 +5608,7 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate FORENSIC LAB: A forensic mismatch + A memory-tool trace + A clinic appointment."
+          "unlockLead": "The mismatch, implant trace and clinic appointment form one evidential chain. A forensic lab can test the physical inconsistency against the diagnostic record."
         },
         {
           "id": "safehouse",
@@ -5630,7 +5644,7 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate SAFEHOUSE: A forensic mismatch + A memory-tool trace + A clinic appointment.",
+          "unlockLead": "The case evidence shows that the confession may be sincere but unreliable. The safehouse offers a protected place to interview the Replicant away from the clinic and check the account without coercion.",
           "riskLevel": "high",
           "riskReason": "The memory engineer or their agents may attempt to silence the witness; protect the subject.",
           "riskAwarenessClues": [
@@ -5807,7 +5821,7 @@
         ],
         [
           "A witness in records",
-          "A clerk saw the administrator use a dormant credential.",
+          "A clerk saw the administrator use a dormant credential and recognised the associated sealed-archive reference from THE SILENT WITNESS file.",
           "Office",
           "witness"
         ]
@@ -6144,7 +6158,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The Tower audit shows that the officer could not have approved their own retirement. The sealed complaint is the next independent record; the courthouse keeps it outside the ordinary case index."
         },
         {
           "id": "office",
@@ -6231,7 +6246,7 @@
             0,
             1
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate OFFICE: A signature anomaly + A sealed complaint."
+          "unlockLead": "The signature anomaly and sealed complaint both point to a dormant credential and missing evidence. The records clerk at the Office can confirm who used the credential and when."
         },
         {
           "id": "records-annex",
@@ -6314,7 +6329,7 @@
           "requiresClues": [
             0
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate RECORDS ANNEX: A signature anomaly + A sealed complaint + A witness in records.",
+          "unlockLead": "The Tower's signature anomaly points to an order processed through legacy records. The Records Annex stores duplicate records, offering an early route to check the archived credential history before the full witness trail is established.",
           "requiresClueSets": [
             [
               0
@@ -6403,7 +6418,7 @@
             0,
             1
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate EVIDENCE INTAKE: A signature anomaly + A sealed complaint + A witness in records.",
+          "unlockLead": "The sealed complaint is now supported by either the Tower's signature anomaly or the records clerk's account. The Evidence Intake log can show where the disputed file changed hands.",
           "requiresClueSets": [
             [
               0,
@@ -6497,7 +6512,7 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate INTERNAL REVIEW SUITE: A signature anomaly + A sealed complaint + A witness in records.",
+          "unlockLead": "The sealed complaint and clerk's testimony, or the testimony paired with the signature anomaly, justify examining the formal review record. The suite holds the authorisation trail.",
           "requiresClueSets": [
             [
               1,
@@ -6591,7 +6606,7 @@
             0,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate SECURE INTERVIEW ROOM: A signature anomaly + A sealed complaint + A witness in records.",
+          "unlockLead": "The clerk's account is now corroborated by either the sealed complaint or the terminal anomaly. Gaff can protect the source in the secure room so the witness can speak off-record.",
           "requiresClueSets": [
             [
               0,
@@ -6685,7 +6700,7 @@
             0,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate ARCHIVE SUBLEVEL: A signature anomaly + A sealed complaint + A witness in records.",
+          "unlockLead": "The terminal anomaly and records clerk's account identify a dormant legacy credential. The archive sublevel holds the old credential register that can establish who still had access.",
           "requiresClueSets": [
             [
               0,
@@ -6775,7 +6790,7 @@
             0,
             1
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate COMMUNICATIONS HUB: A signature anomaly + A sealed complaint + A witness in records.",
+          "unlockLead": "The approval anomaly, supported by either the sealed complaint or the clerk's account, gives reason to trace the disputed instruction. The hub retains routing metadata even though the message content is gone.",
           "requiresClueSets": [
             [
               0,
@@ -6869,7 +6884,7 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate PARKING STRUCTURE: A signature anomaly + A sealed complaint + A witness in records.",
+          "unlockLead": "The sealed complaint and clerk's account establish a reason to test the physical movement of evidence. Parking access and vehicle logs may show who carried the file away.",
           "requiresClueSets": [
             [
               1,
@@ -6960,7 +6975,7 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate COMMISSIONER'S OFFICE: A signature anomaly + A sealed complaint + A witness in records.",
+          "unlockLead": "The signature anomaly, sealed complaint and clerk's testimony now support formal escalation. Commissioner Havelock can authorise access, but the team must decide how much to disclose.",
           "riskLevel": "high",
           "riskReason": "The commissioner is a potential confrontation point; the chain of command may turn hostile.",
           "riskAwarenessClues": [
@@ -7036,7 +7051,7 @@
             0,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate EVIDENCE TRANSFER BAY: A signature anomaly + A sealed complaint + A witness in records.",
+          "unlockLead": "The signature anomaly paired with either the sealed complaint or the clerk's account points to a break in custody. Compare the intake record with the transfer manifest at the bay.",
           "riskLevel": "high",
           "riskReason": "The evidence transfer may be intercepted by officers acting on the false order.",
           "riskAwarenessClues": [
@@ -7113,7 +7128,7 @@
             0,
             2
           ],
-          "unlockLead": "The original transfer record can be recovered once the signature anomaly is paired with either the sealed complaint or the records witness.",
+          "unlockLead": "The dormant credential trail now has independent support from the sealed complaint or the records witness. Return to the sealed archive to recover the original transfer record before it is moved.",
           "riskLevel": "high",
           "riskReason": "The sealed archive is under heightened security; expect guards and an active access response.",
           "riskAwarenessClues": [
@@ -7587,7 +7602,8 @@
                 }
               }
             }
-          ]
+          ],
+          "unlockLead": "The same dormant identity architecture appears across earlier files. The Sentinel holds a suppressed transmission fragment that can verify when and where the transfer is due; Gaff can help protect the source."
         },
         {
           "id": "workshop",
@@ -7674,7 +7690,7 @@
             0,
             1
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate WORKSHOP: A common identity signature + A suppressed transmission."
+          "unlockLead": "A shared identity signature and the suppressed transmission indicate that the same architecture operated across cases. Ash's diagnostic holds the original access key and may identify a human controller."
         },
         {
           "id": "warehouse",
@@ -7762,7 +7778,7 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate WAREHOUSE: A common identity signature + A suppressed transmission + The architect's access key.",
+          "unlockLead": "The access key links the system to Dr. Soren Vale, while the transmission establishes a narrow transfer window. Warehouse manifests list separate identities for the archive, witnesses and security detail; Luv can trace the shipment.",
           "riskLevel": "high",
           "riskReason": "The suppressed transmission and architect's access key identify a transfer operation with a corporate security response waiting at the staging site.",
           "riskAwarenessClues": [
@@ -7840,7 +7856,7 @@
             2,
             3
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate SEA WALL: A common identity signature + A suppressed transmission + The architect's access key + A transfer manifest.",
+          "unlockLead": "The manifest places the archive and witnesses under separate identities at the Sea Wall. The live control signal can confirm that the transfer is underway and pinpoint the control site.",
           "riskLevel": "high",
           "riskReason": "The final transfer is underway and Dr. Soren Vale is present. Arrest or confrontation is likely.",
           "riskAwarenessClues": [
@@ -8217,8 +8233,7 @@
                 "text": "The signature is a generic building-services token issued to several contractors. It resembles the pattern from another case, but it is not unique and cannot identify a single operator.",
                 "clueIndex": 0,
                 "unlocks": [
-                  "property-office",
-                  "bar"
+                  "property-office"
                 ]
               },
               "strong": {
@@ -8226,16 +8241,14 @@
                 "clueIndex": 0,
                 "bonusText": "The credential's origin is ordinary; its use still needs explaining.",
                 "unlocks": [
-                  "property-office",
-                  "bar"
+                  "property-office"
                 ]
               },
               "failure": {
                 "text": "The log is incomplete, but a paper contractor register preserves the same token and its checkout history.",
                 "clueIndex": 0,
                 "unlocks": [
-                  "property-office",
-                  "bar"
+                  "property-office"
                 ]
               }
             },
@@ -8246,24 +8259,21 @@
               "success": {
                 "text": "A neighbour confirms Nia packed a small bag and left without a struggle. They heard an argument about rent the previous evening.",
                 "unlocks": [
-                  "bar",
-                  "property-office"
+                  "bar"
                 ]
               },
               "strong": {
                 "text": "The neighbour provides a time and a partial message from Nia asking for help. The bar is a likely meeting place.",
                 "bonusText": "The departure was deliberate, not an abduction.",
                 "unlocks": [
-                  "bar",
-                  "property-office"
+                  "bar"
                 ]
               },
               "failure": {
                 "text": "The neighbour is reluctant, but a discarded message gives a second route to the bar.",
                 "alternateText": "A short message in the refuse area names a meeting place.",
                 "unlocks": [
-                  "bar",
-                  "property-office"
+                  "bar"
                 ]
               }
             }
@@ -8280,7 +8290,7 @@
           "requiresClues": [
             0
           ],
-          "unlockLead": "The contractor register gives a reason to inspect the property office and compare the credential with the rent account.",
+          "unlockLead": "The support token was checked out to the property manager. The office terminal and rent ledger can show where it was used to fabricate arrears.",
           "actions": [
             {
               "id": "office-ledger",
@@ -8320,10 +8330,8 @@
             "Nia Sato",
             "Dorian Pike"
           ],
-          "requiresClues": [
-            0
-          ],
-          "unlockLead": "A neighbour's message and the access log point to a contact at the bar.",
+          "requiresClues": [],
+          "unlockLead": "The neighbour's message and the tenant's departure point to Dorian Pike's bar contact. Find Nia there before Kessler's runner reaches her.",
           "actions": [
             {
               "id": "bar-witness",
@@ -8390,7 +8398,8 @@
               }
             }
           ],
-          "mapLocation": "Office"
+          "mapLocation": "Office",
+          "unlockLead": "The generic token, fabricated rent ledger and Nia's account together establish Kessler's extortion scheme. Return to the property office to secure the original records before they are removed."
         }
       ]
     }
