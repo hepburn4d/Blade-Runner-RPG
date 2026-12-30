@@ -70,7 +70,7 @@
     const existingIds=new Set(runnerLocations.map(item=>item.id));
     officialLocationSeed.forEach(([sector,area,entries],index)=>{
       const id='official-p226-227-'+String(index+1).padStart(2,'0');
-      if(!existingIds.has(id))runnerLocations.push({id,name:area,place:area,environment:'DEFAULT LOCATION',sector,description:entries.join('\\n')+'\\n\\nSource: Core Rulebook, pp. 226–227.',official:true});
+      if(!existingIds.has(id))runnerLocations.push({id,name:area,place:'',environment:'DEFAULT LOCATION',sector,description:entries.join('\\n')+'\\n\\nSource: Core Rulebook, pp. 226–227.',official:true});
     });
     try{localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));localStorage.setItem(officialLocationSeedKey,'1');}catch(_){}
   }
