@@ -185,6 +185,7 @@
 
   // Each character keeps a chronological shift history, grouped into four blocks per day.
   if(!Array.isArray(characterDraft.shiftHistory))characterDraft.shiftHistory=[];
+  function showDialogWithoutControlFocus(dialog){if(!dialog||dialog.open)return;dialog.showModal();dialog.focus({preventScroll:true});}
   const shiftTimeline=document.getElementById('shiftTimeline'),shiftDayReadout=document.getElementById('shiftDayReadout'),shiftStressNotice=document.getElementById('shiftStressNotice');
   const shiftTypeLabels={normal:'Normal shift',downtime:'Downtime',baseline:'Baseline test'};
   const shiftEntryDialog=document.getElementById('shiftEntryDialog');
@@ -208,7 +209,7 @@
     if(entry.recordedAt)lines.push(new Date(entry.recordedAt).toLocaleString());
     lines.forEach(value=>{const p=document.createElement('p');p.textContent=value;shiftEntryDetails.append(p);});
     shiftEntryDialog.dataset.index=String(index);
-    shiftEntryDialog.showModal();
+    showDialogWithoutControlFocus(shiftEntryDialog);
   }
   function removeLastShift(){
     const history=characterDraft.shiftHistory||[];if(!history.length)return;
@@ -312,7 +313,7 @@
       });
       portraitGrid.append(option);
     });
-    if(typeof portraitDialog.showModal==='function')portraitDialog.showModal();
+    if(typeof portraitDialog.showModal==='function')showDialogWithoutControlFocus(portraitDialog);
     else portraitDialog.setAttribute('open','');
   }
   portraitButton?.addEventListener('click',openPortraitPicker);
@@ -1105,7 +1106,7 @@
     editingCurrencyKey=button.dataset.editCurrency;
     document.getElementById('currencyDialogTitle').textContent='Edit '+({'promotion points':'Promotion Points','humanity points':'Humanity Points','chinyen points':'Chinyen Points'}[editingCurrencyKey]||'Currency');
     currencyDialogValue.value=String(Number(characterDraft[editingCurrencyKey]||0));
-    if(typeof currencyDialog.showModal==='function'){currencyDialog.showModal();document.getElementById('currencyDialogTitle')?.focus({preventScroll:true});}
+    if(typeof currencyDialog.showModal==='function')showDialogWithoutControlFocus(currencyDialog);
   }));
   document.getElementById('decreaseCurrency')?.addEventListener('click',()=>{
     const current=Number(currencyDialogValue.value);
@@ -1136,7 +1137,7 @@
     const label=editingMaximumKey==='health'?'Health':'Resolve';
     document.getElementById('maximumDialogTitle').textContent='Maximum '+label;
     maximumDialogValue.value=characterDraft[editingMaximumKey+'Max']??'0';
-    if(typeof maximumDialog.showModal==='function')maximumDialog.showModal();
+    if(typeof maximumDialog.showModal==='function')showDialogWithoutControlFocus(maximumDialog);
   }));
   document.getElementById('decreaseMaximum')?.addEventListener('click',()=>{
     const current=Number(maximumDialogValue.value);
@@ -1799,7 +1800,7 @@
     rollInitial();
   });
   const pushInfoDialog=document.getElementById('pushInfoDialog');
-  pushInfoButton?.addEventListener('click',()=>pushInfoDialog?.showModal());
+  pushInfoButton?.addEventListener('click',()=>showDialogWithoutControlFocus(pushInfoDialog));
   document.getElementById('closePushInfo')?.addEventListener('click',()=>pushInfoDialog?.close());
   pushInfoDialog?.addEventListener('click',event=>{if(event.target===pushInfoDialog)pushInfoDialog.close();});
   pushButton?.addEventListener('click',pushActiveRoll);
@@ -1942,7 +1943,7 @@
       button.setAttribute('aria-pressed',String(active));
     });
   }
-  heatValue?.addEventListener('click',()=>{if(heatDialog&&!heatDialog.open)heatDialog.showModal();});
+  heatValue?.addEventListener('click',()=>showDialogWithoutControlFocus(heatDialog));
   document.getElementById('closeReportHeat')?.addEventListener('click',()=>heatDialog?.close());
   heatDialog?.addEventListener('click',event=>{
     if(event.target===heatDialog){heatDialog.close();return;}
@@ -1958,7 +1959,7 @@
   renderReportHeat();
   const heatInfoDialog=document.getElementById('heatInfoDialog');
   document.getElementById('heatInfoToggle')?.addEventListener('click',()=>{
-    if(heatInfoDialog&&!heatInfoDialog.open)heatInfoDialog.showModal();
+    showDialogWithoutControlFocus(heatInfoDialog);
   });
   document.getElementById('closeHeatInfo')?.addEventListener('click',()=>heatInfoDialog?.close());
   heatInfoDialog?.addEventListener('click',event=>{
@@ -2120,7 +2121,7 @@
       referenceCategoryPicker.value=category;
     }
     renderPlayerReference();
-    if(!referenceDialog.open)referenceDialog.showModal();
+    showDialogWithoutControlFocus(referenceDialog);
   }
   document.getElementById('openPlayerReference')?.addEventListener('click',()=>openPlayerReference('Archetypes'));
   document.getElementById('closePlayerReference')?.addEventListener('click',()=>referenceDialog?.close());
