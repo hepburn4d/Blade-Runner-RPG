@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -511,7 +511,11 @@
           "trigger": "A hired guard blocks access to the archive crate if the investigators try to seize it by force.",
           "cards": "Initiative cards; use zones, cover and the normal close-combat rules.",
           "objective": "Stop the guard without destroying the witness records.",
-          "after": "A losing opponent may flee rather than fight to the death."
+          "after": "A losing opponent may flee rather than fight to the death.",
+          "tacticId": "records-transfer-guard",
+          "combatants": [
+            "HIRED GUARD"
+          ]
         }
       ],
       "caseLinks": [
@@ -1049,7 +1053,12 @@
           "trigger": "A corporate security pair tries to seize the diagnostic hardware before it can be copied.",
           "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Keep the diagnostic intact and prevent the security team from destroying the only local copy.",
-          "after": "A defeated guard can be questioned or allowed to flee."
+          "after": "A defeated guard can be questioned or allowed to flee.",
+          "tacticId": "ghosts-workshop-security",
+          "combatants": [
+            "CORPORATE SECURITY 1",
+            "CORPORATE SECURITY 2"
+          ]
         }
       ],
       "caseLinks": [
@@ -1586,7 +1595,12 @@
           "trigger": "Armed protection blocks the loading bay while the missing Replicant is being moved.",
           "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Reach the person being transferred without treating them as an enemy.",
-          "after": "The guards are paid to protect cargo, not die for it; they may surrender or flee."
+          "after": "The guards are paid to protect cargo, not die for it; they may surrender or flee.",
+          "tacticId": "price-warehouse-protection",
+          "combatants": [
+            "LOADING BAY GUARD 1",
+            "LOADING BAY GUARD 2"
+          ]
         }
       ],
       "caseLinks": [
@@ -2062,7 +2076,13 @@
           "trigger": "A foreman and two security officers block access to a live control bay.",
           "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Secure the log and prevent anyone from re-energising the unsafe system.",
-          "after": "The workers are not fanatics; a safe route and clear evidence may end the confrontation."
+          "after": "The workers are not fanatics; a safe route and clear evidence may end the confrontation.",
+          "tacticId": "dead-air-control-security",
+          "combatants": [
+            "FOREMAN",
+            "SECURITY OFFICER 1",
+            "SECURITY OFFICER 2"
+          ]
         }
       ],
       "caseLinks": [
@@ -2819,7 +2839,11 @@
           "trigger": "The security chief blocks access to the asset registry and tries to seize the evidence.",
           "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Protect the executive's records and stop the transfer, not punish the family.",
-          "after": "The security chief can be turned by proof that the adviser used the firm as a fall guy."
+          "after": "The security chief can be turned by proof that the adviser used the firm as a fall guy.",
+          "tacticId": "replacement-security-chief",
+          "combatants": [
+            "SECURITY CHIEF"
+          ]
         }
       ],
       "caseLinks": [
@@ -3341,7 +3365,12 @@
           "trigger": "A private security detail tries to remove the original contract before it can be copied.",
           "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Secure the original amendment and avoid harming bystanders.",
-          "after": "The security team is protecting a client, not the falsified story; a legal order may end the fight."
+          "after": "The security team is protecting a client, not the falsified story; a legal order may end the fight.",
+          "tacticId": "last-edition-courthouse-security",
+          "combatants": [
+            "CONTRACT SECURITY 1",
+            "CONTRACT SECURITY 2"
+          ]
         }
       ],
       "caseLinks": [
@@ -3860,7 +3889,11 @@
           "trigger": "A security contractor is guarding the missing guest and the only intact copy of the cache.",
           "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Reach the guest and recover the cache without treating the victim as an adversary.",
-          "after": "A defeated contractor may bargain for protection against the technician."
+          "after": "A defeated contractor may bargain for protection against the technician.",
+          "tacticId": "beautiful-apartment-contractor",
+          "combatants": [
+            "SECURITY CONTRACTOR"
+          ]
         }
       ],
       "caseLinks": [
@@ -4969,7 +5002,12 @@
           "trigger": "The contractor's security crew tries to stop investigators boarding the barge.",
           "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Secure the control log and prevent the barge leaving.",
-          "after": "The crew can be persuaded to stand down if their own safety is at risk."
+          "after": "The crew can be persuaded to stand down if their own safety is at risk.",
+          "tacticId": "waterline-barge-crew",
+          "combatants": [
+            "BOARDING CREW 1",
+            "BOARDING CREW 2"
+          ]
         }
       ],
       "caseLinks": [
@@ -5742,7 +5780,12 @@
           "trigger": "The actual killer's hired team tries to silence the witness before the final interview.",
           "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Hold the safehouse long enough to get the witness out.",
-          "after": "The attackers may retreat once the witness is safe."
+          "after": "The attackers may retreat once the witness is safe.",
+          "tacticId": "memory-safehouse-attackers",
+          "combatants": [
+            "HIRED ATTACKER 1",
+            "HIRED ATTACKER 2"
+          ]
         }
       ],
       "caseLinks": [
@@ -7236,7 +7279,12 @@
           "trigger": "Officers acting on the false order try to seize the evidence transfer crate.",
           "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Keep the clerk safe and preserve chain of custody.",
-          "after": "A losing officer may surrender if shown the signed complaint."
+          "after": "A losing officer may surrender if shown the signed complaint.",
+          "tacticId": "internal-evidence-officers",
+          "combatants": [
+            "RESPONDING OFFICER 1",
+            "RESPONDING OFFICER 2"
+          ]
         }
       ],
       "caseLinks": [
@@ -7970,7 +8018,12 @@
           "trigger": "Security closes the Sea Wall control section while Vale tries to complete the transfer.",
           "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Protect witnesses, stop or negotiate the transfer, and decide the fate of the archive.",
-          "after": "The finale is not a required victory condition: arrest, bargain, exposure, escape or a costly partial success are all valid endings."
+          "after": "The finale is not a required victory condition: arrest, bargain, exposure, escape or a costly partial success are all valid endings.",
+          "tacticId": "last-light-seawall-security",
+          "combatants": [
+            "SEA WALL SECURITY 1",
+            "SEA WALL SECURITY 2"
+          ]
         }
       ],
       "caseLinks": []
@@ -8150,7 +8203,11 @@
           "trigger": "Kessler's hired guard blocks access to the original building-services terminal.",
           "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Secure the terminal and protect the tenant records.",
-          "after": "The guard is a paid contractor and may stand down if shown the falsified ledger."
+          "after": "The guard is a paid contractor and may stand down if shown the falsified ledger.",
+          "tacticId": "familiar-signature-guard",
+          "combatants": [
+            "HIRED GUARD"
+          ]
         }
       ],
       "caseLinks": [],
