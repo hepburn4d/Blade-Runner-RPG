@@ -360,9 +360,10 @@
       "truth": "The engineer is alive and hiding after discovering an autonomous system is using archived behavioural profiles to impersonate staff. A colleague has been keeping the credentials active to buy time, not to aid the system.",
       "countdown": "A scheduled system migration will overwrite the audit trail and make the impersonation indistinguishable from legitimate access.",
       "npcs": [
-        "Aahna Ashina",
+        "Aahna \"Ash\" Ashina",
         "Luv",
-        "Jelle Schylar"
+        "Jelle Schylar",
+        "Quell"
       ],
       "locations": [
         "Wallace HQ",
@@ -813,7 +814,7 @@
       "npcs": [
         "Plume",
         "Vinita Bhaduri",
-        "Casper Havelock"
+        "LAPD Commissioner Casper Havelock"
       ],
       "locations": [
         "Mansion",
@@ -873,7 +874,7 @@
           "sourceImage": "IMG_1636.HEIC"
         },
         {
-          "name": "Casper Havelock",
+          "name": "LAPD Commissioner Casper Havelock",
           "type": "PERSON DESCRIPTION",
           "physicalCardRequired": true
         },
@@ -923,7 +924,7 @@
       "npcs": [
         "Gaff",
         "Brook Marlowe",
-        "Nyles Phelan"
+        "Governor Nyles Phelan"
       ],
       "locations": [
         "Independent Sentinel",
@@ -989,7 +990,7 @@
           "sourceImage": "IMG_1649.HEIC"
         },
         {
-          "name": "Nyles Phelan",
+          "name": "Governor Nyles Phelan",
           "type": "PERSON DESCRIPTION",
           "physicalCardRequired": true
         },
@@ -1331,7 +1332,7 @@
       "npcs": [
         "Freysa Sadeghpour",
         "Luv",
-        "Aahna Ashina"
+        "Aahna \"Ash\" Ashina"
       ],
       "locations": [
         "Apartment",
@@ -1488,8 +1489,9 @@
       "countdown": "An internal review will close the file and validate the retirement order unless the credential misuse is proven.",
       "npcs": [
         "Inspector Crowley",
-        "Casper Havelock",
-        "Gaff"
+        "LAPD Commissioner Casper Havelock",
+        "Gaff",
+        "Amara Jhaveri"
       ],
       "locations": [
         "LAPD Tower",
@@ -1543,7 +1545,7 @@
           "sourceImage": "IMG_1638.HEIC"
         },
         {
-          "name": "Casper Havelock",
+          "name": "LAPD Commissioner Casper Havelock",
           "type": "PERSON DESCRIPTION",
           "physicalCardRequired": true
         },
@@ -1656,7 +1658,7 @@
         "N-9 disappearances",
         "RDU recruitment",
         "LAPD annual report",
-        "Casper Havelock"
+        "LAPD Commissioner Casper Havelock"
       ],
       "cases": [
         "silent-witness",
