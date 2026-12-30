@@ -1,5 +1,5 @@
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -494,7 +494,7 @@
           "sceneId": "records-transfer",
           "type": "FOOT CHASE",
           "trigger": "The contractor sees the investigators arrive and bolts through the service corridor toward the street.",
-          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "cards": "FOOT CHASE OBSTACLE CARDS · CORE RULEBOOK P. 84 + CHASE MANOEUVRE CARDS · PP. 82–83",
           "objective": "Catch the contractor before the archive case reaches the waiting vehicle. Use the Office / records-transfer map for the opening positions.",
           "after": "If the contractor escapes, the partial manifest still survives; the case remains solvable."
         },
@@ -1035,7 +1035,7 @@
           "sceneId": "nightclub",
           "type": "FOOT CHASE",
           "trigger": "A staff member recognises the investigators and runs through the club's rear service passages.",
-          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "cards": "FOOT CHASE OBSTACLE CARDS · CORE RULEBOOK P. 84 + CHASE MANOEUVRE CARDS · PP. 82–83",
           "objective": "Keep the runner in sight through crowds, wet pavement and service exits.",
           "after": "If the target escapes, Jelle can identify the next venue; the case does not stall."
         },
@@ -1043,7 +1043,7 @@
           "sceneId": "workshop",
           "type": "COMBAT / SABOTAGE",
           "trigger": "A corporate security pair tries to seize the diagnostic hardware before it can be copied.",
-          "cards": "Initiative cards; short, dangerous combat using cover and nearby machinery.",
+          "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Keep the diagnostic intact and prevent the security team from destroying the only local copy.",
           "after": "A defeated guard can be questioned or allowed to flee."
         }
@@ -1573,7 +1573,7 @@
           "sceneId": "warehouse",
           "type": "GROUND VEHICLE CHASE",
           "trigger": "The transporter attempts to leave as soon as the manifest is challenged.",
-          "cards": "GROUND CHASE OBSTACLES + CHASE MANOEUVRES",
+          "cards": "GROUND VEHICLE CHASE OBSTACLE CARDS · CORE RULEBOOK P. 86 + CHASE MANOEUVRE CARDS · PP. 82–83",
           "objective": "Stop the transport or stay close enough to identify its destination. Use the warehouse / loading-yard map to establish the start.",
           "after": "A lost chase still leaves a vehicle plate, payment receipt or witness route."
         },
@@ -1581,7 +1581,7 @@
           "sceneId": "warehouse",
           "type": "COMBAT / EXTRACTION",
           "trigger": "Armed protection blocks the loading bay while the missing Replicant is being moved.",
-          "cards": "Initiative cards; use cover, zones and the normal ranged-combat rules.",
+          "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Reach the person being transferred without treating them as an enemy.",
           "after": "The guards are paid to protect cargo, not die for it; they may surrender or flee."
         }
@@ -2049,7 +2049,7 @@
           "sceneId": "power-plant",
           "type": "FOOT CHASE",
           "trigger": "The supervisor runs for the service gantry with the original maintenance ledger.",
-          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "cards": "FOOT CHASE OBSTACLE CARDS · CORE RULEBOOK P. 84 + CHASE MANOEUVRE CARDS · PP. 82–83",
           "objective": "Catch the supervisor before the ledger reaches the emergency contractor.",
           "after": "If the supervisor escapes, a worker can identify the destination of the vehicle."
         },
@@ -2057,7 +2057,7 @@
           "sceneId": "power-plant",
           "type": "COMBAT / HAZARD",
           "trigger": "A foreman and two security officers block access to a live control bay.",
-          "cards": "Initiative cards; keep the encounter brief and make the live machinery a visible hazard.",
+          "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Secure the log and prevent anyone from re-energising the unsafe system.",
           "after": "The workers are not fanatics; a safe route and clear evidence may end the confrontation."
         }
@@ -2808,7 +2808,7 @@
           "sceneId": "executive-residence-annex",
           "type": "AERIAL VEHICLE CHASE",
           "trigger": "The adviser escapes in a private Spinner with the asset ledger as soon as the investigators identify the transfer.",
-          "cards": "AERIAL CHASE OBSTACLES + CHASE MANOEUVRES",
+          "cards": "AERIAL VEHICLE CHASE OBSTACLE CARDS · CORE RULEBOOK P. 87 + CHASE MANOEUVRE CARDS · PP. 82–83",
           "objective": "Keep the Spinner in sight through the corporate towers and prevent the ledger being jettisoned.",
           "after": "If the target escapes, the route and passenger manifest still identify the shell company."
         },
@@ -2816,7 +2816,7 @@
           "sceneId": "private-security-office",
           "type": "COMBAT / INTERVENTION",
           "trigger": "The security chief blocks access to the asset registry and tries to seize the evidence.",
-          "cards": "Initiative cards; make cover and civilian presence matter.",
+          "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Protect the executive's records and stop the transfer, not punish the family.",
           "after": "The security chief can be turned by proof that the adviser used the firm as a fall guy."
         }
@@ -3324,7 +3324,7 @@
           "sceneId": "bar",
           "type": "FOOT CHASE",
           "trigger": "The source spots Brook Marlowe and bolts through the night market before the meeting can be completed.",
-          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "cards": "FOOT CHASE OBSTACLE CARDS · CORE RULEBOOK P. 84 + CHASE MANOEUVRE CARDS · PP. 82–83",
           "objective": "Keep the source alive and prevent the crowd turning the pursuit into a public incident.",
           "after": "If the source escapes, the receipt and editor's proof still lead to the Courthouse."
         },
@@ -3332,7 +3332,7 @@
           "sceneId": "courthouse",
           "type": "COMBAT / SECURITY",
           "trigger": "A private security detail tries to remove the original contract before it can be copied.",
-          "cards": "Initiative cards; use the courtroom corridors and public gallery as zones.",
+          "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Secure the original amendment and avoid harming bystanders.",
           "after": "The security team is protecting a client, not the falsified story; a legal order may end the fight."
         }
@@ -3834,7 +3834,7 @@
           "sceneId": "nightclub",
           "type": "FOOT CHASE",
           "trigger": "The technician flees through the club's private rooms when the cache is identified.",
-          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "cards": "FOOT CHASE OBSTACLE CARDS · CORE RULEBOOK P. 84 + CHASE MANOEUVRE CARDS · PP. 82–83",
           "objective": "Catch the technician before they reach the service lift.",
           "after": "If the technician gets away, the corrupted cache and Szal's copy still identify the workshop."
         },
@@ -3842,7 +3842,7 @@
           "sceneId": "apartment",
           "type": "COMBAT / RESCUE",
           "trigger": "A security contractor is guarding the missing guest and the only intact copy of the cache.",
-          "cards": "Initiative cards; use the apartment map's narrow rooms and exits.",
+          "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Reach the guest and recover the cache without treating the victim as an adversary.",
           "after": "A defeated contractor may bargain for protection against the technician."
         }
@@ -4938,7 +4938,7 @@
           "sceneId": "sea-wall",
           "type": "FOOT CHASE",
           "trigger": "A site foreman runs along the exposed Sea Wall catwalk carrying the pressure-test override key.",
-          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "cards": "FOOT CHASE OBSTACLE CARDS · CORE RULEBOOK P. 84 + CHASE MANOEUVRE CARDS · PP. 82–83",
           "objective": "Catch the foreman before the override is used.",
           "after": "A failed chase does not stop the rescue; a worker can identify the control route."
         },
@@ -4946,7 +4946,7 @@
           "sceneId": "submerged-service-tunnel",
           "type": "HAZARD / RESCUE",
           "trigger": "The team enters the submerged service tunnel while pressure is rising.",
-          "cards": "Use the Core Rulebook drowning and other-hazards rules; no invented hazard values.",
+          "cards": "ENVIRONMENTAL HAZARDS / DROWNING · CORE RULEBOOK P. 78",
           "objective": "Reach the pressure chamber and extract the trapped worker.",
           "after": "Even if the worker is not reached in time, the contractor's revised shift sheet remains evidence."
         },
@@ -4954,7 +4954,7 @@
           "sceneId": "maintenance-barge",
           "type": "COMBAT / BOARDING",
           "trigger": "The contractor's security crew tries to stop investigators boarding the barge.",
-          "cards": "Initiative cards; use the barge map, cover and close quarters.",
+          "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Secure the control log and prevent the barge leaving.",
           "after": "The crew can be persuaded to stand down if their own safety is at risk."
         }
@@ -5720,7 +5720,7 @@
           "sceneId": "clinic",
           "type": "FOOT CHASE",
           "trigger": "The memory engineer attempts to flee through the clinic's public atrium with the original implant record.",
-          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "cards": "FOOT CHASE OBSTACLE CARDS · CORE RULEBOOK P. 84 + CHASE MANOEUVRE CARDS · PP. 82–83",
           "objective": "Catch the engineer without turning patients into obstacles or targets.",
           "after": "If the engineer escapes, the memory-tool trace and booking record still lead to the archive."
         },
@@ -5728,7 +5728,7 @@
           "sceneId": "safehouse",
           "type": "COMBAT / PROTECTION",
           "trigger": "The actual killer's hired team tries to silence the witness before the final interview.",
-          "cards": "Initiative cards; keep the fight brief and make protecting the witness the objective.",
+          "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Hold the safehouse long enough to get the witness out.",
           "after": "The attackers may retreat once the witness is safe."
         }
@@ -7223,7 +7223,7 @@
           "sceneId": "parking-structure",
           "type": "GROUND VEHICLE CHASE",
           "trigger": "The officer carrying the original complaint leaves the structure in a LAPD ground car.",
-          "cards": "GROUND CHASE OBSTACLES + CHASE MANOEUVRES",
+          "cards": "GROUND VEHICLE CHASE OBSTACLE CARDS · CORE RULEBOOK P. 86 + CHASE MANOEUVRE CARDS · PP. 82–83",
           "objective": "Intercept the car without creating a public shoot-out or damaging the evidence case.",
           "after": "If it escapes, the Communications Hub can reconstruct its destination."
         },
@@ -7231,7 +7231,7 @@
           "sceneId": "evidence-transfer-bay",
           "type": "COMBAT / EVIDENCE DEFENCE",
           "trigger": "Officers acting on the false order try to seize the evidence transfer crate.",
-          "cards": "Initiative cards; make the officers' conflicting loyalties matter.",
+          "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Keep the clerk safe and preserve chain of custody.",
           "after": "A losing officer may surrender if shown the signed complaint."
         }
@@ -7839,7 +7839,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "mapLocation": "Sea Wall"
         }
       ],
       "caseAudit": {
@@ -7956,7 +7957,7 @@
           "sceneId": "warehouse",
           "type": "AERIAL VEHICLE CHASE",
           "trigger": "A transfer Spinner launches from the staging site carrying the portable emitter.",
-          "cards": "AERIAL CHASE OBSTACLES + CHASE MANOEUVRES",
+          "cards": "AERIAL VEHICLE CHASE OBSTACLE CARDS · CORE RULEBOOK P. 87 + CHASE MANOEUVRE CARDS · PP. 82–83",
           "objective": "Keep the emitter in range and force the Spinner to the Sea Wall without destroying the archive.",
           "after": "If the Spinner escapes, a live signal still reveals the destination."
         },
@@ -7964,7 +7965,7 @@
           "sceneId": "sea-wall",
           "type": "FINAL COMBAT / CONTROLLED INTERVENTION",
           "trigger": "Security closes the Sea Wall control section while Vale tries to complete the transfer.",
-          "cards": "Initiative cards; use the Sea Wall map, zones, cover, hazards and the chase-to-combat transition if a vehicle pursuit ends in a stand-off.",
+          "cards": "COMBAT PROCEDURES · CORE RULEBOOK PP. 64–75",
           "objective": "Protect witnesses, stop or negotiate the transfer, and decide the fate of the archive.",
           "after": "The finale is not a required victory condition: arrest, bargain, exposure, escape or a costly partial success are all valid endings."
         }
