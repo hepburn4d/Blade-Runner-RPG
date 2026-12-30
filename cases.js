@@ -2,7 +2,7 @@
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations';
-let state={active:null,mode:'runner',progress:{},generated:[],unlocked:['silent-witness','ghosts-machine','price-of-freedom'],completed:[],chiefBriefing:false};
+let state={active:null,mode:'runner',progress:{},generated:[],unlocked:['silent-witness','ghosts-machine','price-of-freedom'],completed:[],chiefBriefing:false,chiefCaseIntroAcknowledged:false,lastVisit:null};
 try{state={...state,...JSON.parse(localStorage.getItem(K)||'{}')}}catch(_){}
 if(!Array.isArray(state.unlocked))state.unlocked=['silent-witness','ghosts-machine','price-of-freedom'];
 if(!Array.isArray(state.completed))state.completed=[];
@@ -44,7 +44,23 @@ function availableIds(){return state.unlocked.filter(id=>get(id))}
 function isUnlocked(c){return state.mode==='runner'||state.unlocked.includes(c.id)}
 function assets(p,c){if(c.cardRefs?.length){label(p,'PHYSICAL CHARACTER CARDS');c.cardRefs.forEach(r=>para(p,'▣ '+r.name+' · '+r.type+' · RETRIEVE PHYSICAL CARD'))}const ns=(c.newspaperRefs||[]).map(id=>papers.find(x=>x.id===id)).filter(Boolean);if(ns.length){label(p,'INDEPENDENT SENTINEL / HANDOUTS');ns.forEach(n=>{para(p,n.title+' · '+n.smog+' SMOG · '+n.temperature);para(p,n.topics.join(' / '))})}}
 function syncCaseLocation(c,scene,foundText=''){const ls=read(LK),name=scene.name||scene.location||'Unknown location';let l=ls.find(x=>(x.name||x.place||'').trim().toLowerCase()===name.toLowerCase());if(!l){l={id:'solo-location-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,place:'',environment:'CASE LOCATION',sector:'',description:scene.overview||'Location recorded during a case investigation.',caseGenerated:true};ls.push(l)}l.caseGenerated=true;l.caseIds=[...new Set([...(l.caseIds||[]),c.id])];l.caseEntries=Array.isArray(l.caseEntries)?l.caseEntries:[];const entry={caseId:c.id,caseTitle:c.title,whyVisited:scene.purpose||scene.short||'Investigation location',description:foundText||scene.overview||'Location visited during the investigation.',visitedAt:new Date().toISOString()};const key=entry.caseId+'|'+entry.whyVisited+'|'+entry.description;if(!l.caseEntries.some(x=>x.key===key)){entry.key=key;l.caseEntries.push(entry)}l.description=l.caseEntries.map(x=>'['+x.caseTitle+'] '+x.whyVisited+' — '+x.description).join('\\n');write(LK,ls)}
-function recordVisit(progress,name){progress.visited=[...new Set([...(progress.visited||[]),name])];progress.activeScene=progress.activeScene||null;state.progress[state.active]=progress;const c=get(state.active),scene=c?.scenes?.find(x=>normalizeLocationName(x.name)===normalizeLocationName(name)),map=c?.mapScenes?.find(x=>normalizeLocationName(x.location)===normalizeLocationName(scene?.mapLocation||name));if(c&&scene)syncCaseLocation(c,{...scene,purpose:map?.purpose||scene.short||'Investigation location'});save();render()}
+function recordVisit(progress,name,renderAfter=true){
+ const c=get(state.active),scene=c?.scenes?.find(x=>normalizeLocationName(x.name)===normalizeLocationName(name)||normalizeLocationName(x.mapLocation)===normalizeLocationName(name));
+ if(!c||!scene){save();if(renderAfter)render();return}
+ const prior=state.lastVisit,alreadyHere=prior?.caseId===c.id&&prior?.sceneId===scene.id;
+ progress.visited=[...new Set([...(progress.visited||[]),scene.name])];progress.activeScene=scene.id;progress.visitCounts=progress.visitCounts||{};progress.sceneChecks=progress.sceneChecks||{};
+ if(!alreadyHere){
+  const count=(progress.visitCounts[scene.id]||0)+1;progress.visitCounts[scene.id]=count;progress.activeVisitId=scene.id+'-'+count;
+  progress.sceneChecks[progress.activeVisitId]=null;progress.countdownStarted=true;progress.visitLog=Array.isArray(progress.visitLog)?progress.visitLog:[];
+  progress.visitLog.push({visitId:progress.activeVisitId,sceneId:scene.id,location:scene.name,caseShift:(progress.elapsedShifts||0)+1,recordedAt:new Date().toISOString()});
+  state.lastVisit={caseId:c.id,sceneId:scene.id,visitId:progress.activeVisitId};
+ }else if(!progress.activeVisitId){progress.activeVisitId=scene.id+'-legacy';progress.sceneChecks[progress.activeVisitId]=null;state.lastVisit={caseId:c.id,sceneId:scene.id,visitId:progress.activeVisitId};}
+ state.progress[c.id]=progress;
+ const map=c.mapScenes?.find(x=>normalizeLocationName(x.location)===normalizeLocationName(scene.mapLocation||scene.name));syncCaseLocation(c,{...scene,purpose:map?.purpose||scene.short||'Investigation location'});
+ save();
+ if(!alreadyHere)window.dispatchEvent(new CustomEvent('br-solo-location-visited',{detail:{caseId:c.id,caseTitle:c.title,sceneId:scene.id,location:scene.name}}));
+ if(renderAfter)render();
+}
 function maps(p,c,solo=false,progress={}){if(!c.mapScenes?.length)return;label(p,'PHYSICAL MAP DEPLOYMENTS');c.mapScenes.forEach(m=>{const b=el('article','case-map-scene');b.append(el('h3','',m.location+' · '+m.size+' MAP'),el('p','',m.purpose));label(b,'TABLE SETUP');para(b,m.setup);label(b,'OBJECTIVES');para(b,m.objectives);label(b,'ENCOUNTER TRIGGER');para(b,m.trigger);label(b,'IF THE APPROACH FAILS');para(b,m.failure);if(solo){const v=el('button','text-button',progress.visited?.includes(m.location)?'LOCATION VISITED':'MARK LOCATION VISITED');v.type='button';v.disabled=progress.visited?.includes(m.location);v.addEventListener('click',()=>recordVisit(progress,m.location,Number(progress.locationCosts?.[m.location]||1)));b.append(v)}p.append(b)})}
 function promptControls(p,c){if(!c.id.startsWith('generated-'))return;const ex=el('button','text-button','EXPORT CASE JSON');ex.type='button';ex.addEventListener('click',()=>downloadJSON(c.id+'.json',c));p.append(ex);label(p,'CASE PROMPT TITLE');const title=el('input','case-title-edit');title.type='text';title.maxLength=90;title.value=c.title;title.setAttribute('aria-label','Edit case prompt title');title.addEventListener('change',()=>{c.title=title.value.trim()||'UNFILED CASE';save();render()});p.append(title);const actions=el('div','case-prompt-actions');const del=el('button','outline-button danger-button','DELETE CASE PROMPT');del.type='button';del.addEventListener('click',()=>{if(!confirm('Delete this generated case prompt? This cannot be undone.'))return;state.generated=(state.generated||[]).filter(x=>x.id!==c.id);delete state.progress[c.id];state.active=null;cases=cases.filter(x=>x.id!==c.id);save();render()});actions.append(del);p.append(actions)}
 function saveSoloPromotionPoints(delta){let draft={},files=[],id=localStorage.getItem('br-player-active-file')||'';try{draft=JSON.parse(localStorage.getItem('br-player-character-draft')||'{}')}catch(_){}try{files=JSON.parse(localStorage.getItem('br-player-character-files')||'[]')}catch(_){}if(!draft||typeof draft!=='object')draft={};const before=Math.max(0,Number(draft['promotion points']||0)),after=Math.max(0,before+delta);draft['promotion points']=String(after);try{localStorage.setItem('br-player-character-draft',JSON.stringify(draft));const file=files.find(x=>x.id===id);if(file){file.data=draft;localStorage.setItem('br-player-character-files',JSON.stringify(files))}}catch(_){}return {before,after,applied:after-before}}
@@ -103,65 +119,56 @@ function applyRelationshipChoice(c,pr){
 }
 function renderConclusion(p,c,pr){
  const qs=CASE_CONCLUSIONS[c.id]||c.soloConclusionQuestions;if(!Array.isArray(qs)||!qs.length)return;
- const decisions=c.relationshipChoices||[],box=el('section','case-conclusion');
- box.append(el('span','data-label','LAPD · FINAL CASE ASSESSMENT'),el('h3','','CASE CONCLUSION'));
- para(box,'Review the evidence you recovered. Select one answer for each question, then submit your conclusion to the Chief.');
+ const decisions=c.relationshipChoices||[],box=el('section','case-conclusion');box.append(el('span','data-label','LAPD · FINAL CASE ASSESSMENT'),el('h3','','CASE CONCLUSION'));
+ para(box,'Review the evidence, choose how the case ends and consider what the investigation meant for the people involved.');
  if(pr.conclusionResult){
-  const r=pr.conclusionResult,cls=r.tier==='critical-failure'?'assessment-failed':'assessment-success',out=el('div','case-assessment-result '+cls),points=r.requestedDelta??(r.tier==='critical-success'?5:r.tier==='success'?3:-3);
-  out.append(el('strong','',r.tier==='critical-success'?'CRITICAL SUCCESS':r.tier==='success'?'SUCCESS':'CRITICAL FAILURE'),el('p','',r.score+' OF 4 CORRECT · '+(points>0?'+'+points:points)+' PROMOTION POINTS'));
-  para(out,r.score===4?'All four parts of your conclusion are correct.':r.score>=2?'Your conclusion captures the central truth, though some details remain uncertain.':'The evidence has been interpreted incorrectly. The Chief’s review reveals the actual sequence of events.');box.append(out);
+  const r=pr.conclusionResult,success=r.tier!=='critical-failure',cls=success?'assessment-success':'assessment-failed';
+  const out=el('div','case-assessment-result '+cls);out.append(el('strong','',r.tier==='critical-success'?'CONCLUSION · COMPLETE':r.tier==='success'?'CONCLUSION · SUPPORTED':'CONCLUSION · NOT ESTABLISHED'),el('p','',r.score+' OF 4 CONCLUSION QUESTIONS CORRECT'));
+  para(out,r.score===4?'Your reading of the evidence is consistent across all four questions.':r.score>=2?'The central account is supported, although some details remain uncertain.':'The evidence has not established the central account. Keep the distinction between a failed conclusion and professional misconduct.');box.append(out);
   if(pr.relationshipChoiceTitle){const d=el('div','case-decision-summary');d.append(el('strong','','YOUR CASE DECISION'),el('p','',pr.relationshipChoiceTitle));(pr.relationshipChanges||[]).forEach(x=>para(d,x.npc+' · '+x.previous+' → '+x.current+' · '+x.note));box.append(d)}
-  if(r.pointsApplied){const applied=el('div','case-points-applied');applied.append(el('strong','','PROMOTION POINTS APPLIED'),el('p','',(r.appliedDelta>0?'+':'')+r.appliedDelta+' points added to the current character.'));box.append(applied)}
-  else{para(box,'Your Promotion Point reward is ready. Apply it to the currently open character when you are ready.');const apply=el('button','outline-button case-conclusion-apply','APPLY TO CURRENT CHARACTER');apply.type='button';apply.addEventListener('click',()=>{if(r.pointsApplied)return;const result=saveSoloPromotionPoints(points);r.pointsApplied=true;r.appliedDelta=result.applied;r.appliedAt=new Date().toISOString();state.progress[c.id]=pr;save();render()});box.append(apply)}
+  if(r.pointsApplied){const legacy=el('div','case-points-applied');legacy.append(el('strong','','EARLIER REWARD ALREADY APPLIED'),el('p','', 'This case was rewarded under an earlier build. It will not be paid again. Future cases use the milestone reward cadence.'));box.append(legacy)}
+  else if(r.rewardApplied){const done=el('div','case-points-applied');done.append(el('strong','','MILESTONE REWARDS APPLIED'),el('p','',(r.appliedPromotion>=0?'+':'')+r.appliedPromotion+' Promotion Points · '+(r.appliedHumanity>=0?'+':'')+r.appliedHumanity+' Humanity Points.'));box.append(done)}
+  else{
+   pr.rewardChecklist=pr.rewardChecklist||{promotionDuty:false,humanityCompassion:false,humanityPersonal:false};
+   const progressPP=(pr.found||[]).length>=2?1:0,clearPP=success?1:0;
+   const rewards=el('section','case-milestone-rewards');rewards.append(el('span','data-label','SOLO CAMPAIGN · MILESTONE REWARDS'),el('h4','','PROMOTION POINTS'));
+   const progressLine=el('p','case-reward-line');progressLine.append(el('strong','','+ '+progressPP+' · INVESTIGATIVE PROGRESS'),document.createTextNode(progressPP?'Two or more distinct clues recovered and used to move the case forward.':'Earned when at least two distinct clues have been recovered.'));rewards.append(progressLine);
+   const clearLine=el('p','case-reward-line');clearLine.append(el('strong','', '+ '+clearPP+' · CLEARED CASE BONUS'),document.createTextNode(clearPP?'The case was successfully concluded.':'Only awarded for a successful case conclusion.'));rewards.append(clearLine);
+   const dutyLabel=el('label','case-reward-check');const duty=el('input');duty.type='checkbox';duty.checked=!!pr.rewardChecklist.promotionDuty;duty.addEventListener('change',()=>{pr.rewardChecklist.promotionDuty=duty.checked;state.progress[c.id]=pr;save();refreshRewardTotal()});dutyLabel.append(duty,el('span','','+1 · PROFESSIONAL DUTY — You apprehended a suspect, prevented serious harm, protected an officer or completed an important evidence/reporting duty.'));rewards.append(dutyLabel);
+   rewards.append(el('h4','','HUMANITY POINTS'));
+   const compassion=el('label','case-reward-check');const compassionInput=el('input');compassionInput.type='checkbox';compassionInput.checked=!!pr.rewardChecklist.humanityCompassion;compassionInput.addEventListener('change',()=>{pr.rewardChecklist.humanityCompassion=compassionInput.checked;state.progress[c.id]=pr;save();refreshRewardTotal()});compassion.append(compassionInput,el('span','','+1 · COMPASSION — You took a personal risk, protected someone vulnerable, made a meaningful connection or tried to talk someone down.'));rewards.append(compassion);
+   const personal=el('label','case-reward-check');const personalInput=el('input');personalInput.type='checkbox';personalInput.checked=!!pr.rewardChecklist.humanityPersonal;personalInput.addEventListener('change',()=>{pr.rewardChecklist.humanityPersonal=personalInput.checked;state.progress[c.id]=pr;save();refreshRewardTotal()});personal.append(personalInput,el('span','','+1 · PERSONAL GROWTH — You engaged with a Key Memory or Key Relationship, refused an order on conscience, played meaningful Downtime or learned something that changed your view.'));rewards.append(personal);
+   const totals=el('div','case-reward-total');const summary=el('strong','');const detail=el('small','');totals.append(summary,detail);rewards.append(totals);
+   function refreshRewardTotal(){const pp=progressPP+clearPP+(pr.rewardChecklist.promotionDuty?1:0),hp=(pr.rewardChecklist.humanityCompassion?1:0)+(pr.rewardChecklist.humanityPersonal?1:0);summary.textContent='READY TO CLAIM · '+pp+' PROMOTION POINTS · '+hp+' HUMANITY POINTS';detail.textContent='Maximum for this case: 3 Promotion Points and 2 Humanity Points. The app does not award points for the same milestone twice.'}
+   refreshRewardTotal();
+   const apply=el('button','outline-button case-conclusion-apply','APPLY MILESTONE REWARDS TO CURRENT CHARACTER');apply.type='button';apply.addEventListener('click',()=>{if(r.rewardApplied)return;const promotion=progressPP+clearPP+(pr.rewardChecklist.promotionDuty?1:0),humanity=(pr.rewardChecklist.humanityCompassion?1:0)+(pr.rewardChecklist.humanityPersonal?1:0),payload={promotion,humanity,caseId:c.id,caseTitle:c.title};window.dispatchEvent(new CustomEvent('br-solo-award-points',{detail:payload}));if(!payload.applied){para(rewards,'No active character accepted the award. Open a character file and try again.');return}r.rewardApplied=true;r.appliedPromotion=payload.applied.promotion;r.appliedHumanity=payload.applied.humanity;r.awardedAt=new Date().toISOString();state.progress[c.id]=pr;save();render()});rewards.append(apply);box.append(rewards);
+  }
+  const losses=el('section','case-promotion-losses');losses.append(el('span','data-label','PROFESSIONAL CONDUCT · PROMOTION POINT LOSSES'),el('h4','','RECORD A KNOWN BREACH'));
+  para(losses,'Only record a loss when the RDU learns of the incident through a witness, officer or report. Each recorded loss is −1 Promotion Point. Core Rulebook p. 220 requires a CONNECTIONS roll each time; on failure, Holden assigns a disciplinary action (p. 167).');
+  const reasons=[['fugitive','Failed to apprehend a wanted fugitive when given the opportunity.'],['authority','Abused authority or acted unbecomingly as an officer.'],['order','Ignored or directly violated an order.'],['equipment','Lost LAPD-issued equipment.'],['innocent','Harmed or killed an innocent suspect or bystander.'],['media','Allowed negative media exposure or public controversy.'],['confidentiality','Exposed confidential case information to the media.'],['wallace','Accused Wallace Corp of wrongdoing without evidence.'],['baseline','Failed a Replicant Baseline Test.']];
+  const lossSelect=el('select','case-assessment-select');lossSelect.setAttribute('aria-label','Promotion Point loss reason');const blank=el('option','','SELECT A REPORTED BREACH');blank.value='';lossSelect.append(blank);reasons.forEach(([id,text])=>{const option=el('option','',text);option.value=id;lossSelect.append(option)});losses.append(lossSelect);
+  const lossButton=el('button','outline-button case-promotion-loss-button','RECORD BREACH · −1 PROMOTION POINT');lossButton.type='button';lossButton.disabled=true;lossSelect.addEventListener('change',()=>{lossButton.disabled=!lossSelect.value});
+  lossButton.addEventListener('click',()=>{const selected=reasons.find(x=>x[0]===lossSelect.value);if(!selected)return;pr.promotionLosses=Array.isArray(pr.promotionLosses)?pr.promotionLosses:[];const entry={id:selected[0],reason:selected[1],recordedAt:new Date().toISOString()};pr.promotionLosses.push(entry);state.progress[c.id]=pr;save();const payload={promotion:-1,humanity:0,caseId:c.id,caseTitle:c.title};window.dispatchEvent(new CustomEvent('br-solo-award-points',{detail:payload}));entry.applied=payload.applied?.promotion??0;state.progress[c.id]=pr;save();render()});losses.append(lossButton);
+  (pr.promotionLosses||[]).forEach(entry=>para(losses,'−1 · '+entry.reason+' · RECORDED'));box.append(losses);
   const report=el('div','case-conclusion-debrief');label(report,'CHIEF’S FINAL REPORT');para(report,c.truth);box.append(report);p.append(box);return;
  }
- const form=el('div','case-conclusion-form'),submit=el('button','outline-button case-conclusion-submit','SUBMIT CASE CONCLUSION');
- submit.type='button';
+ const form=el('div','case-conclusion-form'),submit=el('button','outline-button case-conclusion-submit','SUBMIT CASE CONCLUSION');submit.type='button';
  const canSubmit=()=>qs.every((_,i)=>!!pr.conclusionAnswers?.[i])&&(!decisions.length||!!pr.relationshipChoice);
  if(decisions.length){
   const row=el('label','case-conclusion-question');row.append(el('strong','','YOUR DECISION · CONSEQUENCES'));
-  const select=el('select','case-conclusion-select');select.setAttribute('aria-label','Case decision');
-  const empty=el('option','','SELECT HOW YOU CLOSE THIS CASE');empty.value='';select.append(empty);
-  decisions.forEach(x=>{const option=el('option','',x.title);option.value=x.id;select.append(option)});
-  select.value=pr.relationshipChoice||'';row.append(select);form.append(row);
+  const select=el('select','case-conclusion-select');select.setAttribute('aria-label','Case decision');const empty=el('option','','SELECT HOW YOU CLOSE THIS CASE');empty.value='';select.append(empty);
+  decisions.forEach(x=>{const option=el('option','',x.title);option.value=x.id;select.append(option)});select.value=pr.relationshipChoice||'';row.append(select);form.append(row);
   const summary=el('div','case-decision-summary');
-  const update=()=>{
-   const choice=decisions.find(x=>x.id===select.value);summary.replaceChildren();
-   if(choice){para(summary,choice.summary||'This decision changes how the people involved regard you.');(choice.effects||[]).forEach(x=>para(summary,x.npc+' · '+(x.delta>0?'IMPROVE':x.delta<0?'WORSEN':'UNCHANGED')+' · '+(x.note||'')))}
-   else para(summary,'Choose how you resolve the human consequences. Favourable contacts can help with relevant checks; a hostile contact may still provide leverage or information for their own reasons.');
-   submit.disabled=!canSubmit();
-  };
-  select.addEventListener('change',()=>{pr.relationshipChoice=select.value;state.progress[c.id]=pr;save();update()});
-  form.append(summary);update();
+  const update=()=>{const choice=decisions.find(x=>x.id===select.value);summary.replaceChildren();if(choice){para(summary,choice.summary||'This decision changes how the people involved regard you.');(choice.effects||[]).forEach(x=>para(summary,x.npc+' · '+(x.delta>0?'IMPROVE':x.delta<0?'WORSEN':'UNCHANGED')+' · '+(x.note||'')))}else para(summary,'Your decision changes the people involved. Favourable contacts may help on appropriate cooperative checks; hostile contacts may resist or open a rival route.');submit.disabled=!canSubmit()};
+  select.addEventListener('change',()=>{pr.relationshipChoice=select.value;state.progress[c.id]=pr;save();update()});form.append(summary);update();
  }
- qs.forEach((q,i)=>{
-  const row=el('label','case-conclusion-question');row.append(el('strong','',q[0]));
-  const sel=el('select','case-conclusion-select');sel.setAttribute('aria-label',q[0]);
-  const empty=el('option','','SELECT YOUR CONCLUSION');empty.value='';sel.append(empty);
-  const choices=q.slice(1),known=choices.map(v=>isConclusionOptionKnown(v,c,pr)),fallback=['An unidentified contact','A records clerk','A security guard','An unknown location'];
-  const entries=choices.map((v,j)=>({label:known[j]?v:fallback[(i+j)%fallback.length],value:v}));
-  const offset=(c.id.split('').reduce((n,ch)=>n+ch.charCodeAt(0),0)+i*7)%entries.length,ordered=[...entries.slice(offset),...entries.slice(0,offset)];
-  ordered.forEach(entry=>{const op=el('option','',entry.label);op.value=entry.value;sel.append(op)});
-  sel.value=pr.conclusionAnswers?.[i]||'';
-  sel.addEventListener('change',()=>{pr.conclusionAnswers=pr.conclusionAnswers||{};pr.conclusionAnswers[i]=sel.value;state.progress[c.id]=pr;save();submit.disabled=!canSubmit()});
-  row.append(sel);form.append(row);
+ qs.forEach((q,i)=>{const row=el('label','case-conclusion-question');row.append(el('strong','',q[0]));const sel=el('select','case-conclusion-select');sel.setAttribute('aria-label',q[0]);const empty=el('option','','SELECT YOUR CONCLUSION');empty.value='';sel.append(empty);
+  const choices=q.slice(1),known=choices.map(v=>isConclusionOptionKnown(v,c,pr)),fallback=['An unidentified contact','A records clerk','A security guard','An unknown location'];const entries=choices.map((v,j)=>({label:known[j]?v:fallback[(i+j)%fallback.length],value:v}));const offset=(c.id.split('').reduce((n,ch)=>n+ch.charCodeAt(0),0)+i*7)%entries.length,ordered=[...entries.slice(offset),...entries.slice(0,offset)];
+  ordered.forEach(entry=>{const op=el('option','',entry.label);op.value=entry.value;sel.append(op)});sel.value=pr.conclusionAnswers?.[i]||'';sel.addEventListener('change',()=>{pr.conclusionAnswers=pr.conclusionAnswers||{};pr.conclusionAnswers[i]=sel.value;state.progress[c.id]=pr;save();submit.disabled=!canSubmit()});row.append(sel);form.append(row);
  });
- submit.disabled=!canSubmit();
- submit.addEventListener('click',()=>{
-  if(!canSubmit())return;
-  const score=qs.reduce((n,q,i)=>n+(pr.conclusionAnswers[i]===q[1]?1:0),0),tier=score===4?'critical-success':score>=2?'success':'critical-failure',requested=tier==='critical-success'?5:tier==='success'?3:-3;
-  applyRelationshipChoice(c,pr);
-  pr.conclusionResult={score,tier,delta:requested,requestedDelta:requested,pointsApplied:false,submittedAt:new Date().toISOString()};
-  pr.caseOutcome=tier==='critical-failure'?'failed':'success';pr.closedAt=new Date().toISOString();state.progress[c.id]=pr;
-  if(!state.completed.includes(c.id))state.completed.push(c.id);
-  if(c.next)unlock(c.next);
-  (c.discoveries||[]).forEach(d=>{if((pr.found||[]).includes(d.clueIndex))unlock(d.caseId)});
-  if(state.chiefBriefingCaseId===c.id){state.chiefBriefingCaseId=null;state.chiefBriefing=false}
-  rebuildSoloUnlocks();save();render();
- });
+ submit.disabled=!canSubmit();submit.addEventListener('click',()=>{if(!canSubmit())return;const score=qs.reduce((n,q,i)=>n+(pr.conclusionAnswers[i]===q[1]?1:0),0),tier=score===4?'critical-success':score>=2?'success':'critical-failure';applyRelationshipChoice(c,pr);pr.conclusionResult={score,tier,submittedAt:new Date().toISOString(),rewardApplied:false};pr.caseOutcome=tier==='critical-failure'?'failed':'success';pr.closedAt=new Date().toISOString();state.progress[c.id]=pr;if(!state.completed.includes(c.id))state.completed.push(c.id);if(c.next)unlock(c.next);(c.discoveries||[]).forEach(d=>{if((pr.found||[]).includes(d.clueIndex))unlock(d.caseId)});if(state.chiefBriefingCaseId===c.id){state.chiefBriefingCaseId=null;state.chiefBriefing=false}state.lastVisit=null;rebuildSoloUnlocks();save();render()});
  form.append(submit);box.append(form);p.append(box);
 }
-
 function closeSoloCase(p,c,pr){
  if(state.coldCases.includes(c.id)){
   const cold=el('div','case-assessment-result assessment-failed');cold.append(el('strong','','COLD CASE · UNRESOLVED'),el('p','',pr.coldReopenMessage||'This investigation is suspended. Evidence and progress have been retained.'));p.append(cold);
@@ -171,10 +178,19 @@ function closeSoloCase(p,c,pr){
  }
 }
 function closeCase(p,c,pr){if(state.mode==='solo'){closeSoloCase(p,c,pr);return}if(state.coldCases.includes(c.id)){const cold=el('div','case-assessment-result assessment-failed');cold.append(el('strong','','COLD CASE · UNRESOLVED'),el('p','','This investigation was suspended without establishing the case. Evidence and progress have been retained.'));p.append(cold);const reopen=el('button','outline-button','REOPEN INVESTIGATION');reopen.type='button';reopen.addEventListener('click',()=>{state.coldCases=state.coldCases.filter(id=>id!==c.id);save();render()});p.append(reopen);return}const criteria=[['means','MEANS','Did the suspect have the ability and resources to commit the crime?'],['opportunity','OPPORTUNITY','Did the suspect have the chance to commit the crime?'],['motive','MOTIVE','Did the suspect have a reason to commit the crime?'],['intent','INTENT','Was the suspect in a sound state of mind?']];if(state.completed.includes(c.id)){const success=pr.caseOutcome==='success';const result=el('div','case-assessment-result '+(success?'assessment-success':'assessment-failed'));result.append(el('strong','',success?'CASE CLOSED · SUCCESS':'CASE CLOSED · FAILED'),el('p','',success?'All four burden-of-proof elements were supported by the investigation.':'One or more burden-of-proof elements were not established.'));p.append(result);return}label(p,'CASE ASSESSMENT · CORE RULEBOOK P.168');para(p,'Assess the evidence against each element. A case is successful only when all four are supported.');pr.assessment=pr.assessment||{};const panel=el('div','case-assessment-panel');criteria.forEach(([key,title,desc])=>{const row=el('div','case-assessment-row');row.append(el('strong','',title),el('p','',desc));const choice=el('select','case-assessment-select');choice.setAttribute('aria-label',title+' assessment');[['','NOT ASSESSED'],['supported','SUPPORTED BY EVIDENCE'],['unestablished','NOT ESTABLISHED']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;choice.append(o)});choice.value=pr.assessment[key]||'';choice.addEventListener('change',()=>{pr.assessment[key]=choice.value||null;state.progress[c.id]=pr;save();const ready=criteria.every(([k])=>!!pr.assessment[k]);done.disabled=!ready});row.append(choice);panel.append(row)});p.append(panel);const done=el('button','outline-button case-close-assessment','CLOSE CASE · RECORD ASSESSMENT');done.type='button';done.disabled=!criteria.every(([k])=>!!pr.assessment[k]);done.addEventListener('click',()=>{const success=criteria.every(([k])=>pr.assessment[k]==='supported');pr.caseOutcome=success?'success':'failed';pr.closedAt=new Date().toISOString();state.progress[c.id]=pr;state.completed.push(c.id);if(c.next)unlock(c.next);(c.discoveries||[]).forEach(d=>{if(pr.found.includes(d.clueIndex))unlock(d.caseId)});save();render()});p.append(done);const coldBtn=el('button','outline-button case-cold-button','LEAVE CASE UNRESOLVED · COLD CASE');coldBtn.type='button';coldBtn.addEventListener('click',()=>{if(!confirm('Suspend this investigation as a COLD CASE? Your progress and evidence will be preserved.'))return;state.coldCases=[...new Set([...state.coldCases,c.id])];state.progress[c.id]=pr;save();render()});p.append(coldBtn);}
-function render(){document.body.classList.toggle('case-file-open',!!state.active);if(state.mode==='solo'&&!state.active)maybeIssueChiefBriefing();const preservedScrollY=window.scrollY,preservedOverlayScroll=host.querySelector('.case-detail-overlay')?.scrollTop||0;host.replaceChildren();const mode=el('div','case-mode-switch');[['runner','GAME RUNNER'],['solo','SOLO MODE']].forEach(([v,t])=>{const b=el('button',state.mode===v?'active':'',t);b.type='button';b.setAttribute('aria-pressed',String(state.mode===v));b.addEventListener('click',()=>{state.mode=v;if(state.active&&!isUnlocked(get(state.active)||{}))state.active=null;save();render()});mode.append(b)});host.append(mode);
+function render(){document.body.classList.toggle('case-file-open',!!state.active);if(state.mode==='solo'&&!state.active)maybeIssueChiefBriefing();const preservedScrollY=window.scrollY,preservedOverlayScroll=host.querySelector('.case-detail-overlay')?.scrollTop||0;host.replaceChildren();const mode=el('div','case-mode-switch');[['runner','GAME RUNNER'],['solo','SOLO MODE']].forEach(([v,t])=>{const b=el('button',state.mode===v?'active':'',t);b.type='button';b.setAttribute('aria-pressed',String(state.mode===v));b.addEventListener('click',()=>{if(state.mode!==v)state.lastVisit=null;state.mode=v;if(state.active&&!isUnlocked(get(state.active)||{}))state.active=null;save();render()});mode.append(b)});host.append(mode);
 const top=el('div','case-workspace-top');top.append(el('span','data-label',state.mode==='runner'?'CASE MANAGEMENT':'SOLO INVESTIGATION'),el('span','case-count',state.mode==='runner'?cases.length+' CASE FILES':availableIds().length+' / '+cases.length+' FILES AVAILABLE'));host.append(top);
 
- const list=el('div','case-list');cases.forEach(c=>{const locked=state.mode==='solo'&&!isUnlocked(c),pr=state.progress[c.id]||{},cold=state.mode==='solo'&&state.coldCases.includes(c.id),closed=state.mode==='solo'?state.completed.includes(c.id):state.runnerClosed.includes(c.id),outcome=state.mode==='solo'?(pr.caseOutcome||'failed'):'success',status=closed?'case-closed-'+outcome:'';const b=el('button','case-list-card'+(locked?' case-redacted':'')+(cold?' case-cold':closed?' case-closed '+status:''));b.type='button';if(locked){b.disabled=true;b.append(el('strong','case-redacted-label','REDACTED'),el('small','','SEALED LAPD CASE FILE'),el('span','case-card-theme','ACCESS RESTRICTED'))}else{b.append(el('strong','',c.title),...(state.mode==='solo'?[]:[el('small','',c.subtitle)]),el('span','case-card-theme',(cold?'COLD CASE · ':closed?(state.mode==='runner'?'CASE CLOSED · ':'CASE CLOSED · '+(outcome==='success'?'SUCCESS':'FAILED')+' · '):'')+(c.theme||'CASE FILE').toUpperCase()));b.addEventListener('click',()=>{state.active=c.id;sync(c);save();render()})}list.append(b)});host.append(list);
+ if(state.mode==='solo'&&!state.chiefCaseIntroAcknowledged&&!Object.values(state.progress||{}).some(pr=>(pr.visited||[]).length||(pr.found||[]).length)){
+ const intro=el('section','case-chief-intro');intro.append(el('span','data-label','RDU · DEPUTY CHIEF HOLDEN'),el('h3','','THREE OPEN CASE FILES'));
+ para(intro,'Detective, I have three live files that need your attention. None is as straightforward as the paperwork claims. I want the truth established, the evidence preserved and the people caught in the middle treated like people — not just lines in a report.');
+ para(intro,'You have room to choose the order. Each location costs a Shift, the city will not wait while you investigate, and I expect important evidence to be reported. Keep one eye on the clock and the other on the people these cases affect.');
+ const assigned=el('div','case-chief-assignments');
+ [['silent-witness','THE SILENT WITNESS','A disputed retirement, a dead records clerk and a neighbour whose memories do not add up.'],['ghosts-machine','GHOSTS IN THE MACHINE','A missing Wallace engineer whose credentials are still opening doors.'],['price-of-freedom','THE PRICE OF FREEDOM','A missing Replicant, a contested story and a transport route that may already be compromised.']].forEach(([id,title,detail])=>{const item=el('article','case-chief-assignment');item.append(el('strong','',title),el('p','',detail));assigned.append(item)});intro.append(assigned);
+ const pacing=el('p','case-chief-pacing');pacing.textContent='CAMPAIGN ESTIMATE · About 43 key location visits across the 12-case arc. At one Shift per visit and one Downtime Shift after every three investigation Shifts, plan for roughly 58 Shifts — around 15 in-game days before optional detours or setbacks.';intro.append(pacing);
+ const acknowledge=el('button','outline-button case-chief-acknowledge','ACKNOWLEDGE ASSIGNMENT');acknowledge.type='button';acknowledge.addEventListener('click',()=>{state.chiefCaseIntroAcknowledged=true;save();render()});intro.append(acknowledge);host.append(intro);
+}
+const list=el('div','case-list');cases.forEach(c=>{const locked=state.mode==='solo'&&!isUnlocked(c),pr=state.progress[c.id]||{},cold=state.mode==='solo'&&state.coldCases.includes(c.id),closed=state.mode==='solo'?state.completed.includes(c.id):state.runnerClosed.includes(c.id),outcome=state.mode==='solo'?(pr.caseOutcome||'failed'):'success',status=closed?'case-closed-'+outcome:'';const b=el('button','case-list-card'+(locked?' case-redacted':'')+(cold?' case-cold':closed?' case-closed '+status:''));b.type='button';if(locked){b.disabled=true;b.append(el('strong','case-redacted-label','REDACTED'),el('small','','SEALED LAPD CASE FILE'),el('span','case-card-theme','ACCESS RESTRICTED'))}else{b.append(el('strong','',c.title),...(state.mode==='solo'?[]:[el('small','',c.subtitle)]),el('span','case-card-theme',(cold?'COLD CASE · ':closed?(state.mode==='runner'?'CASE CLOSED · ':'CASE CLOSED · '+(outcome==='success'?'SUCCESS':'FAILED')+' · '):'')+(c.theme||'CASE FILE').toUpperCase()));b.addEventListener('click',()=>{state.active=c.id;sync(c);if(state.mode==='solo'){const pr=state.progress[c.id]||(state.progress[c.id]={found:[],visited:[],sceneResults:{}}),scenes=c.scenes||[],first=scenes.find(x=>x.id===pr.activeScene)||scenes.find(x=>(c.initialSceneIds||[]).includes(x.id))||scenes[0];if(first){if(first.entryCheck&&!pr.entryChecks?.[first.id]){pr.pendingEntry=first.id}else{recordVisit(pr,first.name,false)}}}save();render()})}list.append(b)});host.append(list);
 if(state.mode==='solo'){
  const connections=[];const add=(from,to)=>{if(!to||!get(to))return;const key=from+'>'+to;if(!connections.some(x=>x.key===key))connections.push({key,from,to,pending:!(state.progress[to]?.visited||[]).length})};
  cases.forEach(source=>{const found=state.progress[source.id]?.found||[];(source.caseLinks||[]).forEach(link=>{if(found.includes(link.clueIndex)&&state.unlocked.includes(link.caseId))add(source.id,link.caseId)});(source.discoveries||[]).forEach(link=>{if(found.includes(link.clueIndex)&&state.unlocked.includes(link.caseId))add(source.id,link.caseId)});if(state.completed.includes(source.id)&&source.next&&state.unlocked.includes(source.next))add(source.id,source.next)});
@@ -189,7 +205,7 @@ const t=el('button','outline-button','EXPORT BLANK TEMPLATE');t.type='button';t.
 const i=el('button','outline-button','IMPORT CASE JSON');i.type='button';i.addEventListener('click',()=>filePicker.click());actions.append(i);
 const filePicker=el('input');filePicker.type='file';filePicker.accept='.json,application/json';filePicker.hidden=true;filePicker.addEventListener('change',()=>importCase(filePicker.files?.[0]));actions.append(filePicker);host.append(actions)
 }return}
-const c=get(state.active);if(!c)return;const p=el('section','case-detail-panel case-detail-overlay');const close=el('button','case-overlay-close','×');close.type='button';close.setAttribute('aria-label','Close case file');close.title='Close case file';close.addEventListener('click',()=>{state.active=null;save();render()});p.append(close,el('span','data-label',state.mode==='runner'?'FULL CASE FILE · GAME RUNNER':'LAPD CASE ASSIGNMENT'),el('h2','',c.title),...(state.mode==='solo'?[]:[el('p','case-subtitle',c.subtitle)]));
+const c=get(state.active);if(!c)return;const p=el('section','case-detail-panel case-detail-overlay');const close=el('button','case-overlay-close','×');close.type='button';close.setAttribute('aria-label','Close case file');close.title='Close case file';close.addEventListener('click',()=>{state.active=null;state.lastVisit=null;save();render()});p.append(close,el('span','data-label',state.mode==='runner'?'FULL CASE FILE · GAME RUNNER':'LAPD CASE ASSIGNMENT'),el('h2','',c.title),...(state.mode==='solo'?[]:[el('p','case-subtitle',c.subtitle)]));
 if(state.mode==='runner'){
  promptControls(p,c);
  [['BRIEFING',c.brief],['HIDDEN TRUTH',c.truth],['MAIN NPCs',c.npcs],['LOCATIONS',c.locations],['LEADS',c.leads],['FINAL CONFRONTATION',c.final],['AFTERMATH',c.outcomes]].forEach(([k,v])=>block(p,k,v));
@@ -249,6 +265,79 @@ function meaningfulOutcomeBonus(primary,extra){
  const overlap=[...b].filter(x=>a.has(x)).length/b.size;
  return overlap<.72;
 }
+function sceneCheckResult(roll){
+ if(roll===1)return {tier:'COMPLICATED',title:'COMPLICATED',detail:'The situation pushes back. Overcoming it may require extra time, a different approach, more resources, additional risk or Disadvantage.',example:'A witness turns hostile or tries to flee; corporate agents block access; the record is confidential and requires in-person access.'};
+ if(roll<=5)return {tier:'CHALLENGING',title:'CHALLENGING',detail:'One or more meaningful skill rolls are required to proceed.',example:'A witness is reluctant, the scene needs a careful search, or a digital record requires a TECH check.'};
+ if(roll<=7)return {tier:'ROUTINE',title:'ROUTINE',detail:'This probably does not require a skill roll. Do not roll for straightforward actions without meaningful uncertainty.',example:'A cooperative witness answers, obvious evidence is in view, or a routine record is easy to retrieve.'};
+ return {tier:'FAVOURABLE',title:'FAVOURABLE',detail:'This probably needs no roll. If a roll is still required, make it with Advantage.',example:'A witness offers an unexpected insight, an obvious clue provides a break, or records connect to another part of the case.'};
+}
+function addSceneCheckModifier(pr,visitId,modifier,note){pr.sceneCheckModifiers=pr.sceneCheckModifiers||{};pr.sceneCheckModifiers[visitId]={modifier,skills:['ANY'],note,source:'SCENE CHECK'};}
+function requestSoloExtraShift(c,location,source){window.dispatchEvent(new CustomEvent('br-solo-extra-shift',{detail:{source,caseId:c.id,caseTitle:c.title,location}}));}
+function renderSceneCheck(panel,c,scene,pr){
+ const visitId=pr.activeVisitId||('legacy-'+scene.id);pr.sceneChecks=pr.sceneChecks||{};const existing=pr.sceneChecks[visitId],box=el('section','case-scene-check');
+ box.append(el('span','data-label','SCENE CHECK · OPTIONAL SOLO PROCEDURE'),el('strong','case-scene-check-heading','ARRIVAL CONDITIONS'));
+ if(!existing){para(box,'Roll one D8 on arrival to establish how difficult this location feels today. This is a scene-level guide, not a replacement for judging individual actions.');const b=el('button','outline-button case-scene-check-button','ROLL SCENE CHECK · D8');b.type='button';b.addEventListener('click',()=>{const roll=Math.floor(Math.random()*8)+1,result=sceneCheckResult(roll);pr.sceneChecks[visitId]={roll,...result,rolledAt:new Date().toISOString()};if(result.tier==='FAVOURABLE'){addSceneCheckModifier(pr,visitId,'advantage','If a skill check is still needed in this scene, take Advantage on the next relevant check.')}state.progress[c.id]=pr;save();render()});box.append(b);panel.append(box);return}
+ const result=existing;box.append(el('strong','case-scene-check-result','D8 · '+result.roll+' · '+result.title),el('p','',result.detail),el('small','case-scene-check-example','EXAMPLES · '+result.example));
+ if(result.tier==='COMPLICATED'&&!result.choice){
+  para(box,'Choose how this complication affects the scene. The choice is yours; the app will not roll the skill check for you.');
+  const choices=[['extra-shift','ADD 1 SHIFT','Spend more time working around the complication.'],['disadvantage','DISADVANTAGE','Take Disadvantage on the next relevant skill check in this scene.'],['alternative','CHANGE APPROACH','Use a different method, resource or route rather than repeating the same attempt.']];
+  choices.forEach(([id,title,description])=>{const b=el('button','case-scene-check-choice');b.type='button';b.append(el('strong','',title),el('small','',description));b.addEventListener('click',()=>{result.choice=id;if(id==='disadvantage')addSceneCheckModifier(pr,visitId,'disadvantage','The scene is complicated; take Disadvantage on the next relevant skill check.');if(id==='alternative')addSceneCheckModifier(pr,visitId,'alternative','The first approach is compromised; try a different method or use another resource.');state.progress[c.id]=pr;save();if(id==='extra-shift')requestSoloExtraShift(c,scene.name,'scene-check-complication');render()});box.append(b)});
+ }else if(result.choice){para(box,'SCENE ADJUSTMENT · '+(result.choice==='extra-shift'?'One additional Shift spent.':result.choice==='disadvantage'?'The next relevant skill check is at Disadvantage.':'Use a different approach or resource for the next attempt.'));}
+ else if(result.tier==='FAVOURABLE')para(box,'SCENE EDGE · Advantage is available on the next relevant skill check if a roll is still needed.');
+ panel.append(box);
+}
+function renderCountdownEvents(parent,c,pr){
+ const events=c.countdownEvents||[],status=pr.countdownEventStatus||{},pending=events.map((event,index)=>({event,index,state:status[index]||''})).filter(x=>x.state==='pending'||x.state==='intervening');
+ if(!pending.length)return;
+ const box=el('section','case-countdown-events');box.append(el('span','data-label','CASE COUNTDOWN · SHIFT '+(pr.elapsedShifts||0)),el('h3','','EVENTS ON THE CLOCK'));
+ pending.forEach(({event,index,state:current})=>{
+  const card=el('article','case-countdown-event');card.append(el('span','case-countdown-event-shift','TRIGGER · SHIFT '+event.shift),el('strong','',event.event||'A case event develops.'));
+  if(current==='pending'){
+   para(card,'You have a chance to intervene before this develops. You may let it happen, or spend one additional Shift to attempt to prevent it.');
+   const controls=el('div','case-countdown-event-controls');
+   const intervene=el('button','outline-button','INTERVENE · SPEND 1 SHIFT');intervene.type='button';intervene.addEventListener('click',()=>{pr.countdownEventStatus=pr.countdownEventStatus||{};pr.countdownEventStatus[index]='intervening';state.progress[c.id]=pr;save();requestSoloExtraShift(c,'COUNTDOWN · '+event.event,'solo-event-intervention');render()});
+   const allow=el('button','text-button','LET IT DEVELOP');allow.type='button';allow.addEventListener('click',()=>resolveCountdownEvent(c,pr,index,false));controls.append(intervene,allow);card.append(controls);
+  }else{
+   const checks=event.interventionChecks||['OBSERVATION','CONNECTIONS'];para(card,'SUGGESTED CHECK · '+checks.join(' / ')+'. '+(event.interventionWhy||'Choose the skill that best fits your intervention.'));
+   const controls=el('div','case-countdown-event-controls');
+   const success=el('button','text-button','SUCCESS · AVERT EVENT');success.type='button';success.addEventListener('click',()=>resolveCountdownEvent(c,pr,index,true));
+   const failure=el('button','text-button','FAILURE · CONSEQUENCE OCCURS');failure.type='button';failure.addEventListener('click',()=>resolveCountdownEvent(c,pr,index,false));
+   controls.append(success,failure);card.append(controls);
+  }
+  box.append(card);
+ });parent.append(box);
+}
+function resolveCountdownEvent(c,pr,index,averted){
+ const event=(c.countdownEvents||[])[index];if(!event)return;pr.countdownEventStatus=pr.countdownEventStatus||{};pr.countdownEventStatus[index]=averted?'averted':'consequence';
+ if(!averted){pr.countdownModifiers=Array.isArray(pr.countdownModifiers)?pr.countdownModifiers:[];pr.countdownModifiers.push({id:c.id+'-'+index,skills:event.failureModifierSkills||event.interventionChecks||['OBSERVATION'],modifier:event.failureModifier||'disadvantage',reason:event.ifIgnored||'The case event was not averted.',event:event.event,remaining:1,createdAt:new Date().toISOString()});}
+ pr.countdownHistory=Array.isArray(pr.countdownHistory)?pr.countdownHistory:[];pr.countdownHistory.push({index,event:event.event,status:averted?'averted':'consequence',consequence:averted?'The event was prevented.':event.ifIgnored||'The event develops.',recordedAt:new Date().toISOString()});state.progress[c.id]=pr;save();render();
+}
+function actionSkillTags(action,scene,c,pr){
+ const tags=new Set(suggestedChecksFor(action,scene,c,pr).map(x=>String(x[0]).toUpperCase()));
+ const text=((action.title||'')+' '+(action.prompt||'')).toUpperCase();
+ ['OBSERVATION','TECH','MEDICAL AID','CONNECTIONS','MANIPULATION','INSIGHT','STEALTH','MOBILITY','DRIVING','FORCE','STAMINA','CLOSE COMBAT','FIREARMS'].forEach(skill=>{if(text.includes(skill))tags.add(skill)});
+ return tags;
+}
+function consumeCheckModifiers(pr,scene,action,c){
+ const visitId=pr.activeVisitId||('legacy-'+scene.id);
+ if(pr.sceneCheckModifiers?.[visitId])delete pr.sceneCheckModifiers[visitId];
+ const tags=actionSkillTags(action,scene,c,pr);
+ (pr.countdownModifiers||[]).forEach(mod=>{if(mod.remaining>0&&(mod.skills||['ANY']).some(skill=>skill==='ANY'||tags.has(String(skill).toUpperCase()))){mod.remaining=0;mod.consumedAt=new Date().toISOString()}});
+}
+function renderActiveCheckModifiers(panel,scene,pr){
+ const visitId=pr.activeVisitId||('legacy-'+scene.id),mods=[];
+ if(pr.sceneCheckModifiers?.[visitId])mods.push(pr.sceneCheckModifiers[visitId]);
+ (pr.countdownModifiers||[]).filter(x=>x.remaining>0).forEach(x=>mods.push(x));
+ if(!mods.length)return;const box=el('div','case-active-check-modifiers');box.append(el('span','data-label','ACTIVE CHECK CONDITIONS'));
+ mods.forEach(mod=>{const skillText=(mod.skills||['ANY']).join(' / '),effect=mod.modifier==='advantage'?'ADVANTAGE':mod.modifier==='disadvantage'?'DISADVANTAGE':'ALTERNATIVE APPROACH';const line=el('p','');line.append(el('strong','',effect+' · '),document.createTextNode(skillText+' · '+(mod.note||mod.reason||'')));box.append(line)});
+ panel.append(box);
+}
+function renderContactReputation(panel,scene){
+ const records=read(NK),entries=(scene.npcs||[]).map(name=>({name,npc:records.find(x=>(x.name||'').trim().toLowerCase()===name.trim().toLowerCase())})).filter(x=>['FAVOURABLE','HOSTILE'].includes(x.npc?.attitude));
+ if(!entries.length)return;const box=el('div','case-contact-reputation');box.append(el('span','data-label','RELATIONSHIP / REPUTATION'));
+ entries.forEach(({name,npc})=>{const favourable=npc.attitude==='FAVOURABLE',line=el('p','');line.append(el('strong','',name+' · '+npc.attitude),document.createTextNode(favourable?' · If they actively help, an appropriate cooperative check may receive Advantage.':' · If they actively oppose you, an appropriate cooperative check may suffer Disadvantage. Their hostility may still open a rival route.'));box.append(line)});
+ panel.append(box);
+}
 function renderInvestigation(p,c,pr){
  if(pr.coldReopenMessage&&!pr.coldReopenShown){const notice=el('section','case-campaign-status');notice.append(el('span','data-label','COLD CASE REOPENED'));para(notice,pr.coldReopenMessage);p.append(notice);pr.coldReopenShown=true;state.progress[c.id]=pr;save()}
  const scenes=Array.isArray(c.scenes)&&c.scenes.length?c.scenes:c.locations.map((name,i)=>({id:'scene-'+i,name,overview:'Investigate this location and follow the leads available here.',actions:c.clues.map((cl,j)=>({id:'clue-'+j,title:cl[0],prompt:'Choose an approach and resolve an appropriate check using the Core Rulebook.',success:{text:cl[1],clueIndex:j},failure:{text:'The primary evidence remains out of reach. Another person or record may provide a different route.',alternateText:'A secondary detail points to another lead.'}})).filter(x=>c.clues[x.success.clueIndex]?.[2]===name)}));
@@ -271,7 +360,7 @@ function renderInvestigation(p,c,pr){
  const discoveredScenes=scenes.filter(scene=>unlocked.includes(scene.id));
  const locationHeading=el('div','case-location-heading');locationHeading.append(el('span','data-label','WHERE WOULD YOU LIKE TO GO?'),el('span','case-location-count',discoveredScenes.length+'/'+scenes.length+' LOCATIONS DISCOVERED'));p.append(locationHeading);
  const nav=el('div','case-scene-choices');
- discoveredScenes.forEach(scene=>{const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i))),riskClass=aware?' risk-known-high':'',b=el('button','case-scene-choice'+(scene.id===pr.activeScene?' active':'')+riskClass);b.type='button';b.append(el('strong','',scene.name),el('small','',scene.short||scene.overview||'Investigation location'));if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));b.addEventListener('click',()=>{if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){pr.pendingEntry=scene.id;pr.pendingComplication=null;state.progress[c.id]=pr;save();render();return}pr.activeScene=scene.id;recordVisit(pr,scene.name)});nav.append(b)});p.append(nav);
+ discoveredScenes.forEach(scene=>{const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i))),riskClass=aware?' risk-known-high':'',b=el('button','case-scene-choice'+(scene.id===pr.activeScene?' active':'')+riskClass);b.type='button';b.append(el('strong','',scene.name),el('small','',scene.short||scene.overview||'Investigation location'));if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));b.addEventListener('click',()=>{if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){pr.pendingEntry=scene.id;pr.pendingComplication=null;state.progress[c.id]=pr;save();render();return}recordVisit(pr,scene.name)});nav.append(b)});p.append(nav);
  if(pr.pendingEntry){const target=scenes.find(x=>x.id===pr.pendingEntry);if(target){
   const gate=el('section','case-entry-gate');gate.append(el('span','data-label','LOCATION APPROACH'),el('h3','',target.name));
   para(gate,target.riskReason||'Choose how the team will reach and enter this location.');
@@ -294,8 +383,8 @@ function renderInvestigation(p,c,pr){
   p.append(gate);return
  }else{pr.pendingEntry=null;pr.pendingComplication=null}}
 
- const scene=scenes.find(x=>x.id===pr.activeScene)||scenes[0];if(!scene){para(p,'No investigation scenes are available.');return}const activeMap=(c.mapScenes||[]).find(x=>normalizeLocationName(x.location)===normalizeLocationName(scene.mapLocation||scene.name));syncCaseLocation(c,{...scene,purpose:activeMap?.purpose||scene.short||'Investigation location'});
- const panel=el('article','case-active-scene');panel.append(el('span','data-label','ACTIVE SCENE'),el('h3','',scene.name));if(scene.riskLevel==='high'){const aware=(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i));const risk=el('div','case-risk-notice');risk.append(el('strong','',aware?'KNOWN HIGH RISK':'POTENTIAL HIGH RISK'));para(risk,scene.riskReason);panel.append(risk)}if(pr.entryEvents?.[scene.id]){const event=el('div','case-entry-event');event.append(el('strong','','APPROACH COMPLICATION'));para(event,pr.entryEvents[scene.id]);panel.append(event)}para(panel,scene.overview||'Describe the location and invite the player to choose how to proceed.');
+ const scene=scenes.find(x=>x.id===pr.activeScene)||scenes[0];if(!scene){para(p,'No investigation scenes are available.');return}renderCountdownEvents(p,c,pr);const activeMap=(c.mapScenes||[]).find(x=>normalizeLocationName(x.location)===normalizeLocationName(scene.mapLocation||scene.name));syncCaseLocation(c,{...scene,purpose:activeMap?.purpose||scene.short||'Investigation location'});
+ const panel=el('article','case-active-scene');panel.append(el('span','data-label','ACTIVE SCENE'),el('h3','',scene.name),el('small','case-scene-time','LOCATION VISIT · 1 SHIFT · RECORDED IN THE TIME TRACKER'));if(scene.riskLevel==='high'){const aware=(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i));const risk=el('div','case-risk-notice');risk.append(el('strong','',aware?'KNOWN HIGH RISK':'POTENTIAL HIGH RISK'));para(risk,scene.riskReason);panel.append(risk)}if(pr.entryEvents?.[scene.id]){const event=el('div','case-entry-event');event.append(el('strong','','APPROACH COMPLICATION'));para(event,pr.entryEvents[scene.id]);panel.append(event)}renderSceneCheck(panel,c,scene,pr);renderContactReputation(panel,scene);renderActiveCheckModifiers(panel,scene,pr);para(panel,scene.overview||'Describe the location and invite the player to choose how to proceed.');
  const map=(c.mapScenes||[]).find(x=>x.location===(scene.mapLocation||scene.name));if(map){const setup=el('section','case-map-setup');setup.append(el('span','data-label','MAP DEPLOYMENT REQUIRED'),el('h4','',map.location+' · '+map.size+' MAP'));para(setup,map.setup);label(setup,'SCENE OBJECTIVES');para(setup,map.objectives);if(map.trigger){label(setup,'POTENTIAL COMPLICATION');para(setup,map.trigger)}panel.append(setup)}
 
  label(panel,'ACTIONS / CHALLENGES');
@@ -406,6 +495,7 @@ function resolveChallenge(c,pr,scene,action,result){
  });
  const crossCaseLeads=[...relatedById.values()];
  pr.sceneResults=pr.sceneResults||{};pr.sceneResults[action.id]={result,text,bonus,unlocked:newlyUnlocked,unlockDetails,crossCaseLeads,requestedUnlocks:requested};
+ consumeCheckModifiers(pr,scene,action,c);
  pr.visited=[...new Set([...(pr.visited||[]),scene.name])];
  syncCaseLocation(c,scene,(indices.map(i=>c.clues?.[i]?.[0]+': '+c.clues?.[i]?.[1]).filter(Boolean).join(' ')||text)+(bonus?' Additional discovery: '+bonus:''));
  (c.scenes||[]).filter(x=>newlyUnlocked.includes(x.id)).forEach(x=>{const map=(c.mapScenes||[]).find(m=>m.location===(x.mapLocation||x.name));syncCaseLocation(c,{...x,purpose:x.unlockLead||map?.purpose||x.short||'Unlocked investigation location'})});
@@ -435,12 +525,12 @@ function rebuildSoloUnlocks(){
 }
 function resetCase(c){
  if(!confirm('Reset this case? Its clues, results and notes will be cleared. Cases unlocked by its discoveries will be relocked unless another case still provides access.'))return;
- delete state.progress[c.id];state.completed=state.completed.filter(id=>id!==c.id);state.coldCases=state.coldCases.filter(id=>id!==c.id);
+ delete state.progress[c.id];state.lastVisit=null;state.completed=state.completed.filter(id=>id!==c.id);state.coldCases=state.coldCases.filter(id=>id!==c.id);
  rebuildSoloUnlocks();state.active=c.id;save();render()
 }
 function resetAllCases(){
  if(!confirm('RESET ALL CASE PROGRESS? This will relock every discovered case and clear all case clues, results, hypotheses, completed cases and cold cases. This cannot be undone.'))return;
- state.progress={};state.completed=[];state.coldCases=[];state.unlocked=['silent-witness','ghosts-machine','price-of-freedom'];state.chiefBriefing=false;state.chiefBriefingCaseId=null;state.chiefBriefingCount=0;state.legacyChiefBriefingUnlocks=false;state.generated=(state.generated||[]).filter(x=>!String(x.id||'').startsWith('chief-briefing-'));cases=cases.filter(x=>!String(x.id||'').startsWith('chief-briefing-'));state.active=null;save();render()
+ state.progress={};state.completed=[];state.coldCases=[];state.lastVisit=null;state.chiefCaseIntroAcknowledged=false;state.unlocked=['silent-witness','ghosts-machine','price-of-freedom'];state.chiefBriefing=false;state.chiefBriefingCaseId=null;state.chiefBriefingCount=0;state.legacyChiefBriefingUnlocks=false;state.generated=(state.generated||[]).filter(x=>!String(x.id||'').startsWith('chief-briefing-'));cases=cases.filter(x=>!String(x.id||'').startsWith('chief-briefing-'));state.active=null;save();render()
 }
 function downloadJSON(name,data){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)}
 function exportTemplate(){fetch('./data/solo-case-template.json').then(r=>{if(!r.ok)throw Error('Template unavailable');return r.json()}).then(d=>downloadJSON('blade-runner-solo-case-template.json',d)).catch(()=>alert('The case template could not be loaded.'))}
@@ -475,6 +565,16 @@ function maybeIssueChiefBriefing(){
  createChiefBriefing();
 }
 function generate(){const pick=a=>a[Math.floor(Math.random()*a.length)],c={id:'generated-'+Date.now(),title:'UNFILED CASE '+String((state.generated||[]).length+1).padStart(2,'0'),subtitle:'Procedural case prompt · expand before play',theme:pick(generator.themes),brief:pick(generator.assignments),truth:'Game Runner: develop a coherent explanation linking motive, means and opportunity.',countdown:'Set a credible deadline within seven days; essential clues must have alternative routes.',npcs:['Create 3–5 NPCs using the official generator and personnel files.'],locations:[pick(generator.locations)],clues:[['Physical evidence','Add evidence supporting or challenging the theory.',pick(generator.locations),'physical'],['Witness account','Add an independent account with a reason to be incomplete.',pick(generator.locations),'witness']],leads:['Connect each clue to another person, location or record.'],final:'Choose a confrontation that follows from the evidence and opposition goal.',outcomes:[pick(generator.endings)],pacing:{maxDays:7,shiftsPerDay:4,locationCosts:{}},tags:['SOLO CASES']};state.generated=[...(state.generated||[]),c];cases.push(c);state.active=c.id;save();render()}
-window.addEventListener('br-shift-recorded',()=>{if(state.mode==='solo'&&state.active)render()});
-Promise.all([fetch('./data/solo-cases.json?build=05371').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json').then(r=>r.json())]).then(([d,c])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
+window.addEventListener('br-shift-recorded',event=>{
+ if(state.mode!=='solo')return;const detail=event.detail||{};let changed=false;
+ Object.entries(state.progress||{}).forEach(([caseId,pr])=>{
+  if(!pr?.countdownStarted||state.completed.includes(caseId)||state.coldCases.includes(caseId))return;
+  const c=get(caseId);if(!c)return;pr.elapsedShifts=(Number(pr.elapsedShifts)||0)+1;pr.countdownEventStatus=pr.countdownEventStatus||{};
+  (c.countdownEvents||[]).forEach((countdown,index)=>{if((pr.elapsedShifts||0)>=Number(countdown.shift||Infinity)&&!pr.countdownEventStatus[index])pr.countdownEventStatus[index]='pending'});
+  changed=true;
+ });
+ if(changed)save();
+ if(state.active&&detail.source!=='solo-case-visit')render();
+});
+Promise.all([fetch('./data/solo-cases.json?build=05385').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json').then(r=>r.json())]).then(([d,c])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
 })();
