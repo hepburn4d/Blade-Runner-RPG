@@ -5636,3 +5636,53 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 /* BUILD 0.5.384 — Game Runner combat tactics controls. */
 .case-runner-setpieces{margin-top:12px}
 .case-runner-setpieces>.data-label{display:block;margin-bottom:7px}
+
+/* BUILD 0.5.385 — Solo shift economy, scene checks and campaign countdowns. */
+.case-chief-intro{margin:10px 0 14px;padding:14px;border:1px solid rgba(190,166,113,.55);border-left:3px solid var(--accent);background:linear-gradient(145deg,rgba(94,73,40,.2),rgba(5,9,10,.88))}
+.case-chief-intro h3{margin:6px 0 9px;color:var(--accent);font:600 20px 'Barlow Condensed';letter-spacing:1.4px}
+.case-chief-intro>p{margin:7px 0;color:var(--text);font-size:12px;line-height:1.5}
+.case-chief-assignments{display:grid;gap:6px;margin:12px 0}
+.case-chief-assignment{padding:8px 9px;border:1px solid var(--line-soft);background:rgba(0,0,0,.22)}
+.case-chief-assignment strong{font:600 12px 'Barlow Condensed';letter-spacing:.8px;color:var(--accent)}
+.case-chief-assignment p{margin:3px 0 0;color:var(--muted);font-size:10px;line-height:1.4}
+.case-chief-pacing{padding:8px 9px;border-left:2px solid rgba(159,196,204,.7);background:rgba(31,57,63,.16);font-size:10px!important;color:var(--muted)!important}
+.case-chief-acknowledge{width:100%;margin-top:5px}
+.case-scene-time{display:block;margin-top:4px;color:var(--muted);font-size:9px;letter-spacing:.8px}
+.case-scene-check{margin:10px 0;padding:10px;border:1px solid var(--line-soft);background:rgba(0,0,0,.22)}
+.case-scene-check-heading{display:block;margin-top:4px;color:var(--text);font:600 12px 'Barlow Condensed';letter-spacing:1px}
+.case-scene-check-result{display:block;margin:6px 0;color:var(--accent);font:600 13px 'Barlow Condensed';letter-spacing:1px}
+.case-scene-check p{font-size:11px;line-height:1.45;margin:5px 0}
+.case-scene-check-example{display:block;margin:5px 0;color:var(--muted);font-size:9px;line-height:1.4}
+.case-scene-check-button{width:100%;min-height:34px;margin-top:7px;font-size:10px}
+.case-scene-check-choice{display:flex;flex-direction:column;width:100%;gap:3px;padding:9px;margin-top:6px;text-align:left;border:1px solid var(--line);background:rgba(0,0,0,.26);color:var(--text)}
+.case-scene-check-choice strong{color:var(--accent);font:600 11px 'Barlow Condensed';letter-spacing:.7px}
+.case-scene-check-choice small{color:var(--muted);font-size:10px;line-height:1.35}
+.case-countdown-events{margin:10px 0;padding:10px;border:1px solid rgba(170,115,75,.45);background:rgba(74,39,26,.12)}
+.case-countdown-events h3{margin:4px 0 5px;color:var(--accent);font:600 14px 'Barlow Condensed';letter-spacing:1px}
+.case-countdown-events>p{font-size:10px;line-height:1.4;color:var(--muted);margin:5px 0}
+.case-countdown-event{padding:8px 0;border-top:1px solid var(--line-soft)}
+.case-countdown-event:first-of-type{border-top:0}
+.case-countdown-event-shift{display:block;color:var(--muted);font-size:9px;letter-spacing:.8px}
+.case-countdown-event>strong{display:block;margin:4px 0;color:var(--text);font:600 12px 'Barlow Condensed';letter-spacing:.5px}
+.case-countdown-event p{font-size:10px;line-height:1.4;color:var(--muted);margin:5px 0}
+.case-countdown-event-controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.case-countdown-event-controls button{flex:1 1 130px;min-height:32px;font-size:9px}
+.case-active-check-modifiers,.case-contact-reputation{margin:8px 0;padding:8px 9px;border-left:2px solid #9fc4cc;background:rgba(31,57,63,.15)}
+.case-active-check-modifiers>.data-label,.case-contact-reputation>.data-label{display:block;color:#9fc4cc;font-size:9px;letter-spacing:.9px}
+.case-active-check-modifiers p,.case-contact-reputation p{margin:5px 0;color:var(--muted);font-size:10px;line-height:1.4}
+.case-active-check-modifiers strong,.case-contact-reputation strong{color:var(--text);font:600 10px 'Barlow Condensed';letter-spacing:.6px}
+.case-milestone-rewards{margin-top:10px;padding:10px;border:1px solid rgba(190,166,113,.48);background:rgba(75,61,34,.12)}
+.case-milestone-rewards h4,.case-promotion-losses h4{margin:10px 0 5px;color:var(--accent);font:600 12px 'Barlow Condensed';letter-spacing:1px}
+.case-reward-line{margin:6px 0;color:var(--muted);font-size:10px;line-height:1.4}
+.case-reward-line strong{display:block;color:var(--text);font:600 10px 'Barlow Condensed';letter-spacing:.5px}
+.case-reward-check{display:flex;align-items:flex-start;gap:8px;margin:8px 0;padding:7px 0;border-top:1px solid var(--line-soft);font-size:10px;line-height:1.4;color:var(--muted)}
+.case-reward-check input{flex:0 0 auto;width:16px;height:16px;margin:1px 0 0;accent-color:var(--accent)}
+.case-reward-total{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding:8px;border:1px solid var(--line);background:rgba(0,0,0,.22)}
+.case-reward-total strong{color:var(--accent);font:600 12px 'Barlow Condensed';letter-spacing:.8px}
+.case-reward-total small{color:var(--muted);font-size:9px;line-height:1.35}
+.case-promotion-losses{margin-top:10px;padding:10px;border:1px solid rgba(173,74,66,.38);background:rgba(69,25,23,.12)}
+.case-promotion-losses>p{font-size:10px;line-height:1.4;color:var(--muted)}
+.case-promotion-losses .case-assessment-select,.case-promotion-losses select{width:100%;margin:7px 0}
+.case-promotion-loss-button{width:100%;min-height:34px;font-size:9px}
+.case-promotion-loss-button:disabled{opacity:.45}
+@media(min-width:620px){.case-chief-assignments{grid-template-columns:repeat(3,minmax(0,1fr))}.case-chief-intro{padding:18px}}
