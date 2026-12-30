@@ -5502,3 +5502,16 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .case-unlock-reasons p{font-size:13px;line-height:1.5;margin:7px 0 0}.case-unlock-reasons b{color:var(--accent)}
 .case-scene-choice small{font-size:12px;line-height:1.4}
 @media(max-width:600px){.case-active-scene{padding:14px}.case-active-scene h3{font-size:25px}.case-challenge{margin-top:12px}.case-challenge-controls{grid-template-columns:1fr}.case-challenge-controls button:last-child{grid-column:auto}}
+
+/* BUILD 0.5.361 — risk-aware case locations and approach gates */
+.case-scene-choice.risk-known-high{border:1px solid rgba(210,65,65,.9);box-shadow:inset 3px 0 0 #d34b4b}
+.case-scene-choice.risk-known-high strong{color:#ed8585}
+.case-risk-tag{display:inline-block;margin-top:7px;color:#f08080;font:600 11px 'Barlow Condensed';letter-spacing:1px;font-style:normal}
+.case-risk-tag.case-risk-unknown{color:var(--muted)}
+.case-risk-notice,.case-entry-event{margin:12px 0;padding:12px;border:1px solid rgba(205,65,65,.75);border-left:3px solid #d34b4b;background:rgba(105,24,24,.15)}
+.case-risk-notice strong,.case-entry-event strong{display:block;color:#ef8585;font:600 13px 'Barlow Condensed';letter-spacing:1px}
+.case-risk-notice p,.case-entry-event p{font-size:14px;line-height:1.5;margin:6px 0 0}
+.case-entry-gate{margin:14px 0;padding:15px;border:1px solid rgba(205,65,65,.55);background:rgba(70,20,20,.12)}
+.case-entry-gate h3{font-size:23px;margin:8px 0}
+.case-entry-gate p{font-size:15px;line-height:1.55}
+@media(max-width:600px){.case-scene-choice.risk-known-high{border-width:2px}.case-entry-gate{padding:14px}}
