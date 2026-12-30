@@ -338,7 +338,7 @@
       const tableWrap=document.createElement('div');tableWrap.className='service-shop-table-wrap';
       const table=document.createElement('table');table.className='service-shop-table';
       const thead=document.createElement('thead'),headRow=document.createElement('tr');
-      ['ITEM','BENEFITS / DESCRIPTION','GAME STATS','COST'].forEach(label=>{const th=document.createElement('th');th.scope='col';th.textContent=label;headRow.append(th)});
+      ['ITEM','BENEFITS / DESCRIPTION','GAME STATS','CHINYEN POINTS'].forEach(label=>{const th=document.createElement('th');th.scope='col';th.textContent=label;headRow.append(th)});
       thead.append(headRow);const tbody=document.createElement('tbody');
       (shop.stock||[]).forEach(itemName=>{
         const price=getShopPrice(itemName);if(!price)return;
