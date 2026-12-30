@@ -5539,18 +5539,6 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .case-decision-summary{padding:10px;border:1px solid var(--line-soft);background:rgba(0,0,0,.24)}
 .case-decision-summary p{margin:5px 0;font-size:11px;line-height:1.45;color:var(--muted)}
 
-/* BUILD 0.5.369 — Solo case countdown linked to the character Shift log. */
-.case-countdown-panel{margin:12px 0;padding:12px;border:1px solid var(--line-soft);background:rgba(0,0,0,.28)}
-.case-countdown-panel>.data-label{display:block;margin-bottom:7px;color:var(--accent)}
-.case-countdown-clock{display:block;margin:2px 0 8px;font:600 15px 'Barlow Condensed';letter-spacing:1.2px;color:var(--text)}
-.case-countdown-panel>p{font-size:11px;line-height:1.5;color:var(--muted)}
-.case-countdown-event{margin-top:8px;padding:8px 10px;border-left:2px solid var(--line-soft);background:rgba(0,0,0,.25)}
-.case-countdown-event>strong{display:block;font:600 11px 'Barlow Condensed';letter-spacing:1px;color:var(--muted)}
-.case-countdown-event p{margin:4px 0 0;font-size:11px;line-height:1.45;color:var(--muted)}
-.case-countdown-event small{display:block;margin-top:5px;font-size:10px;line-height:1.45;color:#d9aa81}
-.case-countdown-event.is-due{border-left-color:var(--accent)}
-.case-countdown-event.is-due>strong,.case-countdown-event.is-due p{color:var(--text)}
-
 /* BUILD 0.5.368 — pinned red-string case connection board */
 .case-list{position:relative;isolation:isolate;row-gap:18px}
 .case-list-card{position:relative;z-index:1}
@@ -5577,3 +5565,25 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .case-green-string{fill:none;stroke:#5fae78;stroke-width:1.15;stroke-linecap:round;opacity:.96;filter:none;stroke-dasharray:none;pointer-events:none}
 .case-red-string{stroke-width:1.5}
 .case-string-key-green:before{border-top-style:solid}
+
+/* BUILD 0.5.374 — full-height case file and guided investigation choices. */
+body.case-file-open{overflow:hidden;overscroll-behavior:none}
+.case-detail-overlay{position:fixed;z-index:1000;top:env(safe-area-inset-top);right:0;bottom:calc(82px + env(safe-area-inset-bottom));left:0;width:100%;max-height:none;height:auto;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0!important;border:1px solid var(--accent);border-bottom:0;border-radius:0;padding:15px 13px calc(22px + env(safe-area-inset-bottom))}
+.case-location-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 0 7px}
+.case-location-heading>.data-label{margin:0!important}
+.case-location-count{flex:0 0 auto;color:var(--muted);font:500 9px 'Barlow Condensed';letter-spacing:.8px;white-space:nowrap}
+.case-approach-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+.case-approach-option,.case-complication-option{display:flex;flex-direction:column;gap:5px;min-width:0;padding:10px;text-align:left;border:1px solid var(--line-soft);background:rgba(0,0,0,.25);color:var(--text)}
+.case-approach-option strong,.case-complication-option strong{font:600 12px 'Barlow Condensed';letter-spacing:.8px;color:var(--accent)}
+.case-approach-option small,.case-complication-option small{font-size:10px;line-height:1.4;color:var(--muted)}
+.case-approach-option.selected{border-color:var(--accent);background:rgba(180,155,95,.1);box-shadow:inset 2px 0 var(--accent)}
+.case-selected-approach,.case-approach-complications{margin:10px 0;padding:11px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.case-selected-approach>strong,.case-approach-complications>strong{display:block;color:var(--accent);font:600 11px 'Barlow Condensed';letter-spacing:1px}
+.case-selected-approach p{font-size:11px;line-height:1.45;color:var(--muted);margin:6px 0}
+.case-approach-complications{display:grid;gap:7px}
+.case-complication-option{width:100%}
+.case-suggested-checks{margin-top:9px;padding:8px 9px;border-left:2px solid var(--accent);background:rgba(180,155,95,.055)}
+.case-suggested-checks>strong{display:block;color:var(--accent);font:600 10px 'Barlow Condensed';letter-spacing:1px}
+.case-suggested-checks p{margin:5px 0 0!important;font-size:10px!important;line-height:1.4!important}
+@media(max-width:390px){.case-approach-options{grid-template-columns:1fr}.case-location-count{font-size:8px}}
+@media(min-width:651px){.case-detail-overlay{left:50%;right:auto;width:min(760px,100vw);transform:translateX(-50%);padding-left:20px;padding-right:20px}}
