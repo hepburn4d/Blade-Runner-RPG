@@ -159,7 +159,7 @@
         {
           "caseId": "internal-affairs",
           "clueIndex": 3,
-          "trigger": "The retired identity trail exposes a sealed LAPD internal-affairs reference."
+          "trigger": "The retired-identity access trail exposes a sealed internal-affairs reference."
         }
       ],
       "initialSceneIds": [
@@ -466,6 +466,15 @@
       ],
       "mapScenes": [
         {
+          "location": "Wallace HQ",
+          "size": "SMALL",
+          "purpose": "Corporate access, restricted records and staff interviews.",
+          "setup": "Mark reception, security checkpoint, restricted offices and lift access.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
           "location": "Workshop",
           "size": "SMALL",
           "purpose": "Technical inspection, forensic work or specialist meeting.",
@@ -503,9 +512,202 @@
         {
           "caseId": "dead-air",
           "clueIndex": 2,
-          "trigger": "The maintenance diagnostic identifies a second infrastructure anomaly."
+          "trigger": "The diagnostic identifies a second anomaly in the city's infrastructure network."
         }
-      ]
+      ],
+      "scenes": [
+        {
+          "id": "wallace-hq",
+          "name": "WALLACE HQ",
+          "short": "Wallace HQ investigation",
+          "overview": "Wallace HQ is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Quell"
+          ],
+          "actions": [
+            {
+              "id": "wallace-hq-evidence-0",
+              "title": "Investigate: Badge reader residue",
+              "prompt": "A physical access point shows signs of manual bypass. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A physical access point shows signs of manual bypass.",
+                "clueIndex": 0,
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: A physical access point shows signs of manual bypass.",
+                "clueIndex": 0,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "workshop"
+                ]
+              }
+            },
+            {
+              "id": "wallace-hq-evidence-3",
+              "title": "Investigate: A personal message",
+              "prompt": "The engineer arranged a meeting but never arrived. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The engineer arranged a meeting but never arrived.",
+                "clueIndex": 3,
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The engineer arranged a meeting but never arrived.",
+                "clueIndex": 3,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "workshop"
+                ]
+              }
+            },
+            {
+              "id": "wallace-hq-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "workshop"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "workshop",
+          "name": "WORKSHOP",
+          "short": "Workshop investigation",
+          "overview": "Workshop is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Aahna \"Ash\" Ashina"
+          ],
+          "actions": [
+            {
+              "id": "workshop-evidence-2",
+              "title": "Investigate: Maintenance diagnostic",
+              "prompt": "A diagnostic contains a second active identity profile. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A diagnostic contains a second active identity profile.",
+                "clueIndex": 2,
+                "unlocks": [
+                  "nightclub"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: A diagnostic contains a second active identity profile.",
+                "clueIndex": 2,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "nightclub"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "nightclub"
+                ]
+              }
+            },
+            {
+              "id": "workshop-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "nightclub"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "nightclub"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "nightclub"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "nightclub",
+          "name": "NIGHTCLUB",
+          "short": "Nightclub investigation",
+          "overview": "Nightclub is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Jelle Schylar",
+            "Luv"
+          ],
+          "actions": [
+            {
+              "id": "nightclub-evidence-1",
+              "title": "Investigate: A repeated phrase",
+              "prompt": "Two unrelated staff use an identical unusual phrase. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: Two unrelated staff use an identical unusual phrase.",
+                "clueIndex": 1,
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You recover the evidence: Two unrelated staff use an identical unusual phrase.",
+                "clueIndex": 1,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": []
+              }
+            }
+          ]
+        }
+      ],
+      "initialSceneIds": [
+        "wallace-hq",
+        "workshop"
+      ],
+      "finalScene": "nightclub"
     },
     {
       "id": "price-of-freedom",
@@ -662,7 +864,206 @@
           "Bar": 1,
           "Warehouse": 1
         }
-      }
+      },
+      "discoveries": [
+        {
+          "caseId": "memory-of-someone-else",
+          "clueIndex": 1,
+          "trigger": "The coded payment references an unauthorised memory procedure."
+        }
+      ],
+      "scenes": [
+        {
+          "id": "apartment",
+          "name": "APARTMENT",
+          "short": "Apartment investigation",
+          "overview": "Apartment is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Freysa Sadeghpour"
+          ],
+          "actions": [
+            {
+              "id": "apartment-evidence-0",
+              "title": "Investigate: An empty restraint point",
+              "prompt": "The damage suggests the occupant left under their own power. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The damage suggests the occupant left under their own power.",
+                "clueIndex": 0,
+                "unlocks": [
+                  "bar"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The damage suggests the occupant left under their own power.",
+                "clueIndex": 0,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "bar"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "bar"
+                ]
+              }
+            },
+            {
+              "id": "apartment-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "bar"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "bar"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "bar"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "bar",
+          "name": "BAR",
+          "short": "Bar investigation",
+          "overview": "Bar is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Mariette"
+          ],
+          "actions": [
+            {
+              "id": "bar-evidence-1",
+              "title": "Investigate: A coded payment",
+              "prompt": "A payment links the owner to a street broker. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A payment links the owner to a street broker.",
+                "clueIndex": 1,
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: A payment links the owner to a street broker.",
+                "clueIndex": 1,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              }
+            },
+            {
+              "id": "bar-evidence-3",
+              "title": "Investigate: A frightened intermediary",
+              "prompt": "The intermediary knows the route but fears the broker. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The intermediary knows the route but fears the broker.",
+                "clueIndex": 3,
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The intermediary knows the route but fears the broker.",
+                "clueIndex": 3,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              }
+            },
+            {
+              "id": "bar-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "warehouse",
+          "name": "WAREHOUSE",
+          "short": "Warehouse investigation",
+          "overview": "Warehouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Mikhail Bodrov"
+          ],
+          "actions": [
+            {
+              "id": "warehouse-evidence-2",
+              "title": "Investigate: A manifest discrepancy",
+              "prompt": "One passenger is listed under two identities. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: One passenger is listed under two identities.",
+                "clueIndex": 2,
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You recover the evidence: One passenger is listed under two identities.",
+                "clueIndex": 2,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": []
+              }
+            }
+          ]
+        }
+      ],
+      "initialSceneIds": [
+        "apartment",
+        "bar"
+      ],
+      "finalScene": "warehouse"
     },
     {
       "id": "dead-air",
@@ -778,6 +1179,15 @@
           "objectives": "Obtain the original record; identify who accessed it; protect the source.",
           "trigger": "A staff member challenges the investigator or access is logged.",
           "failure": "The record is moved; another source must corroborate it."
+        },
+        {
+          "location": "Power Plant",
+          "size": "LARGE",
+          "purpose": "Infrastructure inspection and emergency response.",
+          "setup": "Mark control room, maintenance access and worker routes.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
         }
       ],
       "hypothesisQuestions": [
@@ -799,9 +1209,174 @@
         {
           "caseId": "below-waterline",
           "clueIndex": 1,
-          "trigger": "A contractor record points to the Sea Wall project."
+          "trigger": "The altered maintenance record names the Sea Wall project."
         }
-      ]
+      ],
+      "scenes": [
+        {
+          "id": "factory",
+          "name": "FACTORY",
+          "short": "Factory investigation",
+          "overview": "Factory is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Gimmick"
+          ],
+          "actions": [
+            {
+              "id": "factory-evidence-0",
+              "title": "Investigate: A fused component",
+              "prompt": "The failure pattern is inconsistent with deliberate overload. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The failure pattern is inconsistent with deliberate overload.",
+                "clueIndex": 0,
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The failure pattern is inconsistent with deliberate overload.",
+                "clueIndex": 0,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "office"
+                ]
+              }
+            },
+            {
+              "id": "factory-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "office"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "office",
+          "name": "OFFICE",
+          "short": "Office investigation",
+          "overview": "Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Aemon Piek"
+          ],
+          "actions": [
+            {
+              "id": "office-evidence-1",
+              "title": "Investigate: A maintenance note",
+              "prompt": "A warning was logged, then removed from the official record. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A warning was logged, then removed from the official record.",
+                "clueIndex": 1,
+                "unlocks": [
+                  "power-plant"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: A warning was logged, then removed from the official record.",
+                "clueIndex": 1,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "power-plant"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "power-plant"
+                ]
+              }
+            },
+            {
+              "id": "office-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "power-plant"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "power-plant"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "power-plant"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "power-plant",
+          "name": "POWER PLANT",
+          "short": "Power Plant investigation",
+          "overview": "Power Plant is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Misha"
+          ],
+          "actions": [
+            {
+              "id": "power-plant-evidence-2",
+              "title": "Investigate: A worker's testimony",
+              "prompt": "A witness saw the supervisor alter the shift record. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A witness saw the supervisor alter the shift record.",
+                "clueIndex": 2,
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You recover the evidence: A witness saw the supervisor alter the shift record.",
+                "clueIndex": 2,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": []
+              }
+            }
+          ]
+        }
+      ],
+      "initialSceneIds": [
+        "factory",
+        "office"
+      ],
+      "finalScene": "power-plant"
     },
     {
       "id": "perfect-replacement",
@@ -888,6 +1463,15 @@
       "newspaperRefs": [],
       "mapScenes": [
         {
+          "location": "Mansion",
+          "size": "SMALL",
+          "purpose": "Private residence investigation and discreet interviews.",
+          "setup": "Mark reception, private rooms, security access and exits.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
           "location": "Office",
           "size": "SMALL",
           "purpose": "Records review, interview or document recovery.",
@@ -895,6 +1479,15 @@
           "objectives": "Obtain the original record; identify who accessed it; protect the source.",
           "trigger": "A staff member challenges the investigator or access is logged.",
           "failure": "The record is moved; another source must corroborate it."
+        },
+        {
+          "location": "Courthouse",
+          "size": "SMALL",
+          "purpose": "Legal records, sealed evidence and formal interviews.",
+          "setup": "Mark public counter, records room, chambers and security points.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
         }
       ],
       "hypothesisQuestions": [
@@ -911,7 +1504,179 @@
           "Office": 1,
           "Courthouse": 2
         }
-      }
+      },
+      "discoveries": [
+        {
+          "caseId": "internal-affairs",
+          "clueIndex": 2,
+          "trigger": "The asset-transfer records were approved using a dormant LAPD credential."
+        }
+      ],
+      "scenes": [
+        {
+          "id": "mansion",
+          "name": "MANSION",
+          "short": "Mansion investigation",
+          "overview": "Mansion is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Plume"
+          ],
+          "actions": [
+            {
+              "id": "mansion-evidence-0",
+              "title": "Investigate: A changed routine",
+              "prompt": "The new habits began before the executive's absence ended. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The new habits began before the executive's absence ended.",
+                "clueIndex": 0,
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The new habits began before the executive's absence ended.",
+                "clueIndex": 0,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "office"
+                ]
+              }
+            },
+            {
+              "id": "mansion-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "office"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "office",
+          "name": "OFFICE",
+          "short": "Office investigation",
+          "overview": "Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Vinita Bhaduri"
+          ],
+          "actions": [
+            {
+              "id": "office-evidence-1",
+              "title": "Investigate: Treatment records",
+              "prompt": "The records confirm a memory intervention but not identity replacement. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The records confirm a memory intervention but not identity replacement.",
+                "clueIndex": 1,
+                "unlocks": [
+                  "courthouse"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The records confirm a memory intervention but not identity replacement.",
+                "clueIndex": 1,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              }
+            },
+            {
+              "id": "office-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "courthouse",
+          "name": "COURTHOUSE",
+          "short": "Courthouse investigation",
+          "overview": "Courthouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "LAPD Commissioner Casper Havelock"
+          ],
+          "actions": [
+            {
+              "id": "courthouse-evidence-2",
+              "title": "Investigate: A concealed transfer",
+              "prompt": "The adviser benefits from the disputed assets. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The adviser benefits from the disputed assets.",
+                "clueIndex": 2,
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You recover the evidence: The adviser benefits from the disputed assets.",
+                "clueIndex": 2,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": []
+              }
+            }
+          ]
+        }
+      ],
+      "initialSceneIds": [
+        "mansion",
+        "office"
+      ],
+      "finalScene": "courthouse"
     },
     {
       "id": "last-edition",
@@ -1004,6 +1769,15 @@
       "newspaperRefs": [],
       "mapScenes": [
         {
+          "location": "Independent Sentinel",
+          "size": "SMALL",
+          "purpose": "Newsroom investigation and source protection.",
+          "setup": "Mark newsroom, editor's office, print room and service exit.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
           "location": "Bar",
           "size": "SMALL",
           "purpose": "Interview, contact meeting, surveillance or hand-off.",
@@ -1011,6 +1785,15 @@
           "objectives": "Identify the contact; obtain a credible account; observe a hand-off.",
           "trigger": "A contact recognises the investigator or a meeting turns hostile.",
           "failure": "The contact leaves, but a secondary lead remains."
+        },
+        {
+          "location": "Courthouse",
+          "size": "SMALL",
+          "purpose": "Legal records, sealed evidence and formal interviews.",
+          "setup": "Mark public counter, records room, chambers and security points.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
         }
       ],
       "hypothesisQuestions": [
@@ -1032,9 +1815,202 @@
         {
           "caseId": "beautiful-little-lies",
           "clueIndex": 2,
-          "trigger": "The procurement trail leads to a memory-service venue."
+          "trigger": "The procurement trail leads to a private memory-service venue."
         }
-      ]
+      ],
+      "scenes": [
+        {
+          "id": "independent-sentinel",
+          "name": "INDEPENDENT SENTINEL",
+          "short": "Independent Sentinel investigation",
+          "overview": "Independent Sentinel is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Brook Marlowe",
+            "Gaff"
+          ],
+          "actions": [
+            {
+              "id": "independent-sentinel-evidence-0",
+              "title": "Investigate: An unfinished layout",
+              "prompt": "A paragraph was removed after the final proof. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A paragraph was removed after the final proof.",
+                "clueIndex": 0,
+                "unlocks": [
+                  "bar"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: A paragraph was removed after the final proof.",
+                "clueIndex": 0,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "bar"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "bar"
+                ]
+              }
+            },
+            {
+              "id": "independent-sentinel-evidence-3",
+              "title": "Investigate: A witness statement",
+              "prompt": "The editor knows where the journalist went but fears the source. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The editor knows where the journalist went but fears the source.",
+                "clueIndex": 3,
+                "unlocks": [
+                  "bar"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The editor knows where the journalist went but fears the source.",
+                "clueIndex": 3,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "bar"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "bar"
+                ]
+              }
+            },
+            {
+              "id": "independent-sentinel-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "bar"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "bar"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "bar"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "bar",
+          "name": "BAR",
+          "short": "Bar investigation",
+          "overview": "Bar is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Gaff"
+          ],
+          "actions": [
+            {
+              "id": "bar-evidence-1",
+              "title": "Investigate: A meeting receipt",
+              "prompt": "The journalist met a source using an alias. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The journalist met a source using an alias.",
+                "clueIndex": 1,
+                "unlocks": [
+                  "courthouse"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The journalist met a source using an alias.",
+                "clueIndex": 1,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              }
+            },
+            {
+              "id": "bar-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "courthouse",
+          "name": "COURTHOUSE",
+          "short": "Courthouse investigation",
+          "overview": "Courthouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Governor Nyles Phelan"
+          ],
+          "actions": [
+            {
+              "id": "courthouse-evidence-2",
+              "title": "Investigate: A procurement record",
+              "prompt": "A legitimate contract contains an unexplained amendment. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A legitimate contract contains an unexplained amendment.",
+                "clueIndex": 2,
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You recover the evidence: A legitimate contract contains an unexplained amendment.",
+                "clueIndex": 2,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": []
+              }
+            }
+          ]
+        }
+      ],
+      "initialSceneIds": [
+        "independent-sentinel",
+        "bar"
+      ],
+      "finalScene": "courthouse"
     },
     {
       "id": "beautiful-little-lies",
@@ -1165,7 +2141,204 @@
           "Workshop": 1,
           "Apartment": 1
         }
-      }
+      },
+      "discoveries": [
+        {
+          "caseId": "memory-of-someone-else",
+          "clueIndex": 2,
+          "trigger": "The memory cache contains a reference to a false-confession case."
+        }
+      ],
+      "scenes": [
+        {
+          "id": "nightclub",
+          "name": "NIGHTCLUB",
+          "short": "Nightclub investigation",
+          "overview": "Nightclub is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Mariette"
+          ],
+          "actions": [
+            {
+              "id": "nightclub-evidence-0",
+              "title": "Investigate: A repeated gap",
+              "prompt": "Guest accounts share the same missing interval. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: Guest accounts share the same missing interval.",
+                "clueIndex": 0,
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: Guest accounts share the same missing interval.",
+                "clueIndex": 0,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "workshop"
+                ]
+              }
+            },
+            {
+              "id": "nightclub-evidence-1",
+              "title": "Investigate: A service token",
+              "prompt": "A token links the venue to a private technician. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A token links the venue to a private technician.",
+                "clueIndex": 1,
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: A token links the venue to a private technician.",
+                "clueIndex": 1,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "workshop"
+                ]
+              }
+            },
+            {
+              "id": "nightclub-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "workshop"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "workshop",
+          "name": "WORKSHOP",
+          "short": "Workshop investigation",
+          "overview": "Workshop is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Quell"
+          ],
+          "actions": [
+            {
+              "id": "workshop-evidence-2",
+              "title": "Investigate: A corrupted cache",
+              "prompt": "The cache contains traces of unauthorised extraction. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The cache contains traces of unauthorised extraction.",
+                "clueIndex": 2,
+                "unlocks": [
+                  "apartment"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The cache contains traces of unauthorised extraction.",
+                "clueIndex": 2,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "apartment"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "apartment"
+                ]
+              }
+            },
+            {
+              "id": "workshop-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "apartment"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "apartment"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "apartment"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "apartment",
+          "name": "APARTMENT",
+          "short": "Apartment investigation",
+          "overview": "Apartment is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Szal"
+          ],
+          "actions": [
+            {
+              "id": "apartment-lead",
+              "title": "Pursue the next lead",
+              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "success": {
+                "text": "You establish the next lead.",
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You establish the next lead and uncover an additional useful detail.",
+                "bonusText": "The next location is identified more quickly.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach is blocked, but a secondary source indicates another route.",
+                "alternateText": "A contact or record provides a way forward.",
+                "unlocks": []
+              }
+            }
+          ]
+        }
+      ],
+      "initialSceneIds": [
+        "nightclub",
+        "workshop"
+      ],
+      "finalScene": "apartment"
     },
     {
       "id": "below-waterline",
@@ -1319,7 +2492,206 @@
           "Warehouse": 1,
           "Office": 1
         }
-      }
+      },
+      "discoveries": [
+        {
+          "caseId": "last-edition",
+          "clueIndex": 3,
+          "trigger": "The survivor's transmission includes a journalist's source code."
+        }
+      ],
+      "scenes": [
+        {
+          "id": "sea-wall",
+          "name": "SEA WALL",
+          "short": "Sea Wall investigation",
+          "overview": "Sea Wall is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Merrily"
+          ],
+          "actions": [
+            {
+              "id": "sea-wall-evidence-0",
+              "title": "Investigate: A cut safety line",
+              "prompt": "The cut is clean and made with a tool not used by the site crew. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The cut is clean and made with a tool not used by the site crew.",
+                "clueIndex": 0,
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The cut is clean and made with a tool not used by the site crew.",
+                "clueIndex": 0,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              }
+            },
+            {
+              "id": "sea-wall-evidence-3",
+              "title": "Investigate: A survivor's signal",
+              "prompt": "A short transmission comes from below the waterline. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A short transmission comes from below the waterline.",
+                "clueIndex": 3,
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: A short transmission comes from below the waterline.",
+                "clueIndex": 3,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              }
+            },
+            {
+              "id": "sea-wall-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "warehouse",
+          "name": "WAREHOUSE",
+          "short": "Warehouse investigation",
+          "overview": "Warehouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Sander Pim"
+          ],
+          "actions": [
+            {
+              "id": "warehouse-evidence-2",
+              "title": "Investigate: A delivery record",
+              "prompt": "A pump was delivered outside the approved maintenance schedule. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A pump was delivered outside the approved maintenance schedule.",
+                "clueIndex": 2,
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: A pump was delivered outside the approved maintenance schedule.",
+                "clueIndex": 2,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "office"
+                ]
+              }
+            },
+            {
+              "id": "warehouse-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "office"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "office",
+          "name": "OFFICE",
+          "short": "Office investigation",
+          "overview": "Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Janka Tabor"
+          ],
+          "actions": [
+            {
+              "id": "office-evidence-1",
+              "title": "Investigate: A revised shift sheet",
+              "prompt": "The missing workers were recorded as transferred before the incident. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The missing workers were recorded as transferred before the incident.",
+                "clueIndex": 1,
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You recover the evidence: The missing workers were recorded as transferred before the incident.",
+                "clueIndex": 1,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": []
+              }
+            }
+          ]
+        }
+      ],
+      "initialSceneIds": [
+        "sea-wall",
+        "warehouse"
+      ],
+      "finalScene": "office"
     },
     {
       "id": "memory-of-someone-else",
@@ -1454,6 +2826,15 @@
           "objectives": "Inspect equipment; recover a diagnostic; identify the technician.",
           "trigger": "Equipment is powered down, a technician arrives or an alarm is raised.",
           "failure": "Evidence is incomplete; the specialist may become suspicious."
+        },
+        {
+          "location": "Clinic",
+          "size": "SMALL",
+          "purpose": "Medical records, memory treatment and witness interviews.",
+          "setup": "Mark reception, consultation rooms and records access.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
         }
       ],
       "hypothesisQuestions": [
@@ -1475,9 +2856,174 @@
         {
           "caseId": "perfect-replacement",
           "clueIndex": 0,
-          "trigger": "The implanted-memory evidence references an executive identity file."
+          "trigger": "The forensic mismatch references an executive identity file."
         }
-      ]
+      ],
+      "scenes": [
+        {
+          "id": "apartment",
+          "name": "APARTMENT",
+          "short": "Apartment investigation",
+          "overview": "Apartment is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Freysa Sadeghpour"
+          ],
+          "actions": [
+            {
+              "id": "apartment-evidence-0",
+              "title": "Investigate: A forensic mismatch",
+              "prompt": "The physical evidence contradicts one detail in the confession. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The physical evidence contradicts one detail in the confession.",
+                "clueIndex": 0,
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The physical evidence contradicts one detail in the confession.",
+                "clueIndex": 0,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "workshop"
+                ]
+              }
+            },
+            {
+              "id": "apartment-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "workshop"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "workshop",
+          "name": "WORKSHOP",
+          "short": "Workshop investigation",
+          "overview": "Workshop is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Aahna \"Ash\" Ashina"
+          ],
+          "actions": [
+            {
+              "id": "workshop-evidence-1",
+              "title": "Investigate: A memory-tool trace",
+              "prompt": "A diagnostic records an unauthorised implant session. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A diagnostic records an unauthorised implant session.",
+                "clueIndex": 1,
+                "unlocks": [
+                  "clinic"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: A diagnostic records an unauthorised implant session.",
+                "clueIndex": 1,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "clinic"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "clinic"
+                ]
+              }
+            },
+            {
+              "id": "workshop-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "clinic"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "clinic"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "clinic"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "clinic",
+          "name": "CLINIC",
+          "short": "Clinic investigation",
+          "overview": "Clinic is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Luv"
+          ],
+          "actions": [
+            {
+              "id": "clinic-evidence-2",
+              "title": "Investigate: A clinic appointment",
+              "prompt": "The appointment was booked under a false identity. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The appointment was booked under a false identity.",
+                "clueIndex": 2,
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You recover the evidence: The appointment was booked under a false identity.",
+                "clueIndex": 2,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": []
+              }
+            }
+          ]
+        }
+      ],
+      "initialSceneIds": [
+        "apartment",
+        "workshop"
+      ],
+      "finalScene": "clinic"
     },
     {
       "id": "internal-affairs",
@@ -1576,6 +3122,15 @@
           "failure": "The file is sealed or investigator reported; another official source may exist."
         },
         {
+          "location": "Courthouse",
+          "size": "SMALL",
+          "purpose": "Legal records, sealed evidence and formal interviews.",
+          "setup": "Mark public counter, records room, chambers and security points.",
+          "objectives": "Recover evidence, establish access and identify the next lead.",
+          "trigger": "An interested party notices the investigation or attempts to interfere.",
+          "failure": "The immediate route is compromised, but another source or access route remains."
+        },
+        {
           "location": "Office",
           "size": "SMALL",
           "purpose": "Records review, interview or document recovery.",
@@ -1599,7 +3154,621 @@
           "Courthouse": 2,
           "Office": 1
         }
-      }
+      },
+      "discoveries": [
+        {
+          "caseId": "the-last-light",
+          "clueIndex": 2,
+          "trigger": "The administrator's private archive identifies a coordinated operation and a location for its final transfer."
+        }
+      ],
+      "scenes": [
+        {
+          "id": "lapd-tower",
+          "name": "LAPD TOWER",
+          "short": "LAPD Tower investigation",
+          "overview": "LAPD Tower is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Inspector Crowley"
+          ],
+          "actions": [
+            {
+              "id": "lapd-tower-evidence-0",
+              "title": "Investigate: A signature anomaly",
+              "prompt": "The order was approved from a terminal the officer could not access. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The order was approved from a terminal the officer could not access.",
+                "clueIndex": 0,
+                "unlocks": [
+                  "courthouse"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The order was approved from a terminal the officer could not access.",
+                "clueIndex": 0,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              }
+            },
+            {
+              "id": "lapd-tower-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "courthouse"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "courthouse",
+          "name": "COURTHOUSE",
+          "short": "Courthouse investigation",
+          "overview": "Courthouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Amara Jhaveri"
+          ],
+          "actions": [
+            {
+              "id": "courthouse-evidence-1",
+              "title": "Investigate: A sealed complaint",
+              "prompt": "The target had filed a complaint about missing evidence. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The target had filed a complaint about missing evidence.",
+                "clueIndex": 1,
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The target had filed a complaint about missing evidence.",
+                "clueIndex": 1,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "office"
+                ]
+              }
+            },
+            {
+              "id": "courthouse-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "office"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "office"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "office",
+          "name": "OFFICE",
+          "short": "Office investigation",
+          "overview": "Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Gaff"
+          ],
+          "actions": [
+            {
+              "id": "office-evidence-2",
+              "title": "Investigate: A witness in records",
+              "prompt": "A clerk saw the administrator use a dormant credential. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A clerk saw the administrator use a dormant credential.",
+                "clueIndex": 2,
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You recover the evidence: A clerk saw the administrator use a dormant credential.",
+                "clueIndex": 2,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": []
+              }
+            }
+          ]
+        }
+      ],
+      "initialSceneIds": [
+        "lapd-tower",
+        "courthouse"
+      ],
+      "finalScene": "office"
+    },
+    {
+      "id": "the-last-light",
+      "title": "THE LAST LIGHT",
+      "subtitle": "Every shadow leads to the same source",
+      "theme": "Conspiracy & reckoning",
+      "brief": "Evidence from several closed investigations converges on a covert transfer scheduled beneath the Sea Wall. The people and organisations involved appear unrelated, but the same dormant identity architecture sits behind every operation. LAPD has one chance to identify its architect and stop the final transfer.",
+      "truth": "Dr. Soren Vale, a former identity-systems architect who now operates through a network of proxies, has been using compromised records, memory services and corporate intermediaries to build a covert identity exchange. The earlier cases were not all directly orchestrated by Vale, but their evidence and cover-ups were exploited to conceal the network. Vale intends to erase the remaining audit trail and disappear during the transfer.",
+      "countdown": "The transfer window is closing. Each major delay allows another part of the archive to be destroyed, moves personnel into position and increases the risk to the witnesses who helped expose the network.",
+      "npcs": [
+        "Dr. Soren Vale",
+        "Inspector Crowley",
+        "Aahna \"Ash\" Ashina",
+        "Gaff",
+        "Freysa Sadeghpour",
+        "Luv"
+      ],
+      "locations": [
+        "LAPD Tower",
+        "Independent Sentinel",
+        "Workshop",
+        "Warehouse",
+        "Sea Wall"
+      ],
+      "maps": [
+        "LARGE · LAPD TOWER MAP",
+        "SMALL · OFFICE MAP",
+        "SMALL · WORKSHOP MAP",
+        "LARGE · WAREHOUSE MAP",
+        "LARGE · SEA WALL MAP"
+      ],
+      "clues": [
+        [
+          "A common identity signature",
+          "The same dormant credential architecture appears in records from several earlier cases.",
+          "LAPD Tower",
+          "digital"
+        ],
+        [
+          "A suppressed transmission",
+          "A journalist's recovered fragment identifies the transfer window and its route.",
+          "Independent Sentinel",
+          "media"
+        ],
+        [
+          "The architect's access key",
+          "A diagnostic links the identity architecture to Dr. Soren Vale.",
+          "Workshop",
+          "digital"
+        ],
+        [
+          "A transfer manifest",
+          "The manifest places the final archive and its witnesses at the Sea Wall.",
+          "Warehouse",
+          "document"
+        ],
+        [
+          "The live control signal",
+          "A live signal confirms the transfer is underway beneath the Sea Wall.",
+          "Sea Wall",
+          "recording"
+        ]
+      ],
+      "leads": [
+        "Compare the dormant credential with the sealed LAPD references.",
+        "Recover the journalist's original transmission fragment.",
+        "Trace the identity architecture to its architect.",
+        "Find the transfer manifest and establish the final site.",
+        "Reach the control section before the archive is erased."
+      ],
+      "final": "The final transfer is underway beneath the Sea Wall. Dr. Soren Vale is protected by hired security and a compromised control system. The investigators must reach the control point, secure the witnesses and decide whether to expose, capture or stop Vale. Use the Sea Wall map for the final stand-off; stealth, negotiation, firearms and close combat are all viable approaches.",
+      "outcomes": [
+        "Secure the archive, protect the witnesses and take Vale into custody.",
+        "Stop the transfer but lose part of the evidence or allow Vale to escape.",
+        "Fail to stop the transfer; the network survives and the case becomes an unresolved cold case."
+      ],
+      "next": null,
+      "tags": [
+        "SOLO CASES",
+        "CAMPAIGN FINALE"
+      ],
+      "cardRefs": [],
+      "newspaperRefs": [
+        "sentinel-1661"
+      ],
+      "mapScenes": [
+        {
+          "location": "LAPD Tower",
+          "size": "LARGE",
+          "purpose": "Correlate evidence from previous cases and obtain the sealed identity file.",
+          "setup": "Mark reception, restricted records, security desk and lift/stair access.",
+          "objectives": "Match the credential signature; secure the sealed reference; avoid alerting the compromised administrator.",
+          "trigger": "A compromised terminal flags the enquiry.",
+          "failure": "The record is quarantined, but a duplicate reference can be recovered from the Sentinel."
+        },
+        {
+          "location": "Independent Sentinel",
+          "size": "SMALL",
+          "purpose": "Recover the journalist's suppressed transmission.",
+          "setup": "Mark newsroom, print room, editor's office and service exit.",
+          "objectives": "Find the original fragment; protect the source; establish the transfer window.",
+          "trigger": "A source attempts to remove the remaining proof.",
+          "failure": "The fragment is damaged, but a print proof remains in the office archive."
+        },
+        {
+          "location": "Workshop",
+          "size": "SMALL",
+          "purpose": "Identify the architect and decode the control signal.",
+          "setup": "Mark diagnostic bench, terminal, tool storage and rear exit.",
+          "objectives": "Identify Vale; recover the access key; prepare a way to interrupt the transfer.",
+          "trigger": "The diagnostic system activates a security response.",
+          "failure": "The key is incomplete; a physical access token can be recovered at the warehouse."
+        },
+        {
+          "location": "Warehouse",
+          "size": "LARGE",
+          "purpose": "Infiltrate the transfer staging site and secure the manifest.",
+          "setup": "Mark cargo lanes, loading doors, office mezzanine, cover and exits.",
+          "objectives": "Recover the manifest; identify the security detail; reach the Sea Wall route.",
+          "trigger": "A guard patrol discovers signs of entry.",
+          "failure": "The manifest is moved, but a courier route leads to the Sea Wall."
+        },
+        {
+          "location": "Sea Wall",
+          "size": "LARGE",
+          "purpose": "Final infiltration, rescue, confrontation and evidence recovery.",
+          "setup": "Use the Sea Wall map. Mark the maintenance access, control station, exposed walkways, cover, service tunnel and extraction route. Place Vale, security and any endangered witnesses.",
+          "objectives": "Reach the control point; protect witnesses; stop or expose the transfer; resolve the confrontation.",
+          "trigger": "The transfer begins and security moves to contain the investigators.",
+          "failure": "The transfer advances and opposition gains position; an alternate route remains through the service tunnel."
+        }
+      ],
+      "hypothesisQuestions": [
+        "Who coordinated the identity operation?",
+        "Where is the final transfer taking place?",
+        "Why were the earlier cases connected?",
+        "What must be stopped to end the operation?"
+      ],
+      "pacing": {
+        "maxDays": 7,
+        "shiftsPerDay": 4,
+        "locationCosts": {
+          "LAPD Tower": 1,
+          "Independent Sentinel": 1,
+          "Workshop": 1,
+          "Warehouse": 2,
+          "Sea Wall": 3
+        }
+      },
+      "discoveries": [],
+      "initialSceneIds": [
+        "lapd-tower",
+        "independent-sentinel"
+      ],
+      "finalScene": "sea-wall",
+      "scenes": [
+        {
+          "id": "lapd-tower",
+          "name": "LAPD TOWER",
+          "short": "LAPD Tower investigation",
+          "overview": "LAPD Tower is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Inspector Crowley"
+          ],
+          "actions": [
+            {
+              "id": "lapd-tower-evidence-0",
+              "title": "Investigate: A common identity signature",
+              "prompt": "The same dormant credential architecture appears in records from several earlier cases. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The same dormant credential architecture appears in records from several earlier cases.",
+                "clueIndex": 0,
+                "unlocks": [
+                  "independent-sentinel"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The same dormant credential architecture appears in records from several earlier cases.",
+                "clueIndex": 0,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "independent-sentinel"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "independent-sentinel"
+                ]
+              }
+            },
+            {
+              "id": "lapd-tower-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "independent-sentinel"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "independent-sentinel"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "independent-sentinel"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "independent-sentinel",
+          "name": "INDEPENDENT SENTINEL",
+          "short": "Independent Sentinel investigation",
+          "overview": "Independent Sentinel is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Gaff"
+          ],
+          "actions": [
+            {
+              "id": "independent-sentinel-evidence-1",
+              "title": "Investigate: A suppressed transmission",
+              "prompt": "A journalist's recovered fragment identifies the transfer window and its route. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A journalist's recovered fragment identifies the transfer window and its route.",
+                "clueIndex": 1,
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: A journalist's recovered fragment identifies the transfer window and its route.",
+                "clueIndex": 1,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "workshop"
+                ]
+              }
+            },
+            {
+              "id": "independent-sentinel-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "workshop"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "workshop"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "workshop",
+          "name": "WORKSHOP",
+          "short": "Workshop investigation",
+          "overview": "Workshop is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Aahna \"Ash\" Ashina"
+          ],
+          "actions": [
+            {
+              "id": "workshop-evidence-2",
+              "title": "Investigate: The architect's access key",
+              "prompt": "A diagnostic links the identity architecture to Dr. Soren Vale. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A diagnostic links the identity architecture to Dr. Soren Vale.",
+                "clueIndex": 2,
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: A diagnostic links the identity architecture to Dr. Soren Vale.",
+                "clueIndex": 2,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              }
+            },
+            {
+              "id": "workshop-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "warehouse"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "warehouse",
+          "name": "WAREHOUSE",
+          "short": "Warehouse investigation",
+          "overview": "Warehouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Luv"
+          ],
+          "actions": [
+            {
+              "id": "warehouse-evidence-3",
+              "title": "Investigate: A transfer manifest",
+              "prompt": "The manifest places the final archive and its witnesses at the Sea Wall. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: The manifest places the final archive and its witnesses at the Sea Wall.",
+                "clueIndex": 3,
+                "unlocks": [
+                  "sea-wall"
+                ]
+              },
+              "strong": {
+                "text": "You recover the evidence: The manifest places the final archive and its witnesses at the Sea Wall.",
+                "clueIndex": 3,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": [
+                  "sea-wall"
+                ]
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": [
+                  "sea-wall"
+                ]
+              }
+            },
+            {
+              "id": "warehouse-follow-up",
+              "title": "Establish the next lead",
+              "prompt": "Follow the secondary trail, contact a source or examine the location's records. This route remains available after a failed evidence check.",
+              "success": {
+                "text": "The next lead is established.",
+                "unlocks": [
+                  "sea-wall"
+                ]
+              },
+              "strong": {
+                "text": "The next lead is established, with an additional useful detail.",
+                "bonusText": "You gain a clearer picture of what awaits.",
+                "unlocks": [
+                  "sea-wall"
+                ]
+              },
+              "failure": {
+                "text": "The lead takes longer than expected, but a traceable route is established.",
+                "alternateText": "A delayed contact or secondary record points to the next location.",
+                "unlocks": [
+                  "sea-wall"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "sea-wall",
+          "name": "SEA WALL",
+          "short": "Sea Wall investigation",
+          "overview": "Sea Wall is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
+          "npcs": [
+            "Dr. Soren Vale",
+            "Freysa Sadeghpour"
+          ],
+          "actions": [
+            {
+              "id": "sea-wall-evidence-4",
+              "title": "Investigate: The live control signal",
+              "prompt": "A live signal confirms the transfer is underway beneath the Sea Wall. Choose an appropriate approach and resolve a check using the Core Rulebook. A failed attempt creates a complication and an alternate lead; the evidence may still be pursued.",
+              "success": {
+                "text": "You recover the evidence: A live signal confirms the transfer is underway beneath the Sea Wall.",
+                "clueIndex": 4,
+                "unlocks": []
+              },
+              "strong": {
+                "text": "You recover the evidence: A live signal confirms the transfer is underway beneath the Sea Wall.",
+                "clueIndex": 4,
+                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
+                "unlocks": []
+              },
+              "failure": {
+                "text": "The first approach fails and draws unwanted attention.",
+                "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
+                "unlocks": []
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "generator": {
