@@ -42,10 +42,6 @@
       </section>
 
       <section class="view" id="view-runner-locations" aria-labelledby="runnerLocationsTitle">
-        <div class="location-toolbar">
-          <div><span class="data-label">LOS ANGELES · GEOGRAPHIC RECORD</span><p class="source-note" id="locationCount">NO LOCATIONS FILED</p></div>
-          <button class="outline-button" type="button" id="openRunnerCityMap">CITY MAP</button>
-        </div>
         <button class="location-create-button" type="button" id="openCreateLocation">CREATE LOCATION</button>
         <details class="location-filter" id="locationFilter">
           <summary>FILTER LOCATIONS <span class="location-filter-current" id="locationFilterCurrent">ALL SECTORS</span></summary>
@@ -64,6 +60,7 @@
           <select id="locationTypeFilter">
             <option value="all">All</option>
             <option value="created">Custom</option>
+            <option value="case">Case Location</option>
             <option value="official">Default</option>
             <option value="hidden">Hidden</option>
           </select>
@@ -80,6 +77,7 @@
         <div class="runner-grid runner-more-grid">
           <button class="runner-tile" id="openRunnerNpcFiles" type="button"><strong>NPC FILES</strong><small>Personnel records · contacts · suspects</small></button>
           <button class="runner-tile" id="openRunnerRulesReference" type="button"><strong>RULES REFERENCE</strong><small>Core procedures · quick lookup</small></button>
+          <button class="runner-tile" id="openRunnerCityMap" type="button"><strong>CITY MAP</strong></button>
         </div>
       </section>
 
@@ -287,7 +285,7 @@
         </form>
       </dialog>
       <dialog class="maximum-dialog currency-dialog" id="currencyDialog" aria-labelledby="currencyDialogTitle" tabindex="-1"><form method="dialog" class="maximum-dialog-form"><h2 id="currencyDialogTitle" tabindex="-1">EDIT PROMOTION POINTS</h2><div class="currency-stepper"><button class="outline-button currency-step" id="decreaseCurrency" type="button" aria-label="Decrease amount">−</button><input id="currencyDialogValue" type="number" min="0" step="1" inputmode="numeric" aria-label="Amount"><button class="outline-button currency-step" id="increaseCurrency" type="button" aria-label="Increase amount">+</button></div><div class="maximum-dialog-actions"><button class="outline-button" value="cancel">CANCEL</button><button class="outline-button" id="saveCurrency" type="button">SAVE</button></div></form></dialog>
-      <div class="app-version">BUILD 0.5.345</div>
+      <div class="app-version">BUILD 0.5.346</div>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
