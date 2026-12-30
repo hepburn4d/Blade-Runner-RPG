@@ -2206,6 +2206,8 @@
 
     if(rollResult)rollResult.hidden=true;
     activeRoll=null;
+    reportHeat=Number(characterDraft.reportHeat||1);
+    if(!Number.isInteger(reportHeat)||reportHeat<1||reportHeat>6)reportHeat=1;
     renderReportHeat();
     renderShiftTimeline();
   }
