@@ -5466,3 +5466,5 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .case-hypothesis-review{margin-top:12px;padding:10px;border-left:2px solid var(--accent);background:rgba(180,155,95,.06)}
 .case-hypothesis-review strong{font:600 11px 'Barlow Condensed';letter-spacing:1.3px;color:var(--accent)}
 .case-hypothesis-review p{margin:5px 0 0}
+
+.case-solo-debrief{margin:18px 0;padding:16px 14px;border:1px solid var(--accent);background:rgba(15,22,27,.82)}.case-solo-debrief h3{margin:7px 0 12px;font-size:1rem;letter-spacing:.12em}.case-solo-debrief p{line-height:1.55}.case-solo-debrief .data-label{color:var(--accent)}
