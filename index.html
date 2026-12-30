@@ -7,7 +7,8 @@
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILE</title>
   <link rel="stylesheet" href="./styles.css?build=05327">
-  <script src="./app.js?build=05327" defer></script>
+  <script src="./app.js?build=05328" defer></script>
+  <script src="./cases.js?build=05328" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -72,9 +73,7 @@
 
       <section class="view" id="view-cases" aria-labelledby="casesTitle">
         
-        <div class="case-status-row"><span class="data-label">ACTIVE CASE</span><span class="status-tag">NOT SET</span></div>
-        <div class="compact-panel"><span class="data-label">CASE FILE CHECKLIST</span><div class="case-elements"><span>01 · Prelude</span><span>02 · Situation</span><span>03 · Countdown</span><span>04 · Main NPCs</span><span>05 · Locations & clues</span><span>06 · Final confrontation</span><span>07 · Aftermath</span></div></div>
-        <div class="compact-panel"><span class="data-label">RUNNING THE INVESTIGATION</span><p>Offer meaningful location choices. Keep clues discoverable. Never let one clue block progress.</p><p class="source-note">CORE RULEBOOK · PP. 213–216</p></div>
+        <div class="case-intro"><span class="data-label">CASE CONTROL / SOLO INVESTIGATION</span><p>Manage a complete case or investigate a sealed file. The case structure follows the Core Rulebook, pp. 213–223.</p></div><div id="caseWorkspace" aria-live="polite"><p class="muted">Loading case files…</p></div>
       </section>
 
       <section class="view" id="view-runner-more" aria-label="Game Runner restricted archives">
@@ -287,7 +286,7 @@
         </form>
       </dialog>
       <dialog class="maximum-dialog currency-dialog" id="currencyDialog" aria-labelledby="currencyDialogTitle" tabindex="-1"><form method="dialog" class="maximum-dialog-form"><h2 id="currencyDialogTitle" tabindex="-1">EDIT PROMOTION POINTS</h2><div class="currency-stepper"><button class="outline-button currency-step" id="decreaseCurrency" type="button" aria-label="Decrease amount">−</button><input id="currencyDialogValue" type="number" min="0" step="1" inputmode="numeric" aria-label="Amount"><button class="outline-button currency-step" id="increaseCurrency" type="button" aria-label="Increase amount">+</button></div><div class="maximum-dialog-actions"><button class="outline-button" value="cancel">CANCEL</button><button class="outline-button" id="saveCurrency" type="button">SAVE</button></div></form></dialog>
-      <div class="app-version">BUILD 0.5.327</div>
+      <div class="app-version">BUILD 0.5.328</div>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
