@@ -299,6 +299,52 @@
   });
   renderRunnerNpcFiles();
   document.getElementById('openRunnerRulesReference')?.addEventListener('click',()=>openPlayerReference('Archetypes'));
+  const requisitionDialog=document.getElementById('requisitionDialog'),shopsDialog=document.getElementById('shopsDialog');
+  const requisitionItems=[
+    {name:'PK-D 5223 Blaster',tier:'STANDARD',location:'LAPD RDU Armory',turnaround:'Instant',cost:1,skill:'Connections'},
+    {name:'Police Truncheon',tier:'STANDARD',location:'LAPD RDU Armory',turnaround:'Instant',cost:1,skill:'Connections'},
+    {name:'PK-D 5223 Blaster · .44 Caseless',tier:'STANDARD',location:'LAPD RDU Armory',turnaround:'Instant',cost:1,skill:'Connections'},
+    {name:'PK-D 5223 Blaster · .222 Rifle Round',tier:'STANDARD',location:'LAPD RDU Armory',turnaround:'Instant',cost:1,skill:'Connections'},
+    {name:'PK-D 5223 Blaster · Sonic Round',tier:'PREMIUM',location:'LAPD RDU Armory',turnaround:'A Shift',cost:2,skill:'Connections'},
+    {name:'Police Undershirt Armor',tier:'PREMIUM',location:'LAPD RDU Armory',turnaround:'A Shift',cost:2,skill:'Connections'},
+    {name:'Police Multi-Tool Bracer',tier:'PREMIUM',location:'LAPD RDU Armory',turnaround:'A Shift',cost:2,skill:'Connections'},
+    {name:'Police Heavy Duty Street Gear',tier:'PREMIUM',location:'LAPD RDU Armory',turnaround:'A Shift',cost:2,skill:'Connections'},
+    {name:'PK-D FKM890 Blaster',tier:'RARE',location:'LAPD RDU Armory',turnaround:'A day or more',cost:3,skill:'Connections'},
+    {name:'PK-D FKM890 · Sonic Round',tier:'RARE',location:'LAPD RDU Armory',turnaround:'A day or more',cost:3,skill:'Connections'},
+    {name:'PK-D FKM890 · Sonic Blast',tier:'RARE',location:'LAPD RDU Armory',turnaround:'A day or more',cost:3,skill:'Connections'}
+  ];
+  function renderRequisition(){
+    const host=document.getElementById('requisitionItems'),balance=Number(characterDraft['promotion points']||0);
+    document.getElementById('requisitionBalance').textContent='AVAILABLE PROMOTION POINTS · '+balance;
+    host.replaceChildren();
+    requisitionItems.forEach(item=>{
+      const row=document.createElement('article');row.className='service-item'+(balance<item.cost?' service-unaffordable':'');
+      const info=document.createElement('div');info.className='service-item-info';
+      const name=document.createElement('strong');name.textContent=item.name;
+      const tier=document.createElement('span');tier.className='service-tier';tier.textContent=item.tier+' EQUIPMENT';
+      const meta=document.createElement('p');meta.textContent='LOCATION · '+item.location+'\nTURNAROUND · '+item.turnaround+'\nPROMOTION POINTS · '+item.cost+'\nSKILL · '+item.skill;
+      info.append(name,tier,meta);
+      const cost=document.createElement('span');cost.className='service-cost';cost.textContent=item.cost+' PP';
+      row.append(info,cost);host.append(row);
+    });
+  }
+  function renderShopsDirectory(){
+    const host=document.getElementById('shopsDirectory');host.replaceChildren();
+    runnerLocations.filter(x=>x.shop&&x.id!=='shop-lapd-armory').sort((a,b)=>a.name.localeCompare(b.name)).forEach(shop=>{
+      const section=document.createElement('section');section.className='service-shop';
+      const heading=document.createElement('h3');heading.textContent=shop.name;
+      const location=document.createElement('span');location.className='service-shop-location';location.textContent=(shop.place||'')+' · '+(shop.sector||'');
+      const description=document.createElement('p');description.textContent=shop.description||'';
+      const stock=document.createElement('ul');stock.className='service-shop-stock';
+      (shop.stock||[]).forEach(item=>{const li=document.createElement('li');li.textContent=item;stock.append(li)});
+      section.append(heading,location,description,stock);host.append(section);
+    });
+  }
+  document.getElementById('openRequisition')?.addEventListener('click',()=>{renderRequisition();requisitionDialog?.showModal();});
+  document.getElementById('closeRequisition')?.addEventListener('click',()=>requisitionDialog?.close());
+  document.getElementById('openShops')?.addEventListener('click',()=>{renderShopsDirectory();shopsDialog?.showModal();});
+  document.getElementById('closeShops')?.addEventListener('click',()=>shopsDialog?.close());
+
 
   // Persistent four-Shift clock.
   const shifts = ['MORNING','DAY','EVENING','NIGHT'];
