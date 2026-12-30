@@ -5045,3 +5045,25 @@ body:has(#view-player-city-map.active){
 
 /* BUILD 0.5.296 — remove the redundant case-name label and divider in the journal dialog. */
 .journal-entry-dialog .dialog-topline{border-bottom:0;padding-bottom:0;}
+
+
+/* BUILD 0.5.297 — compact shift record dialog; remove oversized title spacing. */
+.shift-entry-dialog{
+  width:min(390px,calc(100% - 28px));
+  max-height:75vh;
+  padding:12px;
+}
+.shift-entry-details{
+  margin:0 0 12px;
+  padding:10px 12px;
+}
+.shift-entry-details p{margin:0 0 6px;font-size:12px;line-height:1.35}
+.shift-entry-details p:last-child{margin-bottom:0;font-size:10px}
+.shift-entry-dialog .dialog-actions{gap:7px}
+.shift-entry-dialog .dialog-actions button{
+  min-height:44px;
+  height:44px;
+  padding:0 8px;
+  font-size:11px;
+  letter-spacing:1.1px;
+}
