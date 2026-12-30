@@ -1,0 +1,637 @@
+{
+  "version": "1.0",
+  "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
+  "cases": [
+    {
+      "id": "silent-witness",
+      "title": "THE SILENT WITNESS",
+      "subtitle": "A death with too many memories",
+      "theme": "Replicant crimes & punishment",
+      "brief": "A former Wallace records clerk has been found dead in a sealed apartment. A neighbour claims to have heard nothing. The victim's retirement status is disputed.",
+      "truth": "The clerk discovered that a set of memory records had been altered to conceal an illegal transfer. The neighbour is a Replicant whose implanted memory contains the sound of the murder, but the memory has been deliberately blurred. The death was staged to resemble an accident by a contractor protecting the records chain.",
+      "countdown": "The altered records are scheduled for deletion when the archive is reconciled. Each major delay brings the purge closer; once complete, only fragments remain.",
+      "npcs": [
+        "Merrily",
+        "Sander Pim",
+        "Inspector Crowley"
+      ],
+      "locations": [
+        "Apartment",
+        "LAPD Tower",
+        "Office"
+      ],
+      "maps": [
+        "SMALL · APARTMENT MAP",
+        "LARGE · LAPD TOWER MAP"
+      ],
+      "clues": [
+        [
+          "A damaged wall panel",
+          "The panel was removed and replaced after the death.",
+          "Apartment",
+          "physical"
+        ],
+        [
+          "A neighbour's account",
+          "The neighbour remembers a sound but denies hearing anything.",
+          "Apartment",
+          "witness"
+        ],
+        [
+          "A supply ledger",
+          "A delivery was signed for by a person recorded as deceased.",
+          "Office",
+          "document"
+        ],
+        [
+          "Archive access trace",
+          "A records terminal was accessed using a retired identity.",
+          "LAPD Tower",
+          "digital"
+        ],
+        [
+          "A clipped newspaper report",
+          "A short report mentions an unexplained archive outage.",
+          "Independent Sentinel clipping · smog level to be assigned",
+          "media"
+        ]
+      ],
+      "leads": [
+        "Compare the neighbour's timeline with the building access record.",
+        "Trace the replacement panel to its supplier.",
+        "Request the archive access trace before reconciliation."
+      ],
+      "final": "Confront the contractor at a records-transfer office. The witness may be protected, persuaded or exposed; the records can be secured, lost or used as leverage.",
+      "outcomes": [
+        "Protect the witness and preserve the evidence; the case becomes an internal inquiry.",
+        "Expose the witness's memory manipulation and risk destroying their trust.",
+        "Secure the records but allow the contractor to escape."
+      ],
+      "next": null
+    },
+    {
+      "id": "ghosts-machine",
+      "title": "GHOSTS IN THE MACHINE",
+      "subtitle": "A missing engineer still has access",
+      "theme": "Corporate intrigue & technology",
+      "brief": "A Wallace research engineer is missing. Their credentials continue to authorise restricted system access, although the identity file reports them deceased.",
+      "truth": "The engineer is alive and hiding after discovering an autonomous system is using archived behavioural profiles to impersonate staff. A colleague has been keeping the credentials active to buy time, not to aid the system.",
+      "countdown": "A scheduled system migration will overwrite the audit trail and make the impersonation indistinguishable from legitimate access.",
+      "npcs": [
+        "Aahna Ashina",
+        "Luv",
+        "Jelle Schylar"
+      ],
+      "locations": [
+        "Wallace HQ",
+        "Workshop",
+        "Nightclub"
+      ],
+      "maps": [
+        "LARGE · OFFICE MAP",
+        "SMALL · WORKSHOP MAP"
+      ],
+      "clues": [
+        [
+          "Badge reader residue",
+          "A physical access point shows signs of manual bypass.",
+          "Wallace HQ",
+          "physical"
+        ],
+        [
+          "A repeated phrase",
+          "Two unrelated staff use an identical unusual phrase.",
+          "Nightclub",
+          "witness"
+        ],
+        [
+          "Maintenance diagnostic",
+          "A diagnostic contains a second active identity profile.",
+          "Workshop",
+          "digital"
+        ],
+        [
+          "A personal message",
+          "The engineer arranged a meeting but never arrived.",
+          "Wallace HQ",
+          "document"
+        ]
+      ],
+      "leads": [
+        "Find who is maintaining the credentials.",
+        "Locate the engineer's last private contact.",
+        "Compare staff testimony with the diagnostic."
+      ],
+      "final": "Reach the engineer before the migration begins. The system's proxy may attempt to isolate the investigators.",
+      "outcomes": [
+        "Extract the engineer and preserve the audit trail.",
+        "Expose the proxy but lose the engineer's testimony.",
+        "Accept a corporate explanation and leave the identity fraud unresolved."
+      ],
+      "next": "price-of-freedom"
+    },
+    {
+      "id": "price-of-freedom",
+      "title": "THE PRICE OF FREEDOM",
+      "subtitle": "A missing Replicant and a bought identity",
+      "theme": "Organised & underground threats",
+      "brief": "A Replicant has disappeared from a private residence. The owner insists they were stolen; a street contact says they left voluntarily.",
+      "truth": "The Replicant sought help from an underground escape network. A broker sold their identity trail to a trafficking group, allowing both sides to claim the person. The missing person is hiding, but the network's safe route is compromised.",
+      "countdown": "A transport window is closing. The trafficking group will move the Replicant and erase the route when the next shipment departs.",
+      "npcs": [
+        "Mikhail Bodrov",
+        "Mariette",
+        "Freysa Sadeghpour"
+      ],
+      "locations": [
+        "Apartment",
+        "Bar",
+        "Warehouse"
+      ],
+      "maps": [
+        "SMALL · APARTMENT MAP",
+        "SMALL · BAR MAP",
+        "LARGE · WAREHOUSE MAP"
+      ],
+      "clues": [
+        [
+          "An empty restraint point",
+          "The damage suggests the occupant left under their own power.",
+          "Apartment",
+          "physical"
+        ],
+        [
+          "A coded payment",
+          "A payment links the owner to a street broker.",
+          "Bar",
+          "document"
+        ],
+        [
+          "A manifest discrepancy",
+          "One passenger is listed under two identities.",
+          "Warehouse",
+          "document"
+        ],
+        [
+          "A frightened intermediary",
+          "The intermediary knows the route but fears the broker.",
+          "Bar",
+          "witness"
+        ]
+      ],
+      "leads": [
+        "Follow the payment to the broker.",
+        "Identify the false passenger entry.",
+        "Find a safe way to contact the missing Replicant."
+      ],
+      "final": "At the warehouse, decide whether to expose the network, extract the missing person or bargain for their safety.",
+      "outcomes": [
+        "The Replicant escapes, but the broker remains active.",
+        "The broker is exposed and the route is lost.",
+        "The missing Replicant is returned to the owner against their wishes."
+      ],
+      "next": null
+    },
+    {
+      "id": "dead-air",
+      "title": "DEAD AIR",
+      "subtitle": "The blackout that had an alibi",
+      "theme": "Replicant crimes & punishment",
+      "brief": "A district power failure has caused deaths and damaged critical infrastructure. Human workers accuse a Replicant technician of sabotage.",
+      "truth": "The technician reported a dangerous fault. A supervisor concealed the warning to avoid a costly shutdown, then altered the maintenance log to make the technician appear responsible. The blackout was caused by a neglected component failure.",
+      "countdown": "A second system is operating beyond its safe maintenance window. If ignored, the evidence scene will be destroyed by emergency repairs and another failure may occur.",
+      "npcs": [
+        "Gimmick",
+        "Misha",
+        "Aemon Piek"
+      ],
+      "locations": [
+        "Factory",
+        "Office",
+        "Power Plant"
+      ],
+      "maps": [
+        "LARGE · FACTORY MAP",
+        "SMALL · OFFICE MAP"
+      ],
+      "clues": [
+        [
+          "A fused component",
+          "The failure pattern is inconsistent with deliberate overload.",
+          "Factory",
+          "forensic"
+        ],
+        [
+          "A maintenance note",
+          "A warning was logged, then removed from the official record.",
+          "Office",
+          "document"
+        ],
+        [
+          "A worker's testimony",
+          "A witness saw the supervisor alter the shift record.",
+          "Power Plant",
+          "witness"
+        ]
+      ],
+      "leads": [
+        "Reconstruct the maintenance sequence.",
+        "Interview workers separately.",
+        "Find the original warning note."
+      ],
+      "final": "The supervisor attempts to leave with the original maintenance record while emergency crews secure the site.",
+      "outcomes": [
+        "Clear the technician and expose the supervisor.",
+        "Clear the technician but fail to prevent a second incident.",
+        "Accept the official account and leave the underlying hazard in place."
+      ],
+      "next": null
+    },
+    {
+      "id": "perfect-replacement",
+      "title": "THE PERFECT REPLACEMENT",
+      "subtitle": "Someone came home different",
+      "theme": "Corporate intrigue & identity",
+      "brief": "A prominent executive's family reports that the person who returned from an extended absence is not the same individual. Corporate records insist nothing changed.",
+      "truth": "The executive is human. A medical crisis and memory treatment caused genuine changes in behaviour. A security adviser exploited the family's concern to conceal financial fraud; there is no replacement, but there is a real conspiracy.",
+      "countdown": "A board vote will approve the transfer of disputed assets. After the vote, the financial trail will be moved beyond local jurisdiction.",
+      "npcs": [
+        "Plume",
+        "Vinita Bhaduri",
+        "Casper Havelock"
+      ],
+      "locations": [
+        "Mansion",
+        "Office",
+        "Courthouse"
+      ],
+      "maps": [
+        "LARGE · OFFICE MAP",
+        "SMALL · APARTMENT MAP"
+      ],
+      "clues": [
+        [
+          "A changed routine",
+          "The new habits began before the executive's absence ended.",
+          "Mansion",
+          "witness"
+        ],
+        [
+          "Treatment records",
+          "The records confirm a memory intervention but not identity replacement.",
+          "Office",
+          "document"
+        ],
+        [
+          "A concealed transfer",
+          "The adviser benefits from the disputed assets.",
+          "Courthouse",
+          "document"
+        ]
+      ],
+      "leads": [
+        "Establish a reliable timeline of the executive's behaviour.",
+        "Verify the treatment records.",
+        "Trace the asset transfer and its beneficiary."
+      ],
+      "final": "The board meeting becomes a confrontation over evidence, privacy and the family's right to know.",
+      "outcomes": [
+        "Expose the adviser while protecting the executive's privacy.",
+        "Reveal the treatment publicly and damage the family.",
+        "Fail to prove fraud before the asset transfer."
+      ],
+      "next": null
+    },
+    {
+      "id": "last-edition",
+      "title": "THE LAST EDITION",
+      "subtitle": "A journalist disappears before publication",
+      "theme": "Political machinations & media",
+      "brief": "An Independent Sentinel journalist has vanished after telling an editor they had evidence of an illegal operation involving public officials.",
+      "truth": "The journalist is alive and hiding. Their source fabricated part of the story to draw attention away from a genuine but narrower procurement scandal. The editor is withholding the final edition to protect the source.",
+      "countdown": "The print and distribution cycle will close. After that, the source will disappear and the paper's temporary records will be wiped.",
+      "npcs": [
+        "Gaff",
+        "Brook Marlowe",
+        "Nyles Phelan"
+      ],
+      "locations": [
+        "Independent Sentinel",
+        "Bar",
+        "Courthouse"
+      ],
+      "maps": [
+        "SMALL · OFFICE MAP",
+        "SMALL · BAR MAP"
+      ],
+      "clues": [
+        [
+          "An unfinished layout",
+          "A paragraph was removed after the final proof.",
+          "Independent Sentinel",
+          "document"
+        ],
+        [
+          "A meeting receipt",
+          "The journalist met a source using an alias.",
+          "Bar",
+          "document"
+        ],
+        [
+          "A procurement record",
+          "A legitimate contract contains an unexplained amendment.",
+          "Courthouse",
+          "document"
+        ],
+        [
+          "A witness statement",
+          "The editor knows where the journalist went but fears the source.",
+          "Independent Sentinel",
+          "witness"
+        ]
+      ],
+      "leads": [
+        "Identify the alias on the receipt.",
+        "Compare the contract with the published account.",
+        "Persuade the editor to disclose the last contact."
+      ],
+      "final": "Find the journalist before distribution closes and decide what can safely be published.",
+      "outcomes": [
+        "Publish the verified scandal and protect the source.",
+        "Expose the source's fabrication and preserve the underlying evidence.",
+        "Lose the journalist and allow the story to be buried."
+      ],
+      "next": null
+    },
+    {
+      "id": "beautiful-little-lies",
+      "title": "BEAUTIFUL LITTLE LIES",
+      "subtitle": "A venue where nobody remembers the same night",
+      "theme": "Monitored entities & entertainment",
+      "brief": "Several guests at an exclusive venue have suffered unexplained blackouts. One guest is missing; management describes the incidents as ordinary intoxication.",
+      "truth": "A private memory service has been offered to wealthy guests without proper disclosure. A technician used the system to steal selected memories and blackmail clients. The missing guest discovered the operation and is being held in a service area.",
+      "countdown": "The venue's memory cache is due to be purged and the missing guest will be moved before the next event.",
+      "npcs": [
+        "Mariette",
+        "Quell",
+        "Szal"
+      ],
+      "locations": [
+        "Nightclub",
+        "Workshop",
+        "Apartment"
+      ],
+      "maps": [
+        "LARGE · NIGHT CLUB MAP",
+        "SMALL · WORKSHOP MAP"
+      ],
+      "clues": [
+        [
+          "A repeated gap",
+          "Guest accounts share the same missing interval.",
+          "Nightclub",
+          "witness"
+        ],
+        [
+          "A service token",
+          "A token links the venue to a private technician.",
+          "Nightclub",
+          "physical"
+        ],
+        [
+          "A corrupted cache",
+          "The cache contains traces of unauthorised extraction.",
+          "Workshop",
+          "digital"
+        ]
+      ],
+      "leads": [
+        "Compare accounts from guests who attended separately.",
+        "Trace the service token.",
+        "Locate the technician's off-site equipment."
+      ],
+      "final": "Search the venue's service spaces while the event continues above. The technician may bargain with stolen memories.",
+      "outcomes": [
+        "Rescue the guest and preserve the cache.",
+        "Rescue the guest but lose the evidence.",
+        "Recover the stolen memories but leave the blackmail network intact."
+      ],
+      "next": null
+    },
+    {
+      "id": "below-waterline",
+      "title": "BELOW THE WATERLINE",
+      "subtitle": "The accident report is already written",
+      "theme": "Replicant crimes & corporate intrigue",
+      "brief": "Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
+      "truth": "A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
+      "countdown": "A scheduled pressure test will flood the sealed section and destroy the physical evidence.",
+      "npcs": [
+        "Sander Pim",
+        "Janka Tabor",
+        "Merrily"
+      ],
+      "locations": [
+        "Sea Wall",
+        "Warehouse",
+        "Office"
+      ],
+      "maps": [
+        "LARGE · SEA WALL MAP",
+        "LARGE · WAREHOUSE MAP"
+      ],
+      "clues": [
+        [
+          "A cut safety line",
+          "The cut is clean and made with a tool not used by the site crew.",
+          "Sea Wall",
+          "physical"
+        ],
+        [
+          "A revised shift sheet",
+          "The missing workers were recorded as transferred before the incident.",
+          "Office",
+          "document"
+        ],
+        [
+          "A delivery record",
+          "A pump was delivered outside the approved maintenance schedule.",
+          "Warehouse",
+          "document"
+        ],
+        [
+          "A survivor's signal",
+          "A short transmission comes from below the waterline.",
+          "Sea Wall",
+          "recording"
+        ]
+      ],
+      "leads": [
+        "Identify who ordered the pump delivery.",
+        "Locate the survivor before the pressure test.",
+        "Compare the shift sheet with the site access log."
+      ],
+      "final": "Reach the sealed maintenance section as the pressure test begins. Rescue and evidence recovery compete for time.",
+      "outcomes": [
+        "Rescue the survivor and secure proof of the cover-up.",
+        "Save the survivor but lose the evidence.",
+        "Secure the evidence while the survivor is lost."
+      ],
+      "next": null
+    },
+    {
+      "id": "memory-of-someone-else",
+      "title": "THE MEMORY OF SOMEONE ELSE",
+      "subtitle": "A confession that may not belong to its owner",
+      "theme": "Replicant crimes & memory manipulation",
+      "brief": "A Replicant has confessed to a murder and provided details not released to the public. Their account conflicts with the physical evidence.",
+      "truth": "The confession is sincere but false. A memory engineer implanted fragments from the victim's final hours to conceal the real killer, who was present during the procedure. The Replicant is both a witness and a victim.",
+      "countdown": "The engineer is preparing to leave Los Angeles. Once gone, the trail to the original memory source will be extremely difficult to recover.",
+      "npcs": [
+        "Freysa Sadeghpour",
+        "Luv",
+        "Aahna Ashina"
+      ],
+      "locations": [
+        "Apartment",
+        "Workshop",
+        "Clinic"
+      ],
+      "maps": [
+        "SMALL · APARTMENT MAP",
+        "SMALL · WORKSHOP MAP"
+      ],
+      "clues": [
+        [
+          "A forensic mismatch",
+          "The physical evidence contradicts one detail in the confession.",
+          "Apartment",
+          "forensic"
+        ],
+        [
+          "A memory-tool trace",
+          "A diagnostic records an unauthorised implant session.",
+          "Workshop",
+          "digital"
+        ],
+        [
+          "A clinic appointment",
+          "The appointment was booked under a false identity.",
+          "Clinic",
+          "document"
+        ]
+      ],
+      "leads": [
+        "Test the confession against unreleased evidence.",
+        "Trace the implant session.",
+        "Identify who arranged the clinic appointment."
+      ],
+      "final": "Confront the engineer and decide whether to disclose the implanted memory to the Replicant.",
+      "outcomes": [
+        "Prove the confession false and protect the Replicant's autonomy.",
+        "Expose the truth publicly and cause lasting harm.",
+        "Retire the wrong person and let the killer escape."
+      ],
+      "next": null
+    },
+    {
+      "id": "internal-affairs",
+      "title": "INTERNAL AFFAIRS",
+      "subtitle": "A retirement order with no clean signature",
+      "theme": "Political machinations & internal affairs",
+      "brief": "An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
+      "truth": "A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+      "countdown": "An internal review will close the file and validate the retirement order unless the credential misuse is proven.",
+      "npcs": [
+        "Inspector Crowley",
+        "Casper Havelock",
+        "Gaff"
+      ],
+      "locations": [
+        "LAPD Tower",
+        "Courthouse",
+        "Office"
+      ],
+      "maps": [
+        "LARGE · LAPD TOWER MAP",
+        "SMALL · OFFICE MAP"
+      ],
+      "clues": [
+        [
+          "A signature anomaly",
+          "The order was approved from a terminal the officer could not access.",
+          "LAPD Tower",
+          "digital"
+        ],
+        [
+          "A sealed complaint",
+          "The target had filed a complaint about missing evidence.",
+          "Courthouse",
+          "document"
+        ],
+        [
+          "A witness in records",
+          "A clerk saw the administrator use a dormant credential.",
+          "Office",
+          "witness"
+        ]
+      ],
+      "leads": [
+        "Reconstruct the credential access history.",
+        "Find the sealed complaint.",
+        "Protect the records clerk long enough to obtain a statement."
+      ],
+      "final": "Present the evidence during the internal review, where the accused officer and administrator both have something to lose.",
+      "outcomes": [
+        "Expose the administrator and reopen the leak investigation.",
+        "Clear the officer but fail to identify the source of the leak.",
+        "Suppress the evidence to protect LAPD's reputation."
+      ],
+      "next": null
+    }
+  ],
+  "generator": {
+    "themes": [
+      "Replicant crimes & punishment",
+      "Corporate intrigue & courtroom drama",
+      "Organised & underground threats",
+      "Political machinations & internal affairs",
+      "UN assignment & joint investigation",
+      "Monitored entities & technologies"
+    ],
+    "assignments": [
+      "A retirement order is challenged by conflicting evidence.",
+      "A missing person may have left voluntarily or been taken.",
+      "A worker accuses an employer of concealing a death.",
+      "A memory record suggests a person remembers an event they never witnessed.",
+      "A corporate identity is being used after its owner disappeared.",
+      "A witness requests protection after uncovering a procurement scheme."
+    ],
+    "twists": [
+      "The apparent victim is concealing a second identity.",
+      "Evidence was planted to frame an innocent person.",
+      "A trusted contact is protecting someone for personal reasons.",
+      "The official record is accurate but the interpretation is false.",
+      "A second investigator is following the same lead.",
+      "The case is part of a wider cover-up."
+    ],
+    "locations": [
+      "LAPD Tower",
+      "Sea Wall",
+      "Warehouse",
+      "Apartment",
+      "Office",
+      "Workshop",
+      "Nightclub",
+      "Courthouse",
+      "Factory",
+      "Street"
+    ],
+    "endings": [
+      "A public confrontation exposes the truth but harms a witness.",
+      "The evidence is secured while the responsible person escapes.",
+      "The suspect is innocent; the real culprit remains unidentified.",
+      "The case is solved, but the official report cannot contain the whole truth."
+    ]
+  }
+}
