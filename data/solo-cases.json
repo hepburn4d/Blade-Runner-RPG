@@ -389,7 +389,12 @@
                 "clueIndex": 4
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            2,
+            3
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate RECORDS-TRANSFER OFFICE: A supply ledger + Archive access trace."
         }
       ]
     },
@@ -791,7 +796,12 @@
                 "clueIndex": 1
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate NIGHTCLUB: Badge reader residue + Maintenance diagnostic."
         }
       ],
       "initialSceneIds": [
@@ -1196,7 +1206,12 @@
                 "clueIndex": 2
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            1,
+            3
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate WAREHOUSE: A coded payment + A frightened intermediary."
         }
       ],
       "initialSceneIds": [
@@ -1548,7 +1563,12 @@
                 "clueIndex": 2
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate POWER PLANT: A fused component + A maintenance note."
         }
       ],
       "initialSceneIds": [
@@ -2045,7 +2065,12 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate PRIVATE SECURITY OFFICE: Treatment records + A concealed transfer."
         },
         {
           "id": "asset-registry",
@@ -2124,7 +2149,13 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate ASSET REGISTRY: A changed routine + Treatment records + A concealed transfer."
         },
         {
           "id": "executive-residence-annex",
@@ -2155,7 +2186,13 @@
                 "unlocks": []
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate EXECUTIVE RESIDENCE ANNEX: A changed routine + Treatment records + A concealed transfer."
         }
       ],
       "initialSceneIds": [
@@ -2538,7 +2575,12 @@
                 "clueIndex": 2
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate COURTHOUSE: An unfinished layout + A meeting receipt."
         }
       ],
       "initialSceneIds": [
@@ -2914,7 +2956,13 @@
                 "unlocks": []
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate APARTMENT: A repeated gap + A service token + A corrupted cache."
         }
       ],
       "initialSceneIds": [
@@ -3495,7 +3543,12 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate PUMP CONTROL STATION: A cut safety line + A delivery record."
         },
         {
           "id": "maintenance-barge",
@@ -3574,7 +3627,13 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate MAINTENANCE BARGE: A cut safety line + A revised shift sheet + A delivery record."
         },
         {
           "id": "floodgate-access",
@@ -3653,7 +3712,14 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate FLOODGATE ACCESS: A cut safety line + A revised shift sheet + A delivery record + A survivor's signal."
         },
         {
           "id": "submerged-service-tunnel",
@@ -3732,7 +3798,14 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate SUBMERGED SERVICE TUNNEL: A cut safety line + A revised shift sheet + A delivery record + A survivor's signal."
         },
         {
           "id": "pressure-chamber",
@@ -3778,7 +3851,14 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate PRESSURE CHAMBER: A cut safety line + A revised shift sheet + A delivery record + A survivor's signal."
         },
         {
           "id": "sea-wall-floodgate-return",
@@ -4352,7 +4432,12 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate MEMORY ARCHIVE: A forensic mismatch + A memory-tool trace."
         },
         {
           "id": "forensic-lab",
@@ -4431,7 +4516,13 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate FORENSIC LAB: A forensic mismatch + A memory-tool trace + A clinic appointment."
         },
         {
           "id": "safehouse",
@@ -4461,7 +4552,13 @@
                 "unlocks": []
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate SAFEHOUSE: A forensic mismatch + A memory-tool trace + A clinic appointment."
         }
       ],
       "initialSceneIds": [
@@ -4943,7 +5040,12 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate OFFICE: A signature anomaly + A sealed complaint."
         },
         {
           "id": "records-annex",
@@ -5022,7 +5124,13 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate RECORDS ANNEX: A signature anomaly + A sealed complaint + A witness in records."
         },
         {
           "id": "evidence-intake",
@@ -5101,7 +5209,13 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate EVIDENCE INTAKE: A signature anomaly + A sealed complaint + A witness in records."
         },
         {
           "id": "internal-review-suite",
@@ -5180,7 +5294,13 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate INTERNAL REVIEW SUITE: A signature anomaly + A sealed complaint + A witness in records."
         },
         {
           "id": "secure-interview-room",
@@ -5259,7 +5379,13 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate SECURE INTERVIEW ROOM: A signature anomaly + A sealed complaint + A witness in records."
         },
         {
           "id": "archive-sublevel",
@@ -5338,7 +5464,13 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate ARCHIVE SUBLEVEL: A signature anomaly + A sealed complaint + A witness in records."
         },
         {
           "id": "communications-hub",
@@ -5417,7 +5549,13 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate COMMUNICATIONS HUB: A signature anomaly + A sealed complaint + A witness in records."
         },
         {
           "id": "parking-structure",
@@ -5496,7 +5634,13 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate PARKING STRUCTURE: A signature anomaly + A sealed complaint + A witness in records."
         },
         {
           "id": "commissioner-s-office",
@@ -5575,7 +5719,13 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate COMMISSIONER'S OFFICE: A signature anomaly + A sealed complaint + A witness in records."
         },
         {
           "id": "evidence-transfer-bay",
@@ -5621,7 +5771,13 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate EVIDENCE TRANSFER BAY: A signature anomaly + A sealed complaint + A witness in records."
         },
         {
           "id": "lapd-tower-archive-return",
@@ -5666,7 +5822,13 @@
                 "alternateText": "A duplicate transfer receipt is located in the adjacent evidence register."
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate LAPD TOWER · SEALED ARCHIVE RETURN: A signature anomaly + A sealed complaint + A witness in records."
         }
       ],
       "initialSceneIds": [
@@ -6074,7 +6236,12 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate WORKSHOP: A common identity signature + A suppressed transmission."
         },
         {
           "id": "warehouse",
@@ -6156,7 +6323,13 @@
                 }
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate WAREHOUSE: A common identity signature + A suppressed transmission + The architect's access key."
         },
         {
           "id": "sea-wall",
@@ -6209,7 +6382,14 @@
                 "clueIndex": 4
               }
             }
-          ]
+          ],
+          "requiresClues": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "unlockLead": "The combined evidence now establishes a reason to investigate SEA WALL: A common identity signature + A suppressed transmission + The architect's access key + A transfer manifest."
         }
       ]
     }
