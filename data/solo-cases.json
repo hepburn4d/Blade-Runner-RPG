@@ -75,17 +75,37 @@
         {
           "name": "Merrily",
           "type": "PROFILE",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1622.HEIC",
+          "profileFields": {
+            "function": [
+              "Streetwise"
+            ],
+            "physical_state": "LEV C",
+            "mental_state": "LEV B",
+            "known_address": "Early Q, 1352 Argyle Avn., Sector 1"
+          }
         },
         {
           "name": "Sander Pim",
           "type": "PROFILE",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1621.HEIC",
+          "profileFields": {
+            "function": [
+              "Supplies",
+              "Smuggling"
+            ],
+            "physical_state": "LEV B",
+            "mental_state": "LEV C",
+            "known_address": "Hysteria Hall, 142 Mission Rd., Sector 2"
+          }
         },
         {
           "name": "Inspector Crowley",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1638.HEIC"
         }
       ],
       "newspaperRefs": [
@@ -194,22 +214,45 @@
         {
           "name": "Aahna \"Ash\" Ashina",
           "type": "PROFILE",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1623.HEIC",
+          "profileFields": {
+            "function": [
+              "Combat",
+              "Recon"
+            ],
+            "physical_state": "LEV B",
+            "mental_state": "LEV A",
+            "known_address": null
+          }
         },
         {
           "name": "Luv",
           "type": "PROFILE",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1624.HEIC",
+          "profileFields": {
+            "function": [
+              "Combat",
+              "Assassination",
+              "Liaison"
+            ],
+            "physical_state": "LEV A",
+            "mental_state": "LEV A",
+            "known_address": null
+          }
         },
         {
           "name": "Jelle Schylar",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1645.HEIC"
         },
         {
           "name": "Quell",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1647.HEIC"
         }
       ],
       "newspaperRefs": [
@@ -311,22 +354,45 @@
         {
           "name": "Mikhail Bodrov",
           "type": "PROFILE",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1625.HEIC",
+          "profileFields": {
+            "function": [
+              "Kidnapping",
+              "Trafficking"
+            ],
+            "physical_state": "LEV A",
+            "mental_state": "LEV C",
+            "known_address": null
+          }
         },
         {
           "name": "Mariette",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1642.HEIC"
         },
         {
           "name": "Freysa Sadeghpour",
           "type": "PROFILE",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1627.HEIC",
+          "profileFields": {
+            "function": [
+              "Combat",
+              "Medic",
+              "Engineering"
+            ],
+            "physical_state": "LEV B",
+            "mental_state": null,
+            "known_address": null
+          }
         },
         {
           "name": "Szal",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1643.HEIC"
         }
       ],
       "newspaperRefs": [
@@ -429,17 +495,38 @@
         {
           "name": "Gimmick",
           "type": "PROFILE",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1629.HEIC",
+          "profileFields": {
+            "function": [
+              "Weapons & Explosives",
+              "Gambling"
+            ],
+            "physical_state": "LEV B",
+            "mental_state": null,
+            "known_address": null
+          }
         },
         {
           "name": "Misha",
           "type": "PROFILE",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1626.HEIC",
+          "profileFields": {
+            "function": [
+              "Combat",
+              "Security"
+            ],
+            "physical_state": "LEV A",
+            "mental_state": "LEV D",
+            "known_address": null
+          }
         },
         {
           "name": "Aemon Piek",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1656.HEIC"
         }
       ],
       "newspaperRefs": [],
@@ -531,12 +618,14 @@
         {
           "name": "Plume",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1633.HEIC"
         },
         {
           "name": "Vinita Bhaduri",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1636.HEIC"
         },
         {
           "name": "Casper Havelock",
@@ -546,7 +635,8 @@
         {
           "name": "Aemon Piek",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1656.HEIC"
         }
       ],
       "newspaperRefs": [],
@@ -635,12 +725,14 @@
         {
           "name": "Gaff",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1632.HEIC"
         },
         {
           "name": "Brook Marlowe",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1649.HEIC"
         },
         {
           "name": "Nyles Phelan",
@@ -650,7 +742,8 @@
         {
           "name": "Han Ji Kwon",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1646.HEIC"
         }
       ],
       "newspaperRefs": [],
@@ -733,22 +826,26 @@
         {
           "name": "Mariette",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1642.HEIC"
         },
         {
           "name": "Quell",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1647.HEIC"
         },
         {
           "name": "Szal",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1643.HEIC"
         },
         {
           "name": "Jelle Schylar",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1645.HEIC"
         }
       ],
       "newspaperRefs": [
@@ -857,22 +954,43 @@
         {
           "name": "Sander Pim",
           "type": "PROFILE",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1621.HEIC",
+          "profileFields": {
+            "function": [
+              "Supplies",
+              "Smuggling"
+            ],
+            "physical_state": "LEV B",
+            "mental_state": "LEV C",
+            "known_address": "Hysteria Hall, 142 Mission Rd., Sector 2"
+          }
         },
         {
           "name": "Janka Tabor",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1654.HEIC"
         },
         {
           "name": "Merrily",
           "type": "PROFILE",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1622.HEIC",
+          "profileFields": {
+            "function": [
+              "Streetwise"
+            ],
+            "physical_state": "LEV C",
+            "mental_state": "LEV B",
+            "known_address": "Early Q, 1352 Argyle Avn., Sector 1"
+          }
         },
         {
           "name": "Han Ji Kwon",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1646.HEIC"
         }
       ],
       "newspaperRefs": [
@@ -975,22 +1093,55 @@
         {
           "name": "Freysa Sadeghpour",
           "type": "PROFILE",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1627.HEIC",
+          "profileFields": {
+            "function": [
+              "Combat",
+              "Medic",
+              "Engineering"
+            ],
+            "physical_state": "LEV B",
+            "mental_state": null,
+            "known_address": null
+          }
         },
         {
           "name": "Luv",
           "type": "PROFILE",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1624.HEIC",
+          "profileFields": {
+            "function": [
+              "Combat",
+              "Assassination",
+              "Liaison"
+            ],
+            "physical_state": "LEV A",
+            "mental_state": "LEV A",
+            "known_address": null
+          }
         },
         {
           "name": "Aahna \"Ash\" Ashina",
           "type": "PROFILE",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1623.HEIC",
+          "profileFields": {
+            "function": [
+              "Combat",
+              "Recon"
+            ],
+            "physical_state": "LEV B",
+            "mental_state": "LEV A",
+            "known_address": null
+          }
         },
         {
           "name": "Quell",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1647.HEIC"
         }
       ],
       "newspaperRefs": [
@@ -1084,7 +1235,8 @@
         {
           "name": "Inspector Crowley",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1638.HEIC"
         },
         {
           "name": "Casper Havelock",
@@ -1094,12 +1246,14 @@
         {
           "name": "Gaff",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1632.HEIC"
         },
         {
           "name": "Ángel Arnez",
           "type": "PERSON DESCRIPTION",
-          "physicalCardRequired": true
+          "physicalCardRequired": true,
+          "sourceImage": "IMG_1650.HEIC"
         }
       ],
       "newspaperRefs": [
