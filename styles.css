@@ -5559,3 +5559,6 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .case-string-pin{position:absolute;z-index:2;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2b9a8 0 12%,#9f1d25 30%,#4d0c12 78%);border:1px solid #d66a64;box-shadow:0 1px 3px #000,0 0 4px rgba(194,40,45,.4);pointer-events:none}
 @keyframes case-string-draw{from{stroke-dasharray:0 1200}to{stroke-dasharray:1200 0}}
 @media(max-width:600px){.case-list{row-gap:20px}.case-red-string{stroke-width:2.5}}
+
+/* BUILD 0.5.370 — NPC relationship effects inside live case scenes. */
+.case-contact-effect{padding:6px 8px;margin:3px 0 7px!important;border-left:2px solid var(--accent);background:rgba(180,155,95,.06);color:var(--muted)!important}
