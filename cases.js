@@ -219,6 +219,12 @@ function approachComplications(c,scene){
 function renderInvestigation(p,c,pr){
  if(pr.coldReopenMessage&&!pr.coldReopenShown){const notice=el('section','case-campaign-status');notice.append(el('span','data-label','COLD CASE REOPENED'));para(notice,pr.coldReopenMessage);p.append(notice);pr.coldReopenShown=true;state.progress[c.id]=pr;save()}
  const scenes=Array.isArray(c.scenes)&&c.scenes.length?c.scenes:c.locations.map((name,i)=>({id:'scene-'+i,name,overview:'Investigate this location and follow the leads available here.',actions:c.clues.map((cl,j)=>({id:'clue-'+j,title:cl[0],prompt:'Choose an approach and resolve an appropriate check using the Core Rulebook.',success:{text:cl[1],clueIndex:j},failure:{text:'The primary evidence remains out of reach. Another person or record may provide a different route.',alternateText:'A secondary detail points to another lead.'}})).filter(x=>c.clues[x.success.clueIndex]?.[2]===name)}));
+ if(c.id==='familiar-signature'&&Array.isArray(pr.unlockedScenes)&&pr.unlockedScenes.includes('bar')){
+  const barVisited=(pr.visited||[]).some(name=>normalizeLocationName(name)==='bar');
+  const tenantLeadResolved=!!pr.sceneResults?.['apartment-followup'];
+  const rentLedgerFound=(pr.found||[]).includes(1)||!!pr.sceneResults?.['office-ledger'];
+  if(!barVisited&&!tenantLeadResolved&&!rentLedgerFound){pr.unlockedScenes=pr.unlockedScenes.filter(id=>id!=='bar');state.progress[c.id]=pr;save()}
+ }
  if(c.id==='ghosts-machine'&&Array.isArray(pr.unlockedScenes)){
   const nightclubVisited=(pr.visited||[]).some(name=>normalizeLocationName(name)==='nightclub');
   const workshop=scenes.find(x=>x.id==='workshop');
