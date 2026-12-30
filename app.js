@@ -63,6 +63,7 @@
   const locationStorageKey='br-runner-locations';
   let runnerLocations=[];try{runnerLocations=JSON.parse(localStorage.getItem(locationStorageKey)||'[]')}catch(_){runnerLocations=[]}
   if(!Array.isArray(runnerLocations))runnerLocations=[];
+  runnerLocations.sort((x,y)=>(x.name||x.place||'').localeCompare(y.name||y.place||'',undefined,{sensitivity:'base'}));
   const locationList=document.getElementById('runnerLocationList');
   const locationCount=document.getElementById('locationCount');
   const locationDialog=document.getElementById('createLocationDialog');
