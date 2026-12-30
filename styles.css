@@ -5751,3 +5751,32 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
   .service-shop-table .service-shop-stats{font-size:9px}
   .service-shop-table .service-shop-cost{font-size:10px}
 }
+
+
+/* BUILD 0.5.402 — improve case readability on mobile screens. */
+@media(max-width:650px){
+  #caseWorkspace p,
+  .case-detail-overlay p{font-size:15px!important;line-height:1.6!important}
+  #caseWorkspace li,
+  .case-detail-overlay li{font-size:14px!important;line-height:1.55!important}
+  #caseWorkspace small,
+  .case-detail-overlay small{font-size:12px!important;line-height:1.45!important}
+  #caseWorkspace .data-label,
+  .case-detail-overlay .data-label{font-size:11px!important;letter-spacing:1.1px}
+  #caseWorkspace button,
+  .case-detail-overlay button{font-size:12px}
+  #caseWorkspace .case-chief-intro h3,
+  .case-detail-overlay h3{font-size:22px}
+  #caseWorkspace .case-chief-assignment strong,
+  .case-detail-overlay .case-chief-assignment strong{font-size:14px}
+  #caseWorkspace .case-chief-assignment p,
+  .case-detail-overlay .case-chief-assignment p{font-size:13px!important;line-height:1.5!important}
+  #caseWorkspace .case-scene-check-example,
+  .case-detail-overlay .case-scene-check-example{font-size:12px!important;line-height:1.5!important}
+  #caseWorkspace .case-scene-check-choice strong,
+  .case-detail-overlay .case-scene-check-choice strong{font-size:13px}
+  #caseWorkspace .case-scene-check-choice small,
+  .case-detail-overlay .case-scene-check-choice small{font-size:12px!important}
+  #caseWorkspace .source-note,
+  .case-detail-overlay .source-note{font-size:10px!important;line-height:1.45!important;letter-spacing:1px}
+}
