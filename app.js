@@ -1428,7 +1428,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';
     const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.innerHTML=(characterDraft.type==='Replicant'?'+2 Health, ':'+1 Health, ')+resolveRecovery;
     persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
-    recordCampaignEvent('DOWNTIME','Recovery completed: '+healthGain+' Health; '+resolveRecovery,activeCharacterFileId);
+    recordCampaignEvent('DOWNTIME','Recovery completed: '+healthGain+' Health; '+resolveRecovery,activeCharacterFileId);if(reportHeat>1)changeReportHeat(-1,'A full Downtime shift gives the team time to break surveillance, move contacts and lower its profile.','downtime');
     characterDraft.downtimeUpgradeSlot=currentCampaignSlot();
     addShiftRecord('downtime');
     persistCharacterDraft();refreshSkillUpgradeControls();refreshUpgradeBadge();
@@ -2359,8 +2359,18 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     heatDialog.close();
   });
   renderReportHeat();
+  function changeReportHeat(delta,reason,source='case-event'){
+    const previous=reportHeat,next=Math.max(1,Math.min(6,previous+Number(delta||0)));
+    if(next===previous)return false;
+    reportHeat=next;localStorage.setItem(reportHeatKey,String(reportHeat));renderReportHeat();
+    recordCampaignEvent(next>previous?'HEAT INCREASED':'HEAT REDUCED',previous+' → '+next+' · '+(reason||source||'Investigation attention changed.'),activeCharacterFileId);
+    return true;
+  }
+  window.addEventListener('br-runner-heat-change',event=>{
+    const detail=event.detail||{};changeReportHeat(detail.delta,detail.reason,detail.source||'case-event');
+  });
 
-  // BUILD 0.5.404 — travel interruptions are location-independent events, drawn without repeats until the deck cycles.
+  // BUILD 0.5.410 — travel interruptions are location-independent events, drawn without repeats until the deck cycles.
   const countdownKey='br-runner-countdown-timer';
   const countdownStages=[[6],[8],[10],[12],[12,6],[12,8],[12,10],[12,12]];
   const countdownEvents=[
