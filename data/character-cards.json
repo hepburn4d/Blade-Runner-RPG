@@ -147,142 +147,456 @@
     {
       "name": "Corgi",
       "sourceImage": "IMG_1631.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Black-market broker · Hawker’s Circle",
+      "appearance": "Watchful bazaar operator with an eccentric manner.",
+      "description": "Connected across the criminal underworld, but informs only on serious predators and extremists.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Street",
+        "tableOccupation": "Store Owner",
+        "tableQuirk": "Eccentric",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Gaff",
       "sourceImage": "IMG_1632.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "RDU investigator · Replicant Underground neutral ally",
+      "appearance": "Streetwise, unexpectedly formal, with a bow-tie-and-badge manner.",
+      "description": "Respected by Rebels for his neutrality, but also an exceptionally capable RDU tracker.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Other",
+        "tableOccupation": "Clerk",
+        "tableQuirk": "Elegant",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Plume",
       "sourceImage": "IMG_1633.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "N-9 Doxie · Bibi’s Bar · Replicant Underground",
+      "appearance": "A club worker whose grief has hardened into dangerous resolve.",
+      "description": "Recruited into the Underground, she is consumed by grief and revenge after Martine’s death.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Entertainment",
+        "tableOccupation": "Dancer",
+        "tableQuirk": "Aloof",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "LAPD Commissioner Casper Havelock",
       "sourceImage": "IMG_1634.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "LAPD Commissioner · senior command",
+      "appearance": "Formally composed, status-conscious and acutely aware of public optics.",
+      "description": "Wants the RDU to get results without scandal and protects his political standing.",
+      "classification": "OFFICIAL",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Other",
+        "tableOccupation": "Politician",
+        "tableQuirk": "Brusque",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Governor Nyles Phelan",
       "sourceImage": "IMG_1635.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Governor of Los Angeles · political administration",
+      "appearance": "A shameless political operator who adapts to whoever holds influence.",
+      "description": "Plays every faction against the others and prioritises his own survival and advantage.",
+      "classification": "OFFICIAL",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Other",
+        "tableOccupation": "Politician",
+        "tableQuirk": "Argumentative",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Vinita Bhaduri",
       "sourceImage": "IMG_1636.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "UN lobbyist · Replicant Rights Movement ambassador",
+      "appearance": "Polished, charismatic and forceful in front of cameras.",
+      "description": "Campaigns for equal Replicant rights and rejects Underground violence as damaging to the cause.",
+      "classification": "OFFICIAL",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Other",
+        "tableOccupation": "Politician",
+        "tableQuirk": "Glamorous",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Sander Pim",
       "sourceImage": "IMG_1637.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Arms dealer · Underground smuggling-network architect",
+      "appearance": "An experienced, hard-edged operator and long-time survivor.",
+      "description": "Runs an arms business as cover for organising the Underground’s smuggling and supply chain.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Crime",
+        "tableOccupation": "Syndicate Member",
+        "tableQuirk": "Suspicious",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Inspector Crowley",
       "sourceImage": "IMG_1638.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Senior LAPD homicide inspector · RDU liaison · Underground embed",
+      "appearance": "Decorated and respected, but burdened by guilt over past prejudice.",
+      "description": "Works with the RDU on major cases while secretly embedded with the Underground.",
+      "classification": "OFFICIAL",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Security",
+        "tableOccupation": "Cop",
+        "tableQuirk": "Aloof",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Filo",
       "sourceImage": "IMG_1639.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Bioengineer · EyeWorld Synthetics · Hawker’s Circle repair kiosk",
+      "appearance": "Genial and unassuming, with a helpful manner.",
+      "description": "Quietly provides technical support and information to Replicants and Rebels in need.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Tech",
+        "tableOccupation": "Technician",
+        "tableQuirk": "Instantly likable",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Merrily",
       "sourceImage": "IMG_1640.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Streetwise informant · Early Q speakeasy DJ",
+      "appearance": "Small, energetic and immersed in the sensory chaos around her.",
+      "description": "Thrives on street life and hears far more than people expect; knows local raids and events.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Entertainment",
+        "tableOccupation": "Dancer",
+        "tableQuirk": "Moves constantly",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Gimmick",
       "sourceImage": "IMG_1641.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Weapons and explosives specialist · freelance criminal",
+      "appearance": "A reckless thrill-seeker, often hungover and unpredictable.",
+      "description": "Chases excitement, weapons work and easy money, especially when someone else pays.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Crime",
+        "tableOccupation": "Gang Member",
+        "tableQuirk": "Extravagant haircut",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Mariette",
       "sourceImage": "IMG_1642.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Escort · elite-client information broker · assassin",
+      "appearance": "Disarmingly intimate and persuasive, with a dangerous edge.",
+      "description": "Gains access to powerful clients, extracts secrets and can be lethal when required.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Entertainment",
+        "tableOccupation": "Designer",
+        "tableQuirk": "Constant flirt",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Szal",
       "sourceImage": "IMG_1643.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Street survivor · Retirement Row informant",
+      "appearance": "A wary, resourceful young survivor who dislikes pity.",
+      "description": "Focused on survival but sometimes helps people in need, especially Rebels.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Street",
+        "tableOccupation": "Street Rat",
+        "tableQuirk": "Fidgety",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Amara Jhaveri",
       "sourceImage": "IMG_1644.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Assistant District Attorney · anti-corruption prosecutor",
+      "appearance": "Confident, direct and difficult to intimidate.",
+      "description": "Committed to fighting corruption and will push for warrants, subpoenas and surveillance when needed.",
+      "classification": "OFFICIAL",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Other",
+        "tableOccupation": "Politician",
+        "tableQuirk": "Intense",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Jelle Schylar",
       "sourceImage": "IMG_1645.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Publisher · KILL magazine · gossip and scandal network",
+      "appearance": "A relentless, intrusive media operator with a talent for manipulation.",
+      "description": "Profits from scandal and maintains a whisper network that exposes the city’s secrets.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Entertainment",
+        "tableOccupation": "Celeb",
+        "tableQuirk": "Fast talker",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Han Ji Kwon",
       "sourceImage": "IMG_1646.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Senior crime-beat reporter · Independent Sentinel",
+      "appearance": "Persistent and observant, often appearing just behind an investigation.",
+      "description": "Pursues stories but protects sources and may help when offered a worthy cause or target.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Other",
+        "tableOccupation": "Journalist",
+        "tableQuirk": "Brusque",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Quell",
       "sourceImage": "IMG_1647.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "RDU liaison at Wallace Corporation · corporate intelligence",
+      "appearance": "Controlled and highly informed, with unseen resources.",
+      "description": "Facilitates RDU access to Wallace records while advancing her own agenda.",
+      "classification": "OFFICIAL",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Corporate",
+        "tableOccupation": "Liaison Officer",
+        "tableQuirk": "Secret allegiance",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Freysa Sadeghpour",
       "sourceImage": "IMG_1648.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Replicant Underground leader · Rebellion commander · combat engineer",
+      "appearance": "A seasoned, elusive leader shaped by off-world service and years of conflict.",
+      "description": "Became central to the Replicant Rebellion and remains in hiding while sustaining it.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Security",
+        "tableOccupation": "Soldier",
+        "tableQuirk": "Intense",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Brook Marlowe",
       "sourceImage": "IMG_1649.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "LAPD Blade Runner · RDU operative",
+      "appearance": "Severely scarred, physically imposing and openly contemptuous of reform.",
+      "description": "Remains on the RDU payroll because of brutal effectiveness despite hostility to its direction.",
+      "classification": "OFFICIAL",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Security",
+        "tableOccupation": "Cop",
+        "tableQuirk": "Ruthless",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Ángel Arnez",
       "sourceImage": "IMG_1650.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "LAPD officer · Replicant Detection Unit",
+      "appearance": "A long-serving officer from an older, less accountable RDU era.",
+      "description": "Knows his days on the force may be numbered as standards and attitudes change.",
+      "classification": "OFFICIAL",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Security",
+        "tableOccupation": "Cop",
+        "tableQuirk": "High-strung",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Xander Piek",
       "sourceImage": "IMG_1651.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "VP of Product · MirrorWare Industries",
+      "appearance": "A polished corporate executive whose manner masks unethical business.",
+      "description": "Part of a company involved in illegal Replicant production and augmentations.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Corporate",
+        "tableOccupation": "Manager",
+        "tableQuirk": "Arrogant",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Mikhail Bodrov",
       "sourceImage": "IMG_1652.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Replicant trafficker · black-market broker · MirrorWare-linked operator",
+      "appearance": "A calculating criminal entrepreneur who treats specialised Replicants as commodities.",
+      "description": "Profits from kidnapped Replicants, illegal failsafes and a black market tied to MirrorWare research.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Crime",
+        "tableOccupation": "Syndicate Member",
+        "tableQuirk": "Ruthless",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Misha",
       "sourceImage": "IMG_1653.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Augmented N-9 bodyguard · personal security",
+      "appearance": "Built like a solid slab of muscle; an imposing, augmented presence.",
+      "description": "An N-9 bodyguard whose purpose is to protect her assigned principal.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Security",
+        "tableOccupation": "Bodyguard",
+        "tableQuirk": "Aloof",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Janka Tabor",
       "sourceImage": "IMG_1654.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Curator · Ogilvy’s auction house · rare-art appraiser",
+      "appearance": "A knowledgeable art-world professional whose ambition met institutional barriers.",
+      "description": "An expert in rare art and antiquities pursuing advancement at Ogilvy’s auction house.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Corporate",
+        "tableOccupation": "Administrator",
+        "tableQuirk": "Elegant",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Aahna \"Ash\" Ashina",
       "sourceImage": "IMG_1655.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Blade Runner · secret Replicant Underground railroad",
+      "appearance": "A discreet operative who knows hidden routes out of Los Angeles.",
+      "description": "Connected to a secret Underground escape network helping fugitives leave the city.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Security",
+        "tableOccupation": "Mercenary",
+        "tableQuirk": "Aloof",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Aemon Piek",
       "sourceImage": "IMG_1656.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Senior Advisor · Morrill Cole · corporate finance and investment",
+      "appearance": "A large, dominating man in his early sixties who looks decades younger.",
+      "description": "Advises wealthy clients and institutions, specialising in investments designed to avoid liability.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Corporate",
+        "tableOccupation": "Manager",
+        "tableQuirk": "Overuses perfume",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Bas Lochlan",
       "sourceImage": "IMG_1657.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Morrill Cole · corporate associate / financial operator",
+      "appearance": "Smart, shameless and comfortable exploiting the fine print.",
+      "description": "A corporate operator whose skill lies in loopholes and protecting the firm’s interests.",
+      "classification": "CONTACT",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Corporate",
+        "tableOccupation": "Corporate Agent",
+        "tableQuirk": "Sarcastic",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     },
     {
       "name": "Luv",
       "sourceImage": "IMG_1658.HEIC",
-      "type": "PERSON DESCRIPTION"
+      "type": "PERSON DESCRIPTION",
+      "role": "Nexus-9 · Wallace Corporation · prospective RDU Blade Runner",
+      "appearance": "Immaculately capable and composed, designed to embody Wallace’s ideal.",
+      "description": "Wallace intends her to demonstrate Nexus-9 capability and become a potential gift to the RDU.",
+      "classification": "OFFICIAL",
+      "generatorBasis": {
+        "coreRulebookPage": 225,
+        "tableCategory": "Corporate",
+        "tableOccupation": "Security Officer",
+        "tableQuirk": "Elegant",
+        "note": "Curated from Case Table 3 options; not a literal random roll."
+      }
     }
+  ],
+  "notes": [
+    "The first 10 records are structured profile cards; the remaining 28 are person-description cards.",
+    "All 28 person-description records include a concise description, role/affiliation, appearance/quirk and classification.",
+    "Role, occupation and quirk selections are curated from the Core Rulebook p.225 Case Table 3 options; they are not literal random rolls.",
+    "OFFICIAL is an application classification for institutional contacts who may brief or assign cases; it is not a rulebook NPC category."
   ]
 }
