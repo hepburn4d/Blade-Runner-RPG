@@ -2414,14 +2414,26 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
         if(roll)roll.textContent='EVENT '+String(event.roll||'').padStart(2,'0')+' / '+countdownEvents.length;
         if(detailHost){
           detailHost.replaceChildren();
-          [['MAP / SCENE',event.map],['OPPOSITION',event.opposition],['CHECK / APPROACH',event.check],['IF SUCCESSFUL',event.success],['IF FAILED / WITHDRAWING',event.failure],['KEEP THE CASE MOVING',event.continuity]].forEach(([label,value])=>{
+          [['MAP / SCENE',event.map],['OPPOSITION',event.opposition],['CHECK / APPROACH',event.check]].forEach(([label,value])=>{
             if(!value)return;
             const section=document.createElement('section');section.className='countdown-event-detail';
             const heading=document.createElement('span');heading.className='data-label';heading.textContent=label;
             const body=document.createElement('p');body.textContent=value;
             section.append(heading,body);detailHost.append(section);
           });
-          if(event.chaseType&&window.BRChase){const chaseHost=document.createElement('div');chaseHost.className='countdown-chase-mount';detailHost.append(chaseHost);window.BRChase.mount(chaseHost,{type:event.chaseType,storageKey:'br-countdown-chase-'+event.id});}
+          const revealGroup=document.createElement('div');revealGroup.className='countdown-event-reveals';
+          [['SUCCESS',event.success,false],['FAIL',event.failure,true]].forEach(([label,value,isFailure])=>{
+            if(!value)return;
+            const button=document.createElement('button');button.type='button';button.className='outline-button countdown-reveal-button';button.textContent='REVEAL '+label;
+            const section=document.createElement('section');section.className='countdown-event-detail countdown-event-outcome';section.hidden=true;
+            const heading=document.createElement('span');heading.className='data-label';heading.textContent=isFailure?'IF FAILED / WITHDRAWING':'IF SUCCESSFUL';
+            const body=document.createElement('p');body.textContent=value;section.append(heading,body);
+            if(isFailure&&event.continuity){const keep=document.createElement('div');keep.className='countdown-event-detail countdown-event-continuity';const keepHeading=document.createElement('span');keepHeading.className='data-label';keepHeading.textContent='KEEP THE CASE MOVING';const keepBody=document.createElement('p');keepBody.textContent=event.continuity;keep.append(keepHeading,keepBody);section.append(keep)}
+            button.addEventListener('click',()=>{section.hidden=!section.hidden;button.textContent=(section.hidden?'REVEAL ':'HIDE ')+label;});
+            revealGroup.append(button,section);
+          });
+          detailHost.append(revealGroup);
+          if(event.chaseType&&window.BRChase){const chaseButton=document.createElement('button');chaseButton.type='button';chaseButton.className='outline-button countdown-start-chase';chaseButton.textContent='CHASE INITIATED · OPEN CHASE SEQUENCE';const chaseHost=document.createElement('div');chaseHost.className='countdown-chase-mount';chaseHost.hidden=true;chaseButton.addEventListener('click',()=>{chaseHost.hidden=!chaseHost.hidden;if(!chaseHost.dataset.ready){window.BRChase.mount(chaseHost,{type:event.chaseType,storageKey:'br-countdown-chase-'+event.id});chaseHost.dataset.ready='true'}});detailHost.append(chaseButton,chaseHost);}
         }
       }else if(detailHost){detailHost.replaceChildren();}
     }
