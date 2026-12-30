@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#090d12">
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILE</title>
-  <link rel="stylesheet" href="./styles.css?build=05309">
-  <script src="./app.js?build=05309" defer></script>
+  <link rel="stylesheet" href="./styles.css?build=05310">
+  <script src="./app.js?build=05310" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -93,7 +93,7 @@
           <div class="runner-event-heat-control"><div class="shift-heat-row"><span class="runner-heat-description" id="currentHeatDescription">QUIET — The investigation is largely under the radar. Routine enquiries attract little notice.</span><div><button type="button" class="shift-heat-value" id="reportHeatValue" aria-label="Change Heat level">1</button><button class="info-link" id="heatInfoToggle" type="button" aria-label="About Heat levels" aria-haspopup="dialog" aria-controls="heatInfoDialog">i</button></div></div></div>
         </div>
         <div class="compact-panel countdown-event-panel">
-          <div class="countdown-event-heading"><div><span class="data-label">COUNTDOWN EVENT TIMER</span><p class="source-note">ROLL ONCE PER SHIFT WHEN MOVING TO A NEW LOCATION</p></div><span class="countdown-status" id="countdownStatus">ACTIVE</span></div>
+          <div class="countdown-event-heading"><div><span class="data-label">COUNTDOWN EVENT TIMER</span><p class="source-note">ROLL ONCE PER SHIFT WHEN MOVING TO A NEW LOCATION</p></div><div class="countdown-progress" id="countdownProgress" role="img" aria-label="0 of 8 countdown checks without an event"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
           <div class="countdown-dice-readout"><span class="countdown-roll-summary" id="countdownLastRoll" aria-live="polite">AWAITING FIRST COUNTDOWN CHECK</span><strong id="countdownDice">D6</strong></div>
           <button class="outline-button countdown-roll-button" id="rollCountdown" type="button">NEW LOCATION · ROLL TIMER</button>
           <div class="countdown-event-result" id="countdownEventResult" hidden aria-live="polite">
@@ -226,7 +226,7 @@
         </form>
       </dialog>
       <dialog class="maximum-dialog currency-dialog" id="currencyDialog" aria-labelledby="currencyDialogTitle" tabindex="-1"><form method="dialog" class="maximum-dialog-form"><h2 id="currencyDialogTitle" tabindex="-1">EDIT PROMOTION POINTS</h2><div class="currency-stepper"><button class="outline-button currency-step" id="decreaseCurrency" type="button" aria-label="Decrease amount">−</button><input id="currencyDialogValue" type="number" min="0" step="1" inputmode="numeric" aria-label="Amount"><button class="outline-button currency-step" id="increaseCurrency" type="button" aria-label="Increase amount">+</button></div><div class="maximum-dialog-actions"><button class="outline-button" value="cancel">CANCEL</button><button class="outline-button" id="saveCurrency" type="button">SAVE</button></div></form></dialog>
-      <div class="app-version">BUILD 0.5.309</div>
+      <div class="app-version">BUILD 0.5.310</div>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
