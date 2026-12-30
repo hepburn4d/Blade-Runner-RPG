@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#090d12">
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
-  <title>LAPD PROFILE DATABASE</title>
+  <title>LAPD CASE FILE</title>
   <link rel="stylesheet" href="./styles.css?build=05300">
   <script src="./app.js?build=05298" defer></script>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="LAPD Profile Database home">
-        <span class="brand-copy"><strong>LAPD</strong><small id="brandSubtitle">PROFILE DATABASE</small></span>
+      <a class="brand" href="#" aria-label="LAPD Case File home">
+        <span class="brand-copy"><strong>LAPD</strong><small id="brandSubtitle">CASE FILE</small></span>
       </a>
       <button class="mode-switch" id="modeSwitch" type="button" aria-label="Switch between Game Runner and Player mode">
         <span id="modeLabel">GAME RUNNER</span>
@@ -40,11 +40,25 @@
         </section>
       </section>
 
+      <section class="view" id="view-runner-locations" aria-labelledby="runnerLocationsTitle">
+        <div class="eyebrow">GAME RUNNER / 02</div><h1 id="runnerLocationsTitle">Location <em>database.</em></h1>
+        <div class="compact-panel"><span class="data-label">LOS ANGELES · GEOGRAPHIC RECORD</span><button class="outline-button" type="button" data-go="player-city-map">OPEN CITY MAP</button><p class="source-note">LOCATION INDEX · CASE FILES</p></div>
+      </section>
+
       <section class="view" id="view-cases" aria-labelledby="casesTitle">
         <div class="eyebrow">GAME RUNNER / 01</div><h1 id="casesTitle">Case <em>control.</em></h1>
         <div class="case-status-row"><span class="data-label">ACTIVE CASE</span><span class="status-tag">NOT SET</span></div>
         <div class="compact-panel"><span class="data-label">CASE FILE CHECKLIST</span><div class="case-elements"><span>01 · Prelude</span><span>02 · Situation</span><span>03 · Countdown</span><span>04 · Main NPCs</span><span>05 · Locations & clues</span><span>06 · Final confrontation</span><span>07 · Aftermath</span></div></div>
         <div class="compact-panel"><span class="data-label">RUNNING THE INVESTIGATION</span><p>Offer meaningful location choices. Keep clues discoverable. Never let one clue block progress.</p><p class="source-note">CORE RULEBOOK · PP. 213–216</p></div>
+      </section>
+
+      <section class="view" id="view-runner-more" aria-labelledby="runnerMoreTitle">
+        <div class="eyebrow">GAME RUNNER / 04</div><h1 id="runnerMoreTitle">Restricted <em>archives.</em></h1>
+        <div class="runner-grid">
+          <button class="runner-tile" data-go="characters"><strong>NPC FILES</strong><small>Personnel records</small></button>
+          <button class="runner-tile" data-go="tools"><strong>RULES REFERENCE</strong><small>Core procedures</small></button>
+          <button class="runner-tile" data-go="overview"><strong>GAME RUNNER DESK</strong><small>Field operations overview</small></button>
+        </div>
       </section>
 
       <section class="view" id="view-characters" aria-labelledby="charactersTitle">
@@ -181,11 +195,10 @@
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
-      <button class="nav-item active" data-view="overview" aria-current="page"><span>⌂</span><small>HOME</small></button>
-      <button class="nav-item" data-view="cases"><span>⌕</span><small>CASES</small></button>
-      <button class="nav-item" data-view="characters"><span>◉</span><small>NPCS</small></button>
-      <button class="nav-item" data-view="tools"><span>⌁</span><small>RULES</small></button>
-      <button class="nav-item" data-view="campaign"><span>▤</span><small>CAMPAIGN</small></button>
+      <button class="nav-item active" data-view="cases" aria-current="page"><span>⌕</span><small>CASE</small></button>
+      <button class="nav-item" data-view="runner-locations"><span>⌖</span><small>LOCATIONS</small></button>
+      <button class="nav-item" data-view="campaign"><span>▤</span><small>EVENTS</small></button>
+      <button class="nav-item" data-view="runner-more"><span>···</span><small>MORE</small></button>
       <div class="nav-set player-nav" id="playerNav" hidden><button class="nav-item active" data-view="player-profile" aria-current="page"><span>◉</span><small>PROFILE</small></button><button class="nav-item" data-view="player-story"><span>▤</span><small>REPORT</small></button><button class="nav-item" data-view="player-dice"><span>⚄</span><small>DICE</small></button><button class="nav-item" data-view="player-more"><span>···</span><small>MORE</small></button></div>
     </nav>
   </div>
