@@ -5304,3 +5304,24 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .runner-heat-description::first-letter{font-weight:400!important}
 .downtime-event-heading,.question-check-heading{margin-bottom:9px}
 .downtime-event-panel,.question-check-panel{padding-top:12px;padding-bottom:12px}
+
+
+/* BUILD 0.5.322 — match the location filter toggle to the rotating plus controls. */
+.location-filter summary{position:relative;padding-right:42px}
+.location-filter summary:after{
+  content:'+'!important;
+  position:absolute;
+  right:12px;
+  top:50%;
+  width:22px;
+  height:22px;
+  margin:0;
+  color:var(--accent);
+  font:300 23px/22px Arial,sans-serif;
+  text-align:center;
+  transform:translateY(-50%) rotate(0deg);
+  transform-origin:center;
+  transition:transform .22s ease;
+}
+.location-filter[open] summary:after{content:'+'!important;transform:translateY(-50%) rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.location-filter summary:after{transition:none}}
