@@ -2056,6 +2056,70 @@
     heatDialog.close();
   });
   renderReportHeat();
+
+  // Countdown Event Timer — official escalation sequence and D12 inspiration table.
+  const countdownKey='br-runner-countdown-timer';
+  const countdownStages=[ [6], [8], [10], [12], [12,6], [12,8], [12,10], [12,12] ];
+  const countdownEvents=[
+    ['Accusation','Implicated or framed, secrets or misconduct revealed'],
+    ['Betrayal','Ally reveals true motive or loyalty, traitor makes their move, sabotage from within'],
+    ['Confrontation','Ambushed, pursued, snatched'],
+    ['Development','New evidence, another victim, witness comes forward'],
+    ['Disaster','Violence breaks out, collision or explosion, mass casualties'],
+    ['Diversion','False lead, wild goose chase, drawn into a trap'],
+    ['Entanglement','Key relationship drawn into danger, old debt resurfaces, personal vice causes trouble'],
+    ['Interference','Bribe or coercion, access or privileges lost, taken off the case'],
+    ['Loss','Evidence stolen or destroyed, key person killed or missing, safehouse compromised'],
+    ['Pressure','Higher-ups push for progress, new deadline imposed, media coverage amps up'],
+    ['Summons','Authority demands your presence, witness or suspect has news, connection asks to meet'],
+    ['Threat','Cryptic message, home or vehicle ransacked, warned off the case']
+  ];
+  const countdownDice=document.getElementById('countdownDice');
+  const countdownLastRoll=document.getElementById('countdownLastRoll');
+  const countdownResult=document.getElementById('countdownEventResult');
+  let countdownState={stage:0,lastRoll:null,event:null};
+  try{const saved=JSON.parse(localStorage.getItem(countdownKey)||'null');if(saved&&Number.isInteger(saved.stage))countdownState={...countdownState,...saved,stage:Math.max(0,Math.min(7,saved.stage))};}catch(_){}
+  function countdownDiceLabel(){return countdownStages[countdownState.stage].map(size=>'D'+size).join(' / ');}
+  function renderCountdown(){
+    if(countdownDice)countdownDice.textContent=countdownDiceLabel();
+    const status=document.getElementById('countdownStatus');
+    if(status)status.textContent=countdownState.stage===7?'MAXIMUM':'ACTIVE';
+    if(countdownLastRoll)countdownLastRoll.textContent=countdownState.lastRoll||'Awaiting first countdown check.';
+    if(countdownResult){
+      const event=countdownState.event;
+      countdownResult.hidden=!event;
+      if(event){
+        document.getElementById('countdownEventName').textContent=event.name;
+        document.getElementById('countdownEventExamples').textContent=event.examples;
+        document.getElementById('countdownEventRoll').textContent='D12 · '+event.roll;
+      }
+    }
+  }
+  function saveCountdown(){try{localStorage.setItem(countdownKey,JSON.stringify(countdownState));}catch(_){}renderCountdown();}
+  document.getElementById('rollCountdown')?.addEventListener('click',()=>{
+    const dice=countdownStages[countdownState.stage];
+    const rolls=dice.map(size=>({size,value:Math.floor(Math.random()*size)+1,success:Math.floor(0)>=1}));
+    rolls.forEach(die=>{die.success=die.value>=6;die.successes=die.value>=10&&(die.size===10||die.size===12)?2:(die.success?1:0);});
+    const rollText=rolls.map(die=>'D'+die.size+' ['+die.value+']').join(' · ');
+    if(rolls.some(die=>die.successes>0)){
+      const eventRoll=Math.floor(Math.random()*12)+1,event=countdownEvents[eventRoll-1];
+      countdownState.lastRoll=rollText+' — EVENT TRIGGERED';
+      countdownState.event={roll:eventRoll,name:event[0],examples:event[1]};
+      countdownState.stage=0;
+    }else{
+      const previous=countdownDiceLabel();
+      countdownState.lastRoll=rollText+' — NO EVENT';
+      countdownState.event=null;
+      if(countdownState.stage<7)countdownState.stage++;
+      countdownState.lastRoll+=' · TIMER '+previous+' → '+countdownDiceLabel();
+    }
+    saveCountdown();
+  });
+  document.getElementById('resetCountdown')?.addEventListener('click',()=>{
+    countdownState={stage:0,lastRoll:'Timer reset to D6.',event:null};saveCountdown();
+  });
+  renderCountdown();
+
   const heatInfoDialog=document.getElementById('heatInfoDialog');
   document.getElementById('heatInfoToggle')?.addEventListener('click',()=>{
     showDialogWithoutControlFocus(heatInfoDialog);
