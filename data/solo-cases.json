@@ -145,6 +145,22 @@
         "Who was responsible?",
         "What were the motive, means and opportunity?",
         "Which independent evidence supports or contradicts the conclusion?"
+      ],
+      "pacing": {
+        "maxDays": 7,
+        "shiftsPerDay": 4,
+        "locationCosts": {
+          "Apartment": 1,
+          "LAPD Tower": 2,
+          "Office": 1
+        }
+      },
+      "discoveries": [
+        {
+          "caseId": "internal-affairs",
+          "clueIndex": 3,
+          "trigger": "The retired identity trail exposes a sealed LAPD internal-affairs reference."
+        }
       ]
     },
     {
@@ -284,6 +300,22 @@
         "Who was responsible?",
         "What were the motive, means and opportunity?",
         "Which independent evidence supports or contradicts the conclusion?"
+      ],
+      "pacing": {
+        "maxDays": 7,
+        "shiftsPerDay": 4,
+        "locationCosts": {
+          "Wallace HQ": 2,
+          "Workshop": 1,
+          "Nightclub": 1
+        }
+      },
+      "discoveries": [
+        {
+          "caseId": "dead-air",
+          "clueIndex": 2,
+          "trigger": "The maintenance diagnostic identifies a second infrastructure anomaly."
+        }
       ]
     },
     {
@@ -432,7 +464,16 @@
         "Who was responsible?",
         "What were the motive, means and opportunity?",
         "Which independent evidence supports or contradicts the conclusion?"
-      ]
+      ],
+      "pacing": {
+        "maxDays": 7,
+        "shiftsPerDay": 4,
+        "locationCosts": {
+          "Apartment": 1,
+          "Bar": 1,
+          "Warehouse": 1
+        }
+      }
     },
     {
       "id": "dead-air",
@@ -555,6 +596,22 @@
         "Who was responsible?",
         "What were the motive, means and opportunity?",
         "Which independent evidence supports or contradicts the conclusion?"
+      ],
+      "pacing": {
+        "maxDays": 7,
+        "shiftsPerDay": 4,
+        "locationCosts": {
+          "Factory": 1,
+          "Office": 1,
+          "Power Plant": 1
+        }
+      },
+      "discoveries": [
+        {
+          "caseId": "below-waterline",
+          "clueIndex": 1,
+          "trigger": "A contractor record points to the Sea Wall project."
+        }
       ]
     },
     {
@@ -656,7 +713,16 @@
         "Who was responsible?",
         "What were the motive, means and opportunity?",
         "Which independent evidence supports or contradicts the conclusion?"
-      ]
+      ],
+      "pacing": {
+        "maxDays": 7,
+        "shiftsPerDay": 4,
+        "locationCosts": {
+          "Mansion": 1,
+          "Office": 1,
+          "Courthouse": 2
+        }
+      }
     },
     {
       "id": "last-edition",
@@ -763,6 +829,22 @@
         "Who was responsible?",
         "What were the motive, means and opportunity?",
         "Which independent evidence supports or contradicts the conclusion?"
+      ],
+      "pacing": {
+        "maxDays": 7,
+        "shiftsPerDay": 4,
+        "locationCosts": {
+          "Independent Sentinel": 1,
+          "Bar": 1,
+          "Courthouse": 2
+        }
+      },
+      "discoveries": [
+        {
+          "caseId": "beautiful-little-lies",
+          "clueIndex": 2,
+          "trigger": "The procurement trail leads to a memory-service venue."
+        }
       ]
     },
     {
@@ -885,7 +967,16 @@
         "Who was responsible?",
         "What were the motive, means and opportunity?",
         "Which independent evidence supports or contradicts the conclusion?"
-      ]
+      ],
+      "pacing": {
+        "maxDays": 7,
+        "shiftsPerDay": 4,
+        "locationCosts": {
+          "Nightclub": 1,
+          "Workshop": 1,
+          "Apartment": 1
+        }
+      }
     },
     {
       "id": "below-waterline",
@@ -1030,7 +1121,16 @@
         "Who was responsible?",
         "What were the motive, means and opportunity?",
         "Which independent evidence supports or contradicts the conclusion?"
-      ]
+      ],
+      "pacing": {
+        "maxDays": 7,
+        "shiftsPerDay": 4,
+        "locationCosts": {
+          "Sea Wall": 2,
+          "Warehouse": 1,
+          "Office": 1
+        }
+      }
     },
     {
       "id": "memory-of-someone-else",
@@ -1172,6 +1272,22 @@
         "Who was responsible?",
         "What were the motive, means and opportunity?",
         "Which independent evidence supports or contradicts the conclusion?"
+      ],
+      "pacing": {
+        "maxDays": 7,
+        "shiftsPerDay": 4,
+        "locationCosts": {
+          "Apartment": 1,
+          "Workshop": 1,
+          "Clinic": 1
+        }
+      },
+      "discoveries": [
+        {
+          "caseId": "perfect-replacement",
+          "clueIndex": 0,
+          "trigger": "The implanted-memory evidence references an executive identity file."
+        }
       ]
     },
     {
@@ -1284,7 +1400,16 @@
         "Who was responsible?",
         "What were the motive, means and opportunity?",
         "Which independent evidence supports or contradicts the conclusion?"
-      ]
+      ],
+      "pacing": {
+        "maxDays": 7,
+        "shiftsPerDay": 4,
+        "locationCosts": {
+          "LAPD Tower": 2,
+          "Courthouse": 2,
+          "Office": 1
+        }
+      }
     }
   ],
   "generator": {
@@ -1392,5 +1517,6 @@
     "personDescriptions": 28,
     "source": "blade_runner_character_extract.json",
     "imagesInRepo": false
-  }
+  },
+  "schemaVersion": "1.1.0"
 }
