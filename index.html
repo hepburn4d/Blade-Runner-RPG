@@ -7,9 +7,9 @@
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILE</title>
   <link rel="stylesheet" href="./styles.css?build=05414">
-  <script src="./chase.js?build=05414" defer></script>
-  <script src="./app.js?build=05414" defer></script>
-  <script src="./cases.js?build=05414" defer></script>
+  <script src="./chase.js?build=05410" defer></script>
+  <script src="./app.js?build=05410" defer></script>
+  <script src="./cases.js?build=05410" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -268,7 +268,7 @@
 <dialog class="player-reference-dialog heat-info-dialog" id="heatInfoDialog" aria-labelledby="heatInfoTitle" tabindex="-1">
   <div class="player-reference-shell">
     <div class="player-reference-heading"><div><span class="data-label">INVESTIGATION TRACKER</span><h2 id="heatInfoTitle">HEAT LEVELS</h2></div><button type="button" class="outline-button reference-close" id="closeHeatInfo" aria-label="Close Heat information">×</button></div>
-    <p class="heat-info-intro">Use this optional tracker to describe how much attention the investigation is attracting. It is a narrative guide, not a mechanical scale defined by the Core Rulebook.</p>
+    <p class="heat-info-intro">Heat shows how visible the investigation has become. Public action, a witnessed pursuit or an ignored security development can raise it. A recorded Downtime shift or a deliberately discreet resolution can lower it. Heat is a narrative tracker and does not impose automatic dice modifiers.</p>
     <div class="heat-info-levels">
       <article><span class="heat-info-number heat-1">01</span><div><strong>QUIET</strong><p>The investigation is largely under the radar. Routine enquiries attract little notice.</p></div></article>
       <article><span class="heat-info-number heat-2">02</span><div><strong>NOTICED</strong><p>Someone has begun to notice the Blade Runners’ activity. Questions or minor scrutiny may follow.</p></div></article>
@@ -277,7 +277,7 @@
       <article><span class="heat-info-number heat-5">05</span><div><strong>ESCALATING</strong><p>Significant pressure is building. Active interference, threats or official scrutiny are plausible.</p></div></article>
       <article><span class="heat-info-number heat-6">06</span><div><strong>CRITICAL</strong><p>The case is at breaking point. The opposition is fully alert and serious consequences are imminent.</p></div></article>
     </div>
-    <p class="source-note">OPTIONAL NARRATIVE GUIDANCE · NOT AN OFFICIAL CORE RULEBOOK MECHANIC</p>
+    <p class="source-note">OPTIONAL NARRATIVE TRACKER · GAME RUNNER DISCRETION</p>
   </div>
 </dialog>
 <dialog class="player-reference-dialog" id="playerReferenceDialog" aria-label="Player rules reference" tabindex="-1"><div class="player-reference-shell"><div class="reference-filter-row"><label class="reference-category-label" for="playerReferenceCategoryPicker">REFERENCE CATEGORY<select id="playerReferenceCategoryPicker" class="reference-category-picker"><option value="Archetypes">Archetypes</option><option value="Attributes &amp; Skills">Attributes &amp; Skills</option><option value="Character">Character</option><option value="Combat &amp; Chases">Combat &amp; Chases</option><option value="Equipment">Equipment</option><option value="Investigation">Investigation</option><option value="Recovery">Recovery</option><option value="Specialties">Specialties</option><option value="Time &amp; Casework">Time &amp; Casework</option><option value="Vehicles">Vehicles</option></select></label><button type="button" class="outline-button reference-close" id="closePlayerReference" aria-label="Close rules reference">×</button></div><div id="playerReferenceResults" class="player-reference-results" aria-live="polite"></div><p class="source-note">SUMMARISED FROM THE BLADE RUNNER RPG CORE RULEBOOK. PAGE REFERENCES ARE TO THE PRINTED BOOK.</p></div></dialog>
@@ -290,7 +290,7 @@
         </form>
       </dialog>
       <dialog class="maximum-dialog currency-dialog" id="currencyDialog" aria-labelledby="currencyDialogTitle" tabindex="-1"><form method="dialog" class="maximum-dialog-form"><h2 id="currencyDialogTitle" tabindex="-1">EDIT PROMOTION POINTS</h2><div class="currency-stepper"><button class="outline-button currency-step" id="decreaseCurrency" type="button" aria-label="Decrease amount">−</button><input id="currencyDialogValue" type="number" min="0" step="1" inputmode="numeric" aria-label="Amount"><button class="outline-button currency-step" id="increaseCurrency" type="button" aria-label="Increase amount">+</button></div><div class="maximum-dialog-actions"><button class="outline-button" value="cancel">CANCEL</button><button class="outline-button" id="saveCurrency" type="button">SAVE</button></div></form></dialog>
-      <div class="app-version">BUILD 0.5.402</div>
+      <div class="app-version">BUILD 0.5.410</div>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
