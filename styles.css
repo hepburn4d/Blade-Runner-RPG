@@ -5617,3 +5617,18 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .case-unlock-basis b{color:var(--text);font:600 9px 'Barlow Condensed';letter-spacing:.8px}
 .case-unlock-why{color:var(--text)!important}
 .case-unlock-why b{color:#9fc4cc;font:600 9px 'Barlow Condensed';letter-spacing:.7px}
+
+/* BUILD 0.5.383 — optional critical rewards and NPC tactics. */
+.reference-entry-detail{white-space:pre-line;line-height:1.55}
+.critical-success-reward{margin-top:11px;padding:11px 12px;border:1px solid rgba(193,171,116,.58);border-left:3px solid var(--accent);background:rgba(71,58,33,.18)}
+.critical-success-reward .data-label{display:block;color:var(--accent);font-size:10px;letter-spacing:1.2px}
+.critical-reward-result{display:block;margin:5px 0;color:var(--accent);font:600 15px 'Barlow Condensed';letter-spacing:1.1px}
+.critical-success-reward p{margin:5px 0;font-size:12px;line-height:1.45}
+.critical-success-reward small{display:block;margin-top:7px;color:var(--muted);font-size:9px;line-height:1.4}
+.critical-reward-button{width:100%;margin-top:6px;min-height:36px;font-size:10px;letter-spacing:1px}
+.roll-total-critical{color:var(--accent)!important}
+.case-combat-tactic-results{margin:10px 0 7px;padding:8px 9px;border-left:2px solid var(--accent);background:rgba(80,65,34,.1)}
+.case-combat-tactic-results>.data-label{display:block;margin-bottom:5px;color:var(--accent);font-size:9px;letter-spacing:1px}
+.case-combat-tactic-row{display:flex;justify-content:space-between;gap:10px;margin:3px 0;font-size:11px;line-height:1.35;color:var(--text)}
+.case-combat-tactic-row strong{font:600 11px 'Barlow Condensed';letter-spacing:.6px}
+.case-combat-tactic-button{margin-top:7px;min-height:34px;padding:7px 10px;font-size:9px;letter-spacing:1px}
