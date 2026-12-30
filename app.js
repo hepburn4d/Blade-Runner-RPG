@@ -465,7 +465,7 @@
     const history=characterDraft.shiftHistory||[];if(!history.length)return;
     const entry=history[history.length-1];history.pop();
     if(Number.isInteger(entry.campaignDay)&&Number.isInteger(shifts.indexOf(entry.campaignShift))&&shifts.indexOf(entry.campaignShift)>=0){shiftState.day=Math.max(1,entry.campaignDay);shiftState.shift=shifts.indexOf(entry.campaignShift)}
-    else{shiftState.shift--;if(shiftState.shift<0){shiftState.shift=3;shiftState.day=Math.max(1,shiftState.day-1)}}
+    else if(shiftState.shift>0){shiftState.shift--}else if(shiftState.day>1){shiftState.day--;shiftState.shift=3}else{shiftState.day=1;shiftState.shift=0}
     saveCampaignState();renderShift();window.dispatchEvent(new CustomEvent('br-shift-removed',{detail:{...entry}}));
     if(entry.stressApplied){
       characterDraft.resolveCurrent=String(Math.min(6,Number(characterDraft.resolveCurrent||0)+1));
