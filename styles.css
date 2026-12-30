@@ -5586,4 +5586,4 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .case-suggested-checks>strong{display:block;color:var(--accent);font:600 10px 'Barlow Condensed';letter-spacing:1px}
 .case-suggested-checks p{margin:5px 0 0!important;font-size:10px!important;line-height:1.4!important}
 @media(max-width:390px){.case-approach-options{grid-template-columns:1fr}.case-location-count{font-size:8px}}
-@media(min-width:651px){.case-detail-overlay{left:50%;right:auto;width:min(760px,100vw);transform:translateX(-50%);padding-left:20px;padding-right:20px}}
+@media(min-width:651px){.case-detail-overlay{padding-left:24px;padding-right:24px}}
