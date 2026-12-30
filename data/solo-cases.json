@@ -1,5 +1,5 @@
 {
-  "version": "1.2.3",
+  "version": "1.2.4",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -5167,7 +5167,7 @@
           "Office": 1
         },
         "locationVisitShifts": 1,
-        "estimatedMainRouteLocations": 6,
+        "estimatedMainRouteLocations": 5,
         "estimatedExhaustiveLocations": 9,
         "downtimeAfterInvestigationShifts": 3
       },
@@ -10879,10 +10879,10 @@
     "soloPacing": {
       "locationVisitShifts": 1,
       "downtimeAfterInvestigationShifts": 3,
-      "estimatedMainRouteLocationVisits": 43,
+      "estimatedMainRouteLocationVisits": 42,
       "totalLocationSlots": 62,
       "shiftsPerDay": 4,
-      "note": "Planning estimate, not a mandatory route. Optional locations, repeat visits, countdown interventions and failed ground travel add time."
+      "note": "Prerequisite-based shortest viable route estimate. Optional locations, repeated visits, countdown interventions, complicated scenes and failed ground travel add time."
     },
     "soloSceneCheck": {
       "label": "SCENE CHECK · OPTIONAL SOLO PROCEDURE",
