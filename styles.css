@@ -5820,3 +5820,12 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 
 /* BUILD 0.5.406 — align case close control with the right content inset. */
 .case-detail-overlay>.case-overlay-close{margin-right:0!important}
+
+/* BUILD 0.5.409 — conditional chase entry and revealed event outcomes. */
+.countdown-event-reveals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.countdown-reveal-button{min-width:0;padding:11px 8px!important;font:500 13px 'Barlow Condensed'!important;letter-spacing:1px}
+.countdown-event-outcome{grid-column:1/-1;padding:10px;border-left:2px solid var(--accent-dim);background:rgba(0,0,0,.2)}
+.countdown-event-continuity{margin-top:10px;padding-top:8px;border-top:1px solid var(--line-soft)}
+.countdown-start-chase{width:100%;margin-top:12px}
+.case-start-chase{width:100%;margin:10px 0}
+@media(max-width:360px){.countdown-event-reveals{grid-template-columns:1fr}}
