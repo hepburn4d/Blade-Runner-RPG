@@ -2347,7 +2347,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
   });
   renderReportHeat();
 
-  // Optional Travel Encounter Timer — 29 practical scenes, drawn without repeats until the deck cycles.
+  // BUILD 0.5.404 — travel interruptions are location-independent events, drawn without repeats until the deck cycles.
   const countdownKey='br-runner-countdown-timer';
   const countdownStages=[[6],[8],[10],[12],[12,6],[12,8],[12,10],[12,12]];
   const countdownEvents=[
