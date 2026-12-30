@@ -471,7 +471,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -1228,7 +1228,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -2003,7 +2003,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -2720,7 +2720,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -3552,7 +3552,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -3770,7 +3770,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -4524,7 +4524,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -5235,7 +5235,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -6602,7 +6602,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -6684,7 +6684,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -6736,7 +6736,7 @@
             {
               "id": "sea-wall-return-tech",
               "title": "Open the newly exposed service route",
-              "prompt": "Use Tech to bypass the panel and establish a safe route into the submerged section. Resolve any physical hazards using the.",
+              "prompt": "Use Tech to bypass the panel and establish a safe route into the submerged section. Resolve any physical hazards created by the chosen approach.",
               "success": {
                 "text": "The panel opens and the route to the pressure chamber is confirmed."
               },
@@ -6814,7 +6814,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -7898,7 +7898,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -9587,7 +9587,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -9674,7 +9674,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -9820,7 +9820,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -10681,7 +10681,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -10740,7 +10740,7 @@
             {
               "id": "sea-wall-final-stand-off",
               "title": "FINAL STAND-OFF · STOP THE TRANSFER",
-              "prompt": "Choose the approach. Use Stealth to reach the control point unseen, Manipulation or Connections to turn security or negotiate with Vale or Quell, Tech to interrupt the transfer, or the appropriate combat skills if the confrontation becomes violent. Resolve all rolls using the. Use the Sea Wall map for positioning, cover and the final confrontation.",
+              "prompt": "Choose the approach. Use Stealth to reach the control point unseen, Manipulation or Connections to turn security or negotiate with Vale or Quell, Tech to interrupt the transfer, or the appropriate combat skills if the confrontation becomes violent. Resolve the checks that follow from the chosen approach. Use the Sea Wall map for positioning, cover and the final confrontation.",
               "success": {
                 "text": "The transfer stops. Vale can be detained or persuaded to testify. Quell remains active only while the service network survives; decide whether to capture its core, negotiate, expose the access trail or destroy the archive.",
                 "clueIndex": 4
@@ -10782,7 +10782,7 @@
           ],
           "entryCheck": {
             "type": "approach",
-            "prompt": "Choose how to approach the location. Resolve an appropriate check using the. A failed approach may trigger an immediate complication, chase or encounter.",
+            "prompt": "Choose how to approach the location. Choose the approach that fits the situation. The suggested checks are guides; decide whether the method needs a roll. A failed approach may trigger an immediate complication, chase or encounter.",
             "skillOptions": [
               "Manipulation",
               "Connections",
@@ -11569,7 +11569,7 @@
             {
               "id": "property-office-confront",
               "title": "Confront Kessler and secure the evidence",
-              "prompt": "Choose an approach: expose the ledger, protect Nia, negotiate for the records or intervene before the terminal is wiped. Resolve appropriate checks and any confrontation using the.",
+              "prompt": "Choose an approach: expose the ledger, protect Nia, negotiate for the records or intervene before the terminal is wiped. Choose an approach to expose the ledger, protect Nia, negotiate for the records or intervene before the terminal is wiped. The outcome depends on how the team approaches Kessler and secures the evidence.",
               "success": {
                 "text": "Kessler's scheme is established. The original ledger and access register are secured, and Nia can give a protected statement.",
                 "clueIndex": 2,
