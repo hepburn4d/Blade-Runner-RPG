@@ -115,8 +115,12 @@
       if(!location.official){
         const remove=document.createElement('button');remove.type='button';remove.className='outline-button danger-outline runner-location-delete';remove.textContent='DELETE';remove.setAttribute('aria-label','Delete '+(location.name||location.place));remove.addEventListener('click',event=>{event.stopPropagation();runnerLocations=runnerLocations.filter(item=>item.id!==location.id);localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));renderRunnerLocations();});actions.append(remove);
       }
-      const edit=document.createElement('button');edit.type='button';edit.className='outline-button runner-location-edit';edit.textContent='EDIT';edit.setAttribute('aria-label','Edit '+(location.name||location.place));edit.addEventListener('click',()=>openEditLocation(location.id));
-      actions.append(remove,edit);top.append(actions);card.append(top);
+      const edit=document.createElement('button');edit.type='button';edit.className='outline-button runner-location-edit';edit.textContent='EDIT';edit.setAttribute('aria-label','Edit '+(location.name||location.place));edit.addEventListener('click',event=>{event.stopPropagation();openEditLocation(location.id);});
+      actions.append(edit);top.append(actions);card.append(top);
+      const descriptionPanel=document.createElement('div');descriptionPanel.className='runner-location-description';descriptionPanel.hidden=true;
+      const toggleLocation=()=>{const expanded=!descriptionPanel.hidden;descriptionPanel.hidden=expanded;top.setAttribute('aria-expanded',String(!expanded));};
+      top.addEventListener('click',toggleLocation);
+      top.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLocation();}});
       if(location.description){
         if(location.official){
           const list=document.createElement('ul');list.className='location-entry-list';
@@ -124,8 +128,8 @@
           descriptionPanel.append(list);
           const source=document.createElement('span');source.className='location-source-tag';source.textContent='CORE RULEBOOK · PP. 226–227';descriptionPanel.append(source);
         }else{const description=document.createElement('p');description.textContent=location.description;descriptionPanel.append(description);}
+        card.append(descriptionPanel);
       }
-      if(location.description)card.append(descriptionPanel);
       locationList.append(card);
     });
   }
