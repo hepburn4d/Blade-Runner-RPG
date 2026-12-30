@@ -5480,3 +5480,25 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .case-conclusion{margin:16px 0;padding:14px;border:1px solid var(--accent);background:rgba(0,0,0,.32)}.case-conclusion h3{margin:5px 0 7px;color:var(--accent);font:600 22px 'Barlow Condensed';letter-spacing:1.4px}.case-conclusion>p{font-size:11px;line-height:1.5;color:var(--muted)}.case-conclusion-form{display:grid;gap:11px;margin-top:13px}.case-conclusion-question{display:grid;gap:6px}.case-conclusion-question strong{font:600 11px 'Barlow Condensed';letter-spacing:1px;color:var(--text)}.case-conclusion-select{box-sizing:border-box;width:100%;min-height:43px;padding:9px 10px;border:1px solid var(--line-soft);border-radius:0;background:#10171b;color:var(--text);font:11px Barlow,Arial,sans-serif;white-space:normal}.case-conclusion-submit{width:100%;min-height:44px;margin:3px 0 0!important}.case-conclusion-submit:disabled{opacity:.35}.case-conclusion-debrief{margin-top:12px;padding:12px;border-left:2px solid var(--accent);background:rgba(180,155,95,.06)}.case-conclusion-debrief p{font-size:11px;line-height:1.55;color:var(--text)}
 
 .case-conclusion-apply{width:100%;min-height:44px;margin-top:10px!important;border-color:var(--accent)!important;color:var(--accent)!important}.case-points-applied{margin-top:10px;padding:10px;border:1px solid var(--line-soft);background:rgba(255,255,255,.035)}.case-points-applied strong{font:600 11px 'Barlow Condensed';letter-spacing:1px;color:var(--accent)}.case-points-applied p{margin:5px 0 0;font-size:11px;color:var(--text)}
+
+/* BUILD 0.5.359 — mobile-first case field checklist and evidence-led unlocks. */
+.case-field-tasks{display:grid;gap:9px;margin:13px 0}
+.case-task-card{padding:12px;border:1px solid var(--line-soft);background:rgba(0,0,0,.3);min-width:0}
+.case-task-card>strong{display:block;margin-bottom:7px;font:600 14px 'Barlow Condensed';letter-spacing:1.1px}
+.case-task-card p{margin:5px 0;color:var(--text);font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.case-task-card small{display:block;margin-top:7px;color:var(--muted);font-size:12px;line-height:1.45}
+.case-task-npc{border-left:3px solid #78a7b6}.case-task-npc>strong{color:#9bc5d2}
+.case-task-map,.case-map-setup{border-left:3px solid #c6a45e}.case-task-map>strong,.case-map-setup>.data-label{color:#d6b878}
+.case-task-cards{border-left:3px solid #9c91b9}.case-task-cards>strong{color:#b9acd8}
+.case-map-setup{margin:12px 0;padding:12px;border:1px solid rgba(198,164,94,.45);background:rgba(70,52,22,.16)}
+.case-map-setup h4{margin:6px 0;font:600 17px 'Barlow Condensed';letter-spacing:1px;color:#d6b878}
+.case-map-setup p{font-size:14px;line-height:1.5}
+.case-active-scene>p{font-size:15px;line-height:1.6}
+.case-challenge{padding:13px}.case-challenge h4{font-size:18px}
+.case-challenge p{font-size:14px;line-height:1.6;color:var(--text)}
+.case-challenge-controls button{min-height:42px;font-size:11px}
+.case-unlock-reasons{margin-top:10px;padding:10px;border:1px solid rgba(120,167,182,.4);background:rgba(30,54,62,.18)}
+.case-unlock-reasons>strong{font:600 13px 'Barlow Condensed';letter-spacing:1px;color:#9bc5d2}
+.case-unlock-reasons p{font-size:13px;line-height:1.5;margin:7px 0 0}.case-unlock-reasons b{color:var(--accent)}
+.case-scene-choice small{font-size:12px;line-height:1.4}
+@media(max-width:600px){.case-active-scene{padding:14px}.case-active-scene h3{font-size:25px}.case-challenge{margin-top:12px}.case-challenge-controls{grid-template-columns:1fr}.case-challenge-controls button:last-child{grid-column:auto}}
