@@ -2369,8 +2369,12 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
   window.addEventListener('br-runner-heat-change',event=>{
     const detail=event.detail||{};changeReportHeat(detail.delta,detail.reason,detail.source||'case-event');
   });
+  document.getElementById('resetReportHeat')?.addEventListener('click',()=>{
+    if(reportHeat>1)changeReportHeat(1-reportHeat,'The Game Runner deliberately clears the current attention level.','manual-reset');
+    heatDialog?.close();
+  });
 
-  // BUILD 0.5.410 — travel interruptions are location-independent events, drawn without repeats until the deck cycles.
+  // BUILD 0.5.411 — travel interruptions are location-independent events, drawn without repeats until the deck cycles.
   const countdownKey='br-runner-countdown-timer';
   const countdownStages=[[6],[8],[10],[12],[12,6],[12,8],[12,10],[12,12]];
   const countdownEvents=[
