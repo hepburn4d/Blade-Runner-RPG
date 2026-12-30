@@ -198,7 +198,7 @@
                 ]
               },
               "failure": {
-                "text": "The panel is damaged further during the search. You cannot establish when it was replaced.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A fresh delivery label in the refuse chute bears the supplier's district code. The Office may be able to trace it.",
                 "unlocks": [
                   "office"
@@ -228,7 +228,7 @@
                 ]
               },
               "failure": {
-                "text": "The neighbour closes the door and refuses further questions.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "As the door closes, you notice a maintenance access code written on the frame. The building manager can identify the service contractor.",
                 "unlocks": [
                   "office"
@@ -270,7 +270,7 @@
                 ]
               },
               "failure": {
-                "text": "The clerk refuses to release the ledger and claims the records are confidential.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A delivery driver remembers the address and the unusual retired-identity authorisation. Their route sheet may still exist.",
                 "unlocks": [
                   "lapd-tower"
@@ -311,7 +311,7 @@
                 ]
               },
               "failure": {
-                "text": "The request is flagged and the records terminal locks the file.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "Inspector Crowley recognises the retired credential pattern and gives you the location of the records-transfer office, but warns that the audit trail may be wiped.",
                 "unlocks": [
                   "records-transfer"
@@ -347,7 +347,7 @@
                 "bonusText": "The contractor offers the name of the person who ordered the purge. This may seed a future case."
               },
               "failure": {
-                "text": "The contractor escapes with part of the archive and the witness is left exposed.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A partial transfer manifest survives. It gives you a new lead, but the case outcome is compromised.",
                 "clueIndex": 4
               }
@@ -550,7 +550,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "workshop"
@@ -578,7 +578,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "workshop"
@@ -642,7 +642,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "nightclub"
@@ -703,7 +703,7 @@
                 "unlocks": []
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [],
                 "clueIndex": 1
@@ -911,7 +911,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "bar"
@@ -975,7 +975,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "warehouse"
@@ -1003,7 +1003,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "warehouse"
@@ -1063,7 +1063,7 @@
                 "unlocks": []
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [],
                 "clueIndex": 2
@@ -1255,7 +1255,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "office"
@@ -1319,7 +1319,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "power-plant"
@@ -1379,7 +1379,7 @@
                 "unlocks": []
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [],
                 "clueIndex": 2
@@ -1588,7 +1588,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "office"
@@ -1652,7 +1652,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "courthouse"
@@ -1716,7 +1716,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "private-security-office"
@@ -2082,7 +2082,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "bar"
@@ -2110,7 +2110,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "bar"
@@ -2174,7 +2174,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "courthouse"
@@ -2234,7 +2234,7 @@
                 "unlocks": []
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [],
                 "clueIndex": 2
@@ -2416,7 +2416,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "workshop"
@@ -2444,7 +2444,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "workshop"
@@ -2508,7 +2508,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "apartment"
@@ -2821,7 +2821,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "warehouse"
@@ -2849,7 +2849,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "warehouse"
@@ -2913,7 +2913,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "office"
@@ -2977,7 +2977,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "pump-control-station"
@@ -3571,7 +3571,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "workshop"
@@ -3635,7 +3635,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "clinic"
@@ -3699,7 +3699,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "memory-archive"
@@ -4151,7 +4151,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "courthouse"
@@ -4215,7 +4215,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "office"
@@ -4279,7 +4279,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "records-annex"
@@ -5075,7 +5075,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "independent-sentinel"
@@ -5139,7 +5139,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "workshop"
@@ -5203,7 +5203,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "warehouse"
@@ -5267,7 +5267,7 @@
                 ]
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "sea-wall"
@@ -5328,7 +5328,7 @@
                 "unlocks": []
               },
               "failure": {
-                "text": "The first approach fails and draws unwanted attention.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [],
                 "clueIndex": 4
@@ -5348,7 +5348,7 @@
                 "bonusText": "You recover an intact archive key that can expose the entire network."
               },
               "failure": {
-                "text": "The transfer advances and the security team takes position. You can still attempt the objective, but the opposition has the advantage.",
+                "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
                 "alternateText": "An emergency service route remains open; a final approach is still possible.",
                 "clueIndex": 4
               }
