@@ -303,7 +303,7 @@ visibleCases.forEach(c=>{
  const closed=state.mode==='solo'?state.completed.includes(c.id):state.runnerClosed.includes(c.id);
  const outcome=state.mode==='solo'?(pr.caseOutcome||'failed'):'success',status=closed?'case-closed-'+outcome:'';
  const specialClass=isDossier?' case-hidden-dossier-card'+(stage===1?' case-hidden-dossier-hunch':stage===2?' case-hidden-dossier-theory':' case-hidden-dossier-open'):'';
- const b=el('button','case-list-card'+specialClass+(locked?' case-redacted':'')+(cold?' case-cold':closed?' case-closed '+status:''));
+ const b=el('button','case-list-card'+specialClass+(locked&&!isDossier?' case-redacted':'')+(cold?' case-cold':closed?' case-closed '+status:''));
  b.type='button';
  if(isDossier&&stage<3){
   b.append(el('span','case-hidden-dossier-banner',stage===1?'HUNCH':'THEORY'),
@@ -580,6 +580,14 @@ function campaignEvidenceReady(){
  // Only distinct recovered evidence fragments count. A direct revelation is still one trace;
  // combinations corroborate the material but never count as extra clues.
  return campaignRecoveredTraces().length>=3;
+}
+function renderDispositionRegister(parent){
+ const ledger=Object.entries(state.dispositionLedger||{});
+ if(!ledger.length)return;
+ const decisions=el('section','case-decision-summary');
+ decisions.append(el('strong','','RDU DISPOSITION REGISTER'));
+ ledger.forEach(([id,x])=>para(decisions,(x.caseTitle||id)+' · '+x.title));
+ parent.append(decisions);
 }
 function renderHiddenCasePreview(parent,stage){
  const traces=campaignProgress().traces,findings=campaignFindings(),dialog=el('dialog','case-hidden-preview-dialog');
