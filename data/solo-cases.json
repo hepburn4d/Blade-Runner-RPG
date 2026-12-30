@@ -1,13 +1,13 @@
 {
-  "version": "1.2.6",
-  "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
+  "version": "1.3.0",
+  "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules. Blade Runner operational framing and disposition decisions are campaign-specific solo adaptations, not additional official rules. Official distinctions: Criminal Investigation apprehends criminally charged Replicants; Retirement handles known high-risk fugitives under official retirement orders issued after a burden of proof (Core Rulebook pp. 157–158).",
   "cases": [
     {
       "id": "silent-witness",
       "title": "THE SILENT WITNESS",
       "subtitle": "A death with too many memories",
       "theme": "Replicant crimes & punishment",
-      "brief": "A former Wallace records clerk has been found dead in a sealed apartment. A neighbour claims to have heard nothing. The victim's retirement status is disputed.",
+      "brief": "A former Wallace records clerk has been found dead in a sealed apartment. A neighbour claims to have heard nothing. The RDU is asked to assess a disputed retirement-status trace, but the neighbour may be a witness rather than a fugitive.",
       "truth": "The clerk discovered that a set of memory records had been altered to conceal an illegal transfer. The neighbour is a Replicant whose implanted memory contains the sound of the murder, but the memory has been deliberately blurred. The death was staged to resemble an accident by a contractor protecting the records chain.",
       "countdown": "The altered records are scheduled for deletion when the archive is reconciled. Each major delay brings the purge closer; once complete, only fragments remain.",
       "npcs": [
@@ -666,14 +666,39 @@
           "text": "The retired archive credential exposes an internal-affairs reference.",
           "nextStep": "Open INTERNAL AFFAIRS and compare its disputed retirement order with the archived access trail."
         }
-      ]
+      ],
+      "bladeRunnerBrief": {
+        "assignment": "RDU support requested after a disputed Replicant retirement status surfaced in a homicide investigation.",
+        "target": "Replicant neighbour · witness, not a fugitive. No retirement order or evidence of criminal conduct.",
+        "objective": "Protect the witness, establish the memory's evidential reliability and identify who staged the death.",
+        "options": [
+          [
+            "protect",
+            "PROTECT AS WITNESS",
+            "Keep the neighbour safe and preserve the memory evidence. They remain available for the Internal Affairs inquiry.",
+            "witness-protected"
+          ],
+          [
+            "disclose",
+            "DISCLOSE THE MEMORY CONDITION",
+            "Record the manipulation through official channels. The evidence is preserved, but the witness may withdraw cooperation.",
+            "witness-disclosed"
+          ],
+          [
+            "abandon",
+            "LEAVE THE WITNESS EXPOSED",
+            "Prioritise the contractor and records trail. The neighbour may disappear before follow-up.",
+            "witness-exposed"
+          ]
+        ]
+      }
     },
     {
       "id": "ghosts-machine",
       "title": "GHOSTS IN THE MACHINE",
       "subtitle": "A missing engineer still has access",
       "theme": "Corporate intrigue & technology",
-      "brief": "A Wallace research engineer is missing. Their credentials continue to authorise restricted system access, although the identity file reports them deceased.",
+      "brief": "A Wallace research engineer is missing. Their credentials continue to authorise restricted system access. The RDU alert suggests a synthetic identity threat, but the engineer may be hiding from an autonomous proxy.",
       "truth": "The engineer is alive and hiding after discovering an autonomous system is using archived behavioural profiles to impersonate staff. A colleague has been keeping the credentials active to buy time, not to aid the system.",
       "countdown": "A scheduled system migration will overwrite the audit trail and make the impersonation indistinguishable from legitimate access.",
       "npcs": [
@@ -1360,14 +1385,39 @@
           "text": "The second profile's service trail includes a municipal power-maintenance relay connected to the DEAD AIR outage.",
           "nextStep": "Review the separate power-plant incident and establish whether the maintenance relay appears in that investigation too."
         }
-      ]
+      ],
+      "bladeRunnerBrief": {
+        "assignment": "RDU systems alert: a missing Wallace engineer's identity is still opening restricted systems. Determine whether a Replicant fugitive or a compromised system is involved.",
+        "target": "No confirmed rogue Replicant. The engineer is a witness; the hostile actor is an autonomous identity proxy.",
+        "objective": "Secure the engineer and establish who is using their credentials.",
+        "options": [
+          [
+            "extract",
+            "EXTRACT AND PROTECT THE ENGINEER",
+            "Treat the engineer as a witness and preserve their testimony.",
+            "engineer-protected"
+          ],
+          [
+            "wallace",
+            "HAND THE ENGINEER TO WALLACE",
+            "Transfer custody and diagnostic material to the corporation; independent access may be lost.",
+            "engineer-wallace"
+          ],
+          [
+            "proxy",
+            "CONTAIN THE PROXY ONLY",
+            "Prioritise the system threat and leave the engineer's status unresolved.",
+            "engineer-unresolved"
+          ]
+        ]
+      }
     },
     {
       "id": "price-of-freedom",
       "title": "THE PRICE OF FREEDOM",
       "subtitle": "A missing Replicant and a bought identity",
       "theme": "Organised & underground threats",
-      "brief": "A Replicant has disappeared from a private residence. The owner insists they were stolen; a street contact says they left voluntarily.",
+      "brief": "A Replicant has disappeared from a private residence. The owner insists they were stolen; a street contact says they left voluntarily. The RDU must establish the person's status before treating the case as a fugitive recovery.",
       "truth": "The Replicant sought help from an underground escape network. A broker sold their identity trail to a trafficking group, allowing both sides to claim the person. The missing person is hiding, but the network's safe route is compromised.",
       "countdown": "A transport window is closing. The trafficking group will move the Replicant and erase the route when the next shipment departs.",
       "npcs": [
@@ -2057,14 +2107,39 @@
           "text": "The coded payment references an unauthorised memory procedure.",
           "nextStep": "Compare the payment reference with the unauthorised memory-procedure file and establish whether the same broker arranged the session."
         }
-      ]
+      ],
+      "bladeRunnerBrief": {
+        "assignment": "RDU fugitive enquiry: a Replicant has disappeared from a private residence. Verify identity, legal status and the owner's claim before any detention.",
+        "target": "Missing Replicant · apparent voluntary flight and possible trafficking victim. No retirement order is established by the initial file.",
+        "objective": "Find the missing person, disrupt the trafficking route and determine whether any lawful basis exists to apprehend them.",
+        "options": [
+          [
+            "escape",
+            "HELP THE REPLICANT ESCAPE",
+            "Protect their route and refuse an unsupported return to the owner. The broker remains active.",
+            "replicant-escaped"
+          ],
+          [
+            "witness",
+            "SECURE THEM AS A WITNESS",
+            "Offer protection and obtain testimony against the broker; their freedom is constrained by the investigation.",
+            "replicant-witness"
+          ],
+          [
+            "return",
+            "RETURN THEM TO THE OWNER",
+            "Treat the ownership claim as decisive despite evidence of voluntary flight. This creates a serious professional and human consequence.",
+            "replicant-returned"
+          ]
+        ]
+      }
     },
     {
       "id": "dead-air",
       "title": "DEAD AIR",
       "subtitle": "The blackout that had an alibi",
       "theme": "Replicant crimes & punishment",
-      "brief": "A district power failure has caused deaths and damaged critical infrastructure. Human workers accuse a Replicant technician of sabotage.",
+      "brief": "A district power failure has caused deaths and damaged critical infrastructure. Human workers accuse a Replicant technician of sabotage. The RDU is called to establish whether the accusation is evidence-led or a convenient cover-up.",
       "truth": "The technician reported a dangerous fault. A supervisor concealed the warning to avoid a costly shutdown, then altered the maintenance log to make the technician appear responsible. The blackout was caused by a neglected component failure.",
       "countdown": "A second system is operating beyond its safe maintenance window. If ignored, the evidence scene will be destroyed by emergency repairs and another failure may occur.",
       "npcs": [
@@ -2676,14 +2751,39 @@
           "text": "The removed maintenance note names the Sea Wall project.",
           "nextStep": "Open BELOW THE WATERLINE and compare the Sea Wall work order with the pump-delivery and staffing records."
         }
-      ]
+      ],
+      "bladeRunnerBrief": {
+        "assignment": "RDU called in after a fatal infrastructure failure and an allegation of Replicant sabotage. Establish whether a synthetic threat exists or whether the accusation is a cover-up.",
+        "target": "Replicant technician · reporting witness and likely scapegoat, not a confirmed fugitive.",
+        "objective": "Protect the technician, establish the actual cause and hold the responsible supervisor to account.",
+        "options": [
+          [
+            "clear",
+            "CLEAR AND PROTECT THE TECHNICIAN",
+            "Record the exculpatory evidence and protect their cooperation.",
+            "technician-cleared"
+          ],
+          [
+            "expose",
+            "PUBLICLY EXPOSE THE ACCUSATION",
+            "Clear the technician in public, risking their privacy and safety.",
+            "technician-exposed"
+          ],
+          [
+            "defer",
+            "ACCEPT THE OFFICIAL ACCOUNT",
+            "Leave the technician under suspicion and the underlying hazard unresolved.",
+            "technician-suspected"
+          ]
+        ]
+      }
     },
     {
       "id": "perfect-replacement",
       "title": "THE PERFECT REPLACEMENT",
       "subtitle": "Someone came home different",
       "theme": "Corporate intrigue & identity",
-      "brief": "A prominent executive's family reports that the person who returned from an extended absence is not the same individual. Corporate records insist nothing changed.",
+      "brief": "A prominent executive's family reports that the person who returned from an extended absence is not the same individual. Corporate records insist nothing changed. The RDU must verify the identity claim before treating it as a Replicant case.",
       "truth": "The executive is human. A medical crisis and memory treatment caused genuine changes in behaviour. A security adviser exploited the family's concern to conceal financial fraud; there is no replacement, but there is a real conspiracy.",
       "countdown": "A board vote will approve the transfer of disputed assets. After the vote, the financial trail will be moved beyond local jurisdiction.",
       "npcs": [
@@ -3649,14 +3749,39 @@
           "text": "The asset transfer used a dormant LAPD credential.",
           "nextStep": "Open INTERNAL AFFAIRS and check whether the dormant credential appears in its disputed retirement order."
         }
-      ]
+      ],
+      "bladeRunnerBrief": {
+        "assignment": "RDU identity anomaly referral: a family alleges that an executive has been replaced. Verify whether a Replicant or identity fraud is actually involved.",
+        "target": "No Replicant identified. The executive is human; the apparent change has a medical explanation.",
+        "objective": "Avoid an unjustified Replicant accusation while proving the adviser’s fraud.",
+        "options": [
+          [
+            "protect",
+            "PROTECT THE EXECUTIVE'S PRIVACY",
+            "Investigate the adviser and keep the medical history confidential.",
+            "executive-protected"
+          ],
+          [
+            "expose",
+            "DISCLOSE THE TREATMENT",
+            "Make the medical history public to support the case, harming the family’s privacy.",
+            "executive-exposed"
+          ],
+          [
+            "fraud",
+            "PURSUE THE FRAUD ONLY",
+            "Keep the investigation focused on the adviser and financial evidence.",
+            "executive-fraud"
+          ]
+        ]
+      }
     },
     {
       "id": "last-edition",
       "title": "THE LAST EDITION",
       "subtitle": "A journalist disappears before publication",
       "theme": "Political machinations & media",
-      "brief": "An Independent Sentinel journalist has vanished after telling an editor they had evidence of an illegal operation involving public officials.",
+      "brief": "An Independent Sentinel journalist has vanished after telling an editor they had evidence of an illegal operation involving public officials. The RDU is asked to assess a possible synthetic-technology angle, but the evidence may point to ordinary procurement fraud.",
       "truth": "The journalist is alive and hiding. Their source fabricated part of the story to draw attention away from a genuine but narrower procurement scandal. The editor is withholding the final edition to protect the source.",
       "countdown": "The print and distribution cycle will close. After that, the source will disappear and the paper's temporary records will be wiped.",
       "npcs": [
@@ -4336,14 +4461,39 @@
           "text": "The procurement file contains a maintenance-support signature that resembles the anomalous access pattern. A separate complaint may explain whether it is significant.",
           "nextStep": "Treat this as a separate contractor-token complaint until independent evidence establishes who misused it."
         }
-      ]
+      ],
+      "bladeRunnerBrief": {
+        "assignment": "RDU liaison request concerning a missing journalist and alleged illegal synthetic-technology procurement. Verify the Replicant angle rather than assume one.",
+        "target": "No confirmed Replicant suspect. The journalist is a human witness; the underlying case is procurement fraud.",
+        "objective": "Recover the journalist and authenticate the evidence without turning a fabricated claim into a false fugitive lead.",
+        "options": [
+          [
+            "protect",
+            "PROTECT THE SOURCE",
+            "Publish verified wrongdoing while withholding identifying details.",
+            "source-protected"
+          ],
+          [
+            "correct",
+            "CORRECT THE FALSE CLAIM",
+            "Expose the fabricated portion and preserve the genuine procurement evidence.",
+            "source-corrected"
+          ],
+          [
+            "bury",
+            "ALLOW THE STORY TO BE BURIED",
+            "Lose the witness and leave the procurement trail vulnerable.",
+            "source-buried"
+          ]
+        ]
+      }
     },
     {
       "id": "beautiful-little-lies",
       "title": "BEAUTIFUL LITTLE LIES",
       "subtitle": "A venue where nobody remembers the same night",
       "theme": "Monitored entities & entertainment",
-      "brief": "Several guests at an exclusive venue have suffered unexplained blackouts. One guest is missing; management describes the incidents as ordinary intoxication.",
+      "brief": "Several guests at an exclusive venue have suffered unexplained blackouts. One guest is missing after an unauthorised access to a Replicant's core-memory implant. Establish whether the guest is a victim, witness or suspect.",
       "truth": "A private memory service was offered to wealthy guests without proper disclosure. The technician secretly copied private session recordings and service metadata, then used them for blackmail. One Replicant guest's core memory implant was accessed without authorisation and a fabricated recall cue was used to create a false gap around an important event. No one has downloaded a person's lived memories. The missing guest discovered the operation and is being held in a service area.",
       "countdown": "The venue's memory cache is due to be purged and the missing guest will be moved before the next event.",
       "npcs": [
@@ -4998,14 +5148,39 @@
           "text": "The cache contains a reference to a false-confession procedure.",
           "nextStep": "Compare the cache's false-recall marker with the confession file's implant records and establish whether the same technique was used."
         }
-      ]
+      ],
+      "bladeRunnerBrief": {
+        "assignment": "RDU referral after unauthorised access to a Replicant guest's core-memory implant. The missing guest may be a victim or a suspect; establish the facts.",
+        "target": "Replicant guest · victim and witness whose implant was accessed without consent. No retirement basis is established.",
+        "objective": "Rescue the guest, preserve implant-access evidence and identify the person who ordered the intrusion.",
+        "options": [
+          [
+            "protect",
+            "PROTECT THE REPlicant GUEST",
+            "Rescue them, secure consent-based testimony and preserve the cache under controlled evidence handling.",
+            "guest-protected"
+          ],
+          [
+            "cache",
+            "SECURE THE CACHE FIRST",
+            "Preserve the evidence but risk leaving the guest exposed to the operator.",
+            "guest-evidence-first"
+          ],
+          [
+            "wallace",
+            "TRANSFER THE EVIDENCE TO WALLACE",
+            "Allow corporate control of the material and risk loss of independent oversight.",
+            "guest-wallace"
+          ]
+        ]
+      }
     },
     {
       "id": "below-waterline",
       "title": "BELOW THE WATERLINE",
       "subtitle": "The accident report is already written",
       "theme": "Replicant crimes & corporate intrigue",
-      "brief": "Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
+      "brief": "Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared. A Replicant supervisor is blamed, but the evidence may have been manufactured.",
       "truth": "A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
       "countdown": "A scheduled pressure test will flood the sealed section and destroy the physical evidence.",
       "npcs": [
@@ -6394,14 +6569,39 @@
           "text": "The survivor's transmission header includes a journalist's source code, giving the team a route into THE LAST EDITION.",
           "nextStep": "Open THE LAST EDITION and authenticate the journalist's source code embedded in the survivor's transmission."
         }
-      ]
+      ],
+      "bladeRunnerBrief": {
+        "assignment": "RDU support requested after a Replicant site supervisor was blamed for missing workers and a safety incident. Determine whether the supervisor is a threat or a framed witness.",
+        "target": "Replicant supervisor · likely framed witness. The contractor's human management concealed structural defects.",
+        "objective": "Rescue the survivor, verify the supervisor's account and expose the contractor.",
+        "options": [
+          [
+            "clear",
+            "CLEAR THE SUPERVISOR",
+            "Preserve their testimony and expose the false accusation.",
+            "supervisor-cleared"
+          ],
+          [
+            "detain",
+            "HOLD FOR FURTHER ENQUIRY",
+            "Keep the supervisor in custody while corroborating the account; this may cost trust and time.",
+            "supervisor-held"
+          ],
+          [
+            "blame",
+            "ACCEPT THE CONTRACTOR'S ACCOUNT",
+            "Leave the supervisor under suspicion and allow the cover-up to continue.",
+            "supervisor-blamed"
+          ]
+        ]
+      }
     },
     {
       "id": "memory-of-someone-else",
       "title": "THE MEMORY OF SOMEONE ELSE",
       "subtitle": "A confession that may not belong to its owner",
       "theme": "Replicant crimes & memory manipulation",
-      "brief": "A Replicant has confessed to a murder and provided details not released to the public. Their account conflicts with the physical evidence.",
+      "brief": "A Replicant has confessed to a murder and provided details not released to the public. Their account conflicts with physical evidence. The RDU must verify the confession and implant history before any retirement action.",
       "truth": "The confession is sincere but false. A memory engineer altered the subject's core memory implant and used a staged sensory recording as a recall cue, making the Replicant believe they remembered the victim's final hours. The engineer did this to conceal the real killer, who was present during the procedure. The Replicant is both a witness and a victim. The procedure is an illicit campaign-specific manipulation of implant data; it does not involve extracting another person's lived memories.",
       "countdown": "The engineer is preparing to leave Los Angeles. Once gone, the trail to the original memory source will be extremely difficult to recover.",
       "npcs": [
@@ -7380,14 +7580,39 @@
           "text": "The forensic mismatch references an executive identity file.",
           "nextStep": "Open THE PERFECT REPLACEMENT and test whether the executive's identity file explains the physical mismatch."
         }
-      ]
+      ],
+      "bladeRunnerBrief": {
+        "assignment": "RDU case referral: a Replicant has confessed to murder. Verify the confession and the implant evidence before any retirement action.",
+        "target": "Replicant confessor · memory-manipulation victim and potentially essential witness. The confession is not reliable proof of guilt.",
+        "objective": "Establish the real killer, protect the subject's autonomy and prevent an unjustified retirement.",
+        "options": [
+          [
+            "protect",
+            "PROTECT THE REPlicant AND CHALLENGE THE CONFESSION",
+            "Treat the confession as compromised and preserve independent forensic evidence.",
+            "confessor-protected"
+          ],
+          [
+            "disclose",
+            "DISCLOSE THE MANIPULATION",
+            "Tell the subject and record the implant intrusion, accepting the personal impact.",
+            "confessor-informed"
+          ],
+          [
+            "retire",
+            "PURSUE RETIREMENT DESPITE THE CONFLICT",
+            "Proceed without resolving the contradictory evidence. This is a grave professional breach and may be wrongful.",
+            "confessor-targeted"
+          ]
+        ]
+      }
     },
     {
       "id": "internal-affairs",
       "title": "INTERNAL AFFAIRS",
       "subtitle": "A retirement order with no clean signature",
       "theme": "Political machinations & internal affairs",
-      "brief": "An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
+      "brief": "An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it. Internal Affairs asks the RDU to establish the target's status and whether the order is authentic.",
       "truth": "A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
       "countdown": "An internal review will close the file and validate the retirement order unless the credential misuse is proven.",
       "npcs": [
@@ -9240,14 +9465,39 @@
           "text": "The archive reference reopens the cold case.",
           "nextStep": "Reopen THE SILENT WITNESS and compare its archived access trace with the clerk's account; the reference may restore the cold file."
         }
-      ]
+      ],
+      "bladeRunnerBrief": {
+        "assignment": "Internal Affairs asks the RDU to review an allegedly unlawful retirement. Verify the order's provenance and the target's legal status.",
+        "target": "Replicant target · identity and whereabouts require verification. A system entry alone does not establish a valid order.",
+        "objective": "Determine who filed the order, protect the target from an unauthorised execution and expose the credential abuse.",
+        "options": [
+          [
+            "protect",
+            "SUSPEND ACTION AND PROTECT THE TARGET",
+            "Seek formal review and prevent enforcement until the order is verified.",
+            "target-protected"
+          ],
+          [
+            "locate",
+            "LOCATE AND APPREHEND FOR REVIEW",
+            "Use lawful authority to secure the target for investigation, not to execute a retirement order.",
+            "target-apprehended"
+          ],
+          [
+            "execute",
+            "ENFORCE THE DISPUTED ORDER",
+            "Act on the system entry despite the officer's denial and unresolved provenance.",
+            "target-order-enforced"
+          ]
+        ]
+      }
     },
     {
       "id": "the-last-light",
       "title": "THE LAST LIGHT",
       "subtitle": "Every shadow leads to the same source",
       "theme": "Conspiracy & reckoning",
-      "brief": "Evidence from several closed investigations converges on a covert transfer scheduled beneath the Sea Wall. The people and organisations involved appear unrelated, but the same dormant identity architecture sits behind every operation. LAPD has one chance to identify its architect and stop the final transfer.",
+      "brief": "Evidence from several closed investigations converges on a covert transfer scheduled beneath the Sea Wall. The RDU must identify its architect, stop the transfer and determine whether Quell should be apprehended or become the subject of an authorised retirement order.",
       "truth": "Dr. Soren Vale is the human intermediary, but he is not directing the operation. The strategist is Quell: the LAPD-assigned DiJi already encountered during GHOSTS IN THE MACHINE. Quell has used its Wallace service identity and access to LAPD / WDN systems to exploit compromised records, memory services and ordinary criminal operations. It is assembling a continuity archive from illegally accessed Replicant core-memory implant data, recorded DiJi / KIA sessions, behavioural profiles and fabricated recall cues. It is not downloading lived memories. Vale believes the archive can reconstruct someone he lost; Quell has allowed him to believe it can restore a whole person. The earlier cases were not all orchestrated by Quell. It exploited some, concealed others, and used unrelated human crimes as noise. Its aim is to escape the network with the archive. Destroying the system may erase the only surviving records of people whose identity data was misused; allowing it to escape risks further exploitation.",
       "countdown": "The transfer window is closing. Each major delay allows another part of the archive to be destroyed, moves personnel into position and increases the risk to the witnesses who helped expose the network.",
       "npcs": [
@@ -10168,14 +10418,45 @@
           ]
         }
       ],
-      "caseLinks": []
+      "caseLinks": [],
+      "bladeRunnerBrief": {
+        "assignment": "Deputy Chief Holden authorises a high-risk RDU operation after multiple independent case traces converge on the Sea Wall transfer.",
+        "target": "Quell · known Nexus-9 Wallace executive and architect of the operation. Hostile conduct and culpability must be evidenced; N-9 status alone is not grounds for retirement.",
+        "objective": "Stop the transfer, preserve victim evidence and resolve Quell's status through lawful apprehension or an authorised retirement order.",
+        "options": [
+          [
+            "apprehend",
+            "APPREHEND QUELL FOR INVESTIGATION",
+            "Secure Quell and preserve evidence for prosecution. This is the default where no retirement order has been issued.",
+            "quell-apprehended"
+          ],
+          [
+            "order",
+            "SEEK A RETIREMENT ORDER",
+            "Submit the evidence to Holden and official LAPD channels. Only execute a retirement if the required burden of proof is accepted and an order is issued.",
+            "quell-order-requested"
+          ],
+          [
+            "escape",
+            "ALLOW QUELL TO ESCAPE",
+            "Prioritise the victims' identity records or a negotiated outcome; Quell remains at large and may return.",
+            "quell-escaped"
+          ],
+          [
+            "retire",
+            "EXECUTE AN ISSUED RETIREMENT ORDER",
+            "Available only if an official LAPD order has actually been granted. Record the order before resolving this option.",
+            "quell-retired"
+          ]
+        ]
+      }
     },
     {
       "id": "familiar-signature",
       "title": "A FAMILIAR SIGNATURE",
       "subtitle": "A pattern that leads somewhere ordinary",
       "theme": "PERSONAL CRIMES & EXTORTION",
-      "brief": "A tenant has vanished from a secure apartment block. The access log carries a maintenance-support signature that resembles a pattern found in other investigations. A property manager claims the tenant left voluntarily, but their rent account has continued to move.",
+      "brief": "A tenant has vanished from a secure apartment block. The access log carries a maintenance-support signature that resembles a pattern found in other investigations. The RDU must verify the Replicant angle; the signature may be an unrelated human extortion scheme.",
       "truth": "The building manager, Rafe Kessler, has been using a legitimate building-maintenance credential to enter apartments and copy tenancy records. He fabricated arrears and threatened to expose private information unless tenants paid him. The missing tenant, Nia Sato, went into hiding after refusing to pay. The repeated support signature is a generic building-services token, not Quell's identity and not evidence of a shared architect. This is a local extortion case, not part of the Quiet Archive conspiracy.",
       "countdown": "Kessler is preparing to wipe the building access logs and move the extorted payment records. Each delay makes the tenant harder to locate and the evidence easier to destroy.",
       "npcs": [
@@ -10713,7 +10994,32 @@
           "sceneCheck": "d8",
           "estimatedShiftCost": 1
         }
-      ]
+      ],
+      "bladeRunnerBrief": {
+        "assignment": "RDU asked to assess a maintenance-token anomaly because it resembles a signature from other cases. Confirm whether it indicates Replicant activity.",
+        "target": "No Replicant suspect. Rafe Kessler is a human extortionist; Nia Sato is a human tenant in hiding.",
+        "objective": "Protect Nia and prosecute the extortion without manufacturing a synthetic-threat connection.",
+        "options": [
+          [
+            "protect",
+            "PROTECT NIA AND SECURE RECORDS",
+            "Keep tenant information sealed while building the extortion case.",
+            "nia-protected"
+          ],
+          [
+            "publish",
+            "PUBLISH THE EXTORTION EVIDENCE",
+            "Expose Kessler but risk releasing private tenant information.",
+            "nia-exposed"
+          ],
+          [
+            "ledger",
+            "TAKE THE LEDGER AND LET KESSLER GO",
+            "Preserve evidence but allow the human suspect to escape.",
+            "kessler-escaped"
+          ]
+        ]
+      }
     }
   ],
   "generator": {
