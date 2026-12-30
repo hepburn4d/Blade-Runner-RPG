@@ -5690,3 +5690,10 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .case-milestone-awarded{display:flex;flex-direction:column;gap:3px;margin:9px 0;padding:8px 9px;border-left:2px solid var(--accent);background:rgba(75,61,34,.18)}
 .case-milestone-awarded strong{color:var(--accent);font:600 11px 'Barlow Condensed';letter-spacing:.8px}
 .case-milestone-awarded small{color:var(--muted);font-size:10px;line-height:1.4}
+
+/* BUILD 0.5.390 — misconduct checks and disciplinary follow-through. */
+.case-promotion-loss-entry{margin:8px 0;padding:9px;border:1px solid rgba(173,74,66,.35);background:rgba(69,25,23,.12)}
+.case-promotion-loss-entry>strong{display:block;color:var(--text);font:600 10px 'Barlow Condensed';letter-spacing:.6px;line-height:1.4}
+.case-promotion-loss-entry>p{margin:6px 0;color:var(--muted);font-size:10px;line-height:1.4}
+.case-promotion-loss-entry select{width:100%;margin:6px 0}
+.case-promotion-loss-entry button{min-height:32px;font-size:9px}
