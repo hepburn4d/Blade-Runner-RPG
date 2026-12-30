@@ -585,7 +585,7 @@ window.addEventListener('br-shift-recorded',event=>{
  if(changed)save();if(state.active&&detail.source!=='solo-case-visit')render();
 });
 window.addEventListener('br-shift-removed',event=>{
- if(state.mode!=='solo')return;const detail=event.detail||{},caseIds=Array.isArray(detail.countdownCaseIds)?detail.countdownCaseIds:[];let changed=false;
+ const detail=event.detail||{},caseIds=Array.isArray(detail.countdownCaseIds)?detail.countdownCaseIds:[];let changed=false;
  caseIds.forEach(caseId=>{const pr=state.progress[caseId],c=get(caseId);if(!pr?.countdownStarted||!c)return;pr.elapsedShifts=Math.max(0,(Number(pr.elapsedShifts)||0)-1);pr.countdownEventStatus=pr.countdownEventStatus||{};
   (c.countdownEvents||[]).forEach((countdown,index)=>{const stateValue=pr.countdownEventStatus[index];if((pr.elapsedShifts||0)<Number(countdown.shift||Infinity)&&stateValue==='pending')delete pr.countdownEventStatus[index]});
   if(detail.source==='solo-event-intervention'&&detail.countdownEventIndex!==null&&detail.countdownEventIndex!==undefined&&pr.countdownEventStatus[detail.countdownEventIndex]==='intervening')pr.countdownEventStatus[detail.countdownEventIndex]='pending';
@@ -594,5 +594,5 @@ window.addEventListener('br-shift-removed',event=>{
  });
  if(changed)save();if(state.active)render();
 });
-Promise.all([fetch('./data/solo-cases.json?build=05387').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json').then(r=>r.json())]).then(([d,c])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
+Promise.all([fetch('./data/solo-cases.json?build=05388').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json').then(r=>r.json())]).then(([d,c])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
 })();
