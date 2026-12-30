@@ -5223,3 +5223,18 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 #personalHistoryReading .personal-history-section .personal-history-kicker{margin-bottom:5px}
 #personalHistoryReading .personal-history-free-text{white-space:pre-wrap}
 #personalHistoryReading .personal-history-edit{margin-top:2px}
+
+
+/* BUILD 0.5.316 — official default location index and collapsible sector filter. */
+.location-filter{margin:0 0 12px;border:1px solid var(--line-soft);background:rgba(0,0,0,.22)}
+.location-filter summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:0 12px;cursor:pointer;list-style:none;color:var(--secondary);font:600 10px Barlow,Arial,sans-serif;letter-spacing:1.4px}
+.location-filter summary::-webkit-details-marker{display:none}
+.location-filter summary:after{content:'＋';color:var(--accent);font-size:15px}
+.location-filter[open] summary:after{content:'−'}
+.location-filter-current{margin-left:auto;color:var(--accent);font-size:9px;letter-spacing:.7px;text-align:right}
+.location-filter label{display:block;padding:0 12px 6px;color:var(--muted);font-size:9px;letter-spacing:1.2px}
+.location-filter select{display:block;width:calc(100% - 24px);min-height:43px;margin:0 12px 12px;padding:8px 10px;border:1px solid var(--line-soft);border-radius:0;background:#101719;color:var(--text);font:13px Barlow,Arial,sans-serif}
+.runner-location-card.official-location-card{border-left:2px solid var(--accent)}
+.runner-location-card .location-source-tag{display:inline-block;margin-top:5px;color:var(--muted);font-size:8px;letter-spacing:1.1px}
+.runner-location-card .location-entry-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.runner-location-card .location-entry-list li{color:var(--secondary);font-size:11px;line-height:1.45}
