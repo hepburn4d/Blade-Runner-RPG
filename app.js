@@ -2098,7 +2098,7 @@
   function saveCountdown(){try{localStorage.setItem(countdownKey,JSON.stringify(countdownState));}catch(_){}renderCountdown();}
   document.getElementById('rollCountdown')?.addEventListener('click',()=>{
     const dice=countdownStages[countdownState.stage];
-    const rolls=dice.map(size=>({size,value:Math.floor(Math.random()*size)+1,success:Math.floor(0)>=1}));
+    const rolls=dice.map(size=>({size,value:Math.floor(Math.random()*size)+1,success:false,successes:0}));
     rolls.forEach(die=>{die.success=die.value>=6;die.successes=die.value>=10&&(die.size===10||die.size===12)?2:(die.success?1:0);});
     const rollText=rolls.map(die=>'D'+die.size+' ['+die.value+']').join(' · ');
     if(rolls.some(die=>die.successes>0)){
