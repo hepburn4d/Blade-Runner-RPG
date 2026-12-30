@@ -217,7 +217,7 @@
       const details=document.createElement('div');details.className='runner-npc-card-details';details.hidden=true;
       header.append(document.createElement('span'));header.firstChild.className='runner-npc-card-copy';header.firstChild.append(title,role);header.append(indicator);
       const addField=(label,value)=>{if(!value)return;const wrap=document.createElement('div');wrap.className='runner-npc-detail';const cap=document.createElement('span');cap.className='data-label';cap.textContent=label;const text=document.createElement('p');text.textContent=value;wrap.append(cap,text);details.append(wrap);};
-      addField('APPEARANCE / QUIRK',npc.appearance);addField('GOAL / MOTIVATION',npc.goal);addField('INVESTIGATION CONNECTION',npc.connection);
+      addField('ROLE / AFFILIATION',npc.role);addField('APPEARANCE / QUIRK',npc.appearance);addField('DESCRIPTION',npc.description);addField('GOAL / MOTIVATION',npc.goal);addField('INVESTIGATION CONNECTION',npc.connection);
       const actions=document.createElement('div');actions.className='runner-npc-actions';
       const edit=document.createElement('button');edit.type='button';edit.className='outline-button';edit.textContent='EDIT';edit.addEventListener('click',()=>openRunnerNpcEditor(npc.id));
       const remove=document.createElement('button');remove.type='button';remove.className='outline-button danger-outline';remove.textContent='DELETE';remove.addEventListener('click',()=>{runnerNpcFiles=runnerNpcFiles.filter(item=>item.id!==npc.id);saveRunnerNpcFiles();});
@@ -253,7 +253,7 @@
     document.getElementById('createRunnerNpcTitle').textContent=id?'EDIT NPC':'CREATE NPC';
     document.getElementById('runnerNpcName').value=npc.name||'';
     document.getElementById('runnerNpcRole').value=npc.role||'';
-    document.getElementById('runnerNpcAppearance').value=npc.appearance||'';
+    document.getElementById('runnerNpcAppearance').value=npc.appearance||'';document.getElementById('runnerNpcDescription').value=npc.description||'';
     document.getElementById('runnerNpcGoal').value=npc.goal||'';
     document.getElementById('runnerNpcConnection').value=npc.connection||'';
     showDialogWithoutControlFocus(createRunnerNpcDialog);
@@ -264,7 +264,7 @@
   document.getElementById('closeCreateRunnerNpc')?.addEventListener('click',()=>createRunnerNpcDialog?.close());
   runnerNpcForm?.addEventListener('submit',event=>{
     event.preventDefault();const name=document.getElementById('runnerNpcName').value.trim();if(!name)return;
-    const record={id:editingRunnerNpcId||('npc-'+Date.now().toString(36)),name,role:document.getElementById('runnerNpcRole').value.trim(),appearance:document.getElementById('runnerNpcAppearance').value.trim(),goal:document.getElementById('runnerNpcGoal').value.trim(),connection:document.getElementById('runnerNpcConnection').value.trim()};
+    const existing=runnerNpcFiles.find(item=>item.id===editingRunnerNpcId)||{};const record={...existing,id:editingRunnerNpcId||('npc-'+Date.now().toString(36)),name,role:document.getElementById('runnerNpcRole').value.trim(),appearance:document.getElementById('runnerNpcAppearance').value.trim(),description:document.getElementById('runnerNpcDescription').value.trim(),goal:document.getElementById('runnerNpcGoal').value.trim(),connection:document.getElementById('runnerNpcConnection').value.trim()};
     const index=runnerNpcFiles.findIndex(item=>item.id===record.id);if(index>=0)runnerNpcFiles[index]=record;else runnerNpcFiles.push(record);
     saveRunnerNpcFiles();createRunnerNpcDialog?.close();renderRunnerNpcFiles();
   });
