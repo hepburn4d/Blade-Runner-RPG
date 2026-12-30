@@ -1548,7 +1548,9 @@
           "name": "MANSION",
           "short": "Mansion investigation",
           "overview": "Mansion is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Plume"
+          ],
           "actions": [
             {
               "id": "mansion-evidence-0",
@@ -1609,7 +1611,9 @@
           "name": "OFFICE",
           "short": "Office investigation",
           "overview": "Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Vinita Bhaduri"
+          ],
           "actions": [
             {
               "id": "office-evidence-1",
@@ -1670,7 +1674,9 @@
           "name": "COURTHOUSE",
           "short": "Courthouse investigation",
           "overview": "Courthouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "LAPD Commissioner Casper Havelock"
+          ],
           "actions": [
             {
               "id": "courthouse-evidence-2",
@@ -1731,7 +1737,9 @@
           "name": "PRIVATE SECURITY OFFICE",
           "short": "Private Security Office investigation",
           "overview": "Private Security Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Plume"
+          ],
           "actions": [
             {
               "id": "private-security-office-lead",
@@ -1790,7 +1798,9 @@
           "name": "ASSET REGISTRY",
           "short": "Asset Registry investigation",
           "overview": "Asset Registry is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Vinita Bhaduri"
+          ],
           "actions": [
             {
               "id": "asset-registry-lead",
@@ -1849,7 +1859,10 @@
           "name": "EXECUTIVE RESIDENCE ANNEX",
           "short": "Executive Residence Annex investigation",
           "overview": "Executive Residence Annex is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Plume",
+            "LAPD Commissioner Casper Havelock"
+          ],
           "actions": [
             {
               "id": "executive-residence-annex-lead",
@@ -2757,7 +2770,9 @@
           "name": "SEA WALL",
           "short": "Sea Wall investigation",
           "overview": "Sea Wall is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Merrily"
+          ],
           "actions": [
             {
               "id": "sea-wall-evidence-0",
@@ -2845,7 +2860,9 @@
           "name": "WAREHOUSE",
           "short": "Warehouse investigation",
           "overview": "Warehouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Sander Pim"
+          ],
           "actions": [
             {
               "id": "warehouse-evidence-2",
@@ -2906,7 +2923,9 @@
           "name": "OFFICE",
           "short": "Office investigation",
           "overview": "Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Janka Tabor"
+          ],
           "actions": [
             {
               "id": "office-evidence-1",
@@ -2967,7 +2986,9 @@
           "name": "PUMP CONTROL STATION",
           "short": "Pump Control Station investigation",
           "overview": "Pump Control Station is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Janka Tabor"
+          ],
           "actions": [
             {
               "id": "pump-control-station-lead",
@@ -3026,7 +3047,9 @@
           "name": "MAINTENANCE BARGE",
           "short": "Maintenance Barge investigation",
           "overview": "Maintenance Barge is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Sander Pim"
+          ],
           "actions": [
             {
               "id": "maintenance-barge-lead",
@@ -3085,7 +3108,9 @@
           "name": "FLOODGATE ACCESS",
           "short": "Floodgate Access investigation",
           "overview": "Floodgate Access is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Merrily"
+          ],
           "actions": [
             {
               "id": "floodgate-access-lead",
@@ -3144,7 +3169,9 @@
           "name": "SUBMERGED SERVICE TUNNEL",
           "short": "Submerged Service Tunnel investigation",
           "overview": "Submerged Service Tunnel is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Merrily"
+          ],
           "actions": [
             {
               "id": "submerged-service-tunnel-lead",
@@ -3203,7 +3230,10 @@
           "name": "PRESSURE CHAMBER",
           "short": "Pressure Chamber investigation",
           "overview": "Pressure Chamber is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Merrily",
+            "Janka Tabor"
+          ],
           "actions": [
             {
               "id": "pressure-chamber-lead",
@@ -3435,7 +3465,9 @@
           "name": "APARTMENT",
           "short": "Apartment investigation",
           "overview": "Apartment is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Freysa Sadeghpour"
+          ],
           "actions": [
             {
               "id": "apartment-evidence-0",
@@ -3496,7 +3528,9 @@
           "name": "WORKSHOP",
           "short": "Workshop investigation",
           "overview": "Workshop is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Aahna \"Ash\" Ashina"
+          ],
           "actions": [
             {
               "id": "workshop-evidence-1",
@@ -3557,7 +3591,9 @@
           "name": "CLINIC",
           "short": "Clinic investigation",
           "overview": "Clinic is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Luv"
+          ],
           "actions": [
             {
               "id": "clinic-evidence-2",
@@ -3618,7 +3654,9 @@
           "name": "MEMORY ARCHIVE",
           "short": "Memory Archive investigation",
           "overview": "Memory Archive is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Quell"
+          ],
           "actions": [
             {
               "id": "memory-archive-lead",
@@ -3677,7 +3715,9 @@
           "name": "FORENSIC LAB",
           "short": "Forensic Lab investigation",
           "overview": "Forensic Lab is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Aahna \"Ash\" Ashina"
+          ],
           "actions": [
             {
               "id": "forensic-lab-lead",
@@ -3736,7 +3776,9 @@
           "name": "SAFEHOUSE",
           "short": "Safehouse investigation",
           "overview": "Safehouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Freysa Sadeghpour"
+          ],
           "actions": [
             {
               "id": "safehouse-lead",
@@ -3999,7 +4041,9 @@
           "name": "LAPD TOWER",
           "short": "LAPD Tower investigation",
           "overview": "LAPD Tower is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Inspector Crowley"
+          ],
           "actions": [
             {
               "id": "lapd-tower-evidence-0",
@@ -4060,7 +4104,9 @@
           "name": "COURTHOUSE",
           "short": "Courthouse investigation",
           "overview": "Courthouse is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Amara Jhaveri"
+          ],
           "actions": [
             {
               "id": "courthouse-evidence-1",
@@ -4121,7 +4167,9 @@
           "name": "OFFICE",
           "short": "Office investigation",
           "overview": "Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Gaff"
+          ],
           "actions": [
             {
               "id": "office-evidence-2",
@@ -4182,7 +4230,9 @@
           "name": "RECORDS ANNEX",
           "short": "Records Annex investigation",
           "overview": "Records Annex is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Inspector Crowley"
+          ],
           "actions": [
             {
               "id": "records-annex-lead",
@@ -4241,7 +4291,9 @@
           "name": "EVIDENCE INTAKE",
           "short": "Evidence Intake investigation",
           "overview": "Evidence Intake is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Gaff"
+          ],
           "actions": [
             {
               "id": "evidence-intake-lead",
@@ -4300,7 +4352,9 @@
           "name": "INTERNAL REVIEW SUITE",
           "short": "Internal Review Suite investigation",
           "overview": "Internal Review Suite is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Amara Jhaveri"
+          ],
           "actions": [
             {
               "id": "internal-review-suite-lead",
@@ -4359,7 +4413,9 @@
           "name": "SECURE INTERVIEW ROOM",
           "short": "Secure Interview Room investigation",
           "overview": "Secure Interview Room is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Gaff"
+          ],
           "actions": [
             {
               "id": "secure-interview-room-lead",
@@ -4418,7 +4474,9 @@
           "name": "ARCHIVE SUBLEVEL",
           "short": "Archive Sublevel investigation",
           "overview": "Archive Sublevel is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Inspector Crowley"
+          ],
           "actions": [
             {
               "id": "archive-sublevel-lead",
@@ -4477,7 +4535,9 @@
           "name": "COMMUNICATIONS HUB",
           "short": "Communications Hub investigation",
           "overview": "Communications Hub is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Gaff"
+          ],
           "actions": [
             {
               "id": "communications-hub-lead",
@@ -4536,7 +4596,9 @@
           "name": "PARKING STRUCTURE",
           "short": "Parking Structure investigation",
           "overview": "Parking Structure is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Gaff"
+          ],
           "actions": [
             {
               "id": "parking-structure-lead",
@@ -4654,7 +4716,10 @@
           "name": "EVIDENCE TRANSFER BAY",
           "short": "Evidence Transfer Bay investigation",
           "overview": "Evidence Transfer Bay is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "Inspector Crowley",
+            "Gaff"
+          ],
           "actions": [
             {
               "id": "evidence-transfer-bay-lead",
