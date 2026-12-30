@@ -1,5 +1,5 @@
 {
-  "version": "1.1.8",
+  "version": "1.1.9",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -698,7 +698,7 @@
               "title": "Examine: Badge reader residue",
               "prompt": "At WALLACE HQ, investigate badge reader residue. A physical access point shows signs of manual bypass. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A physical access point shows signs of manual bypass. Its context is now established as part of the ghosts in the machine investigation.",
+                "text": "The evidence is recovered: A physical access point shows signs of manual bypass.",
                 "clueIndex": 0,
                 "unlocks": [
                   "workshop"
@@ -735,7 +735,7 @@
               "title": "Examine: A personal message",
               "prompt": "At WALLACE HQ, investigate a personal message. The engineer arranged a meeting but never arrived. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The engineer arranged a meeting but never arrived. Its context is now established as part of the ghosts in the machine investigation.",
+                "text": "The evidence is recovered: The engineer arranged a meeting but never arrived.",
                 "clueIndex": 3,
                 "unlocks": [
                   "workshop"
@@ -817,7 +817,7 @@
               "title": "Examine: Maintenance diagnostic",
               "prompt": "At WORKSHOP, investigate maintenance diagnostic. A diagnostic contains a second active identity profile. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A diagnostic contains a second active identity profile. Its context is now established as part of the ghosts in the machine investigation.",
+                "text": "The evidence is recovered: A diagnostic contains a second active identity profile.",
                 "clueIndex": 2,
                 "unlocks": [
                   "nightclub"
@@ -901,7 +901,7 @@
               "title": "Examine: A repeated phrase",
               "prompt": "At NIGHTCLUB, investigate a repeated phrase. Two unrelated staff use an identical unusual phrase. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: Two unrelated staff use an identical unusual phrase. Its context is now established as part of the ghosts in the machine investigation.",
+                "text": "The evidence is recovered: Two unrelated staff use an identical unusual phrase.",
                 "clueIndex": 1,
                 "unlocks": []
               },
@@ -1237,7 +1237,7 @@
               "title": "Examine: An empty restraint point",
               "prompt": "At APARTMENT, investigate an empty restraint point. The damage suggests the occupant left under their own power. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The damage suggests the occupant left under their own power. Its context is now established as part of the the price of freedom investigation.",
+                "text": "The evidence is recovered: The damage suggests the occupant left under their own power.",
                 "clueIndex": 0,
                 "unlocks": [
                   "bar"
@@ -1319,7 +1319,7 @@
               "title": "Examine: A coded payment",
               "prompt": "At BAR, investigate a coded payment. A payment links the owner to a street broker. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A payment links the owner to a street broker. Its context is now established as part of the the price of freedom investigation.",
+                "text": "The evidence is recovered: A payment links the owner to a street broker.",
                 "clueIndex": 1,
                 "unlocks": [
                   "warehouse"
@@ -1356,7 +1356,7 @@
               "title": "Examine: A frightened intermediary",
               "prompt": "At BAR, investigate a frightened intermediary. The intermediary knows the route but fears the broker. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The intermediary knows the route but fears the broker. Its context is now established as part of the the price of freedom investigation.",
+                "text": "The evidence is recovered: The intermediary knows the route but fears the broker.",
                 "clueIndex": 3,
                 "unlocks": [
                   "warehouse"
@@ -1439,7 +1439,7 @@
               "title": "Examine: A manifest discrepancy",
               "prompt": "At WAREHOUSE, investigate a manifest discrepancy. One passenger is listed under two identities. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: One passenger is listed under two identities. Its context is now established as part of the the price of freedom investigation.",
+                "text": "The evidence is recovered: One passenger is listed under two identities.",
                 "clueIndex": 2,
                 "unlocks": []
               },
@@ -1760,7 +1760,7 @@
               "title": "Examine: A fused component",
               "prompt": "At FACTORY, investigate a fused component. The failure pattern is inconsistent with deliberate overload. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The failure pattern is inconsistent with deliberate overload. Its context is now established as part of the dead air investigation.",
+                "text": "The evidence is recovered: The failure pattern is inconsistent with deliberate overload.",
                 "clueIndex": 0,
                 "unlocks": [
                   "office"
@@ -1842,7 +1842,7 @@
               "title": "Examine: A maintenance note",
               "prompt": "At OFFICE, investigate a maintenance note. A warning was logged, then removed from the official record. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A warning was logged, then removed from the official record. Its context is now established as part of the dead air investigation.",
+                "text": "The evidence is recovered: A warning was logged, then removed from the official record.",
                 "clueIndex": 1,
                 "unlocks": [
                   "power-plant"
@@ -1925,7 +1925,7 @@
               "title": "Examine: A worker's testimony",
               "prompt": "At POWER PLANT, investigate a worker's testimony. A witness saw the supervisor alter the shift record. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A witness saw the supervisor alter the shift record. Its context is now established as part of the dead air investigation.",
+                "text": "The evidence is recovered: A witness saw the supervisor alter the shift record.",
                 "clueIndex": 2,
                 "unlocks": []
               },
@@ -2254,7 +2254,7 @@
               "title": "Examine: A changed routine",
               "prompt": "At MANSION, investigate a changed routine. The new habits began before the executive's absence ended. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The new habits began before the executive's absence ended. Its context is now established as part of the the perfect replacement investigation.",
+                "text": "The evidence is recovered: The new habits began before the executive's absence ended.",
                 "clueIndex": 0,
                 "unlocks": [
                   "office"
@@ -2336,7 +2336,7 @@
               "title": "Examine: Treatment records",
               "prompt": "At OFFICE, investigate treatment records. The records confirm a memory intervention but not identity replacement. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The records confirm a memory intervention but not identity replacement. Its context is now established as part of the the perfect replacement investigation.",
+                "text": "The evidence is recovered: The records confirm a memory intervention but not identity replacement.",
                 "clueIndex": 1,
                 "unlocks": [
                   "courthouse"
@@ -2419,7 +2419,7 @@
               "title": "Examine: A concealed transfer",
               "prompt": "At COURTHOUSE, investigate a concealed transfer. The adviser benefits from the disputed assets. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The adviser benefits from the disputed assets. Its context is now established as part of the the perfect replacement investigation.",
+                "text": "The evidence is recovered: The adviser benefits from the disputed assets.",
                 "clueIndex": 2,
                 "unlocks": [
                   "private-security-office"
@@ -2997,7 +2997,7 @@
               "title": "Examine: An unfinished layout",
               "prompt": "At INDEPENDENT SENTINEL, investigate an unfinished layout. A paragraph was removed after the final proof. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A paragraph was removed after the final proof. Its context is now established as part of the the last edition investigation.",
+                "text": "The evidence is recovered: A paragraph was removed after the final proof.",
                 "clueIndex": 0,
                 "unlocks": [
                   "bar"
@@ -3034,7 +3034,7 @@
               "title": "Examine: A witness statement",
               "prompt": "At INDEPENDENT SENTINEL, investigate a witness statement. The editor knows where the journalist went but fears the source. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The editor knows where the journalist went but fears the source. Its context is now established as part of the the last edition investigation.",
+                "text": "The evidence is recovered: The editor knows where the journalist went but fears the source.",
                 "clueIndex": 3,
                 "unlocks": [
                   "bar"
@@ -3116,7 +3116,7 @@
               "title": "Examine: A meeting receipt",
               "prompt": "At BAR, investigate a meeting receipt. The journalist met a source using an alias. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The journalist met a source using an alias. Its context is now established as part of the the last edition investigation.",
+                "text": "The evidence is recovered: The journalist met a source using an alias.",
                 "clueIndex": 1,
                 "unlocks": [
                   "courthouse"
@@ -3199,7 +3199,7 @@
               "title": "Examine: A procurement record",
               "prompt": "At COURTHOUSE, investigate a procurement record. A legitimate contract contains an unexplained amendment. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A legitimate contract contains an unexplained amendment. Its context is now established as part of the the last edition investigation.",
+                "text": "The evidence is recovered: A legitimate contract contains an unexplained amendment.",
                 "clueIndex": 2,
                 "unlocks": []
               },
@@ -3517,7 +3517,7 @@
               "title": "Examine: A repeated gap",
               "prompt": "At NIGHTCLUB, investigate a repeated gap. Guest accounts share the same missing interval. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: Guest accounts share the same missing interval. Its context is now established as part of the beautiful little lies investigation.",
+                "text": "The evidence is recovered: Guest accounts share the same missing interval.",
                 "clueIndex": 0,
                 "unlocks": [
                   "workshop"
@@ -3554,7 +3554,7 @@
               "title": "Examine: A service token",
               "prompt": "At NIGHTCLUB, investigate a service token. A token links the venue to a private technician. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A token links the venue to a private technician. Its context is now established as part of the beautiful little lies investigation.",
+                "text": "The evidence is recovered: A token links the venue to a private technician.",
                 "clueIndex": 1,
                 "unlocks": [
                   "workshop"
@@ -3636,7 +3636,7 @@
               "title": "Examine: A corrupted cache",
               "prompt": "At WORKSHOP, investigate a corrupted cache. The cache contains traces of unauthorised extraction. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The cache contains copied session metadata and an unauthorised core-memory implant access trace. Its context is now established as part of the beautiful little lies investigation.",
+                "text": "The evidence is recovered: The cache contains copied session metadata and an unauthorised core-memory implant access trace.",
                 "clueIndex": 2,
                 "unlocks": [
                   "apartment"
@@ -4105,7 +4105,7 @@
               "title": "Examine: A cut safety line",
               "prompt": "At SEA WALL, investigate a cut safety line. The cut is clean and made with a tool not used by the site crew. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The cut is clean and made with a tool not used by the site crew. Its context is now established as part of the below the waterline investigation.",
+                "text": "The evidence is recovered: The cut is clean and made with a tool not used by the site crew.",
                 "clueIndex": 0,
                 "unlocks": [
                   "warehouse"
@@ -4142,7 +4142,7 @@
               "title": "Examine: A survivor's signal",
               "prompt": "At SEA WALL, investigate a survivor's signal. A short transmission comes from below the waterline. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A short transmission comes from below the waterline. Its context is now established as part of the below the waterline investigation.",
+                "text": "The evidence is recovered: A short transmission comes from below the waterline.",
                 "clueIndex": 3,
                 "unlocks": [
                   "warehouse"
@@ -4224,7 +4224,7 @@
               "title": "Examine: A delivery record",
               "prompt": "At WAREHOUSE, investigate a delivery record. A pump was delivered outside the approved maintenance schedule. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A pump was delivered outside the approved maintenance schedule. Its context is now established as part of the below the waterline investigation.",
+                "text": "The evidence is recovered: A pump was delivered outside the approved maintenance schedule.",
                 "clueIndex": 2,
                 "unlocks": [
                   "office"
@@ -4307,7 +4307,7 @@
               "title": "Examine: A revised shift sheet",
               "prompt": "At OFFICE, investigate a revised shift sheet. The missing workers were recorded as transferred before the incident. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The missing workers were recorded as transferred before the incident. Its context is now established as part of the below the waterline investigation.",
+                "text": "The evidence is recovered: The missing workers were recorded as transferred before the incident.",
                 "clueIndex": 1,
                 "unlocks": [
                   "pump-control-station"
@@ -5205,7 +5205,7 @@
               "title": "Examine: A forensic mismatch",
               "prompt": "At APARTMENT, investigate a forensic mismatch. The physical evidence contradicts one detail in the confession. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The physical evidence contradicts one detail in the confession. Its context is now established as part of the the memory of someone else investigation.",
+                "text": "The evidence is recovered: The physical evidence contradicts one detail in the confession.",
                 "clueIndex": 0,
                 "unlocks": [
                   "workshop"
@@ -5287,7 +5287,7 @@
               "title": "Examine: A memory-tool trace",
               "prompt": "At WORKSHOP, investigate a memory-tool trace. A diagnostic records an unauthorised implant session. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A diagnostic records an unauthorised alteration to the Replicant's core memory implant. Its context is now established as part of the the memory of someone else investigation.",
+                "text": "The evidence is recovered: A diagnostic records an unauthorised alteration to the Replicant's core memory implant.",
                 "clueIndex": 1,
                 "unlocks": [
                   "clinic"
@@ -5370,7 +5370,7 @@
               "title": "Examine: A clinic appointment",
               "prompt": "At CLINIC, investigate a clinic appointment. The appointment was booked under a false identity. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The appointment was booked under a false identity. Its context is now established as part of the the memory of someone else investigation.",
+                "text": "The evidence is recovered: The appointment was booked under a false identity.",
                 "clueIndex": 2,
                 "unlocks": [
                   "memory-archive"
@@ -6008,7 +6008,7 @@
               "title": "Examine: A signature anomaly",
               "prompt": "At LAPD TOWER, investigate a signature anomaly. The order was approved from a terminal the officer could not access. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The order was approved from a terminal the officer could not access. Its context is now established as part of the internal affairs investigation.",
+                "text": "The evidence is recovered: The order was approved from a terminal the officer could not access.",
                 "clueIndex": 0,
                 "unlocks": [
                   "courthouse"
@@ -6090,7 +6090,7 @@
               "title": "Examine: A sealed complaint",
               "prompt": "At COURTHOUSE, investigate a sealed complaint. The target had filed a complaint about missing evidence. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The target had filed a complaint about missing evidence. Its context is now established as part of the internal affairs investigation.",
+                "text": "The evidence is recovered: The target had filed a complaint about missing evidence.",
                 "clueIndex": 1,
                 "unlocks": [
                   "office"
@@ -6173,7 +6173,7 @@
               "title": "Examine: A witness in records",
               "prompt": "At OFFICE, investigate a witness in records. A clerk saw the administrator use a dormant credential. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A clerk saw the administrator use a dormant credential. Its context is now established as part of the internal affairs investigation.",
+                "text": "The evidence is recovered: A clerk saw the administrator use a dormant credential.",
                 "clueIndex": 2,
                 "unlocks": [
                   "records-annex"
@@ -7452,7 +7452,7 @@
               "title": "Examine: A common identity signature",
               "prompt": "At LAPD TOWER, investigate a common identity signature. The same dormant credential architecture appears in records from several earlier cases. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The same dormant credential architecture appears in records from several earlier cases. Its context is now established as part of the the last light investigation.",
+                "text": "The evidence is recovered: The same dormant credential architecture appears in records from several earlier cases.",
                 "clueIndex": 0,
                 "unlocks": [
                   "independent-sentinel"
@@ -7534,7 +7534,7 @@
               "title": "Examine: A suppressed transmission",
               "prompt": "At INDEPENDENT SENTINEL, investigate a suppressed transmission. A journalist's recovered fragment identifies the transfer window and its route. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A journalist's recovered fragment identifies the transfer window and its route. Its context is now established as part of the the last light investigation.",
+                "text": "The evidence is recovered: A journalist's recovered fragment identifies the transfer window and its route.",
                 "clueIndex": 1,
                 "unlocks": [
                   "workshop"
@@ -7617,7 +7617,7 @@
               "title": "Examine: The architect's access key",
               "prompt": "At WORKSHOP, investigate the architect's access key. A diagnostic links the identity architecture to Dr. Soren Vale. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A diagnostic links the identity architecture to Dr. Soren Vale. Its context is now established as part of the the last light investigation.",
+                "text": "The evidence is recovered: A diagnostic links the identity architecture to Dr. Soren Vale.",
                 "clueIndex": 2,
                 "unlocks": [
                   "warehouse"
@@ -7704,7 +7704,7 @@
               "title": "Examine: A transfer manifest",
               "prompt": "At WAREHOUSE, investigate a transfer manifest. The manifest places the final archive and its witnesses at the Sea Wall. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The manifest places the final archive and its witnesses at the Sea Wall. Its context is now established as part of the the last light investigation.",
+                "text": "The evidence is recovered: The manifest places the final archive and its witnesses at the Sea Wall.",
                 "clueIndex": 3,
                 "unlocks": [
                   "sea-wall"
