@@ -1,4 +1,4 @@
-/* BUILD 0.5.365 — Campaign case web, relationship consequences and Chief dispatches. */
+/* BUILD 0.5.368 — Campaign case web, relationship consequences and Chief dispatches. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations';
@@ -215,8 +215,8 @@ function campaignEvidenceReady(){
 }
 function renderCampaignStatus(parent){
  if(!campaign||!campaign.finalCaseId)return;
- const found=campaignFindings(),weight=found.reduce((n,x)=>n+Number(x.weight||0),0),box=el('section','case-campaign-status');
- box.append(el('span','data-label','CAMPAIGN DOSSIER · UNVERIFIED CONNECTIONS'),el('strong','',weight+' / '+Number(campaign.evidenceThreshold||3)+' SHARED TRACES'));
+ const found=campaignFindings(),weight=found.reduce((n,x)=>n+Number(x.weight||0),0),direct=found.some(x=>x.singleReveal),box=el('section','case-campaign-status');
+ box.append(el('span','data-label','CAMPAIGN DOSSIER · UNVERIFIED CONNECTIONS'),el('strong','',direct?'DIRECT REVELATION':weight+' / '+Number(campaign.evidenceThreshold||3)+' SHARED TRACES'));
  para(box,'Separate case files are beginning to show a pattern. One direct revelation can also open a new direction.');
  found.forEach(x=>{const item=el('article','case-campaign-finding');item.append(el('strong','',x.label||'New finding'));para(item,x.playerText||'A new connection has been recorded.');box.append(item)});
  if(state.unlocked.includes(campaign.finalCaseId))para(box,'A sealed case file has been released. The evidence is sufficient to justify a direct investigation.');
@@ -258,6 +258,7 @@ function resolveChallenge(c,pr,scene,action,result){
 function rebuildSoloUnlocks(){
  const allowed=new Set(['silent-witness','ghosts-machine','price-of-freedom']),generatedIds=new Set((state.generated||[]).map(x=>x.id));
  (state.unlocked||[]).filter(id=>generatedIds.has(id)).forEach(id=>allowed.add(id));
+ if(state.legacyChiefBriefingUnlocks)cases.forEach(c=>allowed.add(c.id));
  if(state.chiefBriefingCaseId)allowed.add(state.chiefBriefingCaseId);
  cases.forEach(source=>{
   const pr=state.progress[source.id]||{};
@@ -274,7 +275,7 @@ function resetCase(c){
 }
 function resetAllCases(){
  if(!confirm('RESET ALL CASE PROGRESS? This will relock every discovered case and clear all case clues, results, hypotheses, completed cases and cold cases. This cannot be undone.'))return;
- state.progress={};state.completed=[];state.coldCases=[];state.unlocked=['silent-witness','ghosts-machine','price-of-freedom'];state.chiefBriefing=false;state.active=null;save();render()
+ state.progress={};state.completed=[];state.coldCases=[];state.unlocked=['silent-witness','ghosts-machine','price-of-freedom'];state.chiefBriefing=false;state.chiefBriefingCaseId=null;state.chiefBriefingCount=0;state.legacyChiefBriefingUnlocks=false;state.generated=(state.generated||[]).filter(x=>!String(x.id||'').startsWith('chief-briefing-'));cases=cases.filter(x=>!String(x.id||'').startsWith('chief-briefing-'));state.active=null;save();render()
 }
 function downloadJSON(name,data){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)}
 function exportTemplate(){fetch('./data/solo-case-template.json').then(r=>{if(!r.ok)throw Error('Template unavailable');return r.json()}).then(d=>downloadJSON('blade-runner-solo-case-template.json',d)).catch(()=>alert('The case template could not be loaded.'))}
@@ -309,5 +310,5 @@ function maybeIssueChiefBriefing(){
  createChiefBriefing();
 }
 function generate(){const pick=a=>a[Math.floor(Math.random()*a.length)],c={id:'generated-'+Date.now(),title:'UNFILED CASE '+String((state.generated||[]).length+1).padStart(2,'0'),subtitle:'Procedural case prompt · expand before play',theme:pick(generator.themes),brief:pick(generator.assignments),truth:'Game Runner: develop a coherent explanation linking motive, means and opportunity.',countdown:'Set a credible deadline within seven days; essential clues must have alternative routes.',npcs:['Create 3–5 NPCs using the official generator and personnel files.'],locations:[pick(generator.locations)],clues:[['Physical evidence','Add evidence supporting or challenging the theory.',pick(generator.locations),'physical'],['Witness account','Add an independent account with a reason to be incomplete.',pick(generator.locations),'witness']],leads:['Connect each clue to another person, location or record.'],final:'Choose a confrontation that follows from the evidence and opposition goal.',outcomes:[pick(generator.endings)],pacing:{maxDays:7,shiftsPerDay:4,locationCosts:{}},tags:['SOLO CASES']};state.generated=[...(state.generated||[]),c];cases.push(c);state.active=c.id;save();render()}
-Promise.all([fetch('./data/solo-cases.json').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json').then(r=>r.json())]).then(([d,c])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};if(state.chiefBriefing===true&&!state.chiefBriefingCaseId)state.chiefBriefing=false;syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
+Promise.all([fetch('./data/solo-cases.json').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json').then(r=>r.json())]).then(([d,c])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
 })();
