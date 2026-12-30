@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.1.1",
   "templateType": "blade-runner-solo-case",
   "case": {
     "id": "unique-kebab-case-id",
@@ -90,12 +90,117 @@
     ],
     "tags": [
       "SOLO CASES"
+    ],
+    "finalScene": "final",
+    "countdownEvents": [
+      {
+        "shift": 2,
+        "event": "First escalation",
+        "ifIgnored": "What changes if the investigator has not acted."
+      },
+      {
+        "shift": 4,
+        "event": "Second escalation",
+        "ifIgnored": "A consequence that raises pressure without blocking the case."
+      },
+      {
+        "shift": 6,
+        "event": "Third escalation",
+        "ifIgnored": "A witness, location or piece of evidence becomes harder to reach."
+      },
+      {
+        "shift": 8,
+        "event": "Fourth escalation",
+        "ifIgnored": "The opposition advances its own objective."
+      },
+      {
+        "shift": 10,
+        "event": "Final escalation",
+        "ifIgnored": "The final situation changes but remains playable."
+      }
+    ],
+    "caseAudit": {
+      "arc": "A short campaign role for this case.",
+      "motiveWeb": "What each important NPC wants and what they fear.",
+      "independentTruth": "What is true even if the case has no wider campaign connection.",
+      "campaignLinks": [
+        "A clue may open another case; explain the evidence and why."
+      ],
+      "deliberateDeadEnds": [
+        "List suspicious but ultimately irrelevant evidence."
+      ]
+    },
+    "caseLinks": [
+      {
+        "caseId": "another-case-id",
+        "clueIndex": 0,
+        "kind": "unlocks|reopens|corroborates",
+        "text": "Explain the player-facing connection."
+      }
+    ],
+    "relationshipChoices": [
+      {
+        "id": "decision-a",
+        "title": "A meaningful decision",
+        "summary": "What the investigator chooses and what it costs.",
+        "effects": [
+          {
+            "npc": "NPC name",
+            "delta": 1,
+            "note": "Explain the effect and any unexpected benefit of the resulting relationship."
+          }
+        ]
+      }
+    ],
+    "setPieces": [
+      {
+        "sceneId": "final",
+        "type": "FOOT CHASE | GROUND VEHICLE CHASE | AERIAL VEHICLE CHASE | COMBAT | HAZARD",
+        "trigger": "What causes the set piece.",
+        "cards": "Which physical cards or Core Rulebook procedure to use.",
+        "objective": "What success looks like.",
+        "after": "What happens if the player loses or avoids the set piece."
+      }
+    ],
+    "soloConclusionQuestions": [
+      [
+        "WHAT HAPPENED?",
+        "The evidence-supported answer.",
+        "Alternative one.",
+        "Alternative two.",
+        "Alternative three."
+      ],
+      [
+        "WHO WAS RESPONSIBLE?",
+        "The evidence-supported answer.",
+        "Alternative one.",
+        "Alternative two.",
+        "Alternative three."
+      ],
+      [
+        "WHY DID THEY DO IT?",
+        "The evidence-supported answer.",
+        "Alternative one.",
+        "Alternative two.",
+        "Alternative three."
+      ],
+      [
+        "WHAT IS THE BEST RESOLUTION?",
+        "The evidence-supported answer.",
+        "Alternative one.",
+        "Alternative two.",
+        "Alternative three."
+      ]
     ]
   },
   "notes": {
     "playerFacing": "brief, leads, location descriptions and clue text only",
     "gameRunnerOnly": "truth, countdown, NPC secrets, hidden clue information and outcomes",
     "timeBudget": "Each location visit costs 1 or 2 shifts. Keep the planned mandatory route within 28 shifts (seven days at four shifts per day). Offer alternative clue routes; never require every location.",
-    "rules": "Use Core Rulebook mechanics and page references. Do not invent target numbers or checks. Clearly label optional app procedures."
+    "rules": "Use Core Rulebook mechanics and page references. Do not invent target numbers or checks. Clearly label optional app procedures.",
+    "caseWeb": "Use caseLinks for explicit links. Use discoveries only for evidence that directly unlocks another case. Use campaign.hiddenTruth only in the campaign data, not player-facing brief or clue text.",
+    "relationships": "relationshipChoices update the app's optional FAVOURABLE / INDIFFERENT / HOSTILE contact tracker. These levels are an app procedure, not an official Core Rulebook mechanic.",
+    "setPieces": "Use the user's physical chase obstacle and manoeuvre cards where specified. Chase and combat outcomes must use the official Core Rulebook rules; do not invent statistics or difficulty numbers.",
+    "countdown": "Countdown events happen independently of the investigator's location and advance by Shift. Each escalation should increase pressure without making essential clues permanently unobtainable."
   }
 }
