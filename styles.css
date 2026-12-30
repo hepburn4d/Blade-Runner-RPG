@@ -5013,7 +5013,7 @@ body:has(#view-player-city-map.active){
 
 
 /* BUILD 0.5.293 — shift reset and last-record removal controls. */
-.shift-action-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px;align-items:stretch}
+.shift-action-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:10px;align-items:stretch}
 .shift-action-row .shift-next-button{margin:0;min-width:0}
 .shift-reset-button{min-width:76px;margin:0;border:1px solid rgba(205,65,58,.85)!important;color:#e56a62!important;background:rgba(120,25,25,.08)!important;letter-spacing:1.1px}
 .shift-reset-button:active,.shift-reset-button:focus-visible{background:rgba(150,35,35,.2)!important}
