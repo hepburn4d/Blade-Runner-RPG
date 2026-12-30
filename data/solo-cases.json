@@ -3385,7 +3385,7 @@
         ],
         [
           "A corrupted cache",
-          "The cache contains traces of unauthorised extraction.",
+          "The cache contains copied session metadata and an unauthorised core-memory implant access trace.",
           "Workshop",
           "digital"
         ]
@@ -3609,7 +3609,7 @@
           "id": "workshop",
           "name": "WORKSHOP",
           "short": "Workshop investigation",
-          "overview": "The service token leads to a technician's workshop where the venue's equipment has been serviced off-book. Quell can identify the corrupted cache, but the data may also expose customers who never consented to being recorded.",
+          "overview": "The service token leads to a technician's workshop where the venue's equipment has been serviced off-book. Quell can help compare the cache metadata with the earlier service trace, but the data may expose customers who never consented to being recorded.",
           "npcs": [
             "Quell"
           ],
@@ -3619,7 +3619,7 @@
               "title": "Examine: A corrupted cache",
               "prompt": "At WORKSHOP, investigate a corrupted cache. The cache contains traces of unauthorised extraction. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: The cache contains traces of unauthorised extraction. Its context is now established as part of the beautiful little lies investigation.",
+                "text": "The evidence is recovered: The cache contains copied session metadata and an unauthorised core-memory implant access trace. Its context is now established as part of the beautiful little lies investigation.",
                 "clueIndex": 2,
                 "unlocks": [
                   "apartment"
@@ -3629,7 +3629,7 @@
                 }
               },
               "strong": {
-                "text": "You recover and corroborate the evidence: The cache contains traces of unauthorised extraction. A second detail links it to the wider monitored entities & entertainment thread, giving the team a firmer basis for the next enquiry.",
+                "text": "You recover and corroborate the evidence: The cache contains copied session metadata and an unauthorised core-memory implant access trace. A second detail links it to the wider monitored entities & entertainment thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 2,
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
@@ -3641,7 +3641,7 @@
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
-                "alternateText": "The direct examination is compromised, but a secondary trace survives: The cache contains traces of unauthorised extraction. A related record, witness or transfer entry points to another way of verifying it.",
+                "alternateText": "The direct examination is compromised, but a secondary trace survives: The cache contains copied session metadata and an unauthorised core-memory implant access trace. A related record, witness or transfer entry points to another way of verifying it.",
                 "unlocks": [
                   "apartment"
                 ],
@@ -5420,7 +5420,7 @@
           "id": "memory-archive",
           "name": "MEMORY ARCHIVE",
           "short": "Memory Archive investigation",
-          "overview": "The archive contains a memory copy whose provenance has been obscured. Quell can help compare its metadata with the workshop trace without treating the memory itself as unquestionable evidence.",
+          "overview": "The archive contains copied core-implant data and a fabricated recall cue. Its provenance has been obscured. Quell can help compare metadata with the workshop trace, but this is not a copy of anyone's lived memory.",
           "npcs": [
             "Quell"
           ],
@@ -5428,7 +5428,7 @@
             {
               "id": "memory-archive-lead",
               "title": "Follow the memory archive trail",
-              "prompt": "Use the memory archive records, physical environment or a conversation with Quell to test the lead emerging from this location. Establish what can be corroborated independently before moving on. Resolve an appropriate check using the Core Rulebook.",
+              "prompt": "Use the memory archive records, physical environment or a conversation with the archive technician to test the lead emerging from this location. Establish what can be corroborated independently before moving on. Resolve an appropriate check using the Core Rulebook.",
               "success": {
                 "text": "The memory archive enquiry produces a corroborating lead. A Replicant has confessed to a murder and provided details not released to the public. Their account conflicts with the physical evidence.",
                 "unlocks": [
@@ -5450,7 +5450,7 @@
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
-                "alternateText": "The direct enquiry stalls, but Quell identifies a secondary record or contact that keeps the investigation moving.",
+                "alternateText": "The direct enquiry stalls, but the archive technician identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "forensic-lab"
                 ],
@@ -5462,7 +5462,7 @@
             {
               "id": "memory-archive-follow-up",
               "title": "Follow the memory archive trail",
-              "prompt": "Use the memory archive records, physical environment or a conversation with Quell to test the lead emerging from this location. Establish what can be corroborated independently before moving on. Resolve an appropriate check using the Core Rulebook.",
+              "prompt": "Use the memory archive records, physical environment or a conversation with the archive technician to test the lead emerging from this location. Establish what can be corroborated independently before moving on. Resolve an appropriate check using the Core Rulebook.",
               "success": {
                 "text": "The memory archive enquiry produces a corroborating lead. A Replicant has confessed to a murder and provided details not released to the public. Their account conflicts with the physical evidence.",
                 "unlocks": [
@@ -5484,7 +5484,7 @@
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
-                "alternateText": "The direct enquiry stalls, but Quell identifies a secondary record or contact that keeps the investigation moving.",
+                "alternateText": "The direct enquiry stalls, but the archive technician identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "forensic-lab"
                 ],
