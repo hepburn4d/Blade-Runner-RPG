@@ -5448,23 +5448,26 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 /* BUILD 0.5.340 — Solo hypothesis log and Hypothesis Check controls. */
 .case-hypotheses{margin:15px 0;padding:13px;border:1px solid var(--line);background:rgba(0,0,0,.24)}
 .case-hypotheses h3{margin:5px 0 7px;color:var(--accent);font:600 22px 'Barlow Condensed';letter-spacing:1.4px}
-.case-hypotheses>p,.case-hypothesis-review p{font-size:11px;line-height:1.5;color:var(--muted)}
-.case-hypothesis-list{display:grid;gap:8px;margin:12px 0}
-.case-hypothesis-card{padding:11px;border:1px solid var(--line-soft);background:rgba(0,0,0,.28)}
-.case-hypothesis-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.case-hypothesis-heading strong{font:600 15px 'Barlow Condensed';letter-spacing:.8px;color:var(--text)}
+.case-hypotheses>p{font-size:11px;line-height:1.5;color:var(--muted)}
+.case-hypothesis-list{display:grid;gap:9px;margin:12px 0}
+.case-hypothesis-card{padding:12px;border:1px solid var(--line-soft);background:rgba(0,0,0,.28);min-width:0}
+.case-hypothesis-heading{display:flex;justify-content:flex-end;align-items:center;gap:8px}
 .case-hypothesis-rating{flex:0 0 auto;color:var(--accent);font:700 13px 'Barlow Condensed';letter-spacing:1px}
-.case-hypothesis-card>p{font-size:10px;line-height:1.45;color:var(--muted);margin:7px 0}
-.case-hypothesis-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
-.case-hypothesis-actions button{min-height:36px;margin:0!important;padding:7px 5px;border:1px solid var(--line-soft);font-size:9px;letter-spacing:.7px}
-.case-hypothesis-actions button:last-child{grid-column:1/-1;border-color:var(--accent);color:var(--accent)}
+.case-hypothesis-card>p{font-size:11px;line-height:1.5;color:var(--muted);margin:7px 0;overflow-wrap:anywhere}
+.case-hypothesis-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin:10px 0}
+.case-hypothesis-actions button{min-width:0;min-height:36px;margin:0!important;padding:7px 8px;border:1px solid var(--line-soft);font-size:9px;letter-spacing:.55px;white-space:normal}
 .case-hypothesis-actions button:disabled{opacity:.35}
+.case-hypothesis-actions .hypothesis-delete{padding-inline:10px;color:var(--muted)}
+.hypothesis-check-button{width:100%;min-height:40px;margin:0!important}
+.hypothesis-adjustment-note{font-size:9px!important;margin:7px 0 0!important}
+.hypothesis-result{margin-top:10px;padding:10px;border:1px solid var(--line-soft);background:rgba(0,0,0,.28)}
+.hypothesis-result strong{font:700 12px 'Barlow Condensed';letter-spacing:1.2px}
+.hypothesis-result p{font-size:10px;line-height:1.45;margin:5px 0 0;color:var(--muted)}
+.hypothesis-result.assessment-success strong{color:var(--success,var(--accent))}
+.hypothesis-result.assessment-failed strong{color:var(--danger,#bd5555)}
 .case-hypothesis-form{display:grid;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line-soft)}
-.case-hypothesis-input,.case-hypothesis-description{box-sizing:border-box;width:100%;min-height:40px;padding:10px;border:1px solid var(--line-soft);border-radius:0;background:rgba(0,0,0,.35);color:var(--text);font:12px Barlow,Arial,sans-serif}
-.case-hypothesis-description{min-height:58px;resize:vertical}
+.case-hypothesis-input{box-sizing:border-box;width:100%;min-height:76px;padding:10px;border:1px solid var(--line-soft);border-radius:0;background:rgba(0,0,0,.35);color:var(--text);font:12px Barlow,Arial,sans-serif;resize:vertical}
 .case-hypothesis-form button{margin:0!important}
-.case-hypothesis-review{margin-top:12px;padding:10px;border-left:2px solid var(--accent);background:rgba(180,155,95,.06)}
-.case-hypothesis-review strong{font:600 11px 'Barlow Condensed';letter-spacing:1.3px;color:var(--accent)}
-.case-hypothesis-review p{margin:5px 0 0}
+@media(max-width:380px){.case-hypothesis-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.case-hypothesis-actions .hypothesis-delete{grid-column:1/-1;min-height:30px}.case-hypothesis-actions button{font-size:8px}}
 
 .case-solo-debrief{margin:18px 0;padding:16px 14px;border:1px solid var(--accent);background:rgba(15,22,27,.82)}.case-solo-debrief h3{margin:7px 0 12px;font-size:1rem;letter-spacing:.12em}.case-solo-debrief p{line-height:1.55}.case-solo-debrief .data-label{color:var(--accent)}
