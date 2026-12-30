@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#090d12">
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILE</title>
-  <link rel="stylesheet" href="./styles.css?build=05303">
-  <script src="./app.js?build=05303" defer></script>
+  <link rel="stylesheet" href="./styles.css?build=05304">
+  <script src="./app.js?build=05304" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -160,8 +160,14 @@
     <h2 id="createLocationTitle">CREATE LOCATION</h2>
     <button class="outline-button location-generate-button" id="generateLocation" type="button">GENERATE LOCATION</button>
     <div class="location-form">
-      <label>ENVIRONMENT<input id="locationEnvironment" type="text" autocomplete="off" placeholder="e.g. Abandoned"></label>
-      <label>PLACE<input id="locationPlace" type="text" autocomplete="off" placeholder="e.g. Alley"></label>
+      <div class="location-form-pair">
+        <label>ENVIRONMENT<input id="locationEnvironment" type="text" autocomplete="off" placeholder="e.g. Abandoned"></label>
+        <label>PLACE<input id="locationPlace" type="text" autocomplete="off" placeholder="e.g. Alley"></label>
+      </div>
+      <div class="location-form-pair">
+        <label>NAME<input id="locationName" type="text" autocomplete="off" placeholder="Location name"></label>
+        <label>SECTOR<select id="locationSector"><option value="">Select sector</option><option value="Sector 1 — Entertainment District">Sector 1 — Entertainment District</option><option value="Sector 2 — Arts District">Sector 2 — Arts District</option><option value="Sector 4 — Industrial District">Sector 4 — Industrial District</option><option value="Sector 5 — Central District">Sector 5 — Central District</option><option value="Sector 9 — Commercial District">Sector 9 — Commercial District</option><option value="Sector 12 — LAX Spaceport">Sector 12 — LAX Spaceport</option><option value="Beyond Downtown">Beyond Downtown</option></select></label>
+      </div>
       <label>DESCRIPTION · OPTIONAL<textarea id="locationDescription" rows="4" placeholder="Details, atmosphere, notable features…"></textarea></label>
       <button class="outline-button" id="saveLocation" type="button">SAVE LOCATION</button>
     </div>
@@ -208,7 +214,7 @@
         </form>
       </dialog>
       <dialog class="maximum-dialog currency-dialog" id="currencyDialog" aria-labelledby="currencyDialogTitle" tabindex="-1"><form method="dialog" class="maximum-dialog-form"><h2 id="currencyDialogTitle" tabindex="-1">EDIT PROMOTION POINTS</h2><div class="currency-stepper"><button class="outline-button currency-step" id="decreaseCurrency" type="button" aria-label="Decrease amount">−</button><input id="currencyDialogValue" type="number" min="0" step="1" inputmode="numeric" aria-label="Amount"><button class="outline-button currency-step" id="increaseCurrency" type="button" aria-label="Increase amount">+</button></div><div class="maximum-dialog-actions"><button class="outline-button" value="cancel">CANCEL</button><button class="outline-button" id="saveCurrency" type="button">SAVE</button></div></form></dialog>
-      <div class="app-version">BUILD 0.5.303</div>
+      <div class="app-version">BUILD 0.5.304</div>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
