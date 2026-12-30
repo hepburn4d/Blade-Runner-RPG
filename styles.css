@@ -5423,3 +5423,7 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .case-challenge-controls button:nth-child(2){border-color:var(--accent);color:var(--accent)}
 .case-reset-button{margin-top:24px!important;border-color:rgba(190,65,65,.55);color:#df8d84}
 @media(max-width:390px){.case-scene-choices{grid-template-columns:1fr}.case-challenge-controls{display:grid;grid-template-columns:1fr 1fr}.case-challenge-controls button:last-child{grid-column:1/-1}}
+
+
+/* BUILD 0.5.335 — persistent NPC disposition and case-linked location history. */
+.npc-attitude{display:inline-flex;align-items:center;width:max-content;margin-top:3px;padding:3px 6px;border:1px solid var(--line-soft);font:600 8px Barlow,Arial,sans-serif;letter-spacing:1px}.npc-attitude-favourable{color:#9dbb9b;border-color:rgba(120,170,125,.45)}.npc-attitude-indifferent{color:var(--muted)}.npc-attitude-hostile{color:#d48a82;border-color:rgba(190,85,75,.45)}.npc-attitude-actions{display:flex;gap:7px;padding:10px 0;border-top:1px solid var(--line-soft)}.npc-attitude-actions button{flex:1;min-height:36px;font-size:9px}.npc-attitude-actions button:disabled{opacity:.35}.runner-location-description .location-entry-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}.runner-location-description .location-entry-list li{padding:7px 0;border-bottom:1px solid var(--line-soft);line-height:1.5}
