@@ -4657,7 +4657,9 @@
           "name": "COMMISSIONER'S OFFICE",
           "short": "Commissioner's Office investigation",
           "overview": "Commissioner's Office is a new point in the investigation. Examine the available evidence, speak with the people connected to the case and follow the leads that emerge.",
-          "npcs": [],
+          "npcs": [
+            "LAPD Commissioner Casper Havelock"
+          ],
           "actions": [
             {
               "id": "commissioner-s-office-lead",
