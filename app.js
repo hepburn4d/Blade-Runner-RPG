@@ -329,15 +329,35 @@
     });
   }
   function renderShopsDirectory(){
-    const host=document.getElementById('shopsDirectory');host.replaceChildren();
+    const host=document.getElementById('shopsDirectory');if(!host)return;host.replaceChildren();
     runnerLocations.filter(x=>x.shop&&x.id!=='shop-lapd-armory').sort((a,b)=>a.name.localeCompare(b.name)).forEach(shop=>{
       const section=document.createElement('section');section.className='service-shop';
       const heading=document.createElement('h3');heading.textContent=shop.name;
       const location=document.createElement('span');location.className='service-shop-location';location.textContent=(shop.place||'')+' · '+(shop.sector||'');
       const description=document.createElement('p');description.textContent=shop.description||'';
-      const stock=document.createElement('ul');stock.className='service-shop-stock';
-      (shop.stock||[]).forEach(item=>{const li=document.createElement('li');li.textContent=item;stock.append(li)});
-      section.append(heading,location,description,stock);host.append(section);
+      const tableWrap=document.createElement('div');tableWrap.className='service-shop-table-wrap';
+      const table=document.createElement('table');table.className='service-shop-table';
+      const thead=document.createElement('thead'),headRow=document.createElement('tr');
+      ['ITEM','BENEFITS / DESCRIPTION','GAME STATS','COST'].forEach(label=>{const th=document.createElement('th');th.scope='col';th.textContent=label;headRow.append(th)});
+      thead.append(headRow);const tbody=document.createElement('tbody');
+      (shop.stock||[]).forEach(itemName=>{
+        const price=getShopPrice(itemName);if(!price)return;
+        const row=document.createElement('tr');
+        const item=document.createElement('th');item.scope='row';item.textContent=itemName;
+        const benefit=document.createElement('td');benefit.textContent=price.description||'No additional benefit listed.';
+        const stats=document.createElement('td');stats.className='service-shop-stats';
+        if(weaponData[itemName]){
+          const w=weaponData[itemName];stats.textContent='Damage '+w.damage+' · Crit '+w.crit+' · '+w.type+' · '+w.min+'–'+w.max+' range';
+        }else if(armorData[itemName]){
+          const a=armorData[itemName];stats.textContent='Armor '+a.rating+' · '+a.availability+' availability';
+        }else{
+          stats.textContent=(price.category||'GEAR')+(price.availability?' · '+price.availability+' availability':'');
+        }
+        const cost=document.createElement('td');cost.className='service-shop-cost';cost.textContent=price.cost+' CHINYEN';
+        row.append(item,benefit,stats,cost);tbody.append(row);
+      });
+      table.append(thead,tbody);tableWrap.append(table);
+      section.append(heading,location,description,tableWrap);host.append(section);
     });
   }
   document.getElementById('openRequisition')?.addEventListener('click',()=>{renderRequisition();requisitionDialog?.showModal();});
