@@ -5262,3 +5262,11 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .runner-location-card-top:before{content:'';display:block;grid-column:2;grid-row:1;width:2px;height:12px;margin:0 7px;background:var(--accent);align-self:center;z-index:1;transition:transform .22s ease,opacity .22s ease}
 .runner-location-card-top[aria-expanded="true"]:before{transform:rotate(90deg);opacity:0}
 @media(prefers-reduced-motion:reduce){.runner-location-card-top:before,.runner-location-card-top:after{transition:none}}
+
+
+/* BUILD 0.5.319 — move location actions into expanded cards and add hidden defaults. */
+.runner-location-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.runner-location-actions button{min-width:64px}
+.runner-location-visibility{min-height:34px;height:34px;padding:0 12px;color:var(--accent);font-size:9px;letter-spacing:1.2px}
+.runner-location-description .runner-location-actions{position:relative}
+.runner-location-card-top .runner-location-actions{display:none}
