@@ -274,7 +274,7 @@ function sceneCheckResult(roll){
  return {tier:'FAVOURABLE',title:'FAVOURABLE',detail:'This probably needs no roll. If a roll is still required, make it with Advantage.',example:'A witness offers an unexpected insight, an obvious clue provides a break, or records connect to another part of the case.'};
 }
 function addSceneCheckModifier(pr,visitId,modifier,note){pr.sceneCheckModifiers=pr.sceneCheckModifiers||{};pr.sceneCheckModifiers[visitId]={modifier,skills:['ANY'],note,source:'SCENE CHECK'};}
-function requestSoloExtraShift(c,location,source){window.dispatchEvent(new CustomEvent('br-solo-extra-shift',{detail:{source,caseId:c.id,caseTitle:c.title,location}}));}
+function requestSoloExtraShift(c,location,source,extra={}){window.dispatchEvent(new CustomEvent('br-solo-extra-shift',{detail:{source,caseId:c.id,caseTitle:c.title,location,...extra}}));}
 function renderSceneCheck(panel,c,scene,pr){
  const visitId=pr.activeVisitId||('legacy-'+scene.id);pr.sceneChecks=pr.sceneChecks||{};const existing=pr.sceneChecks[visitId],box=el('section','case-scene-check');
  box.append(el('span','data-label','SCENE CHECK · OPTIONAL SOLO PROCEDURE'),el('strong','case-scene-check-heading','ARRIVAL CONDITIONS'));
@@ -283,7 +283,7 @@ function renderSceneCheck(panel,c,scene,pr){
  if(result.tier==='COMPLICATED'&&!result.choice){
   para(box,'Choose how this complication affects the scene. The choice is yours; the app will not roll the skill check for you.');
   const choices=[['extra-shift','ADD 1 SHIFT','Spend more time working around the complication.'],['disadvantage','DISADVANTAGE','Take Disadvantage on the next relevant skill check in this scene.'],['alternative','CHANGE APPROACH','Use a different method, resource or route rather than repeating the same attempt.']];
-  choices.forEach(([id,title,description])=>{const b=el('button','case-scene-check-choice');b.type='button';b.append(el('strong','',title),el('small','',description));b.addEventListener('click',()=>{result.choice=id;if(id==='disadvantage')addSceneCheckModifier(pr,visitId,'disadvantage','The scene is complicated; take Disadvantage on the next relevant skill check.');if(id==='alternative')addSceneCheckModifier(pr,visitId,'alternative','The first approach is compromised; try a different method or use another resource.');state.progress[c.id]=pr;save();if(id==='extra-shift')requestSoloExtraShift(c,scene.name,'scene-check-complication');render()});box.append(b)});
+  choices.forEach(([id,title,description])=>{const b=el('button','case-scene-check-choice');b.type='button';b.append(el('strong','',title),el('small','',description));b.addEventListener('click',()=>{result.choice=id;if(id==='disadvantage')addSceneCheckModifier(pr,visitId,'disadvantage','The scene is complicated; take Disadvantage on the next relevant skill check.');if(id==='alternative')addSceneCheckModifier(pr,visitId,'alternative','The first approach is compromised; try a different method or use another resource.');state.progress[c.id]=pr;save();if(id==='extra-shift')requestSoloExtraShift(c,scene.name,'scene-check-complication',{visitId});render()});box.append(b)});
  }else if(result.choice){para(box,'SCENE ADJUSTMENT · '+(result.choice==='extra-shift'?'One additional Shift spent.':result.choice==='disadvantage'?'The next relevant skill check is at Disadvantage.':'Use a different approach or resource for the next attempt.'));}
  else if(result.tier==='FAVOURABLE')para(box,'SCENE EDGE · Advantage is available on the next relevant skill check if a roll is still needed.');
  panel.append(box);
@@ -299,7 +299,7 @@ function renderCountdownEvents(parent,c,pr){
   if(current==='pending'){
    para(card,'You have a chance to intervene before this develops. You may let it happen, or spend one additional Shift to attempt to prevent it.');
    const controls=el('div','case-countdown-event-controls');
-   const intervene=el('button','outline-button','INTERVENE · SPEND 1 SHIFT');intervene.type='button';intervene.addEventListener('click',()=>{pr.countdownEventStatus=pr.countdownEventStatus||{};pr.countdownEventStatus[index]='intervening';state.progress[c.id]=pr;save();requestSoloExtraShift(c,'COUNTDOWN · '+event.event,'solo-event-intervention');render()});
+   const intervene=el('button','outline-button','INTERVENE · SPEND 1 SHIFT');intervene.type='button';intervene.addEventListener('click',()=>{pr.countdownEventStatus=pr.countdownEventStatus||{};pr.countdownEventStatus[index]='intervening';state.progress[c.id]=pr;save();requestSoloExtraShift(c,'COUNTDOWN · '+event.event,'solo-event-intervention',{countdownEventIndex:index});render()});
    const allow=el('button','text-button','LET IT DEVELOP');allow.type='button';allow.addEventListener('click',()=>resolveCountdownEvent(c,pr,index,false));controls.append(intervene,allow);card.append(controls);
   }else{
    const checks=event.interventionChecks||['OBSERVATION','CONNECTIONS'];para(card,'SUGGESTED CHECK · '+checks.join(' / ')+'. '+(event.interventionWhy||'Choose the skill that best fits your intervention.')+' Resolve the check using the Core Rulebook, then record whether the attempt succeeded.');
@@ -570,15 +570,24 @@ function maybeIssueChiefBriefing(){
 }
 function generate(){const pick=a=>a[Math.floor(Math.random()*a.length)],c={id:'generated-'+Date.now(),title:'UNFILED CASE '+String((state.generated||[]).length+1).padStart(2,'0'),subtitle:'Procedural case prompt · expand before play',theme:pick(generator.themes),brief:pick(generator.assignments),truth:'Game Runner: develop a coherent explanation linking motive, means and opportunity.',countdown:'Set a credible deadline within seven days; essential clues must have alternative routes.',npcs:['Create 3–5 NPCs using the official generator and personnel files.'],locations:[pick(generator.locations)],clues:[['Physical evidence','Add evidence supporting or challenging the theory.',pick(generator.locations),'physical'],['Witness account','Add an independent account with a reason to be incomplete.',pick(generator.locations),'witness']],leads:['Connect each clue to another person, location or record.'],final:'Choose a confrontation that follows from the evidence and opposition goal.',outcomes:[pick(generator.endings)],pacing:{maxDays:7,shiftsPerDay:4,locationCosts:{}},tags:['SOLO CASES']};state.generated=[...(state.generated||[]),c];cases.push(c);state.active=c.id;save();render()}
 window.addEventListener('br-shift-recorded',event=>{
- if(state.mode!=='solo')return;const detail=event.detail||{};let changed=false;
+ if(state.mode!=='solo')return;const detail=event.detail||{},running=Array.isArray(detail.countdownCaseIds)?new Set(detail.countdownCaseIds):null;let changed=false;
  Object.entries(state.progress||{}).forEach(([caseId,pr])=>{
-  if(!pr?.countdownStarted||state.completed.includes(caseId)||state.coldCases.includes(caseId))return;
+  if(!pr?.countdownStarted||state.completed.includes(caseId)||state.coldCases.includes(caseId)||(running&&!running.has(caseId)))return;
   const c=get(caseId);if(!c)return;pr.elapsedShifts=(Number(pr.elapsedShifts)||0)+1;pr.countdownEventStatus=pr.countdownEventStatus||{};
   (c.countdownEvents||[]).forEach((countdown,index)=>{if((pr.elapsedShifts||0)>=Number(countdown.shift||Infinity)&&!pr.countdownEventStatus[index])pr.countdownEventStatus[index]='pending'});
   changed=true;
  });
- if(changed)save();
- if(state.active&&detail.source!=='solo-case-visit')render();
+ if(changed)save();if(state.active&&detail.source!=='solo-case-visit')render();
+});
+window.addEventListener('br-shift-removed',event=>{
+ if(state.mode!=='solo')return;const detail=event.detail||{},caseIds=Array.isArray(detail.countdownCaseIds)?detail.countdownCaseIds:[];let changed=false;
+ caseIds.forEach(caseId=>{const pr=state.progress[caseId],c=get(caseId);if(!pr?.countdownStarted||!c)return;pr.elapsedShifts=Math.max(0,(Number(pr.elapsedShifts)||0)-1);pr.countdownEventStatus=pr.countdownEventStatus||{};
+  (c.countdownEvents||[]).forEach((countdown,index)=>{const stateValue=pr.countdownEventStatus[index];if((pr.elapsedShifts||0)<Number(countdown.shift||Infinity)&&stateValue==='pending')delete pr.countdownEventStatus[index]});
+  if(detail.source==='solo-event-intervention'&&detail.countdownEventIndex!==null&&detail.countdownEventIndex!==undefined&&pr.countdownEventStatus[detail.countdownEventIndex]==='intervening')pr.countdownEventStatus[detail.countdownEventIndex]='pending';
+  if(detail.source==='scene-check-complication'&&detail.visitId&&pr.sceneChecks?.[detail.visitId]?.choice==='extra-shift')pr.sceneChecks[detail.visitId].choice=null;
+  changed=true;
+ });
+ if(changed)save();if(state.active)render();
 });
 Promise.all([fetch('./data/solo-cases.json?build=05385').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json').then(r=>r.json())]).then(([d,c])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
 })();
