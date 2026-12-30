@@ -5152,3 +5152,11 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .countdown-event-result h3{margin:10px 0 5px;color:var(--text);font:500 22px 'Barlow Condensed',Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
 .countdown-event-result p{margin:0 0 10px;color:var(--secondary);font-size:12px;line-height:1.5}
 .countdown-reset-button{display:block;margin:13px auto 0;padding:5px 8px;border:0;background:transparent;color:var(--muted);font-size:9px;letter-spacing:1.4px}
+
+
+/* BUILD 0.5.309 — display current Heat description in the Game Runner panel. */
+.runner-event-heat-heading{margin-bottom:9px}
+.runner-event-heat-control .shift-heat-row{align-items:center;gap:12px}
+.runner-heat-description{flex:1;color:#fff;font-size:12px;line-height:1.45;letter-spacing:.1px}
+.runner-heat-description::first-letter{font-weight:700}
+.runner-event-heat-control .shift-heat-row>div{flex:0 0 auto}
