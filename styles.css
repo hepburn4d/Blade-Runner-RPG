@@ -5686,3 +5686,7 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .case-promotion-loss-button{width:100%;min-height:34px;font-size:9px}
 .case-promotion-loss-button:disabled{opacity:.45}
 @media(min-width:620px){.case-chief-assignments{grid-template-columns:repeat(3,minmax(0,1fr))}.case-chief-intro{padding:18px}}
+/* BUILD 0.5.389 — visible mid-case milestone award. */
+.case-milestone-awarded{display:flex;flex-direction:column;gap:3px;margin:9px 0;padding:8px 9px;border-left:2px solid var(--accent);background:rgba(75,61,34,.18)}
+.case-milestone-awarded strong{color:var(--accent);font:600 11px 'Barlow Condensed';letter-spacing:.8px}
+.case-milestone-awarded small{color:var(--muted);font-size:10px;line-height:1.4}
