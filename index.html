@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#090d12">
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILE</title>
-  <link rel="stylesheet" href="./styles.css?build=05306">
-  <script src="./app.js?build=05306" defer></script>
+  <link rel="stylesheet" href="./styles.css?build=05307">
+  <script src="./app.js?build=05307" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -91,6 +91,19 @@
         <div class="compact-panel runner-event-heat-panel">
           <div class="runner-event-heat-heading"><span class="data-label">INVESTIGATION TRACKER</span><span class="source-note">HEAT LEVEL</span></div>
           <div class="runner-event-heat-control"><div class="shift-heat-row"><span class="data-label">HEAT</span><div><button type="button" class="shift-heat-value" id="reportHeatValue" aria-label="Change Heat level">1</button><button class="info-link" id="heatInfoToggle" type="button" aria-label="About Heat levels" aria-haspopup="dialog" aria-controls="heatInfoDialog">i</button></div></div></div>
+        </div>
+        <div class="compact-panel countdown-event-panel">
+          <div class="countdown-event-heading"><div><span class="data-label">COUNTDOWN EVENT TIMER</span><p class="source-note">ROLL ONCE PER SHIFT WHEN MOVING TO A NEW LOCATION</p></div><span class="countdown-status" id="countdownStatus">ACTIVE</span></div>
+          <div class="countdown-dice-readout"><span class="countdown-label">CURRENT TIMER</span><strong id="countdownDice">D6</strong></div>
+          <button class="outline-button countdown-roll-button" id="rollCountdown" type="button">NEW LOCATION · ROLL TIMER</button>
+          <div class="countdown-last-roll" id="countdownLastRoll" aria-live="polite">Awaiting first countdown check.</div>
+          <div class="countdown-event-result" id="countdownEventResult" hidden aria-live="polite">
+            <div class="countdown-event-result-top"><span class="data-label">COUNTDOWN EVENT TRIGGERED</span><span id="countdownEventRoll" class="countdown-event-roll"></span></div>
+            <h3 id="countdownEventName"></h3>
+            <p id="countdownEventExamples"></p>
+            <span class="source-note">INSPIRATION · CORE RULEBOOK P. 023</span>
+          </div>
+          <button class="text-button countdown-reset-button" id="resetCountdown" type="button">RESET TIMER</button>
         </div>
       </section>
       <section class="view player-view active" id="view-player-profile"><div class="character-subnav" aria-label="Character sheet sections"><button type="button" data-character-tab="player-profile"><span>IDENTITY</span><strong>FILE</strong></button><button type="button" data-character-tab="player-stats"><span>ATTRIBUTES</span><strong>SKILLS</strong></button><button type="button" data-character-tab="player-gear"><span>FIELD</span><strong>KIT</strong></button><button type="button" data-character-tab="player-status"><strong>STATUS</strong><span class="nav-vitals" aria-label="Health and Resolve"><i class="nav-vital-health"><b></b></i><i class="nav-vital-resolve"><b></b></i></span></button></div><div class="compact-panel player-form identity-basics"><div class="identity-top-row"><div class="identity-primary-fields"><div class="identity-name-line"><label class="identity-designation-field"><span class="visually-hidden">Character name or Replicant serial designation</span><input data-character="name" placeholder="Enter your name" autocomplete="off"></label><label class="identity-nickname-field" id="replicantNicknameField" hidden><span class="visually-hidden">Replicant nickname</span><input data-character="nickname" placeholder="Nickname" autocomplete="off"></label></div><label class="identity-type-field"><span class="visually-hidden">Type</span><select data-character="type"><option value="" selected>Select Human / Replicant</option><option value="Human">Human</option><option value="Replicant">Replicant</option></select></label></div><button class="profile-picture-placeholder" id="openPortraitPicker" type="button" aria-label="Choose character portrait"><span class="profile-picture-icon" aria-hidden="true"></span><span class="profile-picture-prompt">SELECT<br>PORTRAIT</span></button></div><label class="identity-archetype-field"><span class="visually-hidden">Archetype</span><div class="field-with-info"><select data-character="archetype" id="archetypeSelect"><option value="">Select archetype</option></select><button type="button" class="info-link" data-reference-open="Archetypes" aria-label="Read about Archetypes" title="Read about Archetypes">i</button></div></label><label class="birth-date-field"><span id="birthDateLabel">Birth Date</span><input type="date" data-character="birthDate" aria-labelledby="birthDateLabel" autocomplete="bday"></label><label><span class="visually-hidden">Years on the force</span><select data-character="years" id="yearSelect"><option value="">Select experience</option><option>Rookie · 0–1 years</option><option>Seasoned · 2–7 years</option><option>Veteran · 8–15 years</option><option>Old-Timer · 16+ years</option></select></label></div><section class="compact-panel personal-history-panel" id="personalHistoryPanel" aria-labelledby="personalHistoryHeading">
@@ -214,7 +227,7 @@
         </form>
       </dialog>
       <dialog class="maximum-dialog currency-dialog" id="currencyDialog" aria-labelledby="currencyDialogTitle" tabindex="-1"><form method="dialog" class="maximum-dialog-form"><h2 id="currencyDialogTitle" tabindex="-1">EDIT PROMOTION POINTS</h2><div class="currency-stepper"><button class="outline-button currency-step" id="decreaseCurrency" type="button" aria-label="Decrease amount">−</button><input id="currencyDialogValue" type="number" min="0" step="1" inputmode="numeric" aria-label="Amount"><button class="outline-button currency-step" id="increaseCurrency" type="button" aria-label="Increase amount">+</button></div><div class="maximum-dialog-actions"><button class="outline-button" value="cancel">CANCEL</button><button class="outline-button" id="saveCurrency" type="button">SAVE</button></div></form></dialog>
-      <div class="app-version">BUILD 0.5.306</div>
+      <div class="app-version">BUILD 0.5.307</div>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
