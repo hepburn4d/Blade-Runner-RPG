@@ -194,6 +194,61 @@
 
   document.querySelectorAll('[data-go]').forEach(item => item.addEventListener('click', () => showView(item.dataset.go)));
 
+  // Game Runner NPC files — private browser-local records.
+  const runnerNpcStorageKey='br-runner-npc-files';
+  let runnerNpcFiles=[];
+  try{runnerNpcFiles=JSON.parse(localStorage.getItem(runnerNpcStorageKey)||'[]');}catch(_){runnerNpcFiles=[];}
+  if(!Array.isArray(runnerNpcFiles))runnerNpcFiles=[];
+  const runnerNpcDialog=document.getElementById('runnerNpcDialog');
+  const createRunnerNpcDialog=document.getElementById('createRunnerNpcDialog');
+  const runnerNpcList=document.getElementById('runnerNpcList');
+  const runnerNpcForm=document.getElementById('runnerNpcForm');
+  let editingRunnerNpcId=null;
+  function saveRunnerNpcFiles(){try{localStorage.setItem(runnerNpcStorageKey,JSON.stringify(runnerNpcFiles));}catch(_){}renderRunnerNpcFiles();}
+  function renderRunnerNpcFiles(){
+    if(!runnerNpcList)return;runnerNpcList.replaceChildren();
+    if(!runnerNpcFiles.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No NPC files recorded. Create an NPC to begin your personnel index.';runnerNpcList.append(empty);return;}
+    [...runnerNpcFiles].sort((x,y)=>(x.name||'').localeCompare(y.name||'')).forEach(npc=>{
+      const card=document.createElement('article');card.className='runner-npc-card';
+      const header=document.createElement('button');header.type='button';header.className='runner-npc-card-header';header.setAttribute('aria-expanded','false');
+      const title=document.createElement('strong');title.textContent=npc.name||'Unnamed NPC';
+      const role=document.createElement('small');role.textContent=npc.role||'PERSONNEL FILE';
+      const indicator=document.createElement('span');indicator.className='runner-npc-indicator';indicator.textContent='+';
+      const details=document.createElement('div');details.className='runner-npc-card-details';details.hidden=true;
+      header.append(document.createElement('span'));header.firstChild.className='runner-npc-card-copy';header.firstChild.append(title,role);header.append(indicator);
+      const addField=(label,value)=>{if(!value)return;const wrap=document.createElement('div');wrap.className='runner-npc-detail';const cap=document.createElement('span');cap.className='data-label';cap.textContent=label;const text=document.createElement('p');text.textContent=value;wrap.append(cap,text);details.append(wrap);};
+      addField('APPEARANCE / QUIRK',npc.appearance);addField('GOAL / MOTIVATION',npc.goal);addField('INVESTIGATION CONNECTION',npc.connection);
+      const actions=document.createElement('div');actions.className='runner-npc-actions';
+      const edit=document.createElement('button');edit.type='button';edit.className='outline-button';edit.textContent='EDIT';edit.addEventListener('click',()=>openRunnerNpcEditor(npc.id));
+      const remove=document.createElement('button');remove.type='button';remove.className='outline-button danger-outline';remove.textContent='DELETE';remove.addEventListener('click',()=>{runnerNpcFiles=runnerNpcFiles.filter(item=>item.id!==npc.id);saveRunnerNpcFiles();});
+      actions.append(edit,remove);details.append(actions);
+      header.addEventListener('click',()=>{details.hidden=!details.hidden;header.setAttribute('aria-expanded',String(!details.hidden));indicator.textContent=details.hidden?'+':'−';});
+      card.append(header,details);runnerNpcList.append(card);
+    });
+  }
+  function openRunnerNpcEditor(id){
+    editingRunnerNpcId=id||null;const npc=runnerNpcFiles.find(item=>item.id===id)||{};
+    document.getElementById('createRunnerNpcTitle').textContent=id?'EDIT NPC':'CREATE NPC';
+    document.getElementById('runnerNpcName').value=npc.name||'';
+    document.getElementById('runnerNpcRole').value=npc.role||'';
+    document.getElementById('runnerNpcAppearance').value=npc.appearance||'';
+    document.getElementById('runnerNpcGoal').value=npc.goal||'';
+    document.getElementById('runnerNpcConnection').value=npc.connection||'';
+    showDialogWithoutControlFocus(createRunnerNpcDialog);
+  }
+  document.getElementById('openRunnerNpcFiles')?.addEventListener('click',()=>{renderRunnerNpcFiles();showDialogWithoutControlFocus(runnerNpcDialog);});
+  document.getElementById('closeRunnerNpcDialog')?.addEventListener('click',()=>runnerNpcDialog?.close());
+  document.getElementById('createRunnerNpc')?.addEventListener('click',()=>openRunnerNpcEditor(null));
+  document.getElementById('closeCreateRunnerNpc')?.addEventListener('click',()=>createRunnerNpcDialog?.close());
+  runnerNpcForm?.addEventListener('submit',event=>{
+    event.preventDefault();const name=document.getElementById('runnerNpcName').value.trim();if(!name)return;
+    const record={id:editingRunnerNpcId||('npc-'+Date.now().toString(36)),name,role:document.getElementById('runnerNpcRole').value.trim(),appearance:document.getElementById('runnerNpcAppearance').value.trim(),goal:document.getElementById('runnerNpcGoal').value.trim(),connection:document.getElementById('runnerNpcConnection').value.trim()};
+    const index=runnerNpcFiles.findIndex(item=>item.id===record.id);if(index>=0)runnerNpcFiles[index]=record;else runnerNpcFiles.push(record);
+    saveRunnerNpcFiles();createRunnerNpcDialog?.close();renderRunnerNpcFiles();
+  });
+  renderRunnerNpcFiles();
+  document.getElementById('openRunnerRulesReference')?.addEventListener('click',()=>openPlayerReference('Archetypes'));
+
   // Persistent four-Shift clock.
   const shifts = ['MORNING','DAY','EVENING','NIGHT'];
   let shiftState = JSON.parse(localStorage.getItem('br-campaign-state') || localStorage.getItem('br-runner-shift') || '{"day":1,"shift":0}');
