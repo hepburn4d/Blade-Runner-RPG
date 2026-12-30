@@ -72,6 +72,9 @@
   const locationDescription=document.getElementById('locationDescription');
   const locationName=document.getElementById('locationName');
   const locationSector=document.getElementById('locationSector');
+  const locationTitle=document.getElementById('createLocationTitle');
+  const locationSaveButton=document.getElementById('saveLocation');
+  let editingLocationId=null;
   function renderRunnerLocations(){
     if(!locationList)return;
     locationList.replaceChildren();
@@ -88,15 +91,32 @@
       subline.append(placeText);
       if(location.sector){const sector=document.createElement('span');sector.textContent=location.sector;subline.append(sector);}
       details.append(environment,place,subline);top.append(details);
+      const actions=document.createElement('div');actions.className='runner-location-actions';
       const remove=document.createElement('button');remove.type='button';remove.className='outline-button danger-outline runner-location-delete';remove.textContent='DELETE';remove.setAttribute('aria-label','Delete '+(location.name||location.place));remove.addEventListener('click',()=>{runnerLocations=runnerLocations.filter(item=>item.id!==location.id);localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));renderRunnerLocations();});
-      top.append(remove);card.append(top);
+      const edit=document.createElement('button');edit.type='button';edit.className='outline-button runner-location-edit';edit.textContent='EDIT';edit.setAttribute('aria-label','Edit '+(location.name||location.place));edit.addEventListener('click',()=>openEditLocation(location.id));
+      actions.append(remove,edit);top.append(actions);card.append(top);
       if(location.description){const description=document.createElement('p');description.textContent=location.description;card.append(description);}
       locationList.append(card);
     });
   }
   function openCreateLocation(){
     if(!locationDialog)return;
+    editingLocationId=null;
+    if(locationTitle)locationTitle.textContent='CREATE LOCATION';
+    if(locationSaveButton)locationSaveButton.textContent='SAVE LOCATION';
     locationEnvironment.value='';locationPlace.value='';locationDescription.value='';locationName.value='';locationSector.value='';
+    showDialogWithoutControlFocus(locationDialog);
+  }
+  function openEditLocation(id){
+    const location=runnerLocations.find(item=>item.id===id);if(!location||!locationDialog)return;
+    editingLocationId=id;
+    if(locationTitle)locationTitle.textContent='EDIT LOCATION';
+    if(locationSaveButton)locationSaveButton.textContent='SAVE CHANGES';
+    locationEnvironment.value=location.environment||'';
+    locationPlace.value=location.place||'';
+    locationDescription.value=location.description||'';
+    locationName.value=location.name||'';
+    locationSector.value=location.sector||'';
     showDialogWithoutControlFocus(locationDialog);
   }
   document.getElementById('openCreateLocation')?.addEventListener('click',openCreateLocation);
@@ -109,10 +129,15 @@
   document.getElementById('saveLocation')?.addEventListener('click',()=>{
     const environment=locationEnvironment.value.trim(),place=locationPlace.value.trim(),description=locationDescription.value.trim(),name=locationName.value.trim(),sector=locationSector.value;
     if(!environment||!place){(!environment?locationEnvironment:locationPlace).focus();return;}
-    runnerLocations.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,environment,place,sector,description,createdAt:new Date().toISOString()});
+    if(editingLocationId){
+      const index=runnerLocations.findIndex(item=>item.id===editingLocationId);
+      if(index>=0)runnerLocations[index]={...runnerLocations[index],name,environment,place,sector,description,updatedAt:new Date().toISOString()};
+    }else{
+      runnerLocations.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,environment,place,sector,description,createdAt:new Date().toISOString()});
+    }
     runnerLocations.sort((x,y)=>(x.name||x.place).localeCompare(y.name||y.place,undefined,{sensitivity:'base'}));
     try{localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));}catch(_){}
-    renderRunnerLocations();locationDialog.close();
+    renderRunnerLocations();editingLocationId=null;locationDialog.close();
   });
   renderRunnerLocations();
 
