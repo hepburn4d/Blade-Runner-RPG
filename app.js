@@ -612,7 +612,7 @@
     const originText=document.getElementById('personalHistoryOriginText');
     if(originBlock){originBlock.hidden=!origin;if(originText)originText.textContent=origin;}
     const when=get('memoryWhen'),who=get('memoryWho'),where=get('memoryWhere'),what=get('memoryWhat'),feeling=get('memoryFeeling'),memory=get('memory');
-    const hasMemory=[when,who,where,what,feeling,memory].some(Boolean);
+    const hasMemory=[origin,when,who,where,what,feeling,memory].some(Boolean);
     title.textContent=hasMemory?'A memory worth keeping.':'Your story begins here.';
     if(memory)addHistoryText(story,memory,'personal-history-free-text');
     const selected=[when,who,where,what,feeling].filter(Boolean);
