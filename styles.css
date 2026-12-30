@@ -5837,3 +5837,36 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .personal-history-editor-actions{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:14px}
 .personal-history-editor-actions .outline-button{margin:0!important;width:50%;height:72px;min-height:72px;flex:1 1 0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 12px}
 .personal-history-random,.personal-history-done{margin:0!important}
+
+
+/* BUILD 0.5.416 — keep approach heading on one line and choice controls aligned. */
+.case-approach-options{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+}
+.case-approach-options>strong{
+  grid-column:1/-1;
+  display:block;
+  white-space:nowrap;
+  min-width:0;
+  font-size:clamp(12px,3.2vw,16px);
+  letter-spacing:1px;
+}
+.case-approach-option{width:100%;min-width:0}
+.case-challenge-controls{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+}
+.case-challenge-controls button{
+  min-width:0;
+  width:100%;
+  padding:9px 4px;
+  font-size:clamp(9px,2.5vw,12px);
+  line-height:1.35;
+  letter-spacing:.45px;
+}
+@media(max-width:600px){
+  .case-challenge-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .case-challenge-controls button:last-child{grid-column:auto}
+}
