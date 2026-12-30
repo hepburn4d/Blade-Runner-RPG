@@ -344,10 +344,18 @@ function resolveChallenge(c,pr,scene,action,result){
  });
  const relatedById=new Map();
  indices.forEach(i=>{
-  const discovery=(c.discoveries||[]).find(x=>x.clueIndex===i),link=(c.caseLinks||[]).find(x=>x.clueIndex===i);
-  const relatedId=discovery?.caseId||link?.caseId;if(!relatedId)return;
-  const wasCold=previouslyColdCases.has(relatedId),isReopen=wasCold&&((c.caseLinks||[]).some(x=>x.caseId===relatedId&&x.clueIndex===i&&x.kind==='reopens'));
-  if(!previouslyUnlockedCases.has(relatedId)||isReopen)relatedById.set(relatedId,{caseId:relatedId,title:get(relatedId)?.title||relatedId,reopened:isReopen,reason:discovery?.trigger||link?.message||link?.text||'A newly discovered clue connects this file to the investigation.'});
+  const signals=[
+   ...(c.discoveries||[]).filter(x=>x.clueIndex===i).map(x=>({caseId:x.caseId,reason:x.trigger||'A newly discovered clue connects this file to the investigation.',reopened:false})),
+   ...(c.caseLinks||[]).filter(x=>x.clueIndex===i).map(x=>({caseId:x.caseId,reason:x.message||x.text||'A newly discovered clue connects this file to the investigation.',reopened:x.kind==='reopens'}))
+  ];
+  signals.forEach(signal=>{
+   const relatedId=signal.caseId,wasCold=previouslyColdCases.has(relatedId),isReopen=signal.reopened&&wasCold;
+   if(!previouslyUnlockedCases.has(relatedId)||isReopen){
+    const current=relatedById.get(relatedId);
+    if(!current||(!current.reason&&signal.reason))relatedById.set(relatedId,{caseId:relatedId,title:get(relatedId)?.title||relatedId,reopened:isReopen,reason:signal.reason});
+    else if(isReopen)current.reopened=true;
+   }
+  });
  });
  const crossCaseLeads=[...relatedById.values()];
  pr.sceneResults=pr.sceneResults||{};pr.sceneResults[action.id]={result,text,bonus,unlocked:newlyUnlocked,unlockDetails,crossCaseLeads,requestedUnlocks:requested};
