@@ -1,4 +1,4 @@
-/* BUILD 0.5.417 — concealed case-file discovery and staged authorisation. */
+/* BUILD 0.5.418 — location-level rewards and conditional case controls. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations';
@@ -107,6 +107,107 @@ function attachCasePhotoEvidence(){
   });
  });
 }
+function renderLocationRewards(panel,c,pr,scene){
+ if(state.mode!=='solo')return;
+ const results=pr.sceneResults||{},resolvedHere=(scene.actions||[]).some(action=>!!results[action.id]);
+ pr.rewardChecklist=pr.rewardChecklist||{};
+ pr.rewardApplications=pr.rewardApplications||{};
+ pr.rewardLocationByType=pr.rewardLocationByType||{};
+ const locationRecords=Object.entries(pr.rewardApplications).filter(([id,record])=>record?.locationId===scene.id);
+ const legacyBundleApplied=!!(pr.conclusionResult?.rewardApplied||pr.conclusionResult?.pointsApplied);
+ const finalId=c.finalScene||(c.scenes||[]).slice(-1)[0]?.id;
+ const successful=pr.caseOutcome==='success'||(pr.conclusionResult&&pr.conclusionResult.tier!=='critical-failure');
+ const definitions=[
+  {id:'promotionDuty',kind:'promotion',amount:1,title:'PROFESSIONAL DUTY',detail:'Award when this location involved apprehending a suspect, stopping serious harm, protecting an officer, preserving or uploading important evidence, or another significant duty.'},
+  {id:'humanityCompassion',kind:'humanity',amount:1,title:'COMPASSION',detail:'Award when the investigator took a personal risk, protected someone vulnerable, made a meaningful personal connection or tried to talk someone down.'},
+  {id:'humanityPersonal',kind:'humanity',amount:1,title:'PERSONAL GROWTH',detail:'Award for meaningful interaction with a Key Memory or Key Relationship, conscience-led refusal, meaningful Downtime or a significant change in perspective.'}
+ ];
+ if(!resolvedHere&&!locationRecords.length&&!(scene.id===finalId&&successful))return;
+ const box=el('section','case-location-rewards');
+ box.append(el('span','data-label','LOCATION REWARDS · OPTIONAL SOLO AWARDS'));
+ box.append(el('p','case-location-rewards-note','Record a reward here when the action at this location qualifies. Each category can be awarded once per case.'));
+ let visibleRows=0;
+ if(!legacyBundleApplied){
+  if(!pr.investigationMilestoneAwarded&&(pr.found||[]).length>=2){
+   visibleRows++;
+   const row=el('article','case-location-reward-row');
+   row.append(el('strong','','INVESTIGATIVE PROGRESS · +1 PROMOTION POINT'));
+   para(row,'Two or more distinct clues have advanced the investigation.');
+   const button=el('button','outline-button case-location-reward-button','AWARD +1 PROMOTION POINT');
+   button.type='button';
+   button.addEventListener('click',()=>{
+    const payload={promotion:1,humanity:0,caseId:c.id,caseTitle:c.title};
+    window.dispatchEvent(new CustomEvent('br-solo-award-points',{detail:payload}));
+    if(!payload.applied){para(row,'No character accepted this award. Select an active character and try again.');return}
+    pr.investigationMilestoneAwarded=true;pr.investigationMilestoneAt=new Date().toISOString();
+    pr.investigationMilestoneApplied=payload.applied.promotion;
+    pr.rewardApplications.investigationProgress={locationId:scene.id,...payload.applied,recordedAt:new Date().toISOString()};
+    pr.rewardLocationByType.investigationProgress=scene.id;
+    state.progress[c.id]=pr;save();render();
+   });
+   row.append(button);box.append(row);
+  }
+  definitions.forEach(def=>{
+   const applied=pr.rewardApplications[def.id];
+   if(applied){
+    if(applied.locationId===scene.id){
+     visibleRows++;
+     const earned=el('article','case-location-reward-earned');
+     earned.append(el('strong','',def.title+' · +1 '+(def.kind==='promotion'?'PROMOTION POINT':'HUMANITY POINT')));
+     earned.append(el('small','','AWARDED AT THIS LOCATION'));
+     box.append(earned);
+    }
+    return;
+   }
+   visibleRows++;
+   const row=el('article','case-location-reward-row');
+   row.append(el('strong','',def.title+' · +1 '+(def.kind==='promotion'?'PROMOTION POINT':'HUMANITY POINT')));
+   para(row,def.detail);
+   const previouslySelected=!!pr.rewardChecklist[def.id];
+   const button=el('button','outline-button case-location-reward-button',previouslySelected?'APPLY SELECTED AWARD':'AWARD AT THIS LOCATION');
+   button.type='button';
+   button.addEventListener('click',()=>{
+    const payload={promotion:def.kind==='promotion'?1:0,humanity:def.kind==='humanity'?1:0,caseId:c.id,caseTitle:c.title};
+    window.dispatchEvent(new CustomEvent('br-solo-award-points',{detail:payload}));
+    if(!payload.applied){para(row,'No character accepted this award. Select an active character and try again.');return}
+    pr.rewardChecklist[def.id]=true;
+    pr.rewardApplications[def.id]={locationId:scene.id,...payload.applied,recordedAt:new Date().toISOString()};
+    pr.rewardLocationByType[def.id]=scene.id;
+    state.progress[c.id]=pr;save();render();
+   });
+   row.append(button);box.append(row);
+  });
+  const caseCompleted=state.completed.includes(c.id)&&successful;
+  if(scene.id===finalId&&caseCompleted){
+   const applied=pr.rewardApplications.clearedCase;
+   if(applied){
+    if(applied.locationId===scene.id){
+     visibleRows++;
+     const earned=el('article','case-location-reward-earned');
+     earned.append(el('strong','','CLEARED CASE · +1 PROMOTION POINT'),el('small','','AWARDED AT FINAL LOCATION'));
+     box.append(earned);
+    }
+   }else{
+    visibleRows++;
+    const row=el('article','case-location-reward-row');
+    row.append(el('strong','','CLEARED CASE · +1 PROMOTION POINT'));
+    para(row,'Award once the case has been successfully concluded.');
+    const button=el('button','outline-button case-location-reward-button','AWARD +1 PROMOTION POINT');
+    button.type='button';
+    button.addEventListener('click',()=>{
+     const payload={promotion:1,humanity:0,caseId:c.id,caseTitle:c.title};
+     window.dispatchEvent(new CustomEvent('br-solo-award-points',{detail:payload}));
+     if(!payload.applied){para(row,'No character accepted this award. Select an active character and try again.');return}
+     pr.rewardApplications.clearedCase={locationId:scene.id,...payload.applied,recordedAt:new Date().toISOString()};
+     state.progress[c.id]=pr;save();render();
+    });
+    row.append(button);box.append(row);
+   }
+  }
+ }
+ if(legacyBundleApplied)return;
+ if(visibleRows||locationRecords.length)panel.append(box);
+}
 function renderScenePhotoEvidence(panel,c,scene){
  const photo=scene.photoEvidence;if(!photo)return;
  const box=el('section','case-photo-evidence');
@@ -119,11 +220,7 @@ function renderScenePhotoEvidence(panel,c,scene){
 
 function renderSceneAssets(panel,c,scene,pr){
  const names=new Set(scene.npcs||[]),isSentinel=String(scene.name||'').toLowerCase().includes('sentinel')||scene.id===c.finalScene,news=isSentinel?(c.newspaperRefs||[]).map(id=>papers.find(x=>x.id===id)).filter(Boolean):[],tasks=el('section','case-field-tasks');
- tasks.append(el('span','data-label','GAME RUNNER FIELD CHECKLIST'));
- const people=el('article','case-task-card case-task-npc');people.append(el('strong','','NPCs / PEOPLE'));
- if(names.size){const records=read(NK);[...names].forEach(name=>{const npc=records.find(x=>(x.name||'').trim().toLowerCase()===name.trim().toLowerCase()),attitude=['FAVOURABLE','INDIFFERENT','HOSTILE'].includes(npc?.attitude)?npc.attitude:'INDIFFERENT',line=el('p','',name+' · '+attitude);people.append(line);if(attitude!=='INDIFFERENT')people.append(el('small','case-contact-effect',attitude==='FAVOURABLE'?'FAVOURABLE CONTACT · Apply Advantage to an appropriate check when this person actively helps. Their support may come with expectations.':'HOSTILE CONTACT · Apply Disadvantage to an appropriate cooperative check when their opposition matters. Their hostility may still create leverage or open a rival route.'))});people.append(el('small','','Use the contact’s attitude only when their help or opposition genuinely affects the action.'))}else people.append(el('p','','No named NPC is assigned to this scene.'));tasks.append(people);
- const map=(c.mapScenes||[]).find(m=>normalizeLocationName(m.location)===normalizeLocationName(scene.mapLocation||scene.name)),mapCard=el('article','case-task-card case-task-map');mapCard.append(el('strong','','MAP SETUP'));
- if(map){mapCard.append(el('p','',map.location+' · '+map.size+' MAP REQUIRED'),el('small','',map.setup||map.purpose||'Prepare the relevant map for this scene.'))}else mapCard.append(el('p','','No physical map setup required'),el('small','','This scene can be run using its description and investigation actions.'));tasks.append(mapCard);
+ if(state.mode==='runner'&&names.size){const people=el('article','case-task-card case-task-npc');people.append(el('strong','','NPCs / PEOPLE'));const records=read(NK);[...names].forEach(name=>{const npc=records.find(x=>(x.name||'').trim().toLowerCase()===name.trim().toLowerCase()),attitude=['FAVOURABLE','INDIFFERENT','HOSTILE'].includes(npc?.attitude)?npc.attitude:'INDIFFERENT',line=el('p','',name+' · '+attitude);people.append(line);if(attitude!=='INDIFFERENT')people.append(el('small','case-contact-effect',attitude==='FAVOURABLE'?'FAVOURABLE CONTACT · Apply Advantage to an appropriate check when this person actively helps. Their support may come with expectations.':'HOSTILE CONTACT · Apply Disadvantage to an appropriate cooperative check when their opposition matters. Their hostility may still create leverage or open a rival route.'))});people.append(el('small','','Use the contact’s attitude only when their help or opposition genuinely affects the action.'));tasks.append(people)}
  if(scene.photoEvidence&&state.mode==='runner'){const photoNotes=el('article','case-task-card case-task-photo-notes');photoNotes.append(el('strong','','PHOTOGRAPH ANALYSIS · GAME RUNNER ONLY'));(scene.photoEvidence.gameRunnerNotes||[]).forEach(note=>photoNotes.append(el('p','',note)));photoNotes.append(el('small','', 'Visible observations and proposed interpretations are separated in the evidence index. Do not treat uncertain details as established facts.'));tasks.append(photoNotes)}
  if(news.length){const newsCard=el('article','case-task-card case-task-cards');newsCard.append(el('strong','','NEWSPAPER / HANDOUT'));news.forEach(n=>{newsCard.append(el('p','',n.title+' · '+n.smog+' SMOG · '+n.temperature),el('small','',n.topics.join(' / ')))});tasks.append(newsCard)}
  (c.setPieces||[]).filter(x=>x.sceneId===scene.id).forEach(piece=>{const item=el('article','case-task-card case-task-cards');item.append(el('strong','',piece.type||'FIELD SET PIECE'));para(item,piece.trigger||'A dramatic event may occur here.');if(piece.cards)para(item,piece.cards);if(piece.objective)para(item,piece.objective);if(piece.after)para(item,piece.after);const chaseType=piece.chaseType||(/FOOT CHASE/i.test(piece.type||'')?'foot':/GROUND VEHICLE CHASE/i.test(piece.type||'')?'ground':/AERIAL VEHICLE CHASE/i.test(piece.type||'')?'aerial':'');if(chaseType){const chaseKey=piece.id||c.id+'-'+scene.id+'-'+chaseType;const chaseButton=el('button','outline-button case-start-chase','START '+chaseType.toUpperCase()+' CHASE');chaseButton.type='button';const chaseHost=el('div','case-chase-mount');chaseHost.hidden=true;chaseButton.addEventListener('click',()=>{chaseHost.hidden=!chaseHost.hidden;if(!chaseHost.dataset.ready&&window.BRChase){window.BRChase.mount(chaseHost,{type:chaseType,storageKey:'br-case-setpiece-'+c.id+'-'+chaseKey});chaseHost.dataset.ready='true';pr.heatAppliedSetPieces=pr.heatAppliedSetPieces||[];if(piece.heatDelta&&!pr.heatAppliedSetPieces.includes(chaseKey)){pr.heatAppliedSetPieces.push(chaseKey);requestCaseHeatChange(c,piece.heatDelta,piece.heatReason||'The pursuit is visible to the public and draws attention.','case-chase');state.progress[c.id]=pr;save()}}});item.append(chaseButton,chaseHost)}
@@ -160,7 +257,7 @@ function renderConclusion(p,c,pr){
   const panel=el('section','case-decision-summary');panel.append(el('strong','','RDU OPERATIONAL BRIEF'));
   para(panel,br.assignment);para(panel,'TARGET STATUS · '+br.target);para(panel,'OPERATIONAL OBJECTIVE · '+br.objective);
   const disposition=el('div','case-disposition-panel');disposition.append(el('h4','','FINAL DISPOSITION'));
-  para(disposition,'Record the operational decision. This is a campaign consequence tracker, not a core game mechanic.');
+  para(disposition,'Record the operational decision that matches what happened in the investigation.');
   const select=el('select','case-assessment-select');select.setAttribute('aria-label','Replicant or suspect disposition');
   const placeholder=el('option','','SELECT FINAL DISPOSITION');placeholder.value='';select.append(placeholder);
   br.options.forEach(([id,title,summary,flag])=>{const o=el('option','',title);o.value=id;select.append(o)});
@@ -168,35 +265,43 @@ function renderConclusion(p,c,pr){
   const detail=el('p','case-disposition-detail');
   const updateDetail=()=>{const opt=br.options.find(x=>x[0]===select.value);detail.textContent=opt?opt[2]:saved?'Previously recorded: '+saved.title:'Choose the outcome that matches what happened in play.'};
   updateDetail();select.addEventListener('change',updateDetail);disposition.append(select,detail);
-  const orderLabel=el('label','case-reward-check');const order=el('input');order.type='checkbox';order.checked=!!pr.retirementOrderIssued;order.addEventListener('change',()=>{pr.retirementOrderIssued=order.checked;state.progress[c.id]=pr;save();const retire=br.options.find(x=>x[0]==='retire');const option=select.querySelector('option[value="retire"]');if(option)option.disabled=!order.checked;});orderLabel.append(order,el('span','','OFFICIAL LAPD RETIREMENT ORDER ISSUED AND VERIFIED · Required before recording Quell’s retirement.'));if(!br.options.some(x=>x[0]==='retire'))orderLabel.hidden=true;disposition.append(orderLabel);
-  const retireOption=select.querySelector('option[value="retire"]');if(retireOption)retireOption.disabled=!pr.retirementOrderIssued;
+  const isLastLight=c.id==='the-last-light';
+  const orderRequestNote=el('p','case-retirement-order-note');
+  orderRequestNote.textContent='RESOURCE REQUEST · DEPUTY CHIEF · 1 SHIFT · 2 PROMOTION POINTS · CONNECTIONS CHECK. A request is not an approval.';
+  const orderLabel=el('label','case-reward-check');
+  const order=el('input');order.type='checkbox';order.checked=!!pr.retirementOrderIssued;
+  orderLabel.append(order,el('span','','HOLDEN HAS ISSUED THE OFFICIAL LAPD RETIREMENT ORDER THROUGH FORMAL CHANNELS.'));
+  const updateRetirementControls=()=>{
+   const requesting=isLastLight&&select.value==='order',executing=isLastLight&&select.value==='retire';
+   orderRequestNote.hidden=!requesting;
+   orderLabel.hidden=!(isLastLight&&!!pr.retirementOrderRequestedAt&&(requesting||executing));
+   const retireOption=select.querySelector('option[value="retire"]');
+   if(retireOption&&isLastLight)retireOption.disabled=!pr.retirementOrderRequestedAt||!pr.retirementOrderIssued;
+   record.disabled=!select.value||(executing&&(!pr.retirementOrderRequestedAt||!pr.retirementOrderIssued))||(requesting&&!!pr.retirementOrderIssued);
+   record.textContent=requesting?(pr.retirementOrderIssued?'ORDER APPROVED · SELECT FINAL OUTCOME':'SUBMIT ORDER REQUEST'):executing?'RECORD RETIREMENT':'RECORD DISPOSITION';
+  };
+  order.addEventListener('change',()=>{if(!pr.retirementOrderRequestedAt)return;pr.retirementOrderIssued=order.checked;state.progress[c.id]=pr;save();updateRetirementControls()});
+  disposition.append(select,detail,orderRequestNote,orderLabel);
   if(saved){const recorded=el('p','case-disposition-detail');recorded.textContent='RECORDED · '+saved.title+' · '+new Date(saved.at).toLocaleDateString();disposition.append(recorded)}
-  const record=el('button','outline-button','RECORD DISPOSITION');record.type='button';record.disabled=!select.value||(select.value==='retire'&&!pr.retirementOrderIssued);
-  select.addEventListener('change',()=>{record.disabled=!select.value||(select.value==='retire'&&!pr.retirementOrderIssued)});
-  record.addEventListener('click',()=>{const chosen=br.options.find(x=>x[0]===select.value);if(!chosen)return;if(chosen[0]==='retire'&&!pr.retirementOrderIssued)return;pr.disposition={choice:chosen[0],title:chosen[1],summary:chosen[2],consequence:chosen[3],at:new Date().toISOString()};state.progress[c.id]=pr;state.dispositionLedger=state.dispositionLedger||{};state.dispositionLedger[c.id]={caseTitle:c.title,...pr.disposition};save();render()});disposition.append(record);panel.append(disposition);box.append(panel);
+  const record=el('button','outline-button','RECORD DISPOSITION');record.type='button';
+  select.addEventListener('change',()=>{updateDetail();updateRetirementControls()});
+  record.addEventListener('click',()=>{
+   const chosen=br.options.find(x=>x[0]===select.value);if(!chosen)return;
+   if(isLastLight&&chosen[0]==='order'){pr.retirementOrderRequestedAt=new Date().toISOString()}
+   if(isLastLight&&chosen[0]==='retire'&&(!pr.retirementOrderRequestedAt||!pr.retirementOrderIssued))return;
+   pr.disposition={choice:chosen[0],title:chosen[1],summary:chosen[2],consequence:chosen[3],at:new Date().toISOString()};
+   state.progress[c.id]=pr;state.dispositionLedger=state.dispositionLedger||{};
+   state.dispositionLedger[c.id]={caseTitle:c.title,...pr.disposition,retirementOrderIssued:!!pr.retirementOrderIssued};
+   save();render()
+  });
+  disposition.append(record);updateRetirementControls();panel.append(disposition);box.append(panel);
  }
  if(pr.conclusionResult){
   const r=pr.conclusionResult,success=r.tier!=='critical-failure',cls=success?'assessment-success':'assessment-failed';
   const out=el('div','case-assessment-result '+cls);out.append(el('strong','',r.tier==='critical-success'?'CONCLUSION · COMPLETE':r.tier==='success'?'CONCLUSION · SUPPORTED':'CONCLUSION · NOT ESTABLISHED'),el('p','',r.score+' OF 4 CONCLUSION QUESTIONS CORRECT'));
   para(out,r.score===4?'Your reading of the evidence is consistent across all four questions.':r.score>=2?'The central account is supported, although some details remain uncertain.':'The evidence has not established the central account. Keep the distinction between a failed conclusion and professional misconduct.');box.append(out);
   if(pr.relationshipChoiceTitle){const d=el('div','case-decision-summary');d.append(el('strong','','YOUR CASE DECISION'),el('p','',pr.relationshipChoiceTitle));(pr.relationshipChanges||[]).forEach(x=>para(d,x.npc+' · '+x.previous+' → '+x.current+' · '+x.note));box.append(d)}
-  if(r.pointsApplied){const legacy=el('div','case-points-applied');legacy.append(el('strong','','EARLIER REWARD ALREADY APPLIED'),el('p','', 'This case was rewarded under an earlier build. It will not be paid again. Future cases use the milestone reward cadence.'));box.append(legacy)}
-  else if(r.rewardApplied){const done=el('div','case-points-applied');done.append(el('strong','','MILESTONE REWARDS APPLIED'),el('p','',(r.appliedPromotion>=0?'+':'')+r.appliedPromotion+' Promotion Points · '+(r.appliedHumanity>=0?'+':'')+r.appliedHumanity+' Humanity Points.'));box.append(done)}
-  else{
-   pr.rewardChecklist=pr.rewardChecklist||{promotionDuty:false,humanityCompassion:false,humanityPersonal:false};
-   const progressPP=!pr.investigationMilestoneAwarded&&(pr.found||[]).length>=2?1:0,clearPP=success?1:0,previousProgressPP=pr.investigationMilestoneAwarded?1:0;
-   const rewards=el('section','case-milestone-rewards');rewards.append(el('span','data-label','SOLO CAMPAIGN · MILESTONE REWARDS'),el('h4','','PROMOTION POINTS'));
-   const progressLine=el('p','case-reward-line');progressLine.append(el('strong','',(previousProgressPP?'+1 ALREADY AWARDED':'+'+progressPP)+' · INVESTIGATIVE PROGRESS'),document.createTextNode(previousProgressPP?'Awarded during the investigation when the evidence first advanced the case.':progressPP?'Two or more distinct clues recovered and used to move the case forward.':'Earned at closure when at least two distinct clues have been recovered.'));rewards.append(progressLine);
-   const clearLine=el('p','case-reward-line');clearLine.append(el('strong','', '+ '+clearPP+' · CLEARED CASE BONUS'),document.createTextNode(clearPP?'The case was successfully concluded.':'Only awarded for a successful case conclusion.'));rewards.append(clearLine);
-   const dutyLabel=el('label','case-reward-check');const duty=el('input');duty.type='checkbox';duty.checked=!!pr.rewardChecklist.promotionDuty;duty.addEventListener('change',()=>{pr.rewardChecklist.promotionDuty=duty.checked;state.progress[c.id]=pr;save();refreshRewardTotal()});dutyLabel.append(duty,el('span','','+1 · PROFESSIONAL DUTY — You reported a fugitive to the RDU, apprehended a suspect, prevented serious harm, protected an officer, uploaded important evidence, reported proven officer misconduct or passed a Replicant Baseline Test.'));rewards.append(dutyLabel);
-   rewards.append(el('h4','','HUMANITY POINTS'));
-   const compassion=el('label','case-reward-check');const compassionInput=el('input');compassionInput.type='checkbox';compassionInput.checked=!!pr.rewardChecklist.humanityCompassion;compassionInput.addEventListener('change',()=>{pr.rewardChecklist.humanityCompassion=compassionInput.checked;state.progress[c.id]=pr;save();refreshRewardTotal()});compassion.append(compassionInput,el('span','','+1 · COMPASSION — You took a personal risk, protected someone vulnerable, made a meaningful connection or tried to talk someone down.'));rewards.append(compassion);
-   const personal=el('label','case-reward-check');const personalInput=el('input');personalInput.type='checkbox';personalInput.checked=!!pr.rewardChecklist.humanityPersonal;personalInput.addEventListener('change',()=>{pr.rewardChecklist.humanityPersonal=personalInput.checked;state.progress[c.id]=pr;save();refreshRewardTotal()});personal.append(personalInput,el('span','','+1 · PERSONAL GROWTH — You engaged with a Key Memory or Key Relationship, refused an order on conscience, chose not to upload evidence to protect someone, played meaningful Downtime, learned something that changed your view or failed a Replicant Baseline Test.'));rewards.append(personal);
-   const totals=el('div','case-reward-total');const summary=el('strong','');const detail=el('small','');totals.append(summary,detail);rewards.append(totals);
-   function refreshRewardTotal(){const pp=progressPP+clearPP+(pr.rewardChecklist.promotionDuty?1:0),hp=(pr.rewardChecklist.humanityCompassion?1:0)+(pr.rewardChecklist.humanityPersonal?1:0);summary.textContent=(previousProgressPP?'+1 PP ALREADY AWARDED · ':'')+'READY TO CLAIM · '+pp+' PROMOTION POINTS · '+hp+' HUMANITY POINTS';detail.textContent='Maximum across this case: 3 Promotion Points and 2 Humanity Points. The investigative milestone may already have been applied during play.'}
-   refreshRewardTotal();
-   const apply=el('button','outline-button case-conclusion-apply','APPLY MILESTONE REWARDS TO CURRENT CHARACTER');apply.type='button';apply.addEventListener('click',()=>{if(r.rewardApplied)return;const promotion=progressPP+clearPP+(pr.rewardChecklist.promotionDuty?1:0),humanity=(pr.rewardChecklist.humanityCompassion?1:0)+(pr.rewardChecklist.humanityPersonal?1:0),payload={promotion,humanity,caseId:c.id,caseTitle:c.title};window.dispatchEvent(new CustomEvent('br-solo-award-points',{detail:payload}));if(!payload.applied){para(rewards,'No active character accepted the award. Open a character file and try again.');return}r.rewardApplied=true;r.appliedPromotion=payload.applied.promotion;r.appliedHumanity=payload.applied.humanity;r.awardedAt=new Date().toISOString();state.progress[c.id]=pr;save();render()});rewards.append(apply);box.append(rewards);
-  }
+  if((pr.promotionLosses||[]).length){
   const losses=el('section','case-promotion-losses');losses.append(el('span','data-label','PROFESSIONAL CONDUCT · PROMOTION POINT LOSSES'),el('h4','','RECORD A KNOWN BREACH'));
   para(losses,'Only record a loss when the RDU learns of the incident through a witness, officer or report. Each recorded loss is −1 Promotion Point. Make a CONNECTIONS check for each recorded breach; on a failure, Holden assigns a disciplinary action.');
   const reasons=[['fugitive','Failed to apprehend a wanted fugitive when given the opportunity.'],['authority','Abused authority or acted unbecomingly as an officer.'],['order','Ignored or directly violated an order.'],['equipment','Lost LAPD-issued equipment.'],['innocent','Harmed or killed an innocent suspect or bystander.'],['media','Allowed negative media exposure or public controversy.'],['confidentiality','Exposed confidential case information to the media.'],['wallace','Accused Wallace Corp of wrongdoing without evidence.'],['baseline','Failed a Replicant Baseline Test.']];
@@ -231,6 +336,7 @@ lossButton.addEventListener('click',()=>{const selected=reasons.find(x=>x[0]===l
    }
    losses.append(item);
   });box.append(losses);
+  }
   const report=el('div','case-conclusion-debrief');label(report,'CHIEF’S FINAL REPORT');para(report,c.truth);box.append(report);p.append(box);return;
  }
  const form=el('div','case-conclusion-form'),submit=el('button','outline-button case-conclusion-submit','SUBMIT CASE CONCLUSION');submit.type='button';
@@ -533,7 +639,8 @@ function renderInvestigation(p,c,pr){
  const map=(c.mapScenes||[]).find(x=>x.location===(scene.mapLocation||scene.name));if(map){const setup=el('section','case-map-setup');setup.append(el('span','data-label','MAP DEPLOYMENT REQUIRED'),el('h4','',map.location+' · '+map.size+' MAP'));para(setup,map.setup);label(setup,'SCENE OBJECTIVES');para(setup,map.objectives);if(map.trigger){label(setup,'POTENTIAL COMPLICATION');para(setup,map.trigger)}panel.append(setup)}
 
  label(panel,'ACTIONS / CHALLENGES');
- (scene.actions||[]).forEach(action=>{const row=el('article','case-challenge');row.append(el('h4','',action.title||'Investigate'));para(row,action.prompt||'Choose a method that fits the evidence and the investigator’s plan.');const suggestions=suggestedChecksFor(action,scene,c,pr);const approachOptions=action.approaches?.length?action.approaches:suggestions.map(([skill,detail])=>({id:String(skill).toLowerCase().replace(/[^a-z0-9]+/g,'-'),title:skill,detail,skill}));const chosenApproach=pr.actionApproaches?.[action.id]||'';if(approachOptions.length){const approachBox=el('div','case-approach-options');approachBox.append(el('strong','','CHOOSE YOUR APPROACH'));const existingOutcome=results[action.id];if(existingOutcome){const used=approachOptions.find(x=>x.id===existingOutcome.approach);if(used)para(approachBox,'APPROACH USED · '+used.title+' — '+used.detail)}else approachOptions.forEach(option=>{const button=el('button','case-approach-option'+(chosenApproach===option.id?' selected':''));button.type='button';button.append(el('strong','',option.title),el('small','',option.detail));button.addEventListener('click',()=>{pr.actionApproaches=pr.actionApproaches||{};pr.actionApproaches[action.id]=option.id;state.progress[c.id]=pr;save();render()});approachBox.append(button)});row.append(approachBox)}if(suggestions.length&&!approachOptions.length){const hint=el('div','case-suggested-checks');hint.append(el('strong','','SUGGESTED CHECKS'));suggestions.forEach(([skill,reason])=>{const line=el('p','');line.append(el('b','',skill+' · '),document.createTextNode(reason));hint.append(line)});row.append(hint)}const outcome=results[action.id];if(outcome){row.classList.add('resolved');label(row,outcome.result==='strong'?'STRONG SUCCESS':outcome.result==='success'?'SUCCESS':'COMPLICATION');para(row,outcome.text);if(/\b(chase|pursu(?:e|it|ing)|flee|escape in the vehicle)\b/i.test(outcome.text||'')){const chaseToggle=el('button','outline-button case-start-chase','CHASE INITIATED · OPEN CHASE SEQUENCE');chaseToggle.type='button';const chaseHost=el('div','case-chase-mount');chaseHost.hidden=true;chaseToggle.addEventListener('click',()=>{chaseHost.hidden=!chaseHost.hidden;if(!chaseHost.dataset.ready&&window.BRChase){window.BRChase.mount(chaseHost,{type:/foot|on foot|running/i.test(outcome.text)?'foot':'ground',storageKey:'br-case-chase-'+c.id+'-'+scene.id+'-'+action.id});chaseHost.dataset.ready='true'}});row.append(chaseToggle,chaseHost)}if(outcome.milestoneReward){const notice=el('div','case-milestone-awarded');notice.append(el('strong','',outcome.milestoneReward.promotion>0?'MILESTONE REACHED · +1 PROMOTION POINT':'MILESTONE REACHED'),el('small','',outcome.milestoneReward.reason));row.append(notice)}if(outcome.bonus&&meaningfulOutcomeBonus(outcome.text,outcome.bonus))para(row,'ADDITIONAL DISCOVERY: '+outcome.bonus);if(outcome.unlocked?.length){ const links=el('div','case-unlock-reasons');links.append(el('strong','','NEXT LOCATION'+(outcome.unlocked.length>1?'S':''))); (outcome.unlockDetails||outcome.unlocked.map(id=>({id,evidenceIndices:[],reason:scenes.find(x=>x.id===id)?.unlockLead||''}))).forEach(detail=>{  const target=scenes.find(x=>x.id===detail.id),item=el('article','case-unlock-card');item.append(el('h5','',target?.name||detail.id));  const evidenceNames=[...new Set((detail.evidenceIndices||[]).map(i=>c.clues?.[i]?.[0]).filter(Boolean))].filter(name=>!clueNameAlreadyInText(name,outcome.text));  if(evidenceNames.length){const basis=el('p','case-unlock-basis');basis.append(el('b','','EVIDENCE · '),document.createTextNode(evidenceNames.join(' / ')));item.append(basis)}if(detail.reason){const why=el('p','case-unlock-why');why.append(el('b','','WHY THIS LEADS HERE · '),document.createTextNode(detail.reason));item.append(why)}const next=el('p','case-unlock-why');next.append(el('b','','NEXT MOVE · '),document.createTextNode(detail.nextStep||target?.nextStep||'Investigate the location and establish what its records or witnesses can confirm.'));item.append(next);  links.append(item); });row.append(links);}if(outcome.crossCaseLeads?.length){ const related=el('div','case-cross-case-leads');related.append(el('strong','',outcome.crossCaseLeads.some(x=>x.reopened)?'RELATED CASE FILE / COLD CASE REOPENED':'RELATED CASE FILE UNLOCKED')); outcome.crossCaseLeads.forEach(lead=>{const item=el('p',''),caseNext=(c.discoveries||[]).find(x=>x.caseId===lead.caseId&&x.nextStep)?.nextStep||(c.caseLinks||[]).find(x=>x.caseId===lead.caseId&&x.nextStep)?.nextStep||lead.reason;item.append(el('b','',lead.title+' · '),document.createTextNode(caseNext));related.append(item)});row.append(related);}}else{const controls=el('div','case-challenge-controls');[['success','SUCCESS'],['strong','STRONG SUCCESS'],['failure','FAILURE / COMPLICATION']].forEach(([result,caption])=>{const btn=el('button','text-button',caption);btn.type='button';btn.addEventListener('click',()=>resolveChallenge(c,pr,scene,action,result));controls.append(btn)});row.append(controls)}panel.append(row)});
+ (scene.actions||[]).forEach(action=>{const row=el('article','case-challenge');row.append(el('h4','',action.title||'Investigate'));para(row,action.prompt||'Choose a method that fits the evidence and the investigator’s plan.');const suggestions=suggestedChecksFor(action,scene,c,pr);const approachOptions=action.approaches?.length?action.approaches:suggestions.map(([skill,detail])=>({id:String(skill).toLowerCase().replace(/[^a-z0-9]+/g,'-'),title:skill,detail,skill}));const chosenApproach=pr.actionApproaches?.[action.id]||'';if(approachOptions.length){const approachBox=el('div','case-approach-options');approachBox.append(el('strong','','CHOOSE YOUR APPROACH'));const existingOutcome=results[action.id];if(existingOutcome){const used=approachOptions.find(x=>x.id===existingOutcome.approach);if(used)para(approachBox,'APPROACH USED · '+used.title+' — '+used.detail)}else approachOptions.forEach(option=>{const button=el('button','case-approach-option'+(chosenApproach===option.id?' selected':''));button.type='button';button.append(el('strong','',option.title),el('small','',option.detail));button.addEventListener('click',()=>{pr.actionApproaches=pr.actionApproaches||{};pr.actionApproaches[action.id]=option.id;state.progress[c.id]=pr;save();render()});approachBox.append(button)});row.append(approachBox)}if(suggestions.length&&!approachOptions.length){const hint=el('div','case-suggested-checks');hint.append(el('strong','','SUGGESTED CHECKS'));suggestions.forEach(([skill,reason])=>{const line=el('p','');line.append(el('b','',skill+' · '),document.createTextNode(reason));hint.append(line)});row.append(hint)}const outcome=results[action.id];if(outcome){row.classList.add('resolved');label(row,outcome.result==='strong'?'STRONG SUCCESS':outcome.result==='success'?'SUCCESS':'COMPLICATION');para(row,outcome.text);if(/\b(chase|pursu(?:e|it|ing)|flee|escape in the vehicle)\b/i.test(outcome.text||'')){const chaseToggle=el('button','outline-button case-start-chase','CHASE INITIATED · OPEN CHASE SEQUENCE');chaseToggle.type='button';const chaseHost=el('div','case-chase-mount');chaseHost.hidden=true;chaseToggle.addEventListener('click',()=>{chaseHost.hidden=!chaseHost.hidden;if(!chaseHost.dataset.ready&&window.BRChase){window.BRChase.mount(chaseHost,{type:/foot|on foot|running/i.test(outcome.text)?'foot':'ground',storageKey:'br-case-chase-'+c.id+'-'+scene.id+'-'+action.id});chaseHost.dataset.ready='true'}});row.append(chaseToggle,chaseHost)}if(outcome.milestoneReward){const notice=el('div','case-milestone-awarded');notice.append(el('strong','',outcome.milestoneReward.promotion>0?'LOCATION REWARD · +1 PROMOTION POINT':'LOCATION MILESTONE RECORDED'),el('small','',outcome.milestoneReward.reason));row.append(notice)}if(outcome.bonus&&meaningfulOutcomeBonus(outcome.text,outcome.bonus))para(row,'ADDITIONAL DISCOVERY: '+outcome.bonus);if(outcome.unlocked?.length){ const links=el('div','case-unlock-reasons');links.append(el('strong','','NEXT LOCATION'+(outcome.unlocked.length>1?'S':''))); (outcome.unlockDetails||outcome.unlocked.map(id=>({id,evidenceIndices:[],reason:scenes.find(x=>x.id===id)?.unlockLead||''}))).forEach(detail=>{  const target=scenes.find(x=>x.id===detail.id),item=el('article','case-unlock-card');item.append(el('h5','',target?.name||detail.id));  const evidenceNames=[...new Set((detail.evidenceIndices||[]).map(i=>c.clues?.[i]?.[0]).filter(Boolean))].filter(name=>!clueNameAlreadyInText(name,outcome.text));  if(evidenceNames.length){const basis=el('p','case-unlock-basis');basis.append(el('b','','EVIDENCE · '),document.createTextNode(evidenceNames.join(' / ')));item.append(basis)}if(detail.reason){const why=el('p','case-unlock-why');why.append(el('b','','WHY THIS LEADS HERE · '),document.createTextNode(detail.reason));item.append(why)}const next=el('p','case-unlock-why');next.append(el('b','','NEXT MOVE · '),document.createTextNode(detail.nextStep||target?.nextStep||'Investigate the location and establish what its records or witnesses can confirm.'));item.append(next);  links.append(item); });row.append(links);}if(outcome.crossCaseLeads?.length){ const related=el('div','case-cross-case-leads');related.append(el('strong','',outcome.crossCaseLeads.some(x=>x.reopened)?'RELATED CASE FILE / COLD CASE REOPENED':'RELATED CASE FILE UNLOCKED')); outcome.crossCaseLeads.forEach(lead=>{const item=el('p',''),caseNext=(c.discoveries||[]).find(x=>x.caseId===lead.caseId&&x.nextStep)?.nextStep||(c.caseLinks||[]).find(x=>x.caseId===lead.caseId&&x.nextStep)?.nextStep||lead.reason;item.append(el('b','',lead.title+' · '),document.createTextNode(caseNext));related.append(item)});row.append(related);}}else{const controls=el('div','case-challenge-controls');[['success','SUCCESS'],['strong','STRONG SUCCESS'],['failure','FAILURE / COMPLICATION']].forEach(([result,caption])=>{const btn=el('button','text-button',caption);btn.type='button';btn.addEventListener('click',()=>resolveChallenge(c,pr,scene,action,result));controls.append(btn)});row.append(controls)}panel.append(row)});
+ renderLocationRewards(panel,c,pr,scene);
  p.append(panel);renderSceneAssets(panel,c,scene,pr);renderLastChance(p,c,pr,scenes,unlocked);if(conclusionReady(c,pr,scenes,unlocked))renderConclusion(p,c,pr);
 }
 const LAST_CHANCE={
@@ -692,7 +799,8 @@ function resolveChallenge(c,pr,scene,action,result){
  if(state.mode==='solo'&&!pr.investigationMilestoneAwarded&&((pr.found||[]).length>=2||newlyUnlocked.length>0||crossCaseLeads.length>0)){
   const reward={promotion:1,humanity:0,caseId:c.id,caseTitle:c.title};pr.investigationMilestoneAwarded=true;pr.investigationMilestoneAt=new Date().toISOString();
   window.dispatchEvent(new CustomEvent('br-solo-award-points',{detail:reward}));pr.investigationMilestoneApplied=reward.applied?.promotion??0;
-  pr.sceneResults[action.id].milestoneReward={promotion:pr.investigationMilestoneApplied,reason:'A significant evidence trail advanced the investigation.'};
+  pr.rewardChecklist=pr.rewardChecklist||{};pr.rewardChecklist.investigationProgress=true;pr.rewardApplications=pr.rewardApplications||{};pr.rewardApplications.investigationProgress={locationId:scene.id,promotion:pr.investigationMilestoneApplied,humanity:0,recordedAt:new Date().toISOString()};pr.rewardLocationByType=pr.rewardLocationByType||{};pr.rewardLocationByType.investigationProgress=scene.id;
+  pr.sceneResults[action.id].milestoneReward={promotion:pr.investigationMilestoneApplied,reason:'A significant evidence trail advanced the investigation at this location.'};
  }
  consumeCheckModifiers(pr,scene,action,c);
  pr.visited=[...new Set([...(pr.visited||[]),scene.name])];
