@@ -4952,10 +4952,50 @@ body:has(#view-player-city-map.active){
 }
 
 
-/* BUILD 0.5.288 — status tab uses the former REPORT line's larger white label treatment. */
+/* BUILD 0.5.289 — status tab uses the former REPORT line's larger white label treatment. */
 .character-subnav button[data-character-tab="player-status"] > strong{
   color:#fff !important;
   font-size:1.3em !important;
   line-height:1 !important;
   letter-spacing:1.1px !important;
 }
+
+
+/* BUILD 0.5.289 — compact shift history and numeric Heat selector. */
+.shift-tracker-panel{
+  margin:0 0 13px;
+  padding:11px;
+  border:1px solid var(--line-soft);
+  background:rgba(0,0,0,.32);
+}
+.shift-tracker-heading,.shift-heat-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.shift-tracker-heading{margin-bottom:9px}
+.shift-tracker-heading output{
+  color:var(--text);
+  font:600 10px/1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.14em;
+  font-variant-numeric:tabular-nums;
+}
+.shift-timeline{display:grid;gap:6px}
+.shift-day-row{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:8px}
+.shift-day-label{color:var(--muted);font:500 9px/1 'Barlow Condensed',Arial,sans-serif;letter-spacing:.12em}
+.shift-day-blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.shift-block{height:25px;display:grid;place-items:center;border:1px solid transparent;border-radius:1px;font:600 10px/1 'Barlow Condensed',Arial,sans-serif}
+.shift-block-normal{background:#3287b9;border-color:#4d9dcc;color:#fff}
+.shift-block-downtime{background:#f0f0ed;border-color:#fff;color:#101314}
+.shift-block-baseline{background:#050607;border-color:#718084;color:#fff}
+.shift-block-empty{background:rgba(151,183,181,.045);border-color:var(--line-soft)}
+.shift-next-button{width:100%;margin:10px 0 0;display:flex;justify-content:center;align-items:center;gap:8px}
+.shift-heat-row{margin-top:10px;padding-top:9px;border-top:1px solid var(--line-soft)}
+.shift-heat-row>div{display:flex;align-items:center;gap:5px}
+.shift-heat-value{min-width:25px;height:25px;padding:0 5px;border:1px solid var(--line);background:rgba(var(--accent-rgb),.1);color:var(--accent);font:600 17px/1 'Barlow Condensed',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.shift-heat-max{color:var(--muted);font-size:9px}
+.shift-heat-row .info-link{margin-left:5px}
+.shift-heat-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.shift-heat-options .journal-heat-step{height:42px;font-size:17px}
+.shift-heat-options .journal-heat-step.active{border-color:var(--accent);background:rgba(var(--accent-rgb),.28);color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
