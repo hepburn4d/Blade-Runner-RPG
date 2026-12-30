@@ -1,4 +1,4 @@
-/* BUILD 0.5.374 — full-screen case files and guided investigation choices. */
+/* BUILD 0.5.375 — full-screen case files and guided investigation choices. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations';
@@ -8,7 +8,7 @@ if(!Array.isArray(state.unlocked))state.unlocked=['silent-witness','ghosts-machi
 if(!Array.isArray(state.completed))state.completed=[];
 if(!Array.isArray(state.runnerClosed))state.runnerClosed=[];
 if(!Array.isArray(state.coldCases))state.coldCases=[];
-let cases=[],generator={},cards={},papers=[],campaign={};
+let cases=[],generator={},cards={},papers=[],campaign={},photoEvidence=[];
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(state))}catch(_){}};
 const el=(t,c,s)=>{const n=document.createElement(t);if(c)n.className=c;if(s!==undefined)n.textContent=s;return n},get=id=>cases.find(x=>x.id===id);
 const read=k=>{try{const x=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(x)?x:[]}catch(_){return[]}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
@@ -82,6 +82,41 @@ function renderRunnerSetPieces(p,c){
  });
  p.append(box);
 }
+
+function attachCasePhotoEvidence(){
+ (photoEvidence||[]).forEach(photo=>{
+  const c=cases.find(x=>x.id===photo.placement?.caseId);if(!c)return;
+  const scene=(c.scenes||[]).find(x=>x.id===photo.placement?.sceneId);if(!scene)return;
+  if(scene.photoEvidence?.ref===photo.ref)return;
+  const clue=[photo.clueTitle,photo.cluePlayerText,photo.placement.location,'photo'];
+  c.clues=Array.isArray(c.clues)?c.clues:[];
+  const existingIndex=c.clues.findIndex(x=>Array.isArray(x)&&x[0]===photo.clueTitle);
+  const clueIndex=existingIndex>=0?existingIndex:c.clues.push(clue)-1;
+  scene.photoEvidence={...photo,clueIndex};
+  scene.actions=Array.isArray(scene.actions)?scene.actions:[];
+  const actionId='photo-'+String(photo.ref||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  if(scene.actions.some(a=>a.id===actionId))return;
+  scene.actions.push({
+   id:actionId,
+   title:'Examine crime-scene photograph · '+photo.ref,
+   prompt:photo.playerPrompt,
+   success:{text:photo.cluePlayerText,clueIndex},
+   strong:{text:photo.strongSuccessText,clueIndex,bonusText:'The photographic detail has been recorded for comparison with the other evidence.'},
+   failure:{text:photo.failureText,alternateText:photo.failureText,clueIndex},
+   checkProfile:{tier:'routine',rationale:'The photograph is available as a handout. The visible contents can be examined directly; an OBSERVATION check is only needed if the players overlook a subtle detail.',suggestedChecks:['OBSERVATION'],failForward:'Do not hide the handout or its core information behind a failed roll. The image remains available; a failed check may simply leave a subtle detail unnoticed until corroborated elsewhere.'}
+  });
+ });
+}
+function renderScenePhotoEvidence(panel,c,scene){
+ const photo=scene.photoEvidence;if(!photo)return;
+ const box=el('section','case-photo-evidence');
+ const head=el('div','case-photo-evidence-heading');head.append(el('span','data-label','CASE FILE PHOTOGRAPH'),el('strong','',photo.ref+' · '+(photo.category||'EVIDENCE HANDOUT')));box.append(head);
+ const image=el('img','case-photo-evidence-image');image.src=photo.asset;image.alt=photo.title||'Case file evidence photograph '+photo.ref;image.loading='lazy';image.decoding='async';image.draggable=false;box.append(image);
+ const caption=el('p','case-photo-evidence-caption',photo.title||'Photographic evidence');box.append(caption);
+ const prompt=el('div','case-photo-player-prompt');prompt.append(el('span','data-label','EXAMINE THE IMAGE'),el('p','',photo.playerPrompt||'Study the photograph carefully and describe what you notice.'));box.append(prompt);
+ panel.append(box);
+}
+
 function renderSceneAssets(panel,c,scene,pr){
  const names=new Set(scene.npcs||[]),cards=(c.cardRefs||[]).filter(x=>names.has(x.name)),isSentinel=String(scene.name||'').toLowerCase().includes('sentinel')||scene.id===c.finalScene,news=isSentinel?(c.newspaperRefs||[]).map(id=>papers.find(x=>x.id===id)).filter(Boolean):[],tasks=el('section','case-field-tasks');
  tasks.append(el('span','data-label','GAME RUNNER FIELD CHECKLIST'));
@@ -91,6 +126,7 @@ function renderSceneAssets(panel,c,scene,pr){
  if(map){mapCard.append(el('p','',map.location+' · '+map.size+' MAP REQUIRED'),el('small','',map.setup||map.purpose||'Prepare the relevant map for this scene.'))}else mapCard.append(el('p','','No physical map setup required'),el('small','','This scene can be run using its description and investigation actions.'));tasks.append(mapCard);
  const card=el('article','case-task-card case-task-cards');card.append(el('strong','','PHYSICAL DATA CARDS'));
  if(cards.length){cards.forEach(x=>card.append(el('p','',x.name+' · '+x.type)));card.append(el('small','','Retrieve the matching physical card(s) before play.'))}else card.append(el('p','','No character data card assigned to this scene.'));tasks.append(card);
+ if(scene.photoEvidence&&state.mode==='runner'){const photoNotes=el('article','case-task-card case-task-photo-notes');photoNotes.append(el('strong','','PHOTOGRAPH ANALYSIS · GAME RUNNER ONLY'));(scene.photoEvidence.gameRunnerNotes||[]).forEach(note=>photoNotes.append(el('p','',note)));photoNotes.append(el('small','', 'Visible observations and proposed interpretations are separated in the evidence index. Do not treat uncertain details as established facts.'));tasks.append(photoNotes)}
  if(news.length){const newsCard=el('article','case-task-card case-task-cards');newsCard.append(el('strong','','NEWSPAPER / HANDOUT'));news.forEach(n=>{newsCard.append(el('p','',n.title+' · '+n.smog+' SMOG · '+n.temperature),el('small','',n.topics.join(' / ')))});tasks.append(newsCard)}
  (c.setPieces||[]).filter(x=>x.sceneId===scene.id).forEach(piece=>{const item=el('article','case-task-card case-task-cards');item.append(el('strong','',piece.type||'FIELD SET PIECE'));para(item,piece.trigger||'A dramatic event may occur here.');if(piece.cards)para(item,piece.cards);if(piece.objective)para(item,piece.objective);if(piece.after)para(item,piece.after);
   if(piece.combatants?.length&&piece.tacticId){const current=pr?.combatTactics?.[piece.tacticId];
@@ -456,7 +492,7 @@ function renderInvestigation(p,c,pr){
  }else{pr.pendingEntry=null;pr.pendingComplication=null}}
 
  const scene=scenes.find(x=>x.id===pr.activeScene)||scenes[0];if(!scene){para(p,'No investigation scenes are available.');return}renderCountdownEvents(p,c,pr);const activeMap=(c.mapScenes||[]).find(x=>normalizeLocationName(x.location)===normalizeLocationName(scene.mapLocation||scene.name));syncCaseLocation(c,{...scene,purpose:activeMap?.purpose||scene.short||'Investigation location'});
- const panel=el('article','case-active-scene');panel.append(el('span','data-label','ACTIVE SCENE'),el('h3','',scene.name),el('small','case-scene-time','LOCATION VISIT · 1 SHIFT · RECORDED IN THE TIME TRACKER'));if(scene.riskLevel==='high'){const aware=(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i));const risk=el('div','case-risk-notice');risk.append(el('strong','',aware?'KNOWN HIGH RISK':'POTENTIAL HIGH RISK'));para(risk,scene.riskReason);panel.append(risk)}if(pr.entryEvents?.[scene.id]){const event=el('div','case-entry-event');event.append(el('strong','','APPROACH COMPLICATION'));para(event,pr.entryEvents[scene.id]);panel.append(event)}renderSceneCheck(panel,c,scene,pr);renderContactReputation(panel,scene);renderActiveCheckModifiers(panel,scene,pr);para(panel,scene.overview||'Describe the location and invite the player to choose how to proceed.');
+ const panel=el('article','case-active-scene');panel.append(el('span','data-label','ACTIVE SCENE'),el('h3','',scene.name),el('small','case-scene-time','LOCATION VISIT · 1 SHIFT · RECORDED IN THE TIME TRACKER'));if(scene.riskLevel==='high'){const aware=(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i));const risk=el('div','case-risk-notice');risk.append(el('strong','',aware?'KNOWN HIGH RISK':'POTENTIAL HIGH RISK'));para(risk,scene.riskReason);panel.append(risk)}if(pr.entryEvents?.[scene.id]){const event=el('div','case-entry-event');event.append(el('strong','','APPROACH COMPLICATION'));para(event,pr.entryEvents[scene.id]);panel.append(event)}renderSceneCheck(panel,c,scene,pr);renderContactReputation(panel,scene);renderActiveCheckModifiers(panel,scene,pr);para(panel,scene.overview||'Describe the location and invite the player to choose how to proceed.');renderScenePhotoEvidence(panel,c,scene);
  const map=(c.mapScenes||[]).find(x=>x.location===(scene.mapLocation||scene.name));if(map){const setup=el('section','case-map-setup');setup.append(el('span','data-label','MAP DEPLOYMENT REQUIRED'),el('h4','',map.location+' · '+map.size+' MAP'));para(setup,map.setup);label(setup,'SCENE OBJECTIVES');para(setup,map.objectives);if(map.trigger){label(setup,'POTENTIAL COMPLICATION');para(setup,map.trigger)}panel.append(setup)}
 
  label(panel,'ACTIONS / CHALLENGES');
@@ -664,5 +700,5 @@ window.addEventListener('br-shift-removed',event=>{
  });
  if(changed)save();if(state.active)render();
 });
-Promise.all([fetch('./data/solo-cases.json?build=05401').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json').then(r=>r.json())]).then(([d,c])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
+Promise.all([fetch('./data/solo-cases.json?build=05403').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05403').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05403').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
 })();
