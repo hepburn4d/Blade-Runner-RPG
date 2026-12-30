@@ -1533,8 +1533,10 @@
   characterDraft.armorEquipped=!!characterDraft.armorEquipped;
   if(!Array.isArray(characterDraft.standardGear))characterDraft.standardGear=['Badge','PK-D 5223 Blaster','Knowledge Integration Assistant','Detective Special Spinner'];
   // One-time migration: move legacy LAPD standard issue into the normal gear and weapon lists.
+  if(!Array.isArray(characterDraft.lapdIssuedItems))characterDraft.lapdIssuedItems=[];
   if(!characterDraft.standardGearMigrated){
     const legacy=[...characterDraft.standardGear];
+    legacy.forEach(name=>{if(!characterDraft.lapdIssuedItems.includes(name))characterDraft.lapdIssuedItems.push(name)});
     const sidearm=legacy.find(name=>['PK-D Blaster','PK-D 5223 Blaster','.357 Subcompact'].includes(name));
     const canonicalSidearm=sidearm==='PK-D Blaster'?'PK-D 5223 Blaster':sidearm;
     if(canonicalSidearm&&!characterDraft.weaponsList.includes(canonicalSidearm))characterDraft.weaponsList.unshift(canonicalSidearm);
@@ -1645,7 +1647,7 @@
   function refreshArmorDetails(){
     const name=characterDraft.armor||'',data=armorData[name],rating=document.querySelector('[data-character="armorRating"]'),details=document.getElementById('armorDetails');
     if(rating){rating.value=data?.rating||'';const ratingLabel=rating.closest('label');if(ratingLabel){ratingLabel.hidden=!data;ratingLabel.style.display=data?'':'none';}}
-    if(details){details.textContent='';if(data){const p=document.createElement('p');p.textContent=data.effect;details.append(p);const meta=document.createElement('p');meta.className='equipment-detail';meta.textContent='AVAILABILITY · '+data.availability+'  /  COST · '+data.cost;details.append(p,meta);}}
+    if(details){details.textContent='';if(data){const p=document.createElement('p');p.textContent=data.effect;details.append(p);const meta=document.createElement('p');meta.className='equipment-detail';meta.textContent='AVAILABILITY · '+data.availability+'  /  COST · '+data.cost;details.append(meta);if(!(characterDraft.lapdIssuedItems||[]).includes(name)&&!['Police Undershirt Armor','Police Multi-Tool Bracer','Police Heavy Duty Street Gear'].includes(name)){const sell=document.createElement('button');sell.type='button';sell.className='outline-button shop-sell';sell.textContent='SELL · '+Math.max(1,Math.ceil(Number(data.cost||1)/2))+' CHINYEN';sell.addEventListener('click',()=>sellFieldKitItem(name,'ARMOR'));details.append(sell)}}}
   }
   function refreshWeaponAddControl(){
     const picker=document.getElementById('weaponPicker'),button=document.getElementById('addWeapon');
