@@ -204,7 +204,7 @@
     try{localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));}catch(_){}
     renderRunnerLocations();editingLocationId=null;locationDialog.close();
   });
-  renderRunnerLocations();
+  // Initial location rendering is deferred until character and shop data are initialized.
 
   // Return to the exact Game Runner or Player section that opened the city map.
   let mapReturnView='player-more';
@@ -2700,4 +2700,6 @@
     if(cityImage.complete)paint();
     window.addEventListener('resize',paint);
   }
+  renderRunnerLocations();
+
 })();
