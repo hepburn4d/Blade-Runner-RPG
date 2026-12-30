@@ -1,5 +1,5 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -153,7 +153,11 @@
           "Apartment": 1,
           "LAPD Tower": 2,
           "Office": 1
-        }
+        },
+        "locationVisitShifts": 1,
+        "estimatedMainRouteLocations": 3,
+        "estimatedExhaustiveLocations": 4,
+        "downtimeAfterInvestigationShifts": 3
       },
       "discoveries": [
         {
@@ -255,7 +259,9 @@
                 }
               }
             }
-          ]
+          ],
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "office",
@@ -309,7 +315,9 @@
             }
           ],
           "unlockLead": "The replaced panel carries a supplier mark, and the neighbour remembers a maintenance case leaving the apartment. The Office's delivery ledger can identify who supplied the replacement and who signed for it.",
-          "nextStep": "Ask Sander Pim to trace the supplier entry and identify who signed for the replacement panel."
+          "nextStep": "Ask Sander Pim to trace the supplier entry and identify who signed for the replacement panel.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "lapd-tower",
@@ -361,7 +369,9 @@
             }
           ],
           "unlockLead": "The supply ledger was signed using a retired identity credential. LAPD Tower can trace that credential's access history and establish who used it.",
-          "nextStep": "Take the retired credential to Inspector Crowley and retrieve its archived access history."
+          "nextStep": "Take the retired credential to Inspector Crowley and retrieve its archived access history.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "records-transfer",
@@ -417,7 +427,9 @@
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
           "mapLocation": "LAPD Tower",
-          "nextStep": "Stop the pending purge, secure the remaining fragments and question Merrily about the contractor handover."
+          "nextStep": "Stop the pending purge, secure the remaining fragments and question Merrily about the contractor handover.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         }
       ],
       "caseAudit": {
@@ -437,27 +449,86 @@
         {
           "shift": 2,
           "event": "The building manager receives a request to replace the remaining access logs.",
-          "ifIgnored": "The building's local record is wiped; the neighbour's testimony remains available."
+          "ifIgnored": "The building's local record is wiped; the neighbour's testimony remains available.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 4,
           "event": "The contractor sends someone to recover the damaged panel fragments.",
-          "ifIgnored": "The physical evidence is compromised and the contractor learns the RDU is asking questions."
+          "ifIgnored": "The physical evidence is compromised and the contractor learns the RDU is asking questions.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 6,
           "event": "The neighbour is approached and offered relocation in exchange for silence.",
-          "ifIgnored": "Merrily becomes harder to contact and may leave the district."
+          "ifIgnored": "Merrily becomes harder to contact and may leave the district.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 8,
           "event": "The archive reconciliation begins.",
-          "ifIgnored": "The original credential trace is reduced to a partial audit record."
+          "ifIgnored": "The original credential trace is reduced to a partial audit record.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 10,
           "event": "The contractor attempts to move the surviving records.",
-          "ifIgnored": "The final confrontation begins with fewer records and a greater risk to the witness."
+          "ifIgnored": "The final confrontation begins with fewer records and a greater risk to the witness.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         }
       ],
       "relationshipChoices": [
@@ -683,7 +754,11 @@
           "Wallace HQ": 2,
           "Workshop": 1,
           "Nightclub": 1
-        }
+        },
+        "locationVisitShifts": 1,
+        "estimatedMainRouteLocations": 2,
+        "estimatedExhaustiveLocations": 3,
+        "downtimeAfterInvestigationShifts": 3
       },
       "discoveries": [
         {
@@ -808,7 +883,9 @@
                 }
               }
             }
-          ]
+          ],
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "workshop",
@@ -890,7 +967,9 @@
             }
           ],
           "unlockLead": "The badge reader was manually bypassed, and the engineer's message shows a meeting that never happened. Ash's workshop holds the diagnostic hardware and maintenance records needed to identify who handled the access system.",
-          "nextStep": "Have Ash examine the bypass hardware and compare its maintenance history with the missing engineer's credentials."
+          "nextStep": "Have Ash examine the bypass hardware and compare its maintenance history with the missing engineer's credentials.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "nightclub",
@@ -943,7 +1022,9 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "nextStep": "Check the staff communications terminal and question Jelle Schylar about the duplicate profile. Establish who has been using the account."
+          "nextStep": "Check the staff communications terminal and question Jelle Schylar about the duplicate profile. Establish who has been using the account.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         }
       ],
       "initialSceneIds": [
@@ -969,27 +1050,88 @@
         {
           "shift": 2,
           "event": "Wallace security requests a formal list of every system accessed by the missing engineer.",
-          "ifIgnored": "The colleague becomes a person of interest and stops answering direct calls."
+          "ifIgnored": "The colleague becomes a person of interest and stops answering direct calls.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 4,
           "event": "A remote migration job begins rewriting the access audit.",
-          "ifIgnored": "The original log is overwritten; a cached diagnostic remains."
+          "ifIgnored": "The original log is overwritten; a cached diagnostic remains.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 6,
           "event": "The engineer's safe contact is followed from the workshop.",
-          "ifIgnored": "The engineer changes location and the Nightclub lead becomes more dangerous."
+          "ifIgnored": "The engineer changes location and the Nightclub lead becomes more dangerous.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 8,
           "event": "A security team attempts to isolate the workshop network.",
-          "ifIgnored": "The team loses access to a convenient technical source and must rely on a copied diagnostic."
+          "ifIgnored": "The team loses access to a convenient technical source and must rely on a copied diagnostic.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 10,
           "event": "The impersonation process attempts one final staff access.",
-          "ifIgnored": "A new victim is framed for the system's activity."
+          "ifIgnored": "A new victim is framed for the system's activity.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         }
       ],
       "relationshipChoices": [
@@ -1225,7 +1367,11 @@
           "Apartment": 1,
           "Bar": 1,
           "Warehouse": 1
-        }
+        },
+        "locationVisitShifts": 1,
+        "estimatedMainRouteLocations": 2,
+        "estimatedExhaustiveLocations": 3,
+        "downtimeAfterInvestigationShifts": 3
       },
       "discoveries": [
         {
@@ -1314,7 +1460,9 @@
                 }
               }
             }
-          ]
+          ],
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "bar",
@@ -1432,7 +1580,9 @@
             }
           ],
           "unlockLead": "The restraint point shows no sign of forced removal, while the neighbour's account suggests the Replicant left voluntarily. Mariette is believed to meet contacts at the bar and may know the route.",
-          "nextStep": "Find Mariette among the bar's regulars and establish who arranged the Replicant's departure."
+          "nextStep": "Find Mariette among the bar's regulars and establish who arranged the Replicant's departure.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "warehouse",
@@ -1486,7 +1636,9 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "nextStep": "Compare the shipment manifest with the broker's route and ask Mikhail Bodrov who moved the unlisted passenger."
+          "nextStep": "Compare the shipment manifest with the broker's route and ask Mikhail Bodrov who moved the unlisted passenger.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         }
       ],
       "initialSceneIds": [
@@ -1511,27 +1663,92 @@
         {
           "shift": 2,
           "event": "The transporter is paid to leave earlier than planned.",
-          "ifIgnored": "The escape window narrows and the investigator must intercept the route rather than the warehouse."
+          "ifIgnored": "The escape window narrows and the investigator must intercept the route rather than the warehouse.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 4,
           "event": "Mikhail's broker learns that the RDU is asking about the manifest.",
-          "ifIgnored": "The broker moves the Replicant and changes the contact point."
+          "ifIgnored": "The broker moves the Replicant and changes the contact point.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 6,
           "event": "A safehouse is compromised by an informant.",
-          "ifIgnored": "Freysa loses a route and a vulnerable contact is exposed."
+          "ifIgnored": "Freysa loses a route and a vulnerable contact is exposed.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 8,
           "event": "The shipment departs the warehouse district.",
-          "ifIgnored": "The final confrontation becomes a moving interception."
+          "ifIgnored": "The final confrontation becomes a moving interception.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 10,
           "event": "The Replicant is transferred to a buyer.",
-          "ifIgnored": "The case remains solvable, but the rescue becomes a recovery operation with a higher human cost."
+          "ifIgnored": "The case remains solvable, but the rescue becomes a recovery operation with a higher human cost.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         }
       ],
       "relationshipChoices": [
@@ -1751,7 +1968,11 @@
           "Factory": 1,
           "Office": 1,
           "Power Plant": 1
-        }
+        },
+        "locationVisitShifts": 1,
+        "estimatedMainRouteLocations": 3,
+        "estimatedExhaustiveLocations": 3,
+        "downtimeAfterInvestigationShifts": 3
       },
       "discoveries": [
         {
@@ -1840,7 +2061,9 @@
                 }
               }
             }
-          ]
+          ],
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "office",
@@ -1922,7 +2145,9 @@
             }
           ],
           "unlockLead": "The fused component's failure pattern does not support deliberate sabotage. The maintenance office holds the shift notes that can show who knew about the fault and when.",
-          "nextStep": "Ask Aemon Piek for both versions of the shift record and identify who removed the warning."
+          "nextStep": "Ask Aemon Piek for both versions of the shift record and identify who removed the warning.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "power-plant",
@@ -1977,7 +2202,9 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "nextStep": "Speak with Misha away from the supervisor, then compare the control-room log with the recorded maintenance decision."
+          "nextStep": "Speak with Misha away from the supervisor, then compare the control-room log with the recorded maintenance decision.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         }
       ],
       "initialSceneIds": [
@@ -2002,27 +2229,84 @@
         {
           "shift": 2,
           "event": "Emergency technicians begin replacing the failed components.",
-          "ifIgnored": "The original failure pattern is lost unless the investigator photographs it."
+          "ifIgnored": "The original failure pattern is lost unless the investigator photographs it.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 4,
           "event": "The supervisor orders the maintenance ledger moved off-site.",
-          "ifIgnored": "Only the worker's copy can establish the altered warning."
+          "ifIgnored": "Only the worker's copy can establish the altered warning.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 6,
           "event": "Misha is suspended and threatened with retirement.",
-          "ifIgnored": "The witness becomes harder to reach and may refuse to testify."
+          "ifIgnored": "The witness becomes harder to reach and may refuse to testify.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 8,
           "event": "A second component exceeds its safe operating limit.",
-          "ifIgnored": "A further outage risks workers and nearby residents."
+          "ifIgnored": "A further outage risks workers and nearby residents.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 10,
           "event": "The supervisor initiates an emergency shutdown to destroy the remaining logs.",
-          "ifIgnored": "The power plant becomes a hazardous scene and the final confrontation moves to the control room."
+          "ifIgnored": "The power plant becomes a hazardous scene and the final confrontation moves to the control room.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         }
       ],
       "relationshipChoices": [
@@ -2250,7 +2534,11 @@
           "Mansion": 1,
           "Office": 1,
           "Courthouse": 2
-        }
+        },
+        "locationVisitShifts": 1,
+        "estimatedMainRouteLocations": 4,
+        "estimatedExhaustiveLocations": 6,
+        "downtimeAfterInvestigationShifts": 3
       },
       "discoveries": [
         {
@@ -2339,7 +2627,9 @@
                 }
               }
             }
-          ]
+          ],
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "office",
@@ -2421,7 +2711,9 @@
             }
           ],
           "unlockLead": "The family's account of the executive's changed routine does not fit the timeline. The office's treatment file can establish what intervention occurred and when.",
-          "nextStep": "Ask Vinita to establish the exact intervention timeline and identify which records were created during the executive's absence."
+          "nextStep": "Ask Vinita to establish the exact intervention timeline and identify which records were created during the executive's absence.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "courthouse",
@@ -2503,7 +2795,9 @@
             }
           ],
           "unlockLead": "The treatment records confirm an intervention but do not prove an identity replacement. The court transfer file can show who benefited from the dispute over the executive's assets.",
-          "nextStep": "Trace the court transfer to its beneficiary and establish who requested the change in ownership."
+          "nextStep": "Trace the court transfer to its beneficiary and establish who requested the change in ownership.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "private-security-office",
@@ -2602,7 +2896,9 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "nextStep": "Have Plume reconstruct the entry log around the adviser's visits and identify which gaps were deliberately edited."
+          "nextStep": "Have Plume reconstruct the entry log around the adviser's visits and identify which gaps were deliberately edited.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "asset-registry",
@@ -2686,7 +2982,9 @@
             2
           ],
           "unlockLead": "The edited security log aligns with the adviser's visits, and the court transfer identifies the adviser as beneficiary. The registry can trace the legal approvals and ownership chain.",
-          "nextStep": "Ask Vinita to reconstruct the ownership chain and identify the approval added after the medical intervention."
+          "nextStep": "Ask Vinita to reconstruct the ownership chain and identify the approval added after the medical intervention.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "executive-residence-annex",
@@ -2740,7 +3038,9 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "nextStep": "Recover the duplicate correspondence and establish whether the executive authorised the transfer or was kept out of it."
+          "nextStep": "Recover the duplicate correspondence and establish whether the executive authorised the transfer or was kept out of it.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         }
       ],
       "initialSceneIds": [
@@ -2765,27 +3065,92 @@
         {
           "shift": 2,
           "event": "The board schedules the asset vote earlier than expected.",
-          "ifIgnored": "The disputed assets are transferred to an offshore shell."
+          "ifIgnored": "The disputed assets are transferred to an offshore shell.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 4,
           "event": "The adviser moves the executive's private records into a security archive.",
-          "ifIgnored": "The family must rely on witness testimony rather than original documents."
+          "ifIgnored": "The family must rely on witness testimony rather than original documents.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 6,
           "event": "The executive is persuaded to leave the residence.",
-          "ifIgnored": "The investigator loses the chance to interview them privately."
+          "ifIgnored": "The investigator loses the chance to interview them privately.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 8,
           "event": "The adviser learns that the fraud is exposed and orders a security evacuation.",
-          "ifIgnored": "A spinner departs with the key account ledger."
+          "ifIgnored": "A spinner departs with the key account ledger.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 10,
           "event": "The board vote closes the transfer.",
-          "ifIgnored": "The case can still establish fraud, but recovery of the assets becomes a longer legal fight."
+          "ifIgnored": "The case can still establish fraud, but recovery of the assets becomes a longer legal fight.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         }
       ],
       "relationshipChoices": [
@@ -2987,7 +3352,11 @@
           "Independent Sentinel": 1,
           "Bar": 1,
           "Courthouse": 2
-        }
+        },
+        "locationVisitShifts": 1,
+        "estimatedMainRouteLocations": 3,
+        "estimatedExhaustiveLocations": 3,
+        "downtimeAfterInvestigationShifts": 3
       },
       "discoveries": [
         {
@@ -3119,7 +3488,9 @@
                 }
               }
             }
-          ]
+          ],
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "bar",
@@ -3201,7 +3572,9 @@
             }
           ],
           "unlockLead": "The removed paragraph and the editor's statement identify a source meeting under an alias; the receipt places the journalist at the bar. Gaff's contacts can verify whether the journalist left voluntarily or was moved.",
-          "nextStep": "Use Gaff's contacts to find the staff who remember the alias and establish whether the journalist left under their own power."
+          "nextStep": "Use Gaff's contacts to find the staff who remember the alias and establish whether the journalist left under their own power.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "courthouse",
@@ -3256,7 +3629,9 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "nextStep": "Obtain the original contract and trace the amendment to the office that approved it."
+          "nextStep": "Obtain the original contract and trace the amendment to the office that approved it.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         }
       ],
       "initialSceneIds": [
@@ -3281,27 +3656,90 @@
         {
           "shift": 2,
           "event": "The print room locks the final proof for distribution.",
-          "ifIgnored": "The editor's discarded proof becomes the only copy of the altered paragraph."
+          "ifIgnored": "The editor's discarded proof becomes the only copy of the altered paragraph.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "OBSERVATION",
+            "CONNECTIONS"
+          ],
+          "interventionWhy": "Spot the developing problem and find a person who can help.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "OBSERVATION",
+            "CONNECTIONS"
+          ]
         },
         {
           "shift": 4,
           "event": "The source moves their meeting point.",
-          "ifIgnored": "The receipt remains, but the source is harder to locate."
+          "ifIgnored": "The receipt remains, but the source is harder to locate.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 6,
           "event": "The Governor's office issues a public denial.",
-          "ifIgnored": "The case becomes a political spectacle and witnesses stop speaking on the record."
+          "ifIgnored": "The case becomes a political spectacle and witnesses stop speaking on the record.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 8,
           "event": "A legal demand is sent to the Sentinel.",
-          "ifIgnored": "The newsroom removes its temporary source records."
+          "ifIgnored": "The newsroom removes its temporary source records.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 10,
           "event": "The journalist prepares to leave the city.",
-          "ifIgnored": "The investigator must choose between protecting the source and preserving the story."
+          "ifIgnored": "The investigator must choose between protecting the source and preserving the story.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         }
       ],
       "relationshipChoices": [
@@ -3518,7 +3956,11 @@
           "Nightclub": 1,
           "Workshop": 1,
           "Apartment": 1
-        }
+        },
+        "locationVisitShifts": 1,
+        "estimatedMainRouteLocations": 3,
+        "estimatedExhaustiveLocations": 3,
+        "downtimeAfterInvestigationShifts": 3
       },
       "discoveries": [
         {
@@ -3643,7 +4085,9 @@
                 }
               }
             }
-          ]
+          ],
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "workshop",
@@ -3727,7 +4171,9 @@
             }
           ],
           "unlockLead": "The gap in the guests' accounts and the service token show that recordings were altered using off-book venue equipment. The token names a private technician; the workshop holds the equipment and maintenance trail.",
-          "nextStep": "Ask Quell to compare the venue's service token with the off-book maintenance records and identify the technician who handled the equipment."
+          "nextStep": "Ask Quell to compare the venue's service token with the off-book maintenance records and identify the technician who handled the equipment.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "apartment",
@@ -3779,7 +4225,9 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "nextStep": "Find Szal's duplicate service record and establish who had access to the copied session data."
+          "nextStep": "Find Szal's duplicate service record and establish who had access to the copied session data.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         }
       ],
       "initialSceneIds": [
@@ -3805,27 +4253,84 @@
         {
           "shift": 2,
           "event": "The club host orders the service terminal wiped.",
-          "ifIgnored": "The technician's local records are lost, but Szal's copy survives."
+          "ifIgnored": "The technician's local records are lost, but Szal's copy survives.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 4,
           "event": "The missing guest is moved from the service area.",
-          "ifIgnored": "The final location becomes a moving target."
+          "ifIgnored": "The final location becomes a moving target.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "OBSERVATION",
+            "CONNECTIONS"
+          ],
+          "interventionWhy": "Spot the developing problem and find a person who can help.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "OBSERVATION",
+            "CONNECTIONS"
+          ]
         },
         {
           "shift": 6,
           "event": "Mariette's client list is sold to a rival broker.",
-          "ifIgnored": "More guests are threatened with blackmail."
+          "ifIgnored": "More guests are threatened with blackmail.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 8,
           "event": "A memory cache purge is initiated.",
-          "ifIgnored": "The technician's original extraction order is destroyed."
+          "ifIgnored": "The technician's original extraction order is destroyed.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 10,
           "event": "A buyer arrives to collect the stolen memory archive.",
-          "ifIgnored": "The final confrontation begins with the cache already in transit."
+          "ifIgnored": "The final confrontation begins with the cache already in transit.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         }
       ],
       "relationshipChoices": [
@@ -4108,7 +4613,11 @@
           "Sea Wall": 2,
           "Warehouse": 1,
           "Office": 1
-        }
+        },
+        "locationVisitShifts": 1,
+        "estimatedMainRouteLocations": 6,
+        "estimatedExhaustiveLocations": 9,
+        "downtimeAfterInvestigationShifts": 3
       },
       "discoveries": [
         {
@@ -4233,7 +4742,9 @@
                 }
               }
             }
-          ]
+          ],
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "warehouse",
@@ -4315,7 +4826,9 @@
             }
           ],
           "unlockLead": "The cut safety line and the survivor's signal point to an unauthorised operation below the Sea Wall. Warehouse delivery records may identify the unapproved pump and who brought it on site.",
-          "nextStep": "Ask Sander Pim to trace the pump shipment, including the person who authorised delivery outside the maintenance window."
+          "nextStep": "Ask Sander Pim to trace the pump shipment, including the person who authorised delivery outside the maintenance window.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "office",
@@ -4397,7 +4910,9 @@
             }
           ],
           "unlockLead": "The pump arrived outside the approved maintenance schedule. The site office holds revised shift sheets that identify who was recorded as transferred before the incident.",
-          "nextStep": "Compare the original shift sheet with the revised copy and establish who reclassified the missing workers."
+          "nextStep": "Compare the original shift sheet with the revised copy and establish who reclassified the missing workers.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "pump-control-station",
@@ -4480,7 +4995,9 @@
             2
           ],
           "unlockLead": "The cut line and out-of-window pump delivery point to deliberate interference with the water controls. Compare the live pressure readings with the control station's manual override log.",
-          "nextStep": "Read the pressure cycle against the manual override log and establish when the lower access route was sealed."
+          "nextStep": "Read the pressure cycle against the manual override log and establish when the lower access route was sealed.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "maintenance-barge",
@@ -4564,7 +5081,9 @@
             2
           ],
           "unlockLead": "The cut line, revised shift record and unapproved pump shipment converge on equipment brought in by the maintenance barge. Inspect its tools, crew statement and missing delivery paperwork.",
-          "nextStep": "Inspect the barge's tools and delivery paperwork, then question the crew about the unregistered pump movement."
+          "nextStep": "Inspect the barge's tools and delivery paperwork, then question the crew about the unregistered pump movement.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "floodgate-access",
@@ -4649,7 +5168,9 @@
             3
           ],
           "unlockLead": "The survivor's signal, tampered shift sheet and unapproved pump delivery point to the floodgate route. The mechanism can show whether someone sealed the lower access from this side.",
-          "nextStep": "Examine the gate mechanism for signs of manual operation and establish which side was used to seal it."
+          "nextStep": "Examine the gate mechanism for signs of manual operation and establish which side was used to seal it.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "submerged-service-tunnel",
@@ -4751,7 +5272,9 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "nextStep": "Follow the intermittent transmission and establish whether the missing workers reached the lower chamber."
+          "nextStep": "Follow the intermittent transmission and establish whether the missing workers reached the lower chamber.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "pressure-chamber",
@@ -4821,7 +5344,9 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "nextStep": "Reconstruct the pressure cycle and inspect the secured door to establish how the workers were isolated."
+          "nextStep": "Reconstruct the pressure cycle and inspect the secured door to establish how the workers were isolated.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "sea-wall-floodgate-return",
@@ -4885,7 +5410,9 @@
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
           "unlockLead": "The pressure chamber records show that the floodgate was reset after the initial incident. Return to the Sea Wall to identify who changed the settings and whether the lower route is still passable.",
-          "nextStep": "Identify who reset the control panel after the incident and determine whether the lower route can still be used."
+          "nextStep": "Identify who reset the control panel after the incident and determine whether the lower route can still be used.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         }
       ],
       "initialSceneIds": [
@@ -4910,27 +5437,86 @@
         {
           "shift": 2,
           "event": "The contractor announces an unscheduled pressure test.",
-          "ifIgnored": "The rescue window begins to close."
+          "ifIgnored": "The rescue window begins to close.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "STAMINA",
+            "OBSERVATION",
+            "TECH"
+          ],
+          "interventionWhy": "Manage the immediate hazard while identifying what caused it.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "STAMINA",
+            "OBSERVATION",
+            "TECH"
+          ]
         },
         {
           "shift": 4,
           "event": "The maintenance barge disconnects from the service line.",
-          "ifIgnored": "The barge log and crew become harder to reach."
+          "ifIgnored": "The barge log and crew become harder to reach.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 6,
           "event": "The floodgate access is sealed.",
-          "ifIgnored": "The investigators need to find the manual release route."
+          "ifIgnored": "The investigators need to find the manual release route.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 8,
           "event": "Pressure begins rising in the submerged tunnel.",
-          "ifIgnored": "The trapped worker is injured and the evidence is at risk."
+          "ifIgnored": "The trapped worker is injured and the evidence is at risk.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 10,
           "event": "The contractor begins evacuating the control station.",
-          "ifIgnored": "The final confrontation shifts to the flooded service route."
+          "ifIgnored": "The final confrontation shifts to the flooded service route.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "STAMINA",
+            "OBSERVATION",
+            "TECH"
+          ],
+          "interventionWhy": "Manage the immediate hazard while identifying what caused it.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "STAMINA",
+            "OBSERVATION",
+            "TECH"
+          ]
         }
       ],
       "relationshipChoices": [
@@ -5207,7 +5793,11 @@
           "Apartment": 1,
           "Workshop": 1,
           "Clinic": 1
-        }
+        },
+        "locationVisitShifts": 1,
+        "estimatedMainRouteLocations": 4,
+        "estimatedExhaustiveLocations": 6,
+        "downtimeAfterInvestigationShifts": 3
       },
       "discoveries": [
         {
@@ -5296,7 +5886,9 @@
                 }
               }
             }
-          ]
+          ],
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "workshop",
@@ -5378,7 +5970,9 @@
             }
           ],
           "unlockLead": "The physical evidence contradicts a detail in the confession. Ash's workshop holds the diagnostic equipment needed to check for an implant session omitted from the clinic's official records.",
-          "nextStep": "Have Ash compare the physical inconsistency with the implant diagnostic and identify the unregistered session."
+          "nextStep": "Have Ash compare the physical inconsistency with the implant diagnostic and identify the unregistered session.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "clinic",
@@ -5460,7 +6054,9 @@
             }
           ],
           "unlockLead": "The diagnostic reveals an unauthorised alteration to the core-memory implant. The clinic appointment system can identify who booked the session under a false identity and whether the patient was coerced.",
-          "nextStep": "Trace the appointment under the false identity and establish who booked it and who was present."
+          "nextStep": "Trace the appointment under the false identity and establish who booked it and who was present.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "memory-archive",
@@ -5543,7 +6139,9 @@
             1
           ],
           "unlockLead": "The forensic mismatch and unauthorised implant trace suggest a fabricated recall cue. The archive holds copied implant data and provenance records that can confirm what was altered; it is not a copy of anyone's lived memory.",
-          "nextStep": "Compare the copied implant data with the workshop trace and establish the provenance of the fabricated recall cue."
+          "nextStep": "Compare the copied implant data with the workshop trace and establish the provenance of the fabricated recall cue.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "forensic-lab",
@@ -5627,7 +6225,9 @@
             2
           ],
           "unlockLead": "The mismatch, implant trace and clinic appointment form one evidential chain. A forensic lab can test the physical inconsistency against the diagnostic record.",
-          "nextStep": "Have Ash test the disputed physical detail against the implant record and distinguish deliberate alteration from ordinary degradation."
+          "nextStep": "Have Ash test the disputed physical detail against the implant record and distinguish deliberate alteration from ordinary degradation.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "safehouse",
@@ -5680,7 +6280,9 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "nextStep": "Speak with the Replicant away from the clinic and establish which parts of the account can be independently corroborated."
+          "nextStep": "Speak with the Replicant away from the clinic and establish which parts of the account can be independently corroborated.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         }
       ],
       "initialSceneIds": [
@@ -5706,27 +6308,88 @@
         {
           "shift": 2,
           "event": "The engineer requests the subject's transfer to a private clinic.",
-          "ifIgnored": "The witness may be moved away from Freysa's protection."
+          "ifIgnored": "The witness may be moved away from Freysa's protection.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 4,
           "event": "The clinic begins deleting appointment records.",
-          "ifIgnored": "The alias is harder to trace, but the physical appointment token remains."
+          "ifIgnored": "The alias is harder to trace, but the physical appointment token remains.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 6,
           "event": "The actual killer learns the confession is being questioned.",
-          "ifIgnored": "The witness is threatened and the final scene becomes a protection operation."
+          "ifIgnored": "The witness is threatened and the final scene becomes a protection operation.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 8,
           "event": "The engineer books an off-world departure.",
-          "ifIgnored": "The original memory source may be lost."
+          "ifIgnored": "The original memory source may be lost.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 10,
           "event": "A second false confession is prepared.",
-          "ifIgnored": "Another person becomes a suspect and the case's moral stakes escalate."
+          "ifIgnored": "Another person becomes a suspect and the case's moral stakes escalate.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "OBSERVATION",
+            "CONNECTIONS"
+          ],
+          "interventionWhy": "Spot the developing problem and find a person who can help.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "OBSERVATION",
+            "CONNECTIONS"
+          ]
         }
       ],
       "relationshipChoices": [
@@ -6017,7 +6680,11 @@
           "LAPD Tower": 2,
           "Courthouse": 2,
           "Office": 1
-        }
+        },
+        "locationVisitShifts": 1,
+        "estimatedMainRouteLocations": 4,
+        "estimatedExhaustiveLocations": 13,
+        "downtimeAfterInvestigationShifts": 3
       },
       "discoveries": [],
       "scenes": [
@@ -6099,7 +6766,9 @@
                 }
               }
             }
-          ]
+          ],
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "courthouse",
@@ -6181,7 +6850,9 @@
             }
           ],
           "unlockLead": "The Tower audit shows that the officer could not have approved their own retirement. The sealed complaint is the next independent record; the courthouse keeps it outside the ordinary case index.",
-          "nextStep": "Ask Amara Jhaveri for the sealed complaint and establish whether it predates the disputed retirement order."
+          "nextStep": "Ask Amara Jhaveri for the sealed complaint and establish whether it predates the disputed retirement order.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "office",
@@ -6267,7 +6938,9 @@
             1
           ],
           "unlockLead": "The signature anomaly and sealed complaint both point to a dormant credential and missing evidence. The records clerk at the Office can confirm who used the credential and when.",
-          "nextStep": "Speak with the records clerk through Gaff and establish who used the dormant credential."
+          "nextStep": "Speak with the records clerk through Gaff and establish who used the dormant credential.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "records-annex",
@@ -6354,7 +7027,9 @@
               0
             ]
           ],
-          "nextStep": "Have Crowley retrieve the duplicate register and compare it with the disputed order before the archive is purged."
+          "nextStep": "Have Crowley retrieve the duplicate register and compare it with the disputed order before the archive is purged.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "evidence-intake",
@@ -6447,7 +7122,9 @@
               2
             ]
           ],
-          "nextStep": "Trace the file's custody record from receipt to amendment and identify the point where the chain was broken."
+          "nextStep": "Trace the file's custody record from receipt to amendment and identify the point where the chain was broken.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "internal-review-suite",
@@ -6540,7 +7217,9 @@
               2
             ]
           ],
-          "nextStep": "Ask Amara to separate the original authorised review from the material inserted afterwards."
+          "nextStep": "Ask Amara to separate the original authorised review from the material inserted afterwards.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "secure-interview-room",
@@ -6633,7 +7312,9 @@
               2
             ]
           ],
-          "nextStep": "Use Gaff's protection to take the clerk's statement off-record and establish what they saw without exposing their identity."
+          "nextStep": "Use Gaff's protection to take the clerk's statement off-record and establish what they saw without exposing their identity.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "archive-sublevel",
@@ -6722,7 +7403,9 @@
               2
             ]
           ],
-          "nextStep": "Have Crowley identify the legacy credential series and establish who still had authority to use it."
+          "nextStep": "Have Crowley identify the legacy credential series and establish who still had authority to use it.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "communications-hub",
@@ -6815,7 +7498,9 @@
               2
             ]
           ],
-          "nextStep": "Trace the disputed instruction's relay path and identify the terminal or account that originated it."
+          "nextStep": "Trace the disputed instruction's relay path and identify the terminal or account that originated it.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "parking-structure",
@@ -6904,7 +7589,9 @@
               2
             ]
           ],
-          "nextStep": "Compare vehicle and access records to establish who physically moved the evidence file."
+          "nextStep": "Compare vehicle and access records to establish who physically moved the evidence file.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "commissioner-s-office",
@@ -7013,7 +7700,9 @@
               2
             ]
           ],
-          "nextStep": "Seek Havelock's authorisation, but decide how much of the evidence to disclose before the chain of command is alerted."
+          "nextStep": "Seek Havelock's authorisation, but decide how much of the evidence to disclose before the chain of command is alerted.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "evidence-transfer-bay",
@@ -7091,7 +7780,9 @@
               2
             ]
           ],
-          "nextStep": "Compare the intake record with the outgoing manifest and identify the handover where the evidence disappeared."
+          "nextStep": "Compare the intake record with the outgoing manifest and identify the handover where the evidence disappeared.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "lapd-tower-archive-return",
@@ -7170,7 +7861,9 @@
               2
             ]
           ],
-          "nextStep": "Recover the original transfer record before it is moved, then compare its audit trail with the clerk's account."
+          "nextStep": "Recover the original transfer record before it is moved, then compare its audit trail with the clerk's account.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         }
       ],
       "initialSceneIds": [
@@ -7195,27 +7888,88 @@
         {
           "shift": 2,
           "event": "Internal Review confirms the retirement order unless the target is heard.",
-          "ifIgnored": "The Replicant is removed from duty and access to their own records is restricted."
+          "ifIgnored": "The Replicant is removed from duty and access to their own records is restricted.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 4,
           "event": "The records clerk receives a disciplinary notice.",
-          "ifIgnored": "The witness retreats and the archive branch becomes harder to access."
+          "ifIgnored": "The witness retreats and the archive branch becomes harder to access.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 6,
           "event": "A transfer order is issued for the original complaint.",
-          "ifIgnored": "The evidence leaves the Tower and becomes subject to a new chain of custody."
+          "ifIgnored": "The evidence leaves the Tower and becomes subject to a new chain of custody.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 8,
           "event": "The Commissioner asks for a private briefing.",
-          "ifIgnored": "Havelock begins distancing the RDU from the enquiry."
+          "ifIgnored": "Havelock begins distancing the RDU from the enquiry.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "OBSERVATION",
+            "CONNECTIONS"
+          ],
+          "interventionWhy": "Spot the developing problem and find a person who can help.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "OBSERVATION",
+            "CONNECTIONS"
+          ]
         },
         {
           "shift": 10,
           "event": "A compromised officer attempts to move the original record.",
-          "ifIgnored": "The final archive return becomes an interception rather than a quiet recovery."
+          "ifIgnored": "The final archive return becomes an interception rather than a quiet recovery.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         }
       ],
       "relationshipChoices": [
@@ -7451,7 +8205,11 @@
           "Workshop": 1,
           "Warehouse": 2,
           "Sea Wall": 3
-        }
+        },
+        "locationVisitShifts": 1,
+        "estimatedMainRouteLocations": 5,
+        "estimatedExhaustiveLocations": 5,
+        "downtimeAfterInvestigationShifts": 3
       },
       "discoveries": [],
       "initialSceneIds": [
@@ -7538,7 +8296,9 @@
                 }
               }
             }
-          ]
+          ],
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "independent-sentinel",
@@ -7620,7 +8380,9 @@
             }
           ],
           "unlockLead": "The same dormant identity architecture appears across earlier files. The Sentinel holds a suppressed transmission fragment that can verify when and where the transfer is due; Gaff can help protect the source.",
-          "nextStep": "Meet the Sentinel's source through Gaff and authenticate the transmission fragment before the transfer window closes."
+          "nextStep": "Meet the Sentinel's source through Gaff and authenticate the transmission fragment before the transfer window closes.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "workshop",
@@ -7706,7 +8468,9 @@
             1
           ],
           "unlockLead": "A shared identity signature and the suppressed transmission indicate that the same architecture operated across cases. Ash's diagnostic holds the original access key and may identify a human controller.",
-          "nextStep": "Ask Ash to identify the access key's origin and establish who could have commissioned the identity architecture."
+          "nextStep": "Ask Ash to identify the access key's origin and establish who could have commissioned the identity architecture.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "warehouse",
@@ -7810,7 +8574,9 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "nextStep": "Have Luv trace the manifest through the loading sequence and identify the least-protected route to the archive shipment."
+          "nextStep": "Have Luv trace the manifest through the loading sequence and identify the least-protected route to the archive shipment.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "sea-wall",
@@ -7890,7 +8656,9 @@
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
           "mapLocation": "Sea Wall",
-          "nextStep": "Locate the live control point, verify the transfer signal and confront Vale before Quell completes the operation."
+          "nextStep": "Locate the live control point, verify the transfer signal and confront Vale before Quell completes the operation.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         }
       ],
       "caseAudit": {
@@ -7912,27 +8680,88 @@
         {
           "shift": 2,
           "event": "A false trail is planted to make Vale appear to be the only operator.",
-          "ifIgnored": "The investigator may enter the final scene believing the wrong person is in control."
+          "ifIgnored": "The investigator may enter the final scene believing the wrong person is in control.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "OBSERVATION",
+            "CONNECTIONS"
+          ],
+          "interventionWhy": "Spot the developing problem and find a person who can help.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "OBSERVATION",
+            "CONNECTIONS"
+          ]
         },
         {
           "shift": 4,
           "event": "The transfer archive is divided into separate containers.",
-          "ifIgnored": "Some witness records can be saved, but the complete identity map is lost."
+          "ifIgnored": "Some witness records can be saved, but the complete identity map is lost.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 6,
           "event": "Quell activates the remote emitter network.",
-          "ifIgnored": "The DiJi can shift its active projection to the Sea Wall control node."
+          "ifIgnored": "The DiJi can shift its active projection to the Sea Wall control node.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 8,
           "event": "Vale learns that Quell intends to leave him behind.",
-          "ifIgnored": "He may turn against the investigators or attempt a desperate act to preserve the archive."
+          "ifIgnored": "He may turn against the investigators or attempt a desperate act to preserve the archive.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 10,
           "event": "The final identity transfer begins.",
-          "ifIgnored": "The RDU must choose between the physical witnesses, the archive, and the chance to capture the operator."
+          "ifIgnored": "The RDU must choose between the physical witnesses, the archive, and the chance to capture the operator.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         }
       ],
       "relationshipChoices": [
@@ -8100,33 +8929,98 @@
           "Apartment": 1,
           "Office": 1,
           "Bar": 1
-        }
+        },
+        "locationVisitShifts": 1,
+        "estimatedMainRouteLocations": 4,
+        "estimatedExhaustiveLocations": 4,
+        "downtimeAfterInvestigationShifts": 3
       },
       "countdownEvents": [
         {
           "shift": 2,
           "event": "Kessler begins moving the rent ledger to an off-site storage unit.",
-          "ifIgnored": "The original payment trail becomes harder to recover."
+          "ifIgnored": "The original payment trail becomes harder to recover.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 4,
           "event": "Nia changes her hiding place after a neighbour is questioned.",
-          "ifIgnored": "The witness at the bar becomes the only reliable route to her."
+          "ifIgnored": "The witness at the bar becomes the only reliable route to her.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 6,
           "event": "The building's access system schedules an automatic log purge.",
-          "ifIgnored": "The generic maintenance credential can no longer be traced to its user."
+          "ifIgnored": "The generic maintenance credential can no longer be traced to its user.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "TECH",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Preserve, retrieve or interpret the record before it changes.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "TECH",
+            "OBSERVATION"
+          ]
         },
         {
           "shift": 8,
           "event": "Kessler contacts a private security contractor.",
-          "ifIgnored": "The property office becomes a controlled scene."
+          "ifIgnored": "The property office becomes a controlled scene.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ],
+          "interventionWhy": "Reach the person, read their response and persuade them to cooperate.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "CONNECTIONS",
+            "INSIGHT",
+            "MANIPULATION"
+          ]
         },
         {
           "shift": 10,
           "event": "Kessler prepares to leave the district.",
-          "ifIgnored": "The final confrontation moves to the storage unit and the ledger may be lost."
+          "ifIgnored": "The final confrontation moves to the storage unit and the ledger may be lost.",
+          "interventionShiftCost": 1,
+          "interventionChecks": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ],
+          "interventionWhy": "Keep a route, target or moving vehicle in sight.",
+          "failureModifier": "disadvantage",
+          "failureModifierSkills": [
+            "MOBILITY",
+            "DRIVING",
+            "OBSERVATION"
+          ]
         }
       ],
       "relationshipChoices": [
@@ -8302,7 +9196,9 @@
                 ]
               }
             }
-          ]
+          ],
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "property-office",
@@ -8345,7 +9241,9 @@
               }
             }
           ],
-          "nextStep": "Trace the maintenance token through the property terminal and compare its use with Kessler's rent accounts."
+          "nextStep": "Trace the maintenance token through the property terminal and compare its use with Kessler's rent accounts.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "bar",
@@ -8387,7 +9285,9 @@
               }
             }
           ],
-          "nextStep": "Find Nia through Dorian's contact before Kessler's runner reaches her; establish what she can safely confirm."
+          "nextStep": "Find Nia through Dorian's contact before Kessler's runner reaches her; establish what she can safely confirm.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         },
         {
           "id": "property-office-final",
@@ -8427,7 +9327,9 @@
           ],
           "mapLocation": "Office",
           "unlockLead": "The generic token, fabricated rent ledger and Nia's account together establish Kessler's extortion scheme. Return to the property office to secure the original records before they are removed.",
-          "nextStep": "Secure the terminal and original ledger before Kessler can destroy them, then obtain his payment instructions."
+          "nextStep": "Secure the terminal and original ledger before Kessler can destroy them, then obtain his payment instructions.",
+          "sceneCheck": "d8",
+          "estimatedShiftCost": 1
         }
       ]
     }
@@ -8660,6 +9562,14 @@
       "motive": "Quell has become attached to the identity patterns it was meant to process as data. It is trying to escape the network with a synthetic continuity archive assembled from illegally accessed core-memory implant data, recorded DiJi / KIA sessions, behavioural profiles and fabricated recall cues. It is not downloading lived memories and it did not create every case; it uses unrelated crimes, opportunists and institutional failures as cover and as access routes.",
       "moralProblem": "Quell's objective is understandable, but its methods use private records and core-memory implant data without consent. Destroying the archive may erase the only surviving identity records of several victims; letting it go may enable further exploitation. Vale's hope of restoring a whole person may be impossible.",
       "canonNote": "This is an original campaign revelation, not an official Core Rulebook fact. The Core Rulebook establishes DiJis as Wallace holographic emanations, active even when not projected, with direct access to LAPD Mainframe / WDN services (p. 194). It distinguishes Replicant core-memory implants from lived memories (p. 216). The campaign archive uses illicit implant-data access, recorded sessions and fabricated recall cues; any specific manipulation of implant data is a campaign-only procedure, not a new general rule."
+    },
+    "soloPacing": {
+      "locationVisitShifts": 1,
+      "downtimeAfterInvestigationShifts": 3,
+      "estimatedMainRouteLocationVisits": 43,
+      "totalLocationSlots": 62,
+      "shiftsPerDay": 4,
+      "note": "Planning estimate, not a mandatory route. Optional locations, repeat visits, countdown interventions and failed ground travel add time."
     }
   }
 }
