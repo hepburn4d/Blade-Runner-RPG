@@ -2575,7 +2575,8 @@
         "Maintenance Barge",
         "Floodgate Access",
         "Submerged Service Tunnel",
-        "Pressure Chamber"
+        "Pressure Chamber",
+        "SEA WALL · FLOODGATE RETURN"
       ],
       "maps": [
         "LARGE · SEA WALL MAP",
@@ -3241,17 +3242,68 @@
               "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
               "success": {
                 "text": "You establish the next lead.",
-                "unlocks": []
+                "unlocks": [
+                  "sea-wall-floodgate-return"
+                ]
               },
               "strong": {
                 "text": "You establish the next lead and uncover an additional useful detail.",
                 "bonusText": "The next location is identified more quickly.",
-                "unlocks": []
+                "unlocks": [
+                  "sea-wall-floodgate-return"
+                ]
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "A contact or record provides a way forward.",
-                "unlocks": []
+                "unlocks": [
+                  "sea-wall-floodgate-return"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "sea-wall-floodgate-return",
+          "name": "SEA WALL · FLOODGATE RETURN",
+          "mapLocation": "Sea Wall",
+          "short": "A newly exposed route beneath the floodgate",
+          "overview": "The earlier evidence changes the search. A maintenance panel concealed behind the floodgate now shows signs of recent access. The team must return to the Sea Wall and reach the service route without alerting the contractor's remaining security.",
+          "npcs": [
+            "Merrily",
+            "Janka Tabor"
+          ],
+          "actions": [
+            {
+              "id": "sea-wall-return-stealth",
+              "title": "Reach the concealed maintenance panel",
+              "prompt": "Use Stealth or Mobility to approach the panel unseen. If the approach is compromised, use an appropriate alternative check to reach it under pressure.",
+              "success": {
+                "text": "You reach the panel without alerting the remaining security and identify the concealed service route."
+              },
+              "strong": {
+                "text": "You reach the panel unseen and find a second access code that bypasses the outer lock.",
+                "bonusText": "The route is clear and the team gains an advantage in the final approach."
+              },
+              "failure": {
+                "text": "The approach is noticed. Security moves to cover the route, but the maintenance panel remains reachable.",
+                "alternateText": "A service worker's distraction provides another opportunity to get close."
+              }
+            },
+            {
+              "id": "sea-wall-return-tech",
+              "title": "Open the newly exposed service route",
+              "prompt": "Use Tech to bypass the panel and establish a safe route into the submerged section. Resolve any physical hazards using the Core Rulebook.",
+              "success": {
+                "text": "The panel opens and the route to the pressure chamber is confirmed."
+              },
+              "strong": {
+                "text": "You open the route and disable the pressure alarm before it can signal the contractor.",
+                "bonusText": "The final approach is quieter."
+              },
+              "failure": {
+                "text": "The panel resists and the alarm is triggered. The route remains accessible, but the opposition is alerted.",
+                "alternateText": "A manual release can still be reached from the maintenance walkway."
               }
             }
           ]
@@ -3261,7 +3313,7 @@
         "sea-wall",
         "warehouse"
       ],
-      "finalScene": "pressure-chamber"
+      "finalScene": "sea-wall-floodgate-return"
     },
     {
       "id": "memory-of-someone-else",
@@ -3834,7 +3886,8 @@
         "Communications Hub",
         "Parking Structure",
         "Commissioner's Office",
-        "Evidence Transfer Bay"
+        "Evidence Transfer Bay",
+        "LAPD TOWER · SEALED ARCHIVE RETURN"
       ],
       "maps": [
         "LARGE · LAPD TOWER MAP",
@@ -4729,17 +4782,68 @@
               "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
               "success": {
                 "text": "You establish the next lead.",
-                "unlocks": []
+                "unlocks": [
+                  "lapd-tower-archive-return"
+                ]
               },
               "strong": {
                 "text": "You establish the next lead and uncover an additional useful detail.",
                 "bonusText": "The next location is identified more quickly.",
-                "unlocks": []
+                "unlocks": [
+                  "lapd-tower-archive-return"
+                ]
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "A contact or record provides a way forward.",
-                "unlocks": []
+                "unlocks": [
+                  "lapd-tower-archive-return"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "lapd-tower-archive-return",
+          "name": "LAPD TOWER · SEALED ARCHIVE RETURN",
+          "mapLocation": "LAPD Tower",
+          "short": "Return to the sealed archive",
+          "overview": "The dormant credential evidence gives the investigators a new reason to return to the LAPD Tower. The sealed archive is now under heightened security, and the team must recover the original record before it is transferred.",
+          "npcs": [
+            "Inspector Crowley",
+            "Gaff"
+          ],
+          "actions": [
+            {
+              "id": "tower-return-access",
+              "title": "Enter the sealed archive",
+              "prompt": "Use Stealth, Connections or an appropriate official procedure to reach the archive without exposing the protected clerk.",
+              "success": {
+                "text": "You reach the archive and locate the original dormant-credential record."
+              },
+              "strong": {
+                "text": "You enter without alerting security and find the administrator's private transfer reference.",
+                "bonusText": "The record identifies the final transfer location."
+              },
+              "failure": {
+                "text": "Security detects the access attempt. The archive remains reachable through a service corridor, but the team is now under scrutiny.",
+                "alternateText": "Crowley provides a brief distraction while Gaff identifies a secondary route."
+              }
+            },
+            {
+              "id": "tower-return-evidence",
+              "title": "Recover the original transfer record",
+              "prompt": "Use Tech or Observation to recover and verify the original record. Preserve chain of custody and avoid triggering the archive purge.",
+              "success": {
+                "text": "The original record is secured and the administrator's involvement is established."
+              },
+              "strong": {
+                "text": "The original record and a complete audit trail are secured.",
+                "bonusText": "The evidence provides a direct lead into the campaign finale."
+              },
+              "failure": {
+                "text": "The original record is partially corrupted, but a recoverable audit fragment remains.",
+                "alternateText": "A duplicate transfer receipt is located in the adjacent evidence register."
               }
             }
           ]
@@ -4749,7 +4853,7 @@
         "lapd-tower",
         "courthouse"
       ],
-      "finalScene": "evidence-transfer-bay"
+      "finalScene": "lapd-tower-archive-return"
     },
     {
       "id": "the-last-light",
