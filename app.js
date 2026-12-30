@@ -502,7 +502,7 @@
       }else if(shiftStressNotice){shiftStressNotice.hidden=true;shiftStressNotice.textContent='';}
       history.push(record);
     }
-    persistCharacterDraft();renderShiftTimeline();
+    persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new Event('br-shift-recorded'));
   }
   document.getElementById('nextShift')?.addEventListener('click',()=>addShiftRecord('normal'));renderShiftTimeline();
 
