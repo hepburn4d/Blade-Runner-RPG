@@ -5606,3 +5606,14 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .case-cross-case-leads{margin-top:10px;padding:10px;border:1px solid rgba(180,155,95,.4);background:rgba(80,65,34,.12)}
 .case-cross-case-leads>strong{color:var(--accent)}
 .case-cross-case-leads p b{color:var(--text);font-weight:600}
+
+/* BUILD 0.5.381 — compact, non-repeating evidence-to-next-step panels. */
+.case-unlock-reasons{padding:9px 10px}
+.case-unlock-reasons>strong{margin-bottom:5px}
+.case-unlock-card{padding:6px 0}
+.case-unlock-card h5{margin:0 0 3px;font-size:12px}
+.case-unlock-basis,.case-unlock-why{margin:3px 0!important;font-size:10px!important;line-height:1.4!important}
+.case-unlock-basis{color:var(--muted);letter-spacing:.15px}
+.case-unlock-basis b{color:var(--text);font:600 9px 'Barlow Condensed';letter-spacing:.8px}
+.case-unlock-why{color:var(--text)!important}
+.case-unlock-why b{color:#9fc4cc;font:600 9px 'Barlow Condensed';letter-spacing:.7px}
