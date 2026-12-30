@@ -2138,6 +2138,7 @@
   renderCountdown();
 
   // Downtime Events: D12 core prompts with the D8 expanded table as optional inspiration.
+  // Combined Downtime Event tables: 12 core prompts + 8 additional prompts = D20.
   const downtimeTables={
     home:[
       'You experience a dream related to the current case.',
@@ -2151,7 +2152,15 @@
       'Outside your home, cops swarm to a nearby incident.',
       'A noise or disturbance interrupts a restless sleep.',
       'Time passes without your awareness, hours slipping by.',
-      'You find comfort in solitude. Heal an extra point of stress.'
+      'You find comfort in solitude. Heal an extra point of stress.',
+      'Nothing out of the ordinary occurs. Let the player describe what the character does.',
+      'Nothing out of the ordinary occurs. Let the player describe what the character does.',
+      'The character relives their key memory in a dream. Parts of the memory are strange or distorted. This Downtime Shift heals no stress — instead the dream is a Stress Factor 2 event. If the character’s INSIGHT roll to resist the stress succeeds, they also gain a clue to the current case from the dream.',
+      'The character’s key relationship contacts the character via Vid-Phone. The NPC wants something — it could be help, revenge, love, or just a deep conversation. The NPC might know something relevant to the current case.',
+      'The character plays soothing music, watches an old film, or enjoys some time with a DiJi, healing an extra point of stress.',
+      'The character’s key relationship rings the buzzer on their door. The NPC claims to be in trouble and needs help — or wants to warn the character that they are in trouble. This might be a setup related to the current case.',
+      'Deputy Chief Holden calls up the character via Vid-Phone. He wants a report on the progress of the case — and the performance of the other characters.',
+      'An NPC from the current or a previous Case File calls the character via Vid-Phone. They have information to offer but want something in return.'
     ],
     street:[
       'You catch a glimpse of someone or something involved in the current case.',
@@ -2165,7 +2174,15 @@
       'You come upon a crime scene or the aftermath of an incident.',
       'You are caught in a dangerous encounter or disturbance.',
       'You find yourself in an unfamiliar location, barely remembering the path that led you there.',
-      'You find comfort or companionship among the crowds. Heal an extra point of stress.'
+      'You find comfort or companionship among the crowds. Heal an extra point of stress.',
+      'Nothing out of the ordinary occurs. Let the player describe what the character does.',
+      'Nothing out of the ordinary occurs. Let the player describe what the character does.',
+      'The character spots a person or object from their key memory in the street. This is a Stress Factor 1 event. If this is an NPC, the person can be hostile and might chase or even attack the character.',
+      'The character’s key relationship confronts the character in the street. The NPC wants something from the character — it could be help, revenge, love, or just a deep conversation. The NPC might know something relevant to the current case.',
+      'The character is mugged in the street by two thugs. They will take a Chinyen Point or a piece of gear if not stopped. The mugging might be a setup related to the current case or the character’s key relationship.',
+      'A Doxie approaches the character, chatting them up. This can lead to a romantic encounter, or just a talk. The Doxie might be a setup by the character’s key relationship or someone involved in the current case.',
+      'The character is confronted by an animated advertisement that they find utterly enthralling. The character must make an INSIGHT roll — if failed, they cannot recover stress until they have paid one Chinyen Point to purchase the product.',
+      'An NPC from the current or a previous Case File seeks out the character in the street. They have information to offer but want something in return.'
     ]
   };
   let downtimeMode='home';
@@ -2175,10 +2192,10 @@
     document.querySelectorAll('[data-downtime-mode]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
   }));
   document.getElementById('rollDowntimeEvent')?.addEventListener('click',()=>{
-    const d12=Math.floor(Math.random()*12)+1;
+    const d20=Math.floor(Math.random()*20)+1;
     document.getElementById('downtimeEventModeLabel').textContent=downtimeMode.toUpperCase()+' EVENT';
-    document.getElementById('downtimeEventRoll').textContent='D12 · '+d12;
-    document.getElementById('downtimeEventPrimary').textContent=downtimeTables[downtimeMode][d12-1];
+    document.getElementById('downtimeEventRoll').textContent='D20 · '+d20;
+    document.getElementById('downtimeEventPrimary').textContent=downtimeTables[downtimeMode][d20-1];
     downtimeResult.hidden=false;
   });
 
