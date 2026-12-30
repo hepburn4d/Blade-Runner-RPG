@@ -5142,11 +5142,10 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .countdown-event-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .countdown-event-heading .source-note{margin:5px 0 0;line-height:1.4}
 .countdown-status{color:var(--accent);font-size:9px;letter-spacing:1.5px}
-.countdown-dice-readout{display:flex;align-items:baseline;justify-content:space-between;margin:17px 0 12px;padding:10px 12px;border:1px solid var(--line-soft);background:rgba(0,0,0,.28)}
-.countdown-label{color:var(--muted);font-size:9px;letter-spacing:1.5px}
-.countdown-dice-readout strong{color:var(--text);font:500 25px 'Barlow Condensed',Arial,sans-serif;letter-spacing:1.5px}
+ .countdown-dice-readout{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0 12px;padding:13px 12px;border:1px solid var(--line-soft);background:rgba(0,0,0,.28)}
+.countdown-roll-summary{flex:1;color:#fff;font:600 17px/1.35 'Barlow Condensed',Arial,sans-serif;letter-spacing:.7px}
+.countdown-dice-readout strong{flex:0 0 auto;color:#fff;font:600 25px 'Barlow Condensed',Arial,sans-serif;letter-spacing:1.5px}
 .countdown-roll-button{width:100%;min-height:46px}
-.countdown-last-roll{margin-top:11px;color:var(--secondary);font-size:11px;line-height:1.5}
 .countdown-event-result{margin-top:14px;padding:13px;border:1px solid var(--accent);background:rgba(130,80,35,.12)}
 .countdown-event-result-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .countdown-event-roll{color:var(--accent);font-size:10px;letter-spacing:1px}
