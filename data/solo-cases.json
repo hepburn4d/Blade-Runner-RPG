@@ -1,5 +1,5 @@
 {
-  "version": "1.2.4",
+  "version": "1.2.5",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -157,7 +157,12 @@
         "locationVisitShifts": 1,
         "estimatedMainRouteLocations": 3,
         "estimatedExhaustiveLocations": 4,
-        "downtimeAfterInvestigationShifts": 3
+        "downtimeAfterInvestigationShifts": 3,
+        "estimatedMainRouteSceneIds": [
+          "apartment",
+          "office",
+          "records-transfer"
+        ]
       },
       "discoveries": [
         {
@@ -821,7 +826,11 @@
         "locationVisitShifts": 1,
         "estimatedMainRouteLocations": 2,
         "estimatedExhaustiveLocations": 3,
-        "downtimeAfterInvestigationShifts": 3
+        "downtimeAfterInvestigationShifts": 3,
+        "estimatedMainRouteSceneIds": [
+          "workshop",
+          "nightclub"
+        ]
       },
       "discoveries": [
         {
@@ -1509,7 +1518,11 @@
         "locationVisitShifts": 1,
         "estimatedMainRouteLocations": 2,
         "estimatedExhaustiveLocations": 3,
-        "downtimeAfterInvestigationShifts": 3
+        "downtimeAfterInvestigationShifts": 3,
+        "estimatedMainRouteSceneIds": [
+          "bar",
+          "warehouse"
+        ]
       },
       "discoveries": [
         {
@@ -2185,7 +2198,12 @@
         "locationVisitShifts": 1,
         "estimatedMainRouteLocations": 3,
         "estimatedExhaustiveLocations": 3,
-        "downtimeAfterInvestigationShifts": 3
+        "downtimeAfterInvestigationShifts": 3,
+        "estimatedMainRouteSceneIds": [
+          "factory",
+          "office",
+          "power-plant"
+        ]
       },
       "discoveries": [
         {
@@ -2816,7 +2834,13 @@
         "locationVisitShifts": 1,
         "estimatedMainRouteLocations": 4,
         "estimatedExhaustiveLocations": 6,
-        "downtimeAfterInvestigationShifts": 3
+        "downtimeAfterInvestigationShifts": 3,
+        "estimatedMainRouteSceneIds": [
+          "mansion",
+          "office",
+          "courthouse",
+          "executive-residence-annex"
+        ]
       },
       "discoveries": [
         {
@@ -3759,7 +3783,12 @@
         "locationVisitShifts": 1,
         "estimatedMainRouteLocations": 3,
         "estimatedExhaustiveLocations": 3,
-        "downtimeAfterInvestigationShifts": 3
+        "downtimeAfterInvestigationShifts": 3,
+        "estimatedMainRouteSceneIds": [
+          "independent-sentinel",
+          "bar",
+          "courthouse"
+        ]
       },
       "discoveries": [
         {
@@ -4438,7 +4467,12 @@
         "locationVisitShifts": 1,
         "estimatedMainRouteLocations": 3,
         "estimatedExhaustiveLocations": 3,
-        "downtimeAfterInvestigationShifts": 3
+        "downtimeAfterInvestigationShifts": 3,
+        "estimatedMainRouteSceneIds": [
+          "nightclub",
+          "workshop",
+          "apartment"
+        ]
       },
       "discoveries": [
         {
@@ -5169,7 +5203,14 @@
         "locationVisitShifts": 1,
         "estimatedMainRouteLocations": 5,
         "estimatedExhaustiveLocations": 9,
-        "downtimeAfterInvestigationShifts": 3
+        "downtimeAfterInvestigationShifts": 3,
+        "estimatedMainRouteSceneIds": [
+          "sea-wall",
+          "warehouse",
+          "office",
+          "pressure-chamber",
+          "sea-wall-floodgate-return"
+        ]
       },
       "discoveries": [
         {
@@ -6543,7 +6584,13 @@
         "locationVisitShifts": 1,
         "estimatedMainRouteLocations": 4,
         "estimatedExhaustiveLocations": 6,
-        "downtimeAfterInvestigationShifts": 3
+        "downtimeAfterInvestigationShifts": 3,
+        "estimatedMainRouteSceneIds": [
+          "apartment",
+          "workshop",
+          "clinic",
+          "safehouse"
+        ]
       },
       "discoveries": [
         {
@@ -7555,7 +7602,13 @@
         "locationVisitShifts": 1,
         "estimatedMainRouteLocations": 4,
         "estimatedExhaustiveLocations": 13,
-        "downtimeAfterInvestigationShifts": 3
+        "downtimeAfterInvestigationShifts": 3,
+        "estimatedMainRouteSceneIds": [
+          "lapd-tower",
+          "courthouse",
+          "office",
+          "lapd-tower-archive-return"
+        ]
       },
       "discoveries": [],
       "scenes": [
@@ -9344,7 +9397,14 @@
         "locationVisitShifts": 1,
         "estimatedMainRouteLocations": 5,
         "estimatedExhaustiveLocations": 5,
-        "downtimeAfterInvestigationShifts": 3
+        "downtimeAfterInvestigationShifts": 3,
+        "estimatedMainRouteSceneIds": [
+          "lapd-tower",
+          "independent-sentinel",
+          "workshop",
+          "warehouse",
+          "sea-wall"
+        ]
       },
       "discoveries": [],
       "initialSceneIds": [
@@ -10183,7 +10243,13 @@
         "locationVisitShifts": 1,
         "estimatedMainRouteLocations": 4,
         "estimatedExhaustiveLocations": 4,
-        "downtimeAfterInvestigationShifts": 3
+        "downtimeAfterInvestigationShifts": 3,
+        "estimatedMainRouteSceneIds": [
+          "apartment",
+          "property-office",
+          "bar",
+          "property-office-final"
+        ]
       },
       "countdownEvents": [
         {
@@ -10882,7 +10948,11 @@
       "estimatedMainRouteLocationVisits": 42,
       "totalLocationSlots": 62,
       "shiftsPerDay": 4,
-      "note": "Prerequisite-based shortest viable route estimate. Optional locations, repeated visits, countdown interventions, complicated scenes and failed ground travel add time."
+      "note": "Prerequisite-based shortest viable route estimate. Optional locations, repeated visits, countdown interventions, complicated scenes and failed ground travel add time.",
+      "estimatedMainRouteShifts": 55,
+      "estimatedMainRouteDays": 14,
+      "estimatedExhaustiveShifts": 82,
+      "estimatedExhaustiveDays": 21
     },
     "soloSceneCheck": {
       "label": "SCENE CHECK · OPTIONAL SOLO PROCEDURE",
