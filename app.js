@@ -226,6 +226,28 @@
       card.append(header,details);runnerNpcList.append(card);
     });
   }
+  // Core Rulebook p.225 Case Table 3: Main NPCs (D8 category, D6 sub-tables).
+  const npcRollTables=[
+    {type:'Corporate',occupations:['Corporate Agent','Lab Worker','Administrator','Manager','Security Officer','Liaison Officer'],quirks:['Secret allegiance','Serial liar','Constant flirt','Overuses perfume','Twitching eye','Sarcastic'],first:['Alexia','Rami','Clara','Maximilian','Priya','Sandor'],last:['Reisch','Shalhoub','Stratton','Voldokov','Singh','Pentecost']},
+    {type:'Security',occupations:['Cop','Security Guard','Bouncer','Mercenary','Soldier','Bodyguard'],quirks:['Overly sentimental','High-strung','Always chewing on something','Constant comedian','Drug user','Aloof'],first:['Prei','Magda','Wade','Kilo','Alexander','Luna'],last:['Haden','Leyoun','Kawasaki','Bharat','Marsten','Farahani']},
+    {type:'Entertainment',occupations:['Actor','Singer','Poet','Dancer','Celeb','Designer'],quirks:['Fast talker','Oily skin','Instantly likable','Moves constantly','Patronizing','Glamorous'],first:['Ariana','Joshua','Dot','Gabor','Ava','Seo-joon'],last:['Polokov','Izzo','McMillan','Nanjiani','Rodriguez','Jeong']},
+    {type:'Street',occupations:['Food Worker','Maintenance Worker','Scavenger','Street Rat','Cultist','Store Owner'],quirks:['Smelly','Grubby clothes','Fidgety','Full of attitude','Whispers','Eccentric'],first:['Vladislav','Rhea','Harley','Dara','Radhi','Cass'],last:['Lang','Mandell','Beck','Yang','Molo','Ibrahim']},
+    {type:'Crime',occupations:['Gang Member','Hitman','Hustler','Burglar','Drug Dealer','Syndicate Member'],quirks:['Ruthless','Limps','Extravagant haircut','Plain','Suspicious','Tattooed'],first:['Aurora','Niko','Rue','Luca','Jean','Haru'],last:['Zhao','Mercer','Hoskins','De Vries','Wozniak','Giordano']},
+    {type:'Science',occupations:['Student','Scholar','Researcher','Scientist','Analyst','Biochemist'],quirks:['Tired','Touchy','Intense','Bald','Booming voice','Wiry'],first:['Saidah','Constance','Reinhard','Ivana','Bwana','Eve'],last:['Linton','Sawadogo','Meier','Leck','Siddiqi','Ricci']},
+    {type:'Tech',occupations:['Technician','Bioengineer','Mechanic','Engineer','Mechanic','Programmer'],quirks:['Corpulent','Mumbling','Impatient','Bejeweled','Dry wit','Arrogant'],first:['Bill','Kat','Amar','Alejandro','Eitan','Mei'],last:['Banks','Atwood','Mirai','Morales','Chakrabarti','Teng']},
+    {type:'Other',occupations:['Clerk','Journalist','TV Host','Cityspeaker','Kid','Politician'],quirks:['Overly eager','Brusque','Elegant','Old','Fashionable','Argumentative'],first:['Feng','Shira','Sanjay','Dmitry','Libby','Nombeko'],last:['Wyman','da Silva','Kamarr','Kebede','Esposito','Koslovski']}
+  ];
+  function rollRunnerNpc(){
+    const die=max=>Math.floor(Math.random()*max);
+    const group=npcRollTables[die(8)],occupation=group.occupations[die(6)],quirk=group.quirks[die(6)];
+    const name=group.first[die(6)]+' '+group.last[die(6)];
+    document.getElementById('runnerNpcName').value=name;
+    document.getElementById('runnerNpcRole').value=group.type+' · '+occupation;
+    document.getElementById('runnerNpcAppearance').value=quirk;
+    document.getElementById('runnerNpcGoal').value='';
+    document.getElementById('runnerNpcConnection').value='';
+  }
+  document.getElementById('rollRunnerNpc')?.addEventListener('click',rollRunnerNpc);
   function openRunnerNpcEditor(id){
     editingRunnerNpcId=id||null;const npc=runnerNpcFiles.find(item=>item.id===id)||{};
     document.getElementById('createRunnerNpcTitle').textContent=id?'EDIT NPC':'CREATE NPC';
