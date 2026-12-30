@@ -5632,3 +5632,7 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .case-combat-tactic-row{display:flex;justify-content:space-between;gap:10px;margin:3px 0;font-size:11px;line-height:1.35;color:var(--text)}
 .case-combat-tactic-row strong{font:600 11px 'Barlow Condensed';letter-spacing:.6px}
 .case-combat-tactic-button{margin-top:7px;min-height:34px;padding:7px 10px;font-size:9px;letter-spacing:1px}
+
+/* BUILD 0.5.384 — Game Runner combat tactics controls. */
+.case-runner-setpieces{margin-top:12px}
+.case-runner-setpieces>.data-label{display:block;margin-bottom:7px}
