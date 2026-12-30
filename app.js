@@ -2374,7 +2374,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     heatDialog?.close();
   });
 
-  // BUILD 0.5.413 — travel interruptions are location-independent events, drawn without repeats until the deck cycles.
+  // BUILD 0.5.414 — travel interruptions are location-independent events, drawn without repeats until the deck cycles.
   const countdownKey='br-runner-countdown-timer';
   const countdownStages=[[6],[8],[10],[12],[12,6],[12,8],[12,10],[12,12]];
   const countdownEvents=[
