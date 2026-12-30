@@ -151,7 +151,32 @@ function renderConclusion(p,c,pr){
 const refreshLossButton=()=>{const used=(pr.promotionLosses||[]).some(x=>x.id===lossSelect.value);lossButton.disabled=!lossSelect.value;lossButton.textContent=used?'RECORD ANOTHER INCIDENT · −1':'RECORD BREACH · −1 PROMOTION POINT'};
 lossSelect.addEventListener('change',refreshLossButton);refreshLossButton();
 lossButton.addEventListener('click',()=>{const selected=reasons.find(x=>x[0]===lossSelect.value);if(!selected)return;pr.promotionLosses=Array.isArray(pr.promotionLosses)?pr.promotionLosses:[];if(pr.promotionLosses.some(x=>x.id===selected[0])&&!confirm('A breach of this type is already recorded. Is this a separate, additional incident?'))return;const entry={id:selected[0],reason:selected[1],recordedAt:new Date().toISOString()};pr.promotionLosses.push(entry);state.progress[c.id]=pr;save();const payload={promotion:-1,humanity:0,caseId:c.id,caseTitle:c.title};window.dispatchEvent(new CustomEvent('br-solo-award-points',{detail:payload}));entry.applied=payload.applied?.promotion??0;state.progress[c.id]=pr;save();render()});losses.append(lossButton);
-  (pr.promotionLosses||[]).forEach(entry=>para(losses,'−1 · '+entry.reason+' · RECORDED'));box.append(losses);
+  (pr.promotionLosses||[]).forEach((entry,index)=>{
+   const item=el('article','case-promotion-loss-entry');item.append(el('strong','', '−1 PROMOTION POINT · '+entry.reason));
+   if(!entry.connectionsResult){
+    para(item,'CONNECTIONS ROLL REQUIRED · Roll using the Core Rulebook, then record the result below.');
+    const actions=el('div','case-countdown-event-controls');
+    [['success','CONNECTIONS · SUCCESS'],['failure','CONNECTIONS · FAILURE']].forEach(([result,title])=>{const b=el('button','text-button',title);b.type='button';b.addEventListener('click',()=>{entry.connectionsResult=result;entry.connectionsAt=new Date().toISOString();state.progress[c.id]=pr;save();render()});actions.append(b)});item.append(actions);
+   }else if(entry.connectionsResult==='success'){
+    para(item,'CONNECTIONS TEST · SUCCESS · No disciplinary action required.');
+   }else{
+    para(item,'CONNECTIONS TEST · FAILURE · Deputy Chief Holden must assign a disciplinary action (Core Rulebook pp. 166–167).');
+    if(entry.disciplinaryAction){para(item,'HOLDEN’S RULING · '+entry.disciplinaryAction);if(entry.disciplinaryNote)para(item,'RECORD · '+entry.disciplinaryNote)}
+    else{
+     const select=el('select','case-assessment-select');select.setAttribute('aria-label','Deputy Chief Holden disciplinary action');
+     const empty=el('option','','SELECT DISCIPLINARY ACTION');empty.value='';select.append(empty);
+     const sanctions=[
+      ['Disciplinary Admonishment','CITATION'],['Official reprimand on record','CITATION'],['Reassignment of duties','CITATION'],
+      ['Probational demotion with decreased pay · lose 1 Chinyen Point','CITATION'],['Permanent demotion with decreased pay · lose 1 Chinyen Point','CITATION'],
+      ['Temporary suspension without pay · lose 2 Chinyen Points','CITATION'],['Extended suspension without pay · lose 2 Chinyen Points','CITATION'],['Internal Affairs review for alleged neglect of duties','CITATION']
+     ];sanctions.forEach(([text])=>{const option=el('option','',text);option.value=text;select.append(option)});item.append(select);
+     const record=el('button','outline-button','RECORD HOLDEN’S RULING');record.type='button';record.disabled=true;select.addEventListener('change',()=>{record.disabled=!select.value});
+     record.addEventListener('click',()=>{if(!select.value)return;entry.disciplinaryAction=select.value;entry.disciplinaryAt=new Date().toISOString();state.progress[c.id]=pr;save();render()});item.append(record);
+     para(item,'Apply any listed Chinyen deduction to the character sheet separately. The app records the ruling but does not alter Chinyen automatically.');
+    }
+   }
+   losses.append(item);
+  });box.append(losses);
   const report=el('div','case-conclusion-debrief');label(report,'CHIEF’S FINAL REPORT');para(report,c.truth);box.append(report);p.append(box);return;
  }
  const form=el('div','case-conclusion-form'),submit=el('button','outline-button case-conclusion-submit','SUBMIT CASE CONCLUSION');submit.type='button';
