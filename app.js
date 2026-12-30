@@ -455,7 +455,7 @@
     if(!shiftEntryDialog||!shiftEntryDetails)return;
     const day=Math.floor(index/4)+1,slot=index%4;
     shiftEntryDetails.replaceChildren();
-    const lines=[shiftTypeLabels[entry.type]||'Shift', 'DAY '+day+' · '+shifts[slot], entry.stressApplied?'Stress applied: −1 Resolve':'No stress applied'];
+    const lines=[shiftTypeLabels[entry.type]||'Shift', 'DAY '+day+' · '+shifts[slot], entry.stressApplied?'Stress applied: −1 Resolve':'No stress applied'];if(entry.caseTitle)lines.push(entry.caseTitle);if(entry.location)lines.push('LOCATION · '+entry.location);
     if(entry.recordedAt)lines.push(new Date(entry.recordedAt).toLocaleString());
     lines.forEach(value=>{const p=document.createElement('p');p.textContent=value;shiftEntryDetails.append(p);});
     shiftEntryDialog.dataset.index=String(index);
@@ -485,10 +485,10 @@
     if(shiftStressNotice){shiftStressNotice.hidden=true;shiftStressNotice.textContent='';}
     persistCharacterDraft();renderShiftTimeline();
   });
-  function addShiftRecord(type){
+  function addShiftRecord(type,context={}){
     if(!['normal','downtime','baseline'].includes(type))return;if(!Array.isArray(characterDraft.shiftHistory))characterDraft.shiftHistory=[];
     const history=characterDraft.shiftHistory;let consecutive=0;for(let i=history.length-1;i>=0;i--){if(history[i].type==='downtime')break;consecutive++;}
-    const threshold=(characterDraft.specialties||[]).includes('Married to the Job')?4:3,record={type,recordedAt:new Date().toISOString(),stressApplied:false};
+    const threshold=(characterDraft.specialties||[]).includes('Married to the Job')?4:3,record={type,recordedAt:new Date().toISOString(),stressApplied:false,source:context.source||'player-clock',caseId:context.caseId||'',caseTitle:context.caseTitle||'',location:context.location||''};
     if(type==='downtime'){history.push(record);if(shiftStressNotice){shiftStressNotice.hidden=true;shiftStressNotice.textContent='';}}
     else{
       consecutive++;
@@ -502,8 +502,23 @@
       }else if(shiftStressNotice){shiftStressNotice.hidden=true;shiftStressNotice.textContent='';}
       history.push(record);
     }
-    persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new Event('br-shift-recorded'));
+    if(type!=='downtime'&&!record.stressApplied){let consecutiveAfter=0;for(let i=history.length-1;i>=0;i--){if(history[i].type==='downtime')break;consecutiveAfter++;}if(consecutiveAfter>=threshold&&shiftStressNotice){shiftStressNotice.hidden=false;shiftStressNotice.textContent='DOWNTIME DUE · '+consecutiveAfter+' consecutive Shifts completed. Take one Shift of Downtime before the next investigation Shift to avoid losing Resolve.';}}
+if(context.source==='solo-case-visit')recordCampaignEvent('LOCATION VISIT',(context.caseTitle||'CASE')+' · '+(context.location||'LOCATION')+' · one investigation Shift used.',activeCharacterFileId);
+if(context.source==='solo-event-intervention')recordCampaignEvent('COUNTDOWN INTERVENTION',(context.caseTitle||'CASE')+' · '+(context.location||'EVENT')+' · one additional Shift spent trying to avert the event.',activeCharacterFileId);
+const consumedDay=shiftState.day,consumedShift=shifts[shiftState.shift];shiftState.shift++;if(shiftState.shift>=4){shiftState.shift=0;shiftState.day++;}saveCampaignState();renderShift();
+persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEvent('br-shift-recorded',{detail:{type,source:context.source||'player-clock',caseId:context.caseId||'',caseTitle:context.caseTitle||'',location:context.location||'',consumedDay,consumedShift}}));
   }
+  window.addEventListener('br-solo-location-visited',event=>{const detail=event.detail||{};addShiftRecord('normal',{...detail,source:'solo-case-visit'})});
+  window.addEventListener('br-solo-extra-shift',event=>{const detail=event.detail||{};addShiftRecord('normal',{...detail,source:detail.source||'solo-event-intervention'})});
+  window.addEventListener('br-solo-award-points',event=>{
+    const detail=event.detail||{},requestedPromotion=Number(detail.promotion||0),requestedHumanity=Number(detail.humanity||0);
+    const beforePromotion=Number(characterDraft['promotion points']||0),beforeHumanity=Number(characterDraft['humanity points']||0);
+    const afterPromotion=Math.max(0,beforePromotion+requestedPromotion),afterHumanity=Math.max(0,beforeHumanity+requestedHumanity);
+    characterDraft['promotion points']=String(afterPromotion);characterDraft['humanity points']=String(afterHumanity);
+    persistCharacterDraft();refreshCurrencyValues();refreshLifecycleUI();refreshCharacterCalculations();
+    const applied={promotion:afterPromotion-beforePromotion,humanity:afterHumanity-beforeHumanity};detail.applied=applied;
+    recordCampaignEvent('CASE MILESTONE REWARD',(detail.caseTitle||'CASE')+' · '+(applied.promotion>=0?'+':'')+applied.promotion+' Promotion Points · '+(applied.humanity>=0?'+':'')+applied.humanity+' Humanity Points.',activeCharacterFileId);
+  });
   document.getElementById('nextShift')?.addEventListener('click',()=>addShiftRecord('normal'));renderShiftTimeline();
 
   // Character portraits are individual files; each character stores only its selected filename.
