@@ -2168,28 +2168,6 @@
       'You find comfort or companionship among the crowds. Heal an extra point of stress.'
     ]
   };
-  const downtimeDetails={
-    home:[
-      'Nothing out of the ordinary occurs. Let the player describe what the character does.',
-      'Nothing out of the ordinary occurs. Let the player describe what the character does.',
-      'The character relives their key memory in a dream. Parts of the memory are strange or distorted. This Downtime Shift heals no stress — instead the dream is a Stress Factor 2 event. If the character’s INSIGHT roll to resist the stress succeeds, they also gain a clue to the current case from the dream.',
-      'The character’s key relationship contacts the character via Vid-Phone. The NPC wants something — it could be help, revenge, love, or just a deep conversation. The NPC might know something relevant to the current case.',
-      'The character plays soothing music, watches an old film, or enjoys some time with a DiJi, healing an extra point of stress.',
-      'The character’s key relationship rings the buzzer on their door. The NPC claims to be in trouble and needs help — or wants to warn the character that they are in trouble. This might be a setup related to the current case.',
-      'Deputy Chief Holden calls up the character via Vid-Phone. He wants a report on the progress of the case — and the performance of the other characters.',
-      'An NPC from the current or a previous Case File calls the character via Vid-Phone. They have information to offer but want something in return.'
-    ],
-    street:[
-      'Nothing out of the ordinary occurs. Let the player describe what the character does.',
-      'Nothing out of the ordinary occurs. Let the player describe what the character does.',
-      'The character spots a person or object from their key memory in the street. This is a Stress Factor 1 event. If this is an NPC, the person can be hostile and might chase or even attack the character.',
-      'The character’s key relationship confronts the character in the street. The NPC wants something from the character — it could be help, revenge, love, or just a deep conversation. The NPC might know something relevant to the current case.',
-      'The character is mugged in the street by two thugs (Strength B, Agility C, Hand-to-Hand Combat C, Health 5) armed with clubs and knives. They will take a Chinyen Point or a piece of gear if not stopped. If the character runs, the muggers will give chase. If one of them is Broken, the other will flee. The mugging might be a setup related to the current case or the character’s key relationship.',
-      'A Doxie (Empathy B, Manipulation B, Insight C) approaches the character, chatting them up. This can lead to a romantic encounter, or just a talk. The Doxie might be a setup by the character’s key relationship or someone involved in the current case — to gain information from the character or for some other purpose.',
-      'The character is confronted by an animated advertisement that they find utterly enthralling. The character must make an INSIGHT roll — if failed, they cannot recover stress until they have paid one Chinyen Point to purchase the product.',
-      'An NPC from the current or a previous Case File seeks out the character in the street. They have information to offer but want something in return.'
-    ]
-  };
   let downtimeMode='home';
   const downtimeResult=document.getElementById('downtimeEventResult');
   document.querySelectorAll('[data-downtime-mode]').forEach(button=>button.addEventListener('click',()=>{
@@ -2198,14 +2176,9 @@
   }));
   document.getElementById('rollDowntimeEvent')?.addEventListener('click',()=>{
     const d12=Math.floor(Math.random()*12)+1;
-    const d8=Math.floor(Math.random()*8)+1;
     document.getElementById('downtimeEventModeLabel').textContent=downtimeMode.toUpperCase()+' EVENT';
     document.getElementById('downtimeEventRoll').textContent='D12 · '+d12;
     document.getElementById('downtimeEventPrimary').textContent=downtimeTables[downtimeMode][d12-1];
-    const detail=document.getElementById('downtimeEventDetail');
-    detail.hidden=false;
-    detail.querySelector('.data-label').textContent='ADDITIONAL INSPIRATION · D8 · '+d8;
-    document.getElementById('downtimeEventDetailText').textContent=downtimeDetails[downtimeMode][d8-1];
     downtimeResult.hidden=false;
   });
 
