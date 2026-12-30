@@ -77,7 +77,6 @@
 
   runnerLocations.sort((x,y)=>(x.name||x.place||'').localeCompare(y.name||y.place||'',undefined,{sensitivity:'base'}));
   const locationList=document.getElementById('runnerLocationList');
-  const locationCount=document.getElementById('locationCount');
   const locationSectorFilter=document.getElementById('locationSectorFilter');
   const locationTypeFilter=document.getElementById('locationTypeFilter');
   const locationFilterCurrent=document.getElementById('locationFilterCurrent');
@@ -93,11 +92,10 @@
   function renderRunnerLocations(){
     if(!locationList)return;
     locationList.replaceChildren();
-    if(locationCount)locationCount.textContent=runnerLocations.length?(runnerLocations.length+' LOCATION'+(runnerLocations.length===1?'':'S')+' FILED'):'NO LOCATIONS FILED';
     const activeSector=locationSectorFilter?.value||'';
     if(locationFilterCurrent)locationFilterCurrent.textContent=activeSector||'ALL SECTORS';
     const activeType=locationTypeFilter?.value||'all';
-    const visibleLocations=runnerLocations.filter(location=>(!activeSector||location.sector===activeSector)&&(activeType==='hidden'?!!location.hidden:( !location.hidden&&(activeType==='all'||(activeType==='official'?!!location.official:!location.official)))));
+    const visibleLocations=runnerLocations.filter(location=>(!activeSector||location.sector===activeSector)&&(activeType==='hidden'?!!location.hidden:!location.hidden&&(activeType==='all'||(activeType==='official'?!!location.official:activeType==='case'?!!location.caseGenerated:activeType==='created'?(!location.official&&!location.caseGenerated):false))));
     if(!visibleLocations.length){const empty=document.createElement('p');empty.className='muted location-empty';empty.textContent=runnerLocations.length?'No locations found in this sector.':'No locations recorded. Create a location to begin building your city index.';locationList.append(empty);return;}
     visibleLocations.forEach(location=>{
       const card=document.createElement('article');card.className='runner-location-card';
