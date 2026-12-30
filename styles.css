@@ -5718,3 +5718,14 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .service-shop p{font-size:13px;line-height:1.5;color:var(--muted)}
 .service-shop-stock{columns:2;padding-left:18px;font-size:12px;line-height:1.8;color:var(--text)}
 @media(max-width:520px){.service-shop-stock{columns:1}.service-item{align-items:flex-start}.service-item-info p{font-size:10px}}
+
+
+/* BUILD 0.5.398 — Structured travel encounters and repeat-safe event draws. */
+.countdown-event-type{color:var(--accent);font-size:10px;font-weight:600;letter-spacing:1.4px}
+.countdown-event-summary{margin:10px 0 13px!important;color:var(--text)!important;font-size:13px!important;line-height:1.55!important}
+.countdown-event-details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.countdown-event-detail{min-width:0;padding:10px;border:1px solid var(--line-soft);background:rgba(0,0,0,.24)}
+.countdown-event-detail .data-label{display:block;margin-bottom:6px;color:var(--accent);font-size:9px;letter-spacing:1px}
+.countdown-event-detail p{margin:0;color:var(--secondary);font-size:11px;line-height:1.5}
+.countdown-event-detail:last-child{grid-column:1/-1;border-color:rgba(194,170,117,.35)}
+@media(max-width:560px){.countdown-event-details{grid-template-columns:1fr}.countdown-event-detail:last-child{grid-column:auto}.countdown-event-detail{padding:11px}.countdown-event-detail p{font-size:12px;line-height:1.5}}
