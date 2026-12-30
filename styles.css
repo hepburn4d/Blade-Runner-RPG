@@ -1633,7 +1633,7 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 .player-utilities{display:grid;gap:12px}
 .player-tool-button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:13px 15px;text-align:left;font-size:14px;letter-spacing:.08em}
 .tool-chevron{font-size:18px;color:var(--accent)}
-.player-reference-dialog{width:min(760px,calc(100% - 24px));max-width:760px;max-height:min(88dvh,900px);padding:0;border:1px solid rgba(120,205,198,.5);background:#0a1115;color:var(--text,#e8eeee);box-shadow:0 0 35px rgba(0,0,0,.65),0 0 24px rgba(75,210,195,.10)}
+.player-reference-dialog{width:min(760px,calc(100% - 24px));max-width:760px;max-height:min(88dvh,900px);padding:0;border:1px solid var(--accent);background:#0a1115;color:var(--text,#e8eeee);box-shadow:0 0 35px rgba(0,0,0,.65),0 0 24px rgba(var(--accent-rgb),.10)}
 .player-reference-dialog::backdrop{background:rgba(0,5,8,.82);backdrop-filter:blur(5px)}
 .player-reference-shell{display:grid;gap:16px;padding:clamp(16px,3vw,25px)}
 .player-reference-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
@@ -1644,9 +1644,9 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 .reference-search-label input{width:100%;min-height:48px;font-size:16px}
 .player-reference-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .player-reference-categories button{min-height:43px;padding:8px 6px;border:1px solid var(--line-soft,rgba(150,190,190,.25));background:transparent;color:var(--muted);font-size:11px;letter-spacing:.05em}
-.player-reference-categories button.active{border-color:var(--accent);background:rgba(80,210,195,.13);color:#d8fffa;box-shadow:0 0 12px rgba(80,210,195,.10)}
+.player-reference-categories button.active{border-color:var(--accent);background:rgba(var(--accent-rgb),.13);color:var(--text);box-shadow:0 0 12px rgba(var(--accent-rgb),.10)}
 .player-reference-results{display:grid;gap:10px;max-height:48dvh;overflow:auto;padding-right:3px}
-.player-reference-entry{padding:13px 14px;border:1px solid rgba(135,175,175,.22);background:rgba(3,10,13,.55)}
+.player-reference-entry{padding:13px 14px;border:1px solid var(--line-soft);background:rgba(3,10,13,.55)}
 .player-reference-entry h3{margin:7px 0;font-size:18px}
 .player-reference-entry p{margin:7px 0 0;font-size:14px;line-height:1.5;color:rgba(225,237,235,.85)}
 .player-reference-entry .reference-entry-summary{color:#d8fff8;font-weight:600}
