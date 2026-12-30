@@ -5591,3 +5591,18 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 /* BUILD 0.5.375 — separated case status and less congested case-board pins. */
 .case-string-pin{width:3.5px;height:3.5px;box-sizing:border-box;border-width:.5px}
 .case-runner-close-button{margin-top:24px!important;width:100%;min-height:42px;letter-spacing:1.5px}
+
+/* BUILD 0.5.377 — explicit evidence chains and related case handoffs. */
+.case-unlock-reasons{margin-top:12px;padding:11px;border:1px solid rgba(91,148,159,.48);background:rgba(22,42,47,.22)}
+.case-unlock-reasons>strong,.case-cross-case-leads>strong{display:block;margin-bottom:8px;color:#9fc4cc;font:600 12px 'Barlow Condensed';letter-spacing:1.4px}
+.case-unlock-card{padding:8px 0;border-top:1px solid rgba(91,148,159,.25)}
+.case-unlock-card:first-of-type{border-top:0;padding-top:0}
+.case-unlock-card h5{margin:0 0 5px;color:var(--accent);font:600 13px 'Barlow Condensed';letter-spacing:1px}
+.case-unlock-card p,.case-cross-case-leads p{margin:5px 0;color:var(--muted);font-size:11px;line-height:1.5}
+.case-unlock-evidence{padding-left:8px;border-left:2px solid var(--line-soft)}
+.case-unlock-evidence b{color:var(--text);font-weight:600}
+.case-unlock-why{padding-top:5px}
+.case-unlock-why b{color:#9fc4cc;font:600 10px 'Barlow Condensed';letter-spacing:.7px}
+.case-cross-case-leads{margin-top:10px;padding:10px;border:1px solid rgba(180,155,95,.4);background:rgba(80,65,34,.12)}
+.case-cross-case-leads>strong{color:var(--accent)}
+.case-cross-case-leads p b{color:var(--text);font-weight:600}
