@@ -75,6 +75,12 @@
     try{localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));localStorage.setItem(officialLocationSeedKey,'1');}catch(_){}
   }
 
+  const shopDataSeed=[{"id":"shop-runner-surplus","name":"RUNNER SURPLUS","place":"Hawker’s Circle · Chinatown","sector":"Sector 4 — Industrial District","environment":"BLACK MARKET ARMOURER","description":"Bob Gorsky’s of-the-books outlet for equipment that official channels refuse to release. Every item has a story; most of them are best left unasked.","shop":true,"stock":[".357 Subcompact",".357 Magnum","PK-D M1887 20 Gauge","Ender Scope Rifle","Ender Assault Rifle","Police Undershirt Armor","Police Heavy Duty Street Gear","Police Multi-Tool Bracer","Police Shield","Police Truncheon","Survival Knife","Brass Knuckles","Pepper Spray","Zip Ties","Standard Handcuffs","Tear Gas Grenade","Flash-Bang Grenade","Sonic Grenade","Sonic Charge","Surgeon’s Field Kit"]},{"id":"shop-mirrorware","name":"MIRRORWARE EXCHANGE","place":"DNA Row · Chinatown","sector":"Sector 4 — Industrial District","environment":"SYNTHETIC SYSTEMS & AUGMENTATION","description":"A polished showroom of biometric interfaces, ocular systems and discreet synthetic upgrades. The sales staff never ask why you need a replacement part.","shop":true,"stock":["Biometric Reader","Ocular Implant","Cochlear Implants","Medical Implant","Prosthetic Arm","Prosthetic Leg","Synaptic Implants"]},{"id":"shop-piss-alley","name":"NEON NECESSITIES","place":"Piss Alley · Chinatown","sector":"Sector 4 — Industrial District","environment":"STREET MARKET / GENERAL GOODS","description":"A narrow counter beneath flickering signage, selling field essentials, medical supplies and small conveniences to people who prefer not to be remembered.","shop":true,"stock":["Zip Ties","Standard Handcuffs","Glue Medical Adhesive","Instant Fix","Soviet Happy","Ko-Kuma","Premium clothes","Flash-Bang Grenade","Tear Gas Grenade"]},{"id":"shop-lapd-armory","name":"LAPD RDU ARMORY","place":"LAPD Tower · Sector 5","sector":"Sector 5 — Central District","environment":"AUTHORISED DEPARTMENT ISSUE","description":"A controlled armory. Equipment requests are logged against the officer’s personnel file and require departmental approval. This catalogue is shown for reference; purchases here are not private transactions.","shop":true,"restricted":true,"stock":["PK-D 5223 Blaster","PK-D FKM890 Blaster","Police Undershirt Armor","Police Multi-Tool Bracer","Police Heavy Duty Street Gear","Police Truncheon"]}];
+  const shopSeedKey='br-runner-shop-locations-v1';
+  if(!localStorage.getItem(shopSeedKey)){
+    shopDataSeed.forEach(shop=>{if(!runnerLocations.some(x=>x.id===shop.id))runnerLocations.push({...shop,official:true});});
+    try{localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));localStorage.setItem(shopSeedKey,'1');}catch(_){}
+  }
   runnerLocations.sort((x,y)=>(x.name||x.place||'').localeCompare(y.name||y.place||'',undefined,{sensitivity:'base'}));
   const locationList=document.getElementById('runnerLocationList');
   const locationSectorFilter=document.getElementById('locationSectorFilter');
@@ -89,13 +95,24 @@
   const locationTitle=document.getElementById('createLocationTitle');
   const locationSaveButton=document.getElementById('saveLocation');
   let editingLocationId=null;
+  function getShopPrice(name){
+    if(weaponData[name])return {category:'WEAPON',cost:Number(weaponData[name].cost)||1,description:weaponData[name].notes||weaponData[name].type};
+    if(armorData[name])return {category:'ARMOR',cost:Number(armorData[name].cost)||1,description:armorData[name].effect};
+    const synthetic={'Altered Appearance':{cost:4,description:'Cosmetic reconstruction; premium surgical service.'},'Biometric Reader':{cost:6,description:'Proximity and touch personal identification.'},'Ocular Implant':{cost:8,description:'Advantage to OBSERVATION in darkness; KIA uplink.'},'Cochlear Implants':{cost:8,description:'Advantage to OBSERVATION when listening.'},'Medical Implant':{cost:6,description:'Removes the permanent effect of a critical injury.'},'Prosthetic Arm':{cost:10,description:'Advantage to FORCE when using arm strength; base Damage 2 for unarmed attacks.'},'Prosthetic Leg':{cost:10,description:'Advantage to MOBILITY when running or jumping.'},'Synaptic Implants':{cost:12,description:'Draw an extra initiative card and choose which to use.'}};
+    if(synthetic[name])return {category:'UPGRADE',...synthetic[name]};
+    const basic={'Badge':{cost:1,category:'GEAR'},'Knowledge Integration Assistant':{cost:2,category:'GEAR'},'Voight-Kampff Machine':{cost:2,category:'GEAR'},'Baseline Test Machine':{cost:2,category:'GEAR'},'Police Shield':{cost:2,category:'GEAR'},'Zip Ties':{cost:1,category:'GEAR'},'Standard Handcuffs':{cost:1,category:'GEAR'},'Tear Gas Grenade':{cost:1,category:'GEAR'},'Flash-Bang Grenade':{cost:1,category:'GEAR'},'Sonic Grenade':{cost:1,category:'GEAR'},'Sonic Charge':{cost:2,category:'GEAR'},'Glue Medical Adhesive':{cost:1,category:'GEAR'},'Surgeon’s Field Kit':{cost:2,category:'GEAR'},'Instant Fix':{cost:1,category:'GEAR'},'Soviet Happy':{cost:1,category:'GEAR'},'Ko-Kuma':{cost:1,category:'GEAR'},'Premium clothes':{cost:1,category:'GEAR'}};
+    return basic[name]?{...basic[name],description:gearData[name]||'Core Rulebook equipment.'}:null;
+  }
+  function isItemOwned(name,category){return category==='WEAPON'?(characterDraft.weaponsList||[]).includes(name):category==='ARMOR'?characterDraft.armor===name:(characterDraft.additionalGear||[]).includes(name)}
+  function buyShopItem(name,price){const balance=Number(characterDraft['chinyen points']||0);if(balance<price.cost||isItemOwned(name,price.category))return;characterDraft['chinyen points']=String(balance-price.cost);if(price.category==='WEAPON'){if(!Array.isArray(characterDraft.weaponsList))characterDraft.weaponsList=[];if(characterDraft.weaponsList.length>=3){alert('Your Field Kit already has the maximum of three weapons.');characterDraft['chinyen points']=String(balance);return;}characterDraft.weaponsList.push(name)}else if(price.category==='ARMOR'){characterDraft.armor=name;characterDraft.armorEquipped=false}else{if(!Array.isArray(characterDraft.additionalGear))characterDraft.additionalGear=[];characterDraft.additionalGear.push(name)}persistCharacterDraft();refreshCurrencyValues();refreshCharacterCalculations();refreshInventorySummary();renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No weapons recorded.');refreshArmorDetails();}
+  function sellFieldKitItem(name,category){const issued=new Set(['Badge','Knowledge Integration Assistant','PK-D 5223 Blaster','PK-D FKM890 Blaster','Police Undershirt Armor','Police Multi-Tool Bracer','Detective Special Spinner','Police Truncheon']);if((characterDraft.lapdIssuedItems||[]).includes(name)||issued.has(name)){alert('LAPD-issued equipment cannot be sold.');return}const price=getShopPrice(name);if(!price){alert('This item has no resale value in the shop catalogue.');return}const resale=Math.max(1,Math.ceil(price.cost/2));if(!confirm('Sell '+name+' for '+resale+' Chinyen Point'+(resale===1?'':'s')+'?'))return;if(category==='WEAPON'){characterDraft.weaponsList=(characterDraft.weaponsList||[]).filter(x=>x!==name);characterDraft.equippedWeapons=(characterDraft.equippedWeapons||[]).filter(x=>x!==name)}else if(category==='ARMOR'){characterDraft.armor='';characterDraft.armorEquipped=false}else characterDraft.additionalGear=(characterDraft.additionalGear||[]).filter(x=>x!==name);characterDraft['chinyen points']=String(Number(characterDraft['chinyen points']||0)+resale);persistCharacterDraft();refreshCurrencyValues();refreshCharacterCalculations();refreshInventorySummary();renderSelectionList('gearList','additionalGear','No additional gear recorded.');renderSelectionList('weaponList','weaponsList','No weapons recorded.');refreshArmorDetails();renderRunnerLocations();}
   function renderRunnerLocations(){
     if(!locationList)return;
     locationList.replaceChildren();
     const activeSector=locationSectorFilter?.value||'';
     if(locationFilterCurrent)locationFilterCurrent.textContent=activeSector||'ALL SECTORS';
     const activeType=locationTypeFilter?.value||'all';
-    const visibleLocations=runnerLocations.filter(location=>(!activeSector||location.sector===activeSector)&&(activeType==='hidden'?!!location.hidden:!location.hidden&&(activeType==='all'||(activeType==='official'?!!location.official:activeType==='case'?!!location.caseGenerated:activeType==='created'?(!location.official&&!location.caseGenerated):false))));
+    const visibleLocations=runnerLocations.filter(location=>(!activeSector||location.sector===activeSector)&&(activeType==='hidden'?!!location.hidden:!location.hidden&&(activeType==='all'||(activeType==='official'?!!location.official&&!location.shop:activeType==='shop'?!!location.shop:activeType==='case'?!!location.caseGenerated:activeType==='created'?(!location.official&&!location.caseGenerated):false))));
     if(!visibleLocations.length){const empty=document.createElement('p');empty.className='muted location-empty';empty.textContent=runnerLocations.length?'No locations found in this sector.':'No locations recorded. Create a location to begin building your city index.';locationList.append(empty);return;}
     visibleLocations.forEach(location=>{
       const card=document.createElement('article');card.className='runner-location-card';
@@ -121,7 +138,14 @@
           const source=document.createElement('span');source.className='location-source-tag';source.textContent='CORE RULEBOOK · PP. 226–227';descriptionPanel.append(source);
         }else{const description=document.createElement('p');description.textContent=location.description;descriptionPanel.append(description);}
       }
-      const actions=document.createElement('div');actions.className='runner-location-actions';
+      if(location.shop){
+        const shop=document.createElement('section');shop.className='runner-shop-panel';
+        const balance=document.createElement('div');balance.className='shop-balance';const current=Number(characterDraft['chinyen points']||0);balance.textContent='CURRENT CHINYEN · '+current;shop.append(balance);
+        const intro=document.createElement('p');intro.className='shop-intro';intro.textContent=location.restricted?'Department issue is not available for private purchase. Use the official LAPD requisition process.':'Prices are listed in Chinyen Points. Purchased items are added directly to the active character’s Field Kit.';shop.append(intro);
+        (location.stock||[]).forEach(itemName=>{const price=getShopPrice(itemName);if(!price)return;const row=document.createElement('div');row.className='shop-stock-row';const info=document.createElement('div');info.className='shop-stock-info';const title=document.createElement('strong');title.textContent=itemName;const meta=document.createElement('small');meta.textContent=price.category+' · '+price.cost+' CHINYEN';const desc=document.createElement('p');desc.textContent=price.description||'';info.append(title,meta,desc);const buy=document.createElement('button');buy.type='button';buy.className='outline-button shop-buy';buy.textContent=location.restricted?'REQUEST':'BUY';buy.disabled=!!location.restricted||current<price.cost||isItemOwned(itemName,price.category);buy.addEventListener('click',event=>{event.stopPropagation();buyShopItem(itemName,price);renderRunnerLocations();});row.append(info,buy);shop.append(row)});
+        descriptionPanel.append(shop);
+      }
+            const actions=document.createElement('div');actions.className='runner-location-actions';
       if(location.official){
         const visibility=document.createElement('button');visibility.type='button';visibility.className='outline-button runner-location-visibility';visibility.textContent=location.hidden?'SHOW':'HIDE';
         visibility.setAttribute('aria-label',(location.hidden?'Show ':'Hide ')+(location.name||location.place));
@@ -1546,7 +1570,9 @@
       const head=document.createElement('div');head.className='selection-row';
       const label=document.createElement('strong');label.textContent=value;
       const actions=document.createElement('div');actions.className='equipment-entry-actions';
-      if(key==='weaponsList'){
+      const saleCategory=key==='weaponsList'?'WEAPON':key==='specialties'?'NONE':'GEAR';
+      if(saleCategory!=='NONE'&&!((characterDraft.lapdIssuedItems||[]).includes(value)||['Badge','Knowledge Integration Assistant','PK-D 5223 Blaster','PK-D FKM890 Blaster','Police Undershirt Armor','Police Multi-Tool Bracer','Detective Special Spinner','Police Truncheon'].includes(value))){const sell=document.createElement('button');sell.type='button';sell.className='outline-button shop-sell';sell.textContent='SELL · '+Math.max(1,Math.ceil((getShopPrice(value)?.cost||1)/2))+' CHINYEN';sell.addEventListener('click',()=>sellFieldKitItem(value,saleCategory));actions.append(sell)}
+            if(key==='weaponsList'){
         const equip=document.createElement('button');equip.type='button';equip.className='outline-button equip-toggle';equip.textContent=characterDraft.equippedWeapons.includes(value)?'UNEQUIP':'EQUIP';
         equip.addEventListener('click',()=>{const owned=characterDraft.equippedWeapons||[];characterDraft.equippedWeapons=owned.includes(value)?owned.filter(item=>item!==value):[...owned,value];persistCharacterDraft();renderSelectionList(id,key,emptyText);refreshInventorySummary();});
         actions.append(equip);
@@ -1615,6 +1641,7 @@
     });
     if(!total){const empty=document.createElement('p');empty.className='inventory-empty';empty.textContent='No equipment selected yet. Add items using the sections below.';host.append(empty);}
   }
+  if(characterDraft.armor&&!characterDraft.lapdIssuedItems)characterDraft.lapdIssuedItems=[];
   function refreshArmorDetails(){
     const name=characterDraft.armor||'',data=armorData[name],rating=document.querySelector('[data-character="armorRating"]'),details=document.getElementById('armorDetails');
     if(rating){rating.value=data?.rating||'';const ratingLabel=rating.closest('label');if(ratingLabel){ratingLabel.hidden=!data;ratingLabel.style.display=data?'':'none';}}
