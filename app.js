@@ -56,6 +56,62 @@
   modeSwitch.addEventListener('click', () => setMode(mode === 'runner' ? 'player' : 'runner'));
   navItems.forEach(item => item.addEventListener('click', () => showView(item.dataset.view)));
   document.querySelectorAll('[data-character-tab]').forEach(item => item.addEventListener('click', () => showView(item.dataset.characterTab)));
+
+  // Game Runner location index, stored locally on this device.
+  const locationEnvironments=['Abandoned','Bleak','Blocked','Breached','Chaotic','Claustrophobic','Cluttered','Confined','Crowded','Damaged','Dangerous','Dark','Decaying','Empty','Familiar','Garish','Hazy','Hidden','Isolated','Large','Lavish','Luxurious','Maze-like','Neon-lit','Noisy','Open','Rain-soaked','Ruined','Safe','Secret','Silent','Simple','Small','Stinking','Subsurface','Towering'];
+  const locationPlaces=['Alley','Apartment','Arcade','Bank','Bar','Bazaar','Casino','Clinic','Club','Construction site','Data Center','Dock','Facility','Factory','Garage','Headquarters','Home','Hospital','Hotel','Lab','Library','Lobby','Monument','Municipal building','Nightclub','Office','Restaurant','Rooftop','Ruin','Safehouse','Shop','Street','Transit hub','Tunnel','Viaduct','Warehouse'];
+  const locationStorageKey='br-runner-locations';
+  let runnerLocations=[];try{runnerLocations=JSON.parse(localStorage.getItem(locationStorageKey)||'[]')}catch(_){runnerLocations=[]}
+  if(!Array.isArray(runnerLocations))runnerLocations=[];
+  const locationList=document.getElementById('runnerLocationList');
+  const locationCount=document.getElementById('locationCount');
+  const locationDialog=document.getElementById('createLocationDialog');
+  const locationEnvironment=document.getElementById('locationEnvironment');
+  const locationPlace=document.getElementById('locationPlace');
+  const locationDescription=document.getElementById('locationDescription');
+  function renderRunnerLocations(){
+    if(!locationList)return;
+    locationList.replaceChildren();
+    if(locationCount)locationCount.textContent=runnerLocations.length?(runnerLocations.length+' LOCATION'+(runnerLocations.length===1?'':'S')+' FILED'):'NO LOCATIONS FILED';
+    if(!runnerLocations.length){const empty=document.createElement('p');empty.className='muted location-empty';empty.textContent='No locations recorded. Create a location to begin building your city index.';locationList.append(empty);return;}
+    runnerLocations.forEach(location=>{
+      const card=document.createElement('article');card.className='runner-location-card';
+      const top=document.createElement('div');top.className='runner-location-card-top';
+      const environment=document.createElement('span');environment.className='data-label';environment.textContent=location.environment;
+      const place=document.createElement('h2');place.textContent=location.place;
+      top.append(environment,place);card.append(top);
+      if(location.description){const description=document.createElement('p');description.textContent=location.description;card.append(description);}
+      locationList.append(card);
+    });
+  }
+  function openCreateLocation(){
+    if(!locationDialog)return;
+    locationEnvironment.value='';locationPlace.value='';locationDescription.value='';
+    showDialogWithoutControlFocus(locationDialog);
+  }
+  document.getElementById('openCreateLocation')?.addEventListener('click',openCreateLocation);
+  document.getElementById('closeCreateLocation')?.addEventListener('click',()=>locationDialog?.close());
+  locationDialog?.addEventListener('click',event=>{if(event.target===locationDialog)locationDialog.close();});
+  document.getElementById('generateLocation')?.addEventListener('click',()=>{
+    locationEnvironment.value=locationEnvironments[Math.floor(Math.random()*locationEnvironments.length)];
+    locationPlace.value=locationPlaces[Math.floor(Math.random()*locationPlaces.length)];
+  });
+  document.getElementById('saveLocation')?.addEventListener('click',()=>{
+    const environment=locationEnvironment.value.trim(),place=locationPlace.value.trim(),description=locationDescription.value.trim();
+    if(!environment||!place){(!environment?locationEnvironment:locationPlace).focus();return;}
+    runnerLocations.unshift({id:Date.now().toString(36),environment,place,description,createdAt:new Date().toISOString()});
+    try{localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));}catch(_){}
+    renderRunnerLocations();locationDialog.close();
+  });
+  renderRunnerLocations();
+
+  // Return to the exact Game Runner or Player section that opened the city map.
+  let mapReturnView='player-more';
+  document.getElementById('openRunnerCityMap')?.addEventListener('click',()=>{
+    mapReturnView=document.querySelector('.view.active')?.id?.replace(/^view-/,'')||'runner-locations';
+  });
+  document.getElementById('closeCityMap')?.addEventListener('click',()=>showView(mapReturnView));
+
   document.querySelectorAll('[data-go]').forEach(item => item.addEventListener('click', () => showView(item.dataset.go)));
 
   // Persistent four-Shift clock.
