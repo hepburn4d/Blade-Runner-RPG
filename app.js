@@ -914,6 +914,16 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
   }
   editPersonalHistory?.addEventListener('click',()=>setPersonalHistoryEditing(true));
   donePersonalHistory?.addEventListener('click',()=>setPersonalHistoryEditing(false));
+  document.getElementById('randomPersonalHistory')?.addEventListener('click',()=>{
+    personalHistoryEditor?.querySelectorAll('select[data-character]').forEach(select=>{
+      const choices=Array.from(select.options).filter(option=>option.value!=='');
+      if(!choices.length)return;
+      const chosen=choices[Math.floor(Math.random()*choices.length)];
+      select.value=chosen.value;
+      select.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    renderPersonalHistory();
+  });
   document.querySelectorAll('#personalHistoryEditor [data-character]').forEach(field=>{
     field.addEventListener('input',renderPersonalHistory);
     field.addEventListener('change',renderPersonalHistory);
