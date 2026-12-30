@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#090d12">
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILE</title>
-  <link rel="stylesheet" href="./styles.css?build=05320">
-  <script src="./app.js?build=05320" defer></script>
+  <link rel="stylesheet" href="./styles.css?build=05321">
+  <script src="./app.js?build=05321" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -110,11 +110,11 @@
 
       <section class="view" id="view-campaign" aria-labelledby="campaignTitle">
         <div class="compact-panel runner-event-heat-panel">
-          <div class="runner-event-heat-heading"><span class="data-label">CURRENT HEAT LEVEL</span></div>
-          <div class="runner-event-heat-control"><div class="shift-heat-row"><span class="runner-heat-description" id="currentHeatDescription">QUIET — The investigation is largely under the radar. Routine enquiries attract little notice.</span><div><button type="button" class="shift-heat-value" id="reportHeatValue" aria-label="Change Heat level">1</button><button class="info-link" id="heatInfoToggle" type="button" aria-label="About Heat levels" aria-haspopup="dialog" aria-controls="heatInfoDialog">i</button></div></div></div>
+          <div class="runner-event-heat-heading"><span class="data-label">CURRENT HEAT LEVEL</span><button class="info-link" id="heatInfoToggle" type="button" aria-label="About Heat levels" aria-haspopup="dialog" aria-controls="heatInfoDialog">i</button></div>
+          <div class="runner-event-heat-control"><div class="shift-heat-row"><span class="runner-heat-description" id="currentHeatDescription">QUIET — The investigation is largely under the radar. Routine enquiries attract little notice.</span><div><button type="button" class="shift-heat-value" id="reportHeatValue" aria-label="Change Heat level">1</button></div></div></div>
         </div>
         <div class="compact-panel downtime-event-panel">
-          <div class="downtime-event-heading"><div><span class="data-label">DOWNTIME EVENTS</span><p class="source-note">A MOMENT AWAY FROM THE CASE</p></div></div>
+          <div class="downtime-event-heading"><span class="data-label">DOWNTIME EVENTS</span></div>
           <div class="downtime-event-mode" role="group" aria-label="Downtime setting">
             <button type="button" class="downtime-mode-button active" data-downtime-mode="home" aria-pressed="true">HOME</button>
             <button type="button" class="downtime-mode-button" data-downtime-mode="street" aria-pressed="false">STREET</button>
@@ -126,7 +126,7 @@
           </div>
         </div>
         <div class="compact-panel question-check-panel">
-          <div class="question-check-heading"><div><span class="data-label">QUESTION CHECK</span><p class="source-note">A QUICK ANSWER WHEN THE OUTCOME IS UNCERTAIN</p></div><span class="question-check-die">D10</span></div>
+          <div class="question-check-heading"><span class="data-label">QUESTION CHECK</span></div>
           <button class="outline-button question-check-button" id="rollQuestionCheck" type="button">ROLL QUESTION CHECK</button>
           <div class="question-check-result" id="questionCheckResult" hidden aria-live="polite">
             <span class="data-label">RESULT</span>
@@ -269,7 +269,7 @@
         </form>
       </dialog>
       <dialog class="maximum-dialog currency-dialog" id="currencyDialog" aria-labelledby="currencyDialogTitle" tabindex="-1"><form method="dialog" class="maximum-dialog-form"><h2 id="currencyDialogTitle" tabindex="-1">EDIT PROMOTION POINTS</h2><div class="currency-stepper"><button class="outline-button currency-step" id="decreaseCurrency" type="button" aria-label="Decrease amount">−</button><input id="currencyDialogValue" type="number" min="0" step="1" inputmode="numeric" aria-label="Amount"><button class="outline-button currency-step" id="increaseCurrency" type="button" aria-label="Increase amount">+</button></div><div class="maximum-dialog-actions"><button class="outline-button" value="cancel">CANCEL</button><button class="outline-button" id="saveCurrency" type="button">SAVE</button></div></form></dialog>
-      <div class="app-version">BUILD 0.5.320</div>
+      <div class="app-version">BUILD 0.5.321</div>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
