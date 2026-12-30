@@ -5325,3 +5325,29 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 }
 .location-filter[open] summary:after{content:'+'!important;transform:translateY(-50%) rotate(45deg)}
 @media(prefers-reduced-motion:reduce){.location-filter summary:after{transition:none}}
+
+
+/* BUILD 0.5.324 — Game Runner More archives, NPC files and shared reference entry. */
+.runner-more-grid{grid-template-columns:1fr}
+.runner-more-grid .runner-tile{min-height:94px}
+.runner-npc-dialog{width:min(560px,calc(100% - 28px));max-height:min(86vh,820px);overflow:visible}
+.runner-npc-dialog .dialog-frame{max-height:min(86vh,820px);overflow-y:auto}
+.runner-create-npc{width:100%;margin:0 0 12px}
+.runner-npc-list{display:grid;gap:8px}
+.runner-npc-card{border:1px solid var(--line-soft);background:rgba(0,0,0,.28)}
+.runner-npc-card-header{width:100%;min-height:58px;padding:10px 12px;border:0;background:transparent;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;cursor:pointer}
+.runner-npc-card-copy{display:grid;gap:4px}
+.runner-npc-card-copy strong{font:500 19px 'Barlow Condensed';letter-spacing:1.2px;color:var(--accent);text-transform:uppercase}
+.runner-npc-card-copy small{font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.runner-npc-indicator{color:var(--accent);font:300 22px Arial,sans-serif}
+.runner-npc-card-details{padding:12px;border-top:1px solid var(--line-soft)}
+.runner-npc-detail{margin:0 0 12px}
+.runner-npc-detail .data-label{display:block;margin-bottom:4px}
+.runner-npc-detail p{margin:0;color:var(--text);font-size:12px;line-height:1.55}
+.runner-npc-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.runner-npc-form label{display:block;margin:0 0 12px;color:var(--secondary);font-size:9px;letter-spacing:1.4px}
+.runner-npc-form input,.runner-npc-form textarea{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line-soft);border-radius:0;background:#080c0d;color:var(--text);font:13px Barlow,Arial,sans-serif;letter-spacing:.2px;resize:vertical}
+.runner-npc-form input{min-height:42px}
+.runner-npc-form textarea{min-height:62px}
+.runner-npc-form-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.runner-npc-form-actions button{min-width:120px;min-height:42px}
