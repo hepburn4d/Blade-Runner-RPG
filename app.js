@@ -2026,10 +2026,10 @@
   refreshBaselineControl();
 
   // Compact, character-specific Heat selector.
-  const reportHeatKey='br-player-report-heat';
+  const reportHeatKey='br-runner-event-heat';
   const heatValue=document.getElementById('reportHeatValue');
   const heatDialog=document.getElementById('reportHeatDialog');
-  let reportHeat=Number(characterDraft.reportHeat||localStorage.getItem(reportHeatKey)||1);
+  let reportHeat=Number(localStorage.getItem(reportHeatKey)||1);
   if(!Number.isInteger(reportHeat)||reportHeat<1||reportHeat>6)reportHeat=1;
   function renderReportHeat(){
     const heatColours=['#b8d99b','#b8cf79','#d1c45e','#d6a34f','#d47b45','#c94b43'];
@@ -2051,9 +2051,7 @@
     const button=event.target.closest('[data-report-heat]');
     if(!button)return;
     reportHeat=Number(button.dataset.reportHeat);
-    characterDraft.reportHeat=reportHeat;
     localStorage.setItem(reportHeatKey,String(reportHeat));
-    persistCharacterDraft();
     renderReportHeat();
     heatDialog.close();
   });
