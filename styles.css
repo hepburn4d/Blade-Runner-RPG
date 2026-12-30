@@ -5238,3 +5238,17 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .runner-location-card .location-source-tag{display:inline-block;margin-top:5px;color:var(--muted);font-size:8px;letter-spacing:1.1px}
 .runner-location-card .location-entry-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px}
 .runner-location-card .location-entry-list li{color:var(--secondary);font-size:11px;line-height:1.45}
+
+
+/* BUILD 0.5.317 — location type filtering and expandable location cards. */
+.location-filter select+label{margin-top:10px}
+.runner-location-card-top{cursor:pointer;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.runner-location-card-top:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+.runner-location-card-top:after{content:'＋';grid-column:2;grid-row:1;color:var(--accent);font-size:17px;align-self:center}
+.runner-location-card-top[aria-expanded="true"]:after{content:'−'}
+.runner-location-card-top .runner-location-card-details{grid-column:1;grid-row:1}
+.runner-location-card-top .runner-location-actions{grid-column:2;grid-row:1;z-index:1;margin-right:18px}
+.runner-location-card-top[aria-expanded="true"]{padding-bottom:9px;border-bottom:1px solid var(--line-soft)}
+.runner-location-description{padding-top:10px}
+.runner-location-description[hidden]{display:none}
+.runner-location-card.official-location-card .runner-location-actions .runner-location-edit{display:none}
