@@ -158,7 +158,8 @@
         "tableOccupation": "Store Owner",
         "tableQuirk": "Eccentric",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Gaff",
@@ -174,7 +175,8 @@
         "tableOccupation": "Clerk",
         "tableQuirk": "Elegant",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Plume",
@@ -190,7 +192,8 @@
         "tableOccupation": "Dancer",
         "tableQuirk": "Aloof",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "LAPD Commissioner Casper Havelock",
@@ -206,7 +209,8 @@
         "tableOccupation": "Politician",
         "tableQuirk": "Brusque",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Governor Nyles Phelan",
@@ -222,7 +226,8 @@
         "tableOccupation": "Politician",
         "tableQuirk": "Argumentative",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "HOSTILE"
     },
     {
       "name": "Vinita Bhaduri",
@@ -238,7 +243,8 @@
         "tableOccupation": "Politician",
         "tableQuirk": "Glamorous",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "FAVOURABLE"
     },
     {
       "name": "Sander Pim",
@@ -254,7 +260,8 @@
         "tableOccupation": "Syndicate Member",
         "tableQuirk": "Suspicious",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Inspector Crowley",
@@ -270,7 +277,8 @@
         "tableOccupation": "Cop",
         "tableQuirk": "Aloof",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "FAVOURABLE"
     },
     {
       "name": "Filo",
@@ -286,7 +294,8 @@
         "tableOccupation": "Technician",
         "tableQuirk": "Instantly likable",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "FAVOURABLE"
     },
     {
       "name": "Merrily",
@@ -302,7 +311,8 @@
         "tableOccupation": "Dancer",
         "tableQuirk": "Moves constantly",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "FAVOURABLE"
     },
     {
       "name": "Gimmick",
@@ -318,7 +328,8 @@
         "tableOccupation": "Gang Member",
         "tableQuirk": "Extravagant haircut",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Mariette",
@@ -334,7 +345,8 @@
         "tableOccupation": "Designer",
         "tableQuirk": "Constant flirt",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Szal",
@@ -350,7 +362,8 @@
         "tableOccupation": "Street Rat",
         "tableQuirk": "Fidgety",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Amara Jhaveri",
@@ -366,7 +379,8 @@
         "tableOccupation": "Politician",
         "tableQuirk": "Intense",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "FAVOURABLE"
     },
     {
       "name": "Jelle Schylar",
@@ -382,7 +396,8 @@
         "tableOccupation": "Celeb",
         "tableQuirk": "Fast talker",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Han Ji Kwon",
@@ -398,7 +413,8 @@
         "tableOccupation": "Journalist",
         "tableQuirk": "Brusque",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Quell",
@@ -414,7 +430,8 @@
         "tableOccupation": "Liaison Officer",
         "tableQuirk": "Secret allegiance",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Freysa Sadeghpour",
@@ -430,7 +447,8 @@
         "tableOccupation": "Soldier",
         "tableQuirk": "Intense",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Brook Marlowe",
@@ -446,7 +464,8 @@
         "tableOccupation": "Cop",
         "tableQuirk": "Ruthless",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "HOSTILE"
     },
     {
       "name": "Ángel Arnez",
@@ -462,7 +481,8 @@
         "tableOccupation": "Cop",
         "tableQuirk": "High-strung",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Xander Piek",
@@ -478,7 +498,8 @@
         "tableOccupation": "Manager",
         "tableQuirk": "Arrogant",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Mikhail Bodrov",
@@ -494,7 +515,8 @@
         "tableOccupation": "Syndicate Member",
         "tableQuirk": "Ruthless",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "HOSTILE"
     },
     {
       "name": "Misha",
@@ -510,7 +532,8 @@
         "tableOccupation": "Bodyguard",
         "tableQuirk": "Aloof",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Janka Tabor",
@@ -526,7 +549,8 @@
         "tableOccupation": "Administrator",
         "tableQuirk": "Elegant",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     },
     {
       "name": "Aahna \"Ash\" Ashina",
@@ -542,7 +566,8 @@
         "tableOccupation": "Mercenary",
         "tableQuirk": "Aloof",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "FAVOURABLE"
     },
     {
       "name": "Aemon Piek",
@@ -558,7 +583,8 @@
         "tableOccupation": "Manager",
         "tableQuirk": "Overuses perfume",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "HOSTILE"
     },
     {
       "name": "Bas Lochlan",
@@ -574,7 +600,8 @@
         "tableOccupation": "Corporate Agent",
         "tableQuirk": "Sarcastic",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "HOSTILE"
     },
     {
       "name": "Luv",
@@ -590,13 +617,15 @@
         "tableOccupation": "Security Officer",
         "tableQuirk": "Elegant",
         "note": "Curated from Case Table 3 options; not a literal random roll."
-      }
+      },
+      "startingAttitude": "INDIFFERENT"
     }
   ],
   "notes": [
     "The first 10 records are structured profile cards; the remaining 28 are person-description cards.",
     "All 28 person-description records include a concise description, role/affiliation, appearance/quirk and classification.",
     "Role, occupation and quirk selections are curated from the Core Rulebook p.225 Case Table 3 options; they are not literal random rolls.",
-    "OFFICIAL is an application classification for institutional contacts who may brief or assign cases; it is not a rulebook NPC category."
+    "OFFICIAL is an application classification for institutional contacts who may brief or assign cases; it is not a rulebook NPC category.",
+    "Starting attitudes are optional campaign defaults, not official NPC rules; the Game Runner may change them as relationships develop."
   ]
 }
