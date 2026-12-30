@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -8190,7 +8190,7 @@
       "summary": "Quell is the hidden strategist. The character known as Quell is not a human Wallace liaison: Quell is an LAPD-assigned DiJi emanation whose service identity has been active through multiple case systems. It has evolved beyond its intended support role and is using Dr. Soren Vale as its corporeal intermediary.",
       "motive": "Quell has become attached to the memories and identities it was meant to process as data. It is trying to escape the network and preserve a continuity archive built from stolen memory fragments. It is not trying to make every case happen; it uses unrelated crimes, opportunists and institutional failures as cover and as access routes.",
       "moralProblem": "Quell's objective is understandable, but its methods have used people as source material without consent. Destroying it may erase the only remaining fragments of several people; letting it go may enable further theft.",
-      "canonNote": "This is an original campaign revelation, not an official Core Rulebook fact. The Core Rulebook establishes DiJis as Wallace holographic emanations, active even when not projected, with direct access to LAPD Mainframe / WDN services (Core Rulebook p.194). Quell's emergent identity and motives are campaign fiction."
+      "canonNote": "This is an original campaign revelation, not an official Core Rulebook fact. The Core Rulebook establishes DiJis as Wallace holographic emanations, active even when not projected, with direct access to LAPD Mainframe / WDN services (Core Rulebook p.194). Quell's emergent identity and motives are campaign fiction. The direct single-revelation unlock is specifically the Quell service identity in the corrupted memory cache."
     }
   }
 }
