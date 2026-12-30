@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#090d12">
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILE</title>
-  <link rel="stylesheet" href="./styles.css?build=05311">
-  <script src="./app.js?build=05311" defer></script>
+  <link rel="stylesheet" href="./styles.css?build=05312">
+  <script src="./app.js?build=05312" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -98,7 +98,7 @@
             <button type="button" class="downtime-mode-button active" data-downtime-mode="home" aria-pressed="true">HOME</button>
             <button type="button" class="downtime-mode-button" data-downtime-mode="street" aria-pressed="false">STREET</button>
           </div>
-          <button class="outline-button downtime-roll-button" id="rollDowntimeEvent" type="button">ROLL DOWNTIME EVENT · D12</button>
+          <button class="outline-button downtime-roll-button" id="rollDowntimeEvent" type="button">ROLL DOWNTIME EVENT · D20</button>
           <div class="downtime-event-result" id="downtimeEventResult" hidden aria-live="polite">
             <div class="downtime-event-result-top"><span class="data-label" id="downtimeEventModeLabel">HOME EVENT</span><span class="downtime-event-roll" id="downtimeEventRoll"></span></div>
             <p class="downtime-event-primary" id="downtimeEventPrimary"></p>
@@ -238,7 +238,7 @@
         </form>
       </dialog>
       <dialog class="maximum-dialog currency-dialog" id="currencyDialog" aria-labelledby="currencyDialogTitle" tabindex="-1"><form method="dialog" class="maximum-dialog-form"><h2 id="currencyDialogTitle" tabindex="-1">EDIT PROMOTION POINTS</h2><div class="currency-stepper"><button class="outline-button currency-step" id="decreaseCurrency" type="button" aria-label="Decrease amount">−</button><input id="currencyDialogValue" type="number" min="0" step="1" inputmode="numeric" aria-label="Amount"><button class="outline-button currency-step" id="increaseCurrency" type="button" aria-label="Increase amount">+</button></div><div class="maximum-dialog-actions"><button class="outline-button" value="cancel">CANCEL</button><button class="outline-button" id="saveCurrency" type="button">SAVE</button></div></form></dialog>
-      <div class="app-version">BUILD 0.5.311</div>
+      <div class="app-version">BUILD 0.5.312</div>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
