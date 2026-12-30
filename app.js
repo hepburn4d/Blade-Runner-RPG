@@ -187,17 +187,53 @@
   if(!Array.isArray(characterDraft.shiftHistory))characterDraft.shiftHistory=[];
   const shiftTimeline=document.getElementById('shiftTimeline'),shiftDayReadout=document.getElementById('shiftDayReadout'),shiftStressNotice=document.getElementById('shiftStressNotice');
   const shiftTypeLabels={normal:'Normal shift',downtime:'Downtime',baseline:'Baseline test'};
+  const shiftEntryDialog=document.getElementById('shiftEntryDialog');
+  const shiftEntryDetails=document.getElementById('shiftEntryDetails');
   function renderShiftTimeline(){
-    if(!shiftTimeline)return;const entries=Array.isArray(characterDraft.shiftHistory)?characterDraft.shiftHistory:[],currentDay=Math.floor(entries.length/4)+1;
+    if(!shiftTimeline)return;const entries=Array.isArray(characterDraft.shiftHistory)?characterDraft.shiftHistory:[],currentDay=Math.floor(entries.length/4)+1,lastIndex=entries.length-1;
     shiftTimeline.replaceChildren();
     for(let day=0;day<Math.max(1,currentDay);day++){
       const row=document.createElement('div');row.className='shift-day-row';const label=document.createElement('span');label.className='shift-day-label';label.textContent='DAY '+(day+1);
       const blocks=document.createElement('div');blocks.className='shift-day-blocks';
-      for(let slot=0;slot<4;slot++){const entry=entries[day*4+slot],block=document.createElement('span');block.className='shift-block'+(entry?' shift-block-'+entry.type:' shift-block-empty');block.setAttribute('aria-label',entry?('Day '+(day+1)+', '+shiftTypeLabels[entry.type]):('Day '+(day+1)+', unused shift '+(slot+1)));if(entry){block.title=shiftTypeLabels[entry.type]+(entry.stressApplied?' · 1 stress applied':'');block.textContent=String(slot+1);if(entry.stressApplied)block.classList.add('shift-block-stress');}blocks.append(block);}
+      for(let slot=0;slot<4;slot++){const index=day*4+slot,entry=entries[index],block=entry?document.createElement('button'):document.createElement('span');block.className='shift-block'+(entry?' shift-block-'+entry.type:' shift-block-empty');block.setAttribute('aria-label',entry?('Day '+(day+1)+', '+shiftTypeLabels[entry.type]):('Day '+(day+1)+', unused shift '+(slot+1)));if(entry){block.type='button';block.title=shiftTypeLabels[entry.type]+(entry.stressApplied?' · 1 stress applied':'');block.textContent=String(slot+1);if(entry.stressApplied)block.classList.add('shift-block-stress');if(index===lastIndex){block.classList.add('shift-block-last');block.setAttribute('aria-label','View and remove last shift: '+shiftTypeLabels[entry.type]);block.addEventListener('click',()=>openShiftEntry(entry,index));}else{block.disabled=true;block.tabIndex=-1;}}blocks.append(block);}
       row.append(label,blocks);shiftTimeline.append(row);
     }
     if(shiftDayReadout)shiftDayReadout.textContent='DAY '+currentDay;
   }
+  function openShiftEntry(entry,index){
+    if(!shiftEntryDialog||!shiftEntryDetails)return;
+    const day=Math.floor(index/4)+1,slot=index%4;
+    shiftEntryDetails.replaceChildren();
+    const lines=[shiftTypeLabels[entry.type]||'Shift', 'DAY '+day+' · '+shifts[slot], entry.stressApplied?'Stress applied: −1 Resolve':'No stress applied'];
+    if(entry.recordedAt)lines.push(new Date(entry.recordedAt).toLocaleString());
+    lines.forEach(value=>{const p=document.createElement('p');p.textContent=value;shiftEntryDetails.append(p);});
+    shiftEntryDialog.dataset.index=String(index);
+    shiftEntryDialog.showModal();
+  }
+  function removeLastShift(){
+    const history=characterDraft.shiftHistory||[];if(!history.length)return;
+    const entry=history[history.length-1];history.pop();
+    if(entry.stressApplied){
+      characterDraft.resolveCurrent=String(Math.min(6,Number(characterDraft.resolveCurrent||0)+1));
+      const resolveField=document.querySelector('[data-character="resolveCurrent"]');if(resolveField)resolveField.value=characterDraft.resolveCurrent;
+      if(entry.previousStressRoll!==undefined){stressRoll=entry.previousStressRoll;characterDraft.stressRoll=entry.previousStressRoll;}
+      if(entry.previousStressEffects!==undefined){characterDraft.stressEffects=entry.previousStressEffects;const field=document.querySelector('[data-character="stressEffects"]');if(field)field.value=entry.previousStressEffects;}
+      if(typeof renderStressEffect==='function')renderStressEffect();
+      if(typeof refreshConditionUI==='function')refreshConditionUI();
+      if(typeof refreshPlayerDashboard==='function')refreshPlayerDashboard();
+    }
+    if(shiftStressNotice){shiftStressNotice.hidden=true;shiftStressNotice.textContent='';}
+    persistCharacterDraft();renderShiftTimeline();shiftEntryDialog?.close();
+  }
+  document.getElementById('removeLastShift')?.addEventListener('click',removeLastShift);
+  document.getElementById('closeShiftEntry')?.addEventListener('click',()=>shiftEntryDialog?.close());
+  document.getElementById('resetShifts')?.addEventListener('click',()=>{
+    if(!characterDraft.shiftHistory?.length)return;
+    if(!window.confirm('Reset all recorded shifts? This will clear every shift block and return the shift history to 0.'))return;
+    while(characterDraft.shiftHistory.length)removeLastShift();
+    if(shiftStressNotice){shiftStressNotice.hidden=true;shiftStressNotice.textContent='';}
+    persistCharacterDraft();renderShiftTimeline();
+  });
   function addShiftRecord(type){
     if(!['normal','downtime','baseline'].includes(type))return;if(!Array.isArray(characterDraft.shiftHistory))characterDraft.shiftHistory=[];
     const history=characterDraft.shiftHistory;let consecutive=0;for(let i=history.length-1;i>=0;i--){if(history[i].type==='downtime')break;consecutive++;}
@@ -206,7 +242,7 @@
     else{
       consecutive++;
       if(consecutive>threshold){
-        const before=Number(characterDraft.resolveCurrent||0),after=Math.max(0,before-1);characterDraft.resolveCurrent=String(after);record.stressApplied=true;
+        const before=Number(characterDraft.resolveCurrent||0),after=Math.max(0,before-1);record.previousResolve=before;record.previousStressRoll=characterDraft.stressRoll??null;record.previousStressEffects=characterDraft.stressEffects??'';characterDraft.resolveCurrent=String(after);record.stressApplied=true;
         if(typeof checkStressBreak==='function')checkStressBreak(before,after);
         const resolveField=document.querySelector('[data-character="resolveCurrent"]');if(resolveField)resolveField.value=String(after);
         if(typeof refreshPlayerDashboard==='function')refreshPlayerDashboard();if(typeof refreshConditionUI==='function')refreshConditionUI();
