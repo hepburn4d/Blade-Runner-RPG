@@ -1,5 +1,5 @@
 {
-  "version": "1.1.5",
+  "version": "1.1.6",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -3506,7 +3506,7 @@
                   "workshop"
                 ],
                 "unlockReasons": {
-                  "workshop": "The evidence points to Quell; locate or interview them here."
+                  "workshop": "The service token and equipment trail point to the private technician; identify who has been accessing the records."
                 }
               },
               "strong": {
@@ -3517,7 +3517,7 @@
                   "workshop"
                 ],
                 "unlockReasons": {
-                  "workshop": "The evidence points to Quell; locate or interview them here."
+                  "workshop": "The service token and equipment trail point to the private technician; identify who has been accessing the records."
                 }
               },
               "failure": {
@@ -3528,7 +3528,7 @@
                 ],
                 "clueIndex": 0,
                 "unlockReasons": {
-                  "workshop": "The evidence points to Quell; locate or interview them here."
+                  "workshop": "The service token and equipment trail point to the private technician; identify who has been accessing the records."
                 }
               }
             },
@@ -3543,7 +3543,7 @@
                   "workshop"
                 ],
                 "unlockReasons": {
-                  "workshop": "The evidence points to Quell; locate or interview them here."
+                  "workshop": "The service token and equipment trail point to the private technician; identify who has been accessing the records."
                 }
               },
               "strong": {
@@ -3554,7 +3554,7 @@
                   "workshop"
                 ],
                 "unlockReasons": {
-                  "workshop": "The evidence points to Quell; locate or interview them here."
+                  "workshop": "The service token and equipment trail point to the private technician; identify who has been accessing the records."
                 }
               },
               "failure": {
@@ -3565,7 +3565,7 @@
                 ],
                 "clueIndex": 1,
                 "unlockReasons": {
-                  "workshop": "The evidence points to Quell; locate or interview them here."
+                  "workshop": "The service token and equipment trail point to the private technician; identify who has been accessing the records."
                 }
               }
             },
@@ -3579,7 +3579,7 @@
                   "workshop"
                 ],
                 "unlockReasons": {
-                  "workshop": "The evidence points to Quell; locate or interview them here."
+                  "workshop": "The service token and equipment trail point to the private technician; identify who has been accessing the records."
                 }
               },
               "strong": {
@@ -3589,7 +3589,7 @@
                   "workshop"
                 ],
                 "unlockReasons": {
-                  "workshop": "The evidence points to Quell; locate or interview them here."
+                  "workshop": "The service token and equipment trail point to the private technician; identify who has been accessing the records."
                 }
               },
               "failure": {
@@ -3599,7 +3599,7 @@
                   "workshop"
                 ],
                 "unlockReasons": {
-                  "workshop": "The evidence points to Quell; locate or interview them here."
+                  "workshop": "The service token and equipment trail point to the private technician; identify who has been accessing the records."
                 }
               }
             }
@@ -5354,7 +5354,7 @@
                   "memory-archive"
                 ],
                 "unlockReasons": {
-                  "memory-archive": "The evidence points to Quell; locate or interview them here."
+                  "memory-archive": "The implant trace suggests that an external service accessed the core-memory system; compare the access record in the archive."
                 }
               },
               "strong": {
@@ -5365,7 +5365,7 @@
                   "memory-archive"
                 ],
                 "unlockReasons": {
-                  "memory-archive": "The evidence points to Quell; locate or interview them here."
+                  "memory-archive": "The implant trace suggests that an external service accessed the core-memory system; compare the access record in the archive."
                 }
               },
               "failure": {
@@ -5376,7 +5376,7 @@
                 ],
                 "clueIndex": 2,
                 "unlockReasons": {
-                  "memory-archive": "The evidence points to Quell; locate or interview them here."
+                  "memory-archive": "The implant trace suggests that an external service accessed the core-memory system; compare the access record in the archive."
                 }
               }
             },
@@ -5390,7 +5390,7 @@
                   "memory-archive"
                 ],
                 "unlockReasons": {
-                  "memory-archive": "The evidence points to Quell; locate or interview them here."
+                  "memory-archive": "The implant trace suggests that an external service accessed the core-memory system; compare the access record in the archive."
                 }
               },
               "strong": {
@@ -5400,7 +5400,7 @@
                   "memory-archive"
                 ],
                 "unlockReasons": {
-                  "memory-archive": "The evidence points to Quell; locate or interview them here."
+                  "memory-archive": "The implant trace suggests that an external service accessed the core-memory system; compare the access record in the archive."
                 }
               },
               "failure": {
@@ -5410,7 +5410,7 @@
                   "memory-archive"
                 ],
                 "unlockReasons": {
-                  "memory-archive": "The evidence points to Quell; locate or interview them here."
+                  "memory-archive": "The implant trace suggests that an external service accessed the core-memory system; compare the access record in the archive."
                 }
               }
             }
