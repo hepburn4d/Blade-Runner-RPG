@@ -21,6 +21,7 @@
     showView(mode === 'player' ? 'player-profile' : 'cases');
   }
   function showView(name) {
+    if(name!=='cases'&&document.body.classList.contains('case-file-open'))document.querySelector('#caseWorkspace .case-overlay-close')?.click();
     const target = document.getElementById('view-' + name);
     if (!target) return;
     views.forEach(view => {
