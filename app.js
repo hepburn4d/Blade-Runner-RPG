@@ -183,6 +183,42 @@
     localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
   }
 
+  // Each character keeps a chronological shift history, grouped into four blocks per day.
+  if(!Array.isArray(characterDraft.shiftHistory))characterDraft.shiftHistory=[];
+  const shiftTimeline=document.getElementById('shiftTimeline');
+  const shiftDayReadout=document.getElementById('shiftDayReadout');
+  const shiftTypeLabels={normal:'Normal shift',downtime:'Downtime',baseline:'Baseline test'};
+  function renderShiftTimeline(){
+    if(!shiftTimeline)return;
+    const entries=Array.isArray(characterDraft.shiftHistory)?characterDraft.shiftHistory:[];
+    const currentDay=Math.floor(entries.length/4)+1;
+    const days=Math.max(1,currentDay);
+    shiftTimeline.replaceChildren();
+    for(let day=0;day<days;day++){
+      const row=document.createElement('div');row.className='shift-day-row';
+      const label=document.createElement('span');label.className='shift-day-label';label.textContent='DAY '+(day+1);
+      const blocks=document.createElement('div');blocks.className='shift-day-blocks';
+      for(let slot=0;slot<4;slot++){
+        const entry=entries[day*4+slot];
+        const block=document.createElement('span');block.className='shift-block'+(entry?' shift-block-'+entry.type:' shift-block-empty');
+        block.setAttribute('aria-label',entry?('Day '+(day+1)+', '+shiftTypeLabels[entry.type]):('Day '+(day+1)+', unused shift '+(slot+1)));
+        if(entry){block.title=shiftTypeLabels[entry.type];block.textContent=String(slot+1);}
+        blocks.append(block);
+      }
+      row.append(label,blocks);shiftTimeline.append(row);
+    }
+    if(shiftDayReadout)shiftDayReadout.textContent='DAY '+currentDay;
+  }
+  function addShiftRecord(type){
+    if(!['normal','downtime','baseline'].includes(type))return;
+    if(!Array.isArray(characterDraft.shiftHistory))characterDraft.shiftHistory=[];
+    characterDraft.shiftHistory.push({type,recordedAt:new Date().toISOString()});
+    persistCharacterDraft();
+    renderShiftTimeline();
+  }
+  document.getElementById('nextShift')?.addEventListener('click',()=>addShiftRecord('normal'));
+  renderShiftTimeline();
+
   // Character portraits are individual files; each character stores only its selected filename.
   const portraitFiles=Array.from({length:16},(_,index)=>'portrait-'+String(index+1).padStart(2,'0')+'.webp');
   const portraitBase='./assets/textures/';
@@ -999,6 +1035,7 @@
     persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
     recordCampaignEvent('DOWNTIME','Recovery completed: '+healthGain+' Health; '+resolveRecovery,activeCharacterFileId);
     characterDraft.downtimeUpgradeSlot=currentCampaignSlot();
+    addShiftRecord('downtime');
     persistCharacterDraft();refreshSkillUpgradeControls();refreshUpgradeBadge();
   });
   const currencyDialog=document.getElementById('currencyDialog');
@@ -1834,6 +1871,7 @@
       }
     }
     recordCampaignEvent('BASELINE TEST',baselineResult.textContent,activeCharacterFileId);
+    addShiftRecord('baseline');
     persistCharacterDraft();refreshSignatureItemUseControl();refreshCurrencyValues();refreshConditionUI();refreshPlayerDashboard();refreshLifecycleUI();renderStressEffect();refreshBaselineControl();
   });
   document.getElementById('resetBaselineTest')?.addEventListener('click',()=>{
@@ -1849,24 +1887,32 @@
   });
   refreshBaselineControl();
 
-  // Report Heat meter: a manual 1–6 tracker from the Asset Pack dial.
+  // Compact, character-specific Heat selector.
   const reportHeatKey='br-player-report-heat';
-  const heatMeter=document.getElementById('journalHeatMeter');
-  let reportHeat=Number(localStorage.getItem(reportHeatKey)||1);
+  const heatValue=document.getElementById('reportHeatValue');
+  const heatDialog=document.getElementById('reportHeatDialog');
+  let reportHeat=Number(characterDraft.reportHeat||localStorage.getItem(reportHeatKey)||1);
   if(!Number.isInteger(reportHeat)||reportHeat<1||reportHeat>6)reportHeat=1;
   function renderReportHeat(){
-    heatMeter?.querySelectorAll('[data-heat-level]').forEach(button=>{
-      const active=Number(button.dataset.heatLevel)===reportHeat;
+    if(heatValue)heatValue.textContent=String(reportHeat);
+    heatDialog?.querySelectorAll('[data-report-heat]').forEach(button=>{
+      const active=Number(button.dataset.reportHeat)===reportHeat;
       button.classList.toggle('active',active);
       button.setAttribute('aria-pressed',String(active));
     });
   }
-  heatMeter?.addEventListener('click',event=>{
-    const button=event.target.closest('[data-heat-level]');
+  heatValue?.addEventListener('click',()=>{if(heatDialog&&!heatDialog.open)heatDialog.showModal();});
+  document.getElementById('closeReportHeat')?.addEventListener('click',()=>heatDialog?.close());
+  heatDialog?.addEventListener('click',event=>{
+    if(event.target===heatDialog){heatDialog.close();return;}
+    const button=event.target.closest('[data-report-heat]');
     if(!button)return;
-    reportHeat=Number(button.dataset.heatLevel);
+    reportHeat=Number(button.dataset.reportHeat);
+    characterDraft.reportHeat=reportHeat;
     localStorage.setItem(reportHeatKey,String(reportHeat));
+    persistCharacterDraft();
     renderReportHeat();
+    heatDialog.close();
   });
   renderReportHeat();
   const heatInfoDialog=document.getElementById('heatInfoDialog');
@@ -2161,6 +2207,7 @@
     if(rollResult)rollResult.hidden=true;
     activeRoll=null;
     renderReportHeat();
+    renderShiftTimeline();
   }
   document.getElementById('selectCharacterFile')?.addEventListener('change',event=>{
     loadCharacterFileInPlace(event.target.value);
