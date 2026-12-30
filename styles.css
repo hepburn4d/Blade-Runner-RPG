@@ -5122,3 +5122,9 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .runner-location-delete{flex:0 0 auto;min-height:34px;height:34px;padding:0 10px;border-color:rgba(205,65,58,.9)!important;color:#e56a62!important;background:rgba(120,25,25,.08)!important;font-size:9px;letter-spacing:1px}
 .runner-location-delete:active,.runner-location-delete:focus-visible{background:rgba(150,35,35,.2)!important}
 @media(max-width:360px){.location-form-pair{grid-template-columns:minmax(0,1fr)}}
+
+
+/* BUILD 0.5.305 — location edit action. */
+.runner-location-actions{display:flex;flex:0 0 auto;flex-direction:column;align-items:stretch;gap:6px}
+.runner-location-actions button{min-width:58px}
+.runner-location-edit{min-height:34px;height:34px;padding:0 10px;font-size:9px;letter-spacing:1px}
