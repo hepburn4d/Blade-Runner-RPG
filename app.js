@@ -110,7 +110,7 @@
       const placeText=document.createElement('span');placeText.textContent=location.name?location.place:'';
       subline.append(placeText);
       if(location.sector){const sector=document.createElement('span');sector.textContent=location.sector;subline.append(sector);}
-      details.append(environment,place,subline);top.append(details);
+      if(location.official){details.append(place,subline);}else{details.append(environment,place,subline);}top.append(details);
       const actions=document.createElement('div');actions.className='runner-location-actions';
       if(!location.official){
         const remove=document.createElement('button');remove.type='button';remove.className='outline-button danger-outline runner-location-delete';remove.textContent='DELETE';remove.setAttribute('aria-label','Delete '+(location.name||location.place));remove.addEventListener('click',event=>{event.stopPropagation();runnerLocations=runnerLocations.filter(item=>item.id!==location.id);localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));renderRunnerLocations();});actions.append(remove);
