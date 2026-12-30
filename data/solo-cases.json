@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules. Blade Runner operational framing and disposition decisions are campaign-specific solo adaptations, not additional official rules. Official distinctions: Criminal Investigation apprehends criminally charged Replicants; Retirement handles known high-risk fugitives under official retirement orders issued after a burden of proof (Core Rulebook pp. 157–158).",
   "cases": [
     {
@@ -61,11 +61,11 @@
         "Trace the replacement panel to its supplier.",
         "Request the archive access trace before reconciliation."
       ],
-      "final": "Confront the contractor at a records-transfer office. The witness may be protected, persuaded or exposed; the records can be secured, lost or used as leverage.",
+      "final": "Confront the contractor at the records-transfer office. The neighbour is a Replicant witness, not a fugitive: protect them, disclose the compromised memory through proper channels, or leave them exposed while securing the records. Do not treat the disputed status trace as a retirement order.",
       "outcomes": [
         "Protect the witness and preserve the evidence; the case becomes an internal inquiry.",
-        "Expose the witness's memory manipulation and risk destroying their trust.",
-        "Secure the records but allow the contractor to escape."
+        "Disclose the memory manipulation through official channels, risking the witness's trust.",
+        "Secure the records but leave the witness exposed and the contractor free."
       ],
       "next": null,
       "tags": [
@@ -747,11 +747,11 @@
         "Locate the engineer's last private contact.",
         "Compare staff testimony with the diagnostic."
       ],
-      "final": "Reach the engineer before the migration begins. The system's proxy may attempt to isolate the investigators.",
+      "final": "Reach the engineer before migration begins. Establish whether the identity proxy is the threat; the engineer is currently a witness, not a confirmed fugitive. Decide whether to extract them, transfer them to Wallace or contain the proxy without securing their testimony.",
       "outcomes": [
-        "Extract the engineer and preserve the audit trail.",
-        "Expose the proxy but lose the engineer's testimony.",
-        "Accept a corporate explanation and leave the identity fraud unresolved."
+        "Extract and protect the engineer; preserve the audit trail.",
+        "Hand the engineer and diagnostic to Wallace, surrendering independent access.",
+        "Contain the proxy but leave the engineer's status unresolved."
       ],
       "next": "price-of-freedom",
       "tags": [
@@ -1466,11 +1466,11 @@
         "Identify the false passenger entry.",
         "Find a safe way to contact the missing Replicant."
       ],
-      "final": "At the warehouse, decide whether to expose the network, extract the missing person or bargain for their safety.",
+      "final": "At the warehouse, locate the missing Replicant and verify the circumstances of their departure. The evidence points to a person seeking escape and a broker exploiting their identity. Do not return them to the owner or treat them as a retirement target without an independent lawful basis.",
       "outcomes": [
-        "The Replicant escapes, but the broker remains active.",
-        "The broker is exposed and the route is lost.",
-        "The missing Replicant is returned to the owner against their wishes."
+        "Help the Replicant escape; the broker remains active.",
+        "Secure the Replicant as a protected witness and expose the broker.",
+        "Return the Replicant to the owner against their wishes."
       ],
       "next": null,
       "tags": [
@@ -2181,11 +2181,11 @@
         "Interview workers separately.",
         "Find the original warning note."
       ],
-      "final": "The supervisor attempts to leave with the original maintenance record while emergency crews secure the site.",
+      "final": "The supervisor attempts to leave with the original maintenance record while emergency crews secure the site. Establish whether the Replicant technician is a threat or a framed witness, then decide whether to protect their testimony or leave the official accusation in place.",
       "outcomes": [
-        "Clear the technician and expose the supervisor.",
+        "Clear and protect the technician; expose the supervisor.",
         "Clear the technician but fail to prevent a second incident.",
-        "Accept the official account and leave the underlying hazard in place."
+        "Accept the official account and leave the hazard in place."
       ],
       "next": null,
       "tags": [
@@ -2828,10 +2828,10 @@
         "Verify the treatment records.",
         "Trace the asset transfer and its beneficiary."
       ],
-      "final": "The board meeting becomes a confrontation over evidence, privacy and the family's right to know.",
+      "final": "The board meeting becomes a confrontation over evidence, privacy and the family's right to know. The executive is human; the case is not a Replicant hunt. Prove the adviser's fraud without manufacturing a synthetic identity allegation.",
       "outcomes": [
         "Expose the adviser while protecting the executive's privacy.",
-        "Reveal the treatment publicly and damage the family.",
+        "Reveal the treatment publicly and damage the family's privacy.",
         "Fail to prove fraud before the asset transfer."
       ],
       "next": null,
@@ -3829,10 +3829,10 @@
         "Compare the contract with the published account.",
         "Persuade the editor to disclose the last contact."
       ],
-      "final": "Find the journalist before distribution closes and decide what can safely be published.",
+      "final": "Find the journalist before distribution closes. Authenticate the procurement evidence and distinguish the fabricated claims from the genuine offence. There is no confirmed Replicant fugitive in this file.",
       "outcomes": [
         "Publish the verified scandal and protect the source.",
-        "Expose the source's fabrication and preserve the underlying evidence.",
+        "Expose the source's fabrication while preserving the underlying evidence.",
         "Lose the journalist and allow the story to be buried."
       ],
       "next": null,
@@ -4535,11 +4535,11 @@
         "Trace the service token.",
         "Locate the technician's off-site equipment."
       ],
-      "final": "Search the venue's service spaces while the event continues above. The technician may bargain with copied session records, private disclosures or the identity of the person who ordered the implant access.",
+      "final": "Search the venue's service spaces while the event continues above. The missing Replicant guest is a likely victim of unauthorised implant access. Rescue them and secure the evidence; do not mistake a compromised memory or missing time for proof of hostile conduct.",
       "outcomes": [
-        "Rescue the guest and preserve the cache.",
+        "Rescue and protect the guest while preserving the cache under controlled evidence handling.",
         "Rescue the guest but lose the evidence.",
-        "Recover the stolen memories but leave the blackmail network intact."
+        "Recover the cache first and leave the guest exposed."
       ],
       "next": null,
       "tags": [
@@ -5234,11 +5234,11 @@
         "Locate the survivor before the pressure test.",
         "Compare the shift sheet with the site access log."
       ],
-      "final": "Reach the sealed maintenance section as the pressure test begins. Rescue and evidence recovery compete for time.",
+      "final": "Reach the sealed maintenance section as the pressure test begins. Rescue the survivor, corroborate the Replicant supervisor's account and expose the contractor. The supervisor is not a confirmed fugitive; detention should be for a defined investigative purpose, not a presumption of guilt.",
       "outcomes": [
-        "Rescue the survivor and secure proof of the cover-up.",
+        "Rescue the survivor, clear the supervisor and secure proof of the cover-up.",
         "Save the survivor but lose the evidence.",
-        "Secure the evidence while the survivor is lost."
+        "Secure the evidence while the survivor is lost and the supervisor remains blamed."
       ],
       "next": null,
       "tags": [
@@ -6646,10 +6646,10 @@
         "Trace the implant session.",
         "Identify who arranged the clinic appointment."
       ],
-      "final": "Confront the engineer and decide whether to disclose the implant manipulation to the Replicant. Preserve the distinction between what the subject remembers, what the implant contains and what the physical evidence can independently prove.",
+      "final": "Confront the engineer and establish whether the Replicant's confession can be trusted. The implant evidence is compromised and the subject may be a victim and witness. Any retirement decision made before resolving the contradictory evidence risks targeting the wrong person.",
       "outcomes": [
         "Prove the confession false and protect the Replicant's autonomy.",
-        "Expose the truth publicly and cause lasting harm.",
+        "Disclose the manipulation publicly and cause lasting harm.",
         "Retire the wrong person and let the killer escape."
       ],
       "next": null,
@@ -7665,9 +7665,9 @@
         "Find the sealed complaint.",
         "Protect the records clerk long enough to obtain a statement."
       ],
-      "final": "Present the evidence during the internal review, where the accused officer and administrator both have something to lose.",
+      "final": "Present the evidence during the internal review. Establish who filed the order, verify the target's legal status and prevent an unauthorised execution. A database entry is not proof that an official retirement order was properly issued.",
       "outcomes": [
-        "Expose the administrator and reopen the leak investigation.",
+        "Expose the administrator and reopen the leak investigation; protect the target pending review.",
         "Clear the officer but fail to identify the source of the leak.",
         "Suppress the evidence to protect LAPD's reputation."
       ],
@@ -9562,10 +9562,11 @@
         "Find the transfer manifest and establish the final site.",
         "Reach the control section before the archive is erased."
       ],
-      "final": "Stop the transfer, identify what is directing it, and decide what to do with Quell, Vale and the memory archive. Possible outcomes include capturing both, turning Vale, bargaining with Quell, exposing Wallace's access, preserving the victims' fragments, or destroying the system.",
+      "final": "Stop the transfer, identify what is directing it and decide what to do with Quell, Vale and the memory archive. Quell is a Nexus-9 executive whose actions must be proved; N-9 status alone is not grounds for retirement. Apprehension is the default investigative route. Retirement is available only after the burden of proof is met and an official LAPD order is issued through Holden. A negotiated escape leaves Quell at large.",
       "outcomes": [
-        "Secure the archive, protect the witnesses and take Vale into custody.",
-        "Stop the transfer but lose part of the evidence or allow Vale to escape.",
+        "Apprehend Quell and Vale, secure the archive and preserve evidence for prosecution.",
+        "Obtain an official retirement order for Quell after the evidence meets the required burden, then execute it; preserve the victims' records where possible.",
+        "Allow Quell to escape in exchange for protecting or exposing the archive; the network may survive.",
         "Fail to stop the transfer; the network survives and the case becomes an unresolved cold case."
       ],
       "next": null,
@@ -10499,7 +10500,7 @@
         "Trace the rent arrears and payment destination.",
         "Find Nia before Kessler reaches her."
       ],
-      "final": "Confront Kessler at the property office. Secure the original access and payment records, protect Nia's privacy and decide whether to expose the extortion publicly.",
+      "final": "Confront Kessler at the property office. Secure the original access and payment records and protect Nia's privacy. The maintenance token is not a Replicant signature and this is a separate human extortion case.",
       "outcomes": [
         "Protect Nia and secure the records without releasing private tenant data.",
         "Publish the extortion evidence, accepting that some tenant information may become public.",
