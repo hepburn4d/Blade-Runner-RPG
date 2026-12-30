@@ -202,7 +202,8 @@
                 "alternateText": "A fresh delivery label in the refuse chute bears the supplier's district code. The Office may be able to trace it.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "clueIndex": 0
               }
             },
             {
@@ -231,7 +232,8 @@
                 "alternateText": "As the door closes, you notice a maintenance access code written on the frame. The building manager can identify the service contractor.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "clueIndex": 1
               }
             }
           ]
@@ -272,7 +274,8 @@
                 "alternateText": "A delivery driver remembers the address and the unusual retired-identity authorisation. Their route sheet may still exist.",
                 "unlocks": [
                   "lapd-tower"
-                ]
+                ],
+                "clueIndex": 2
               }
             }
           ]
@@ -312,7 +315,8 @@
                 "alternateText": "Inspector Crowley recognises the retired credential pattern and gives you the location of the records-transfer office, but warns that the audit trail may be wiped.",
                 "unlocks": [
                   "records-transfer"
-                ]
+                ],
+                "clueIndex": 3
               }
             }
           ]
@@ -344,7 +348,8 @@
               },
               "failure": {
                 "text": "The contractor escapes with part of the archive and the witness is left exposed.",
-                "alternateText": "A partial transfer manifest survives. It gives you a new lead, but the case outcome is compromised."
+                "alternateText": "A partial transfer manifest survives. It gives you a new lead, but the case outcome is compromised.",
+                "clueIndex": 4
               }
             }
           ]
@@ -549,7 +554,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "clueIndex": 0
               }
             },
             {
@@ -576,7 +582,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "clueIndex": 3
               }
             },
             {
@@ -639,7 +646,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "nightclub"
-                ]
+                ],
+                "clueIndex": 2
               }
             },
             {
@@ -697,7 +705,8 @@
               "failure": {
                 "text": "The first approach fails and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
-                "unlocks": []
+                "unlocks": [],
+                "clueIndex": 1
               }
             }
           ]
@@ -906,7 +915,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "clueIndex": 0
               }
             },
             {
@@ -969,7 +979,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "clueIndex": 1
               }
             },
             {
@@ -996,7 +1007,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "clueIndex": 3
               }
             },
             {
@@ -1053,7 +1065,8 @@
               "failure": {
                 "text": "The first approach fails and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
-                "unlocks": []
+                "unlocks": [],
+                "clueIndex": 2
               }
             }
           ]
@@ -1246,7 +1259,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "clueIndex": 0
               }
             },
             {
@@ -1309,7 +1323,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "power-plant"
-                ]
+                ],
+                "clueIndex": 1
               }
             },
             {
@@ -1366,7 +1381,8 @@
               "failure": {
                 "text": "The first approach fails and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
-                "unlocks": []
+                "unlocks": [],
+                "clueIndex": 2
               }
             }
           ]
@@ -1576,7 +1592,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "clueIndex": 0
               }
             },
             {
@@ -1639,7 +1656,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "clueIndex": 1
               }
             },
             {
@@ -1702,7 +1720,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "private-security-office"
-                ]
+                ],
+                "clueIndex": 2
               }
             },
             {
@@ -2067,7 +2086,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "clueIndex": 0
               }
             },
             {
@@ -2094,7 +2114,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "clueIndex": 3
               }
             },
             {
@@ -2157,7 +2178,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "clueIndex": 1
               }
             },
             {
@@ -2214,7 +2236,8 @@
               "failure": {
                 "text": "The first approach fails and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
-                "unlocks": []
+                "unlocks": [],
+                "clueIndex": 2
               }
             }
           ]
@@ -2397,7 +2420,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "clueIndex": 0
               }
             },
             {
@@ -2424,7 +2448,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "clueIndex": 1
               }
             },
             {
@@ -2487,7 +2512,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "apartment"
-                ]
+                ],
+                "clueIndex": 2
               }
             },
             {
@@ -2799,7 +2825,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "clueIndex": 0
               }
             },
             {
@@ -2826,7 +2853,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "clueIndex": 3
               }
             },
             {
@@ -2889,7 +2917,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "clueIndex": 2
               }
             },
             {
@@ -2952,7 +2981,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "pump-control-station"
-                ]
+                ],
+                "clueIndex": 1
               }
             },
             {
@@ -3545,7 +3575,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "clueIndex": 0
               }
             },
             {
@@ -3608,7 +3639,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "clinic"
-                ]
+                ],
+                "clueIndex": 1
               }
             },
             {
@@ -3671,7 +3703,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "memory-archive"
-                ]
+                ],
+                "clueIndex": 2
               }
             },
             {
@@ -4122,7 +4155,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "clueIndex": 0
               }
             },
             {
@@ -4185,7 +4219,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "clueIndex": 1
               }
             },
             {
@@ -4248,7 +4283,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "records-annex"
-                ]
+                ],
+                "clueIndex": 2
               }
             },
             {
@@ -5043,7 +5079,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "independent-sentinel"
-                ]
+                ],
+                "clueIndex": 0
               }
             },
             {
@@ -5106,7 +5143,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "clueIndex": 1
               }
             },
             {
@@ -5169,7 +5207,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "clueIndex": 2
               }
             },
             {
@@ -5232,7 +5271,8 @@
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
                 "unlocks": [
                   "sea-wall"
-                ]
+                ],
+                "clueIndex": 3
               }
             },
             {
@@ -5290,7 +5330,8 @@
               "failure": {
                 "text": "The first approach fails and draws unwanted attention.",
                 "alternateText": "A secondary source, witness or physical trace indicates another way to pursue this clue.",
-                "unlocks": []
+                "unlocks": [],
+                "clueIndex": 4
               }
             },
             {
@@ -5308,7 +5349,8 @@
               },
               "failure": {
                 "text": "The transfer advances and the security team takes position. You can still attempt the objective, but the opposition has the advantage.",
-                "alternateText": "An emergency service route remains open; a final approach is still possible."
+                "alternateText": "An emergency service route remains open; a final approach is still possible.",
+                "clueIndex": 4
               }
             }
           ]
