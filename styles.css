@@ -5373,7 +5373,7 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 /* BUILD 0.5.329 — physical case assets and tactical scene deployments. */
 .case-asset-line{font-size:11px!important;padding:7px 0;border-bottom:1px solid var(--line-soft);margin:0!important}.case-map-scene{margin:10px 0;padding:12px;border:1px solid var(--line-soft);background:rgba(0,0,0,.2)}.case-map-scene h3{font:500 17px 'Barlow Condensed';letter-spacing:1px;color:var(--accent);margin:0 0 7px}.case-map-scene p{font-size:11px;line-height:1.45;color:var(--text);margin:5px 0 9px}.case-map-scene .data-label{display:block;margin-top:9px}.case-notes{box-sizing:border-box;width:100%;min-height:90px;resize:vertical;background:rgba(0,0,0,.35);border:1px solid var(--line-soft);color:var(--text);padding:10px;font:12px inherit;margin:7px 0 12px}.case-detail-panel button:disabled{opacity:.45}
 
-/* BUILD 0.5.330 — compact Solo access states, pacing and case library controls. */
+/* BUILD 0.5.331 — compact Solo access states, pacing and case library controls. */
 .case-list-card.case-redacted{position:relative;min-height:112px;align-items:center;justify-content:center;overflow:hidden;background:repeating-linear-gradient(135deg,rgba(130,130,130,.07) 0 8px,rgba(0,0,0,.22) 8px 16px);border-color:rgba(180,180,180,.22);cursor:not-allowed}
 .case-list-card.case-redacted:after{content:'REDACTED';position:absolute;left:-8%;right:-8%;top:39%;padding:7px 0;background:rgba(145,25,25,.86);color:#fff;text-align:center;font:700 17px 'Barlow Condensed',Arial,sans-serif;letter-spacing:3px;transform:rotate(-8deg);box-shadow:0 2px 10px rgba(0,0,0,.5)}
 .case-list-card.case-redacted .case-redacted-label{color:#aaa;font:600 14px 'Barlow Condensed';letter-spacing:2px}
