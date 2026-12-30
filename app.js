@@ -303,7 +303,8 @@
   // Persistent four-Shift clock.
   const shifts = ['MORNING','DAY','EVENING','NIGHT'];
   const storedCampaignClock=localStorage.getItem('br-campaign-state')||localStorage.getItem('br-runner-shift');
-  const existingShiftSlots=Array.isArray(characterDraft.shiftHistory)?characterDraft.shiftHistory.length:0;
+  let existingShiftSlots=0;
+  try{const savedCharacterDraft=JSON.parse(localStorage.getItem('br-player-character-draft')||'{}');existingShiftSlots=Array.isArray(savedCharacterDraft.shiftHistory)?savedCharacterDraft.shiftHistory.length:0;}catch(_){}
   let shiftState = JSON.parse(storedCampaignClock || JSON.stringify({day:Math.floor(existingShiftSlots/4)+1,shift:existingShiftSlots%4}));
   if(!Number.isInteger(shiftState.day)||shiftState.day<1)shiftState.day=1;
   if(!Number.isInteger(shiftState.shift)||shiftState.shift<0||shiftState.shift>3)shiftState.shift=0;
