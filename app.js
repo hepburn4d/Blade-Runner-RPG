@@ -209,7 +209,7 @@
   // Return to the exact Game Runner or Player section that opened the city map.
   let mapReturnView='player-more';
   document.getElementById('openRunnerCityMap')?.addEventListener('click',()=>{
-    mapReturnView='runner-locations';
+    mapReturnView='runner-more';
     showView('player-city-map');
   });
   document.getElementById('closeCityMap')?.addEventListener('click',()=>showView(mapReturnView));
