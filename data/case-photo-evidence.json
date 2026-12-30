@@ -1,0 +1,345 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Blade Runner RPG — Solo Case Photograph Evidence Index",
+  "source": "Ten user-supplied photographs, matched in the order supplied. The decimal reference codes are preserved exactly as provided.",
+  "rulesContext": "The Core Rulebook describes crime-scene photographs as handouts with hidden clues and says the location entry should identify the actual clues. An Observation roll may be used for details the players miss (Core Rulebook, pp. 215–216). All interpretations below are proposed app case content, not official published case facts or additional Core Rulebook rules.",
+  "usePolicy": {
+    "oneUseOnly": true,
+    "uniqueReferenceCodes": true,
+    "uniqueCaseAssignments": true,
+    "placementMode": "One photograph is attached to one case and one scene only. Do not reuse the asset in another case, location, NPC record or gallery.",
+    "spoilerHandling": "Player prompts and resolved clue text may be shown in Solo mode. gameRunnerNotes are Game Runner-only and must not be displayed in Solo mode.",
+    "uncertainty": "Separate what is visibly present from what may be inferred. Do not identify people, substances, causes of death or objects unless corroborating evidence supports it."
+  },
+  "photos": [
+    {
+      "ref": "14.29-9",
+      "sourceOrder": 1,
+      "sourceUpload": "IMG_1671.jpeg",
+      "asset": "./assets/case-photos/case-photo-14-29-9.webp",
+      "title": "The diner table",
+      "category": "Scene photograph",
+      "visibleDetails": [
+        "A person is slumped forward over a table; the photograph does not establish whether they are asleep, unconscious or dead.",
+        "Several banknotes sit under or beside the person's hand.",
+        "A newspaper has a passage circled in red.",
+        "A folded origami bird sits apart from the food and drink.",
+        "A plate of food and a green bottle suggest the table was in use."
+      ],
+      "interpretation": "The notes, marked newspaper and origami bird form a potentially deliberate grouping. It may be a payment, meeting marker or personal message, but the photograph alone does not prove which.",
+      "playerPrompt": "Study the table rather than the person alone. What has been deliberately placed together? Examine the banknotes, the red-circled newspaper passage and the folded bird. Which details look like ordinary clutter, and which might be a marker or message?",
+      "clueTitle": "A marked clipping and a paper bird",
+      "cluePlayerText": "The banknotes, circled newspaper passage and folded bird appear to have been placed together. The image does not identify who left them, but it gives you a clear meeting marker to compare with the broker's account and any payment record.",
+      "strongSuccessText": "The cash is laid out rather than tucked away, and the red circle isolates one part of the newspaper. The origami bird is separate from both, making it a plausible deliberate marker rather than discarded table litter.",
+      "failureText": "The photograph is too indistinct to establish the meaning of the items. You can still record the grouping of cash, marked newspaper and origami bird and compare it with a witness or payment record later.",
+      "gameRunnerNotes": [
+        "Do not describe the slumped person as a confirmed victim; that is not established by this image.",
+        "The strongest visible leads are the circled passage, the banknotes and the origami bird.",
+        "A useful follow-up is to compare the circled report with the broker's known route or payment story. Keep any match as a hypothesis until corroborated."
+      ],
+      "placement": {
+        "caseId": "price-of-freedom",
+        "caseTitle": "THE PRICE OF FREEDOM",
+        "sceneId": "bar",
+        "location": "BAR",
+        "rationale": "This is the strongest fit for a clandestine meeting or payment: cash, a marked newspaper and an origami marker are all present on a table in a public venue."
+      }
+    },
+    {
+      "ref": "87.81-7",
+      "sourceOrder": 2,
+      "sourceUpload": "IMG_1672.jpeg",
+      "asset": "./assets/case-photos/case-photo-87-81-7.webp",
+      "title": "The corporate lounge",
+      "category": "Interior photograph",
+      "visibleDetails": [
+        "A low reception or lounge counter separates the viewer from a seating area.",
+        "An illuminated aquarium sits on the counter.",
+        "A dark adjoining room or doorway is visible behind the reception area.",
+        "A human-shaped silhouette appears in the darker space, but the image does not identify the figure.",
+        "The walls and lighting suggest a controlled, expensive corporate interior."
+      ],
+      "interpretation": "The aquarium glass and the dark adjoining space may create an awkward sightline. The photograph could help establish who was present in the reception area and whether the security layout left a blind spot.",
+      "playerPrompt": "Examine the reception counter, aquarium and dark adjoining room. Is anyone visible beyond the desk? Consider what the aquarium glass reflects and whether the counter or doorway interrupts a clear view of the room.",
+      "clueTitle": "A figure beyond the reception desk",
+      "cluePlayerText": "A human-shaped figure appears in the darker room beyond the reception counter. The image does not identify them, but it establishes that the lounge was not necessarily empty when the access trail was created.",
+      "strongSuccessText": "The aquarium and counter divide the reception area from the adjoining room. Compare the visible figure's position with the security camera coverage and the badge-reader records before deciding whether this is an employee, visitor or reflection.",
+      "failureText": "The figure cannot be identified from this image. Record the time and camera angle, then compare the reception log and adjoining-room access record.",
+      "gameRunnerNotes": [
+        "Do not identify the shadowed figure from the photograph; its identity is deliberately unresolved.",
+        "The useful lead is the reception-to-adjoining-room sightline and whether the aquarium/counter affects camera coverage.",
+        "Cross-check the moment against Wallace HQ badge-reader residue and Quell's account."
+      ],
+      "placement": {
+        "caseId": "ghosts-machine",
+        "caseTitle": "GHOSTS IN THE MACHINE",
+        "sceneId": "wallace-hq",
+        "location": "WALLACE HQ",
+        "rationale": "The polished reception/lounge interior and aquarium fit a corporate headquarters. The shadowed adjoining space offers a natural link to the disputed access trail."
+      }
+    },
+    {
+      "ref": "09.62-6",
+      "sourceOrder": 3,
+      "sourceUpload": "IMG_1673.jpeg",
+      "asset": "./assets/case-photos/case-photo-09-62-6.webp",
+      "title": "The laboratory bench",
+      "category": "Technical / forensic photograph",
+      "visibleDetails": [
+        "A brightly lit laboratory work surface holds glass vessels, tubes and other apparatus.",
+        "A central rack or container has a noticeable red-stained or particulate area.",
+        "Several pieces of equipment are arranged around the main bench.",
+        "The photograph does not reveal labels or the identity of any sample."
+      ],
+      "interpretation": "The red material may be a sample or residue, but its nature cannot be established visually. Chain of custody, labels and comparison with the laboratory record are the useful next steps.",
+      "playerPrompt": "Inspect the sample containers and the central rack. Is anything visually different from the other material on the bench? Look for a sample that should have a label or a matching entry in the lab register.",
+      "clueTitle": "An unlabelled red-stained sample",
+      "cluePlayerText": "One sample area stands out because of its red-stained or particulate material. The photograph cannot identify the substance. It should be checked against the sample register and compared with the material described in the confession.",
+      "strongSuccessText": "The central sample is visually distinct from the other vessels. The important discrepancy is not what the substance is, but whether the lab can account for its source, label and handling history.",
+      "failureText": "The sample cannot be identified from the image alone. Record its position and ask the lab to reconcile the rack with its sample register; the physical clue remains available for later analysis.",
+      "gameRunnerNotes": [
+        "Do not label the residue as blood or Replicant tissue without a forensic result.",
+        "Use the image to prompt a sample-register and chain-of-custody check.",
+        "This is a useful corroborating detail for the physical mismatch in the case, not proof of memory tampering by itself."
+      ],
+      "placement": {
+        "caseId": "memory-of-someone-else",
+        "caseTitle": "THE MEMORY OF SOMEONE ELSE",
+        "sceneId": "forensic-lab",
+        "location": "FORENSIC LAB",
+        "rationale": "The laboratory apparatus and distinct sample area make this an obvious forensic handout. It supports the case's central question about whether physical evidence matches a memory or confession."
+      }
+    },
+    {
+      "ref": "131.6-42",
+      "sourceOrder": 4,
+      "sourceUpload": "IMG_1674.jpeg",
+      "asset": "./assets/case-photos/case-photo-131-6-42.webp",
+      "title": "The communications room",
+      "category": "Interior / surveillance photograph",
+      "visibleDetails": [
+        "The image shows a compact room with several work surfaces and computer displays.",
+        "At least one display is illuminated.",
+        "Paper folders or notebooks sit on a desk and shelf.",
+        "A cup or small container is left near the window.",
+        "No staff are visible in the room."
+      ],
+      "interpretation": "The mixture of digital displays and paper records is useful for checking whether an official instruction was recorded consistently across systems. An unattended active workstation may also help narrow who last used the room.",
+      "playerPrompt": "Compare the paper material with the illuminated workstation. Which records might have been left open or in use? Note the room's layout and the fact that no operator is visible in the photograph.",
+      "clueTitle": "Paper and digital records left together",
+      "cluePlayerText": "The room contains both paper records and an illuminated workstation, but no operator is visible. The two record types can be compared for matching times, authorisations and any amendment made after the original instruction.",
+      "strongSuccessText": "The paper material and active terminal create two independent records to compare. A mismatch between the handwritten or printed entry and the terminal history would be more useful than either record alone.",
+      "failureText": "The photograph does not establish who used the room. Preserve the scene record and request the terminal history and paper duty log for the same period.",
+      "gameRunnerNotes": [
+        "Keep the exact terminal identity and record discrepancy hidden until the case's evidence action is resolved.",
+        "Use the room as a prompt to compare the physical duty log with the communications system audit.",
+        "Do not claim that an absent operator proves misconduct; it only makes the last-user record relevant."
+      ],
+      "placement": {
+        "caseId": "internal-affairs",
+        "caseTitle": "INTERNAL AFFAIRS",
+        "sceneId": "communications-hub",
+        "location": "COMMUNICATIONS HUB",
+        "rationale": "The room reads as a communications or surveillance workspace. Multiple terminals and paper records support the case's central question about a disputed LAPD instruction."
+      }
+    },
+    {
+      "ref": "91.4-12",
+      "sourceOrder": 5,
+      "sourceUpload": "IMG_1675.jpeg",
+      "asset": "./assets/case-photos/case-photo-91-4-12.webp",
+      "title": "The cordoned café",
+      "category": "Crime-scene photograph",
+      "visibleDetails": [
+        "Yellow crime-scene tape crosses a café or restaurant interior.",
+        "A person lies prone on the floor between the tables.",
+        "Several tables still hold bowls, plates or other dining items.",
+        "Scattered debris and dark staining are visible on the floor around the prone person.",
+        "A figure stands in the background beyond the tape."
+      ],
+      "interpretation": "The photograph records a cordoned dining area and a body, but it does not establish the cause of death or identify the background figure. Table positions, place settings and the scene's condition can be compared with witness accounts.",
+      "playerPrompt": "Examine the whole café, not just the person on the floor. Note the position of the tables, any undisturbed food or drink, the floor around the body and the figure behind the tape. What does the layout tell you about how quickly the scene changed?",
+      "clueTitle": "The café's undisturbed place settings",
+      "cluePlayerText": "The person is lying on the floor in a cordoned dining area, while several tables still hold their place settings. The arrangement may help establish whether the incident interrupted an ordinary service or whether the room was rearranged afterwards.",
+      "strongSuccessText": "The figure beyond the tape may be a witness, employee or responder; their role is not established. The untouched tableware offers a separate line of enquiry: compare the last service time with the estimated time of the incident.",
+      "failureText": "The photograph cannot establish the sequence of events. Record the body position and the state of the tables, then compare those details with the staff statements and scene log.",
+      "gameRunnerNotes": [
+        "This is the clearest explicit crime-scene photograph in the group, but do not infer a cause of death from it.",
+        "Keep the background figure unidentified until interviewed or matched to another record.",
+        "The most useful follow-up is the café's service timeline and whether the table settings were disturbed before or after the incident."
+      ],
+      "placement": {
+        "caseId": "last-edition",
+        "caseTitle": "THE LAST EDITION",
+        "sceneId": "bar",
+        "location": "BAR",
+        "rationale": "The case already sends the investigators to a bar where the missing journalist met a source. This photograph gives that meeting place a crime-scene angle without changing the case's established lead."
+      }
+    },
+    {
+      "ref": "83.22-1",
+      "sourceOrder": 6,
+      "sourceUpload": "IMG_1676.jpeg",
+      "asset": "./assets/case-photos/case-photo-83-22-1.webp",
+      "title": "The damaged service cabin",
+      "category": "Crime-scene photograph",
+      "visibleDetails": [
+        "A person lies on the floor beside a fixed bench or seat in a narrow enclosed interior.",
+        "A dark red smear is visible on the wall next to the person.",
+        "One arm is extended away from the body.",
+        "A small object may be near the extended hand, but it cannot be identified reliably from this reproduction.",
+        "The room's fittings suggest a vehicle, cabin or service compartment rather than an open public space."
+      ],
+      "interpretation": "The body position and wall staining may preserve evidence of an impact or struggle. The hand and any nearby object should be checked in the original image or at the scene; the photograph does not identify the object or prove how the person was injured.",
+      "playerPrompt": "Study the confined space, the position of the person and the red smear on the wall. Look closely near the extended hand, but do not assume the small shape is a weapon or personal item until it is examined.",
+      "clueTitle": "A wall smear in the service cabin",
+      "cluePlayerText": "A dark red smear marks the wall beside the prone person. The body is close to a fixed bench, and one arm extends towards a small indistinct object. The location of the smear and the object should be documented before the cabin is disturbed.",
+      "strongSuccessText": "The confined layout makes the body position significant: compare the wall mark with the bench edge and the extended hand. A scene examination may establish whether the person struck the wall, was moved, or reached for something.",
+      "failureText": "The photograph is not sharp enough to identify the small object. Preserve the body position and wall smear as separate observations and obtain a closer forensic examination.",
+      "gameRunnerNotes": [
+        "Treat the red mark as an apparent stain until tested; do not call it blood on sight.",
+        "The object near the hand is intentionally unresolved. A close inspection should identify it only if the evidence supports that conclusion.",
+        "This is proposed as a casualty or attack scene on the maintenance barge; keep the existing missing-worker investigation open rather than forcing a murder explanation."
+      ],
+      "placement": {
+        "caseId": "below-waterline",
+        "caseTitle": "BELOW THE WATERLINE",
+        "sceneId": "maintenance-barge",
+        "location": "MAINTENANCE BARGE",
+        "rationale": "The cramped, fitted interior is a plausible crew or service cabin aboard the maintenance barge. The photograph adds a physical incident to the barge's missing-worker trail without dictating who caused it."
+      }
+    },
+    {
+      "ref": "15.12-9",
+      "sourceOrder": 7,
+      "sourceUpload": "IMG_1677.jpeg",
+      "asset": "./assets/case-photos/case-photo-15-12-9.webp",
+      "title": "The piano room",
+      "category": "Interior photograph",
+      "visibleDetails": [
+        "An upright piano stands against the right wall with sheet music open.",
+        "A table and chair sit in the centre of the room.",
+        "A dark human-shaped form or deep shadow occupies the seating area on the left, but cannot be identified.",
+        "A drinking glass or small container sits near the window.",
+        "The room appears domestic and carefully furnished."
+      ],
+      "interpretation": "The open sheet music may help establish whether the room's use matches the household's account of the executive's routines. The shadowed form should not be treated as an identified person.",
+      "playerPrompt": "Look at the piano, the open music and the seating area. Does the room look recently used? Ask whether the music, furniture and any personal objects fit the routine described by the family.",
+      "clueTitle": "A musical routine left in place",
+      "cluePlayerText": "The piano is set with sheet music open. That detail can be compared with the family's account of the executive's habits and with the claim that their routine changed. The shadowed shape on the left cannot be identified from this photograph.",
+      "strongSuccessText": "The music is not simply stored away; it has been left ready for use. Ask when the piano was last played and whether the open piece matches the executive's known preferences.",
+      "failureText": "The photograph cannot date the last use of the piano. Record the open sheet music and compare it with the family's account, maintenance history or another image of the room.",
+      "gameRunnerNotes": [
+        "Do not treat the shadowed shape as a confirmed person; it may be a person, furniture or shadow.",
+        "The open sheet music is a mundane but characterful test of the claimed change in routine.",
+        "This clue should complicate the family's replacement theory, not prove that the executive has been replaced."
+      ],
+      "placement": {
+        "caseId": "perfect-replacement",
+        "caseTitle": "THE PERFECT REPLACEMENT",
+        "sceneId": "mansion",
+        "location": "MANSION",
+        "rationale": "An executive residence is the most natural setting for the upright piano and carefully furnished sitting room. The sheet music provides a subtle routine-based clue that fits the identity theme."
+      }
+    },
+    {
+      "ref": "7.19-42",
+      "sourceOrder": 8,
+      "sourceUpload": "IMG_1678.jpeg",
+      "asset": "./assets/case-photos/case-photo-7-19-42.webp",
+      "title": "The plant machinery",
+      "category": "Industrial photograph",
+      "visibleDetails": [
+        "A large industrial machine or process unit dominates the room.",
+        "Pipes and vertical housings rise from a central base.",
+        "A heavy cable or hose lies across the floor near the machinery.",
+        "Small objects or tools appear on the machine's ledge and around its base.",
+        "The floor and surrounding area show signs of use and maintenance."
+      ],
+      "interpretation": "The machinery's physical condition can be compared with the shift record and the official explanation of the incident. The cable, access points and tools may help establish whether the equipment was recently serviced or deliberately interfered with.",
+      "playerPrompt": "Inspect the machine's base, the cable or hose on the floor and the objects resting on the equipment. Which details might indicate a recent maintenance visit, a hurried shutdown or an unauthorised adjustment?",
+      "clueTitle": "A loose line at the machine base",
+      "cluePlayerText": "A cable or hose lies across the floor near the main unit, while small items remain on the machine's ledge. The equipment should be checked against the maintenance note to establish whether the line was disconnected during normal work or after the incident.",
+      "strongSuccessText": "The location of the loose line and the objects left beside the unit give the maintenance team a specific area to examine. Compare their position with the official shift record and any logged shutdown or restart.",
+      "failureText": "The photograph does not show whether the line is disconnected or simply stored temporarily. Record its position and compare it with the maintenance log and a technician's account.",
+      "gameRunnerNotes": [
+        "Do not decide from the image whether the cable is damaged, disconnected or simply stored; the photograph does not resolve that.",
+        "Use this as a prompt to inspect the machinery and reconcile the physical state with the maintenance note.",
+        "It supports the existing 'fused component' and worker-testimony trail rather than replacing either."
+      ],
+      "placement": {
+        "caseId": "dead-air",
+        "caseTitle": "DEAD AIR",
+        "sceneId": "power-plant",
+        "location": "POWER PLANT",
+        "rationale": "The heavy industrial apparatus is a strong fit for the power plant and directly supports the case's equipment-failure and altered-shift-record investigation."
+      }
+    },
+    {
+      "ref": "21.14-3",
+      "sourceOrder": 9,
+      "sourceUpload": "IMG_1679.jpeg",
+      "asset": "./assets/case-photos/case-photo-21-14-3.webp",
+      "title": "Camera 17 — the marked wall",
+      "category": "Surveillance photograph",
+      "visibleDetails": [
+        "The surveillance display identifies the source as camera 17 and the photograph as 21.14-3.",
+        "A person appears to be marking or painting a wall on a wet city street.",
+        "Several other figures are present along the street, mostly in shadow.",
+        "Neon signage and reflections obscure some background detail.",
+        "The mark on the wall is too indistinct in this reproduction to read reliably."
+      ],
+      "interpretation": "The important evidence may be the timing and the people around the wall, not the graffiti's exact wording. The photograph can be compared with the suppressed transmission's route and with nearby camera views.",
+      "playerPrompt": "Study the figures around the wall and the direction of the street. Do not guess at the graffiti text; it is not clear enough here. Who lingers, who passes through, and what adjacent camera angle might show what happened before or after this frame?",
+      "clueTitle": "A street-side mark on camera 17",
+      "cluePlayerText": "Camera 17 records a person working on a wall while other pedestrians move through the street. The mark itself cannot be read from this copy, but the people and timing can be compared with the journalist's route and the suppressed transmission.",
+      "strongSuccessText": "The person at the wall is not the only figure worth tracking. Compare the nearby silhouettes and the moment they leave the frame with other camera views; a person who pauses may be more important than the one painting.",
+      "failureText": "The image does not provide a reliable reading of the wall marking. Retain the camera number and frame reference, then request adjacent footage and compare the people and timing.",
+      "gameRunnerNotes": [
+        "The graffiti text is not legible enough to quote or identify from this image.",
+        "Use camera 17 and the reference code as the route into adjacent surveillance records.",
+        "Avoid assuming that the person writing on the wall is the journalist's source; the surrounding figures may provide the more useful lead."
+      ],
+      "placement": {
+        "caseId": "the-last-light",
+        "caseTitle": "THE LAST LIGHT",
+        "sceneId": "independent-sentinel",
+        "location": "INDEPENDENT SENTINEL",
+        "rationale": "The urban surveillance still suits the Sentinel's investigation of a suppressed transmission. It gives the newsroom a street-level time and camera reference to verify."
+      }
+    },
+    {
+      "ref": "12.01-8",
+      "sourceOrder": 10,
+      "sourceUpload": "IMG_1680.jpeg",
+      "asset": "./assets/case-photos/case-photo-12-01-8.webp",
+      "title": "Camera 62 — the umbrella figure",
+      "category": "Surveillance photograph",
+      "visibleDetails": [
+        "The surveillance display identifies the source as camera 62 and the photograph as 12.01-8.",
+        "A person carrying a transparent umbrella stands or walks in the right foreground.",
+        "A vehicle and several indistinct pedestrians are visible farther down the wet street.",
+        "Neon signage and rain reflections obscure facial and clothing details.",
+        "The image does not establish whether the umbrella figure is arriving, leaving or waiting."
+      ],
+      "interpretation": "This is a useful route and timing image, not an identification image. Adjacent frames or cameras may show whether the figure approached the apartment, met someone or simply crossed the street.",
+      "playerPrompt": "Follow the umbrella figure's likely route through the frame. Note the vehicle and other pedestrians, but do not identify anyone from this still alone. Which neighbouring camera or time interval would help establish whether the figure was approaching or leaving the apartment?",
+      "clueTitle": "An umbrella figure on camera 62",
+      "cluePlayerText": "Camera 62 captures a person with a transparent umbrella near the street, with a vehicle and other pedestrians in the background. The still does not identify the person or their destination, but it gives you a camera reference to compare with the apartment's access times.",
+      "strongSuccessText": "The figure's position relative to the vehicle and the other pedestrians is more useful than their appearance. Request the preceding and following frames and check whether the person changes direction or meets anyone.",
+      "failureText": "The still is not sufficient to establish identity or direction of travel. Preserve the camera reference and compare adjacent footage with the apartment access record.",
+      "gameRunnerNotes": [
+        "Do not reveal or infer the umbrella figure's identity from this photograph.",
+        "The best follow-up is adjacent footage and the apartment access timeline; this is not proof of a meeting or handoff.",
+        "The picture functions as an external lead attached to the apartment enquiry, not a photograph taken inside the apartment."
+      ],
+      "placement": {
+        "caseId": "beautiful-little-lies",
+        "caseTitle": "BEAUTIFUL LITTLE LIES",
+        "sceneId": "apartment",
+        "location": "APARTMENT",
+        "rationale": "The street still can be sourced from surveillance outside the apartment address. Its value is to test the timing of the off-site service record without exposing the guests whose memories were taken."
+      }
+    }
+  ]
+}
