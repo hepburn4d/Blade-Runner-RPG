@@ -1,5 +1,5 @@
 {
-  "version": "1.2.5",
+  "version": "1.2.6",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -155,12 +155,13 @@
           "Office": 1
         },
         "locationVisitShifts": 1,
-        "estimatedMainRouteLocations": 3,
+        "estimatedMainRouteLocations": 4,
         "estimatedExhaustiveLocations": 4,
         "downtimeAfterInvestigationShifts": 3,
         "estimatedMainRouteSceneIds": [
           "apartment",
           "office",
+          "lapd-tower",
           "records-transfer"
         ]
       },
@@ -824,10 +825,11 @@
           "Nightclub": 1
         },
         "locationVisitShifts": 1,
-        "estimatedMainRouteLocations": 2,
+        "estimatedMainRouteLocations": 3,
         "estimatedExhaustiveLocations": 3,
         "downtimeAfterInvestigationShifts": 3,
         "estimatedMainRouteSceneIds": [
+          "wallace-hq",
           "workshop",
           "nightclub"
         ]
@@ -1516,10 +1518,11 @@
           "Warehouse": 1
         },
         "locationVisitShifts": 1,
-        "estimatedMainRouteLocations": 2,
+        "estimatedMainRouteLocations": 3,
         "estimatedExhaustiveLocations": 3,
         "downtimeAfterInvestigationShifts": 3,
         "estimatedMainRouteSceneIds": [
+          "apartment",
           "bar",
           "warehouse"
         ]
@@ -10945,12 +10948,12 @@
     "soloPacing": {
       "locationVisitShifts": 1,
       "downtimeAfterInvestigationShifts": 3,
-      "estimatedMainRouteLocationVisits": 42,
+      "estimatedMainRouteLocationVisits": 45,
       "totalLocationSlots": 62,
       "shiftsPerDay": 4,
-      "note": "Prerequisite-based shortest viable route estimate. Optional locations, repeated visits, countdown interventions, complicated scenes and failed ground travel add time.",
-      "estimatedMainRouteShifts": 55,
-      "estimatedMainRouteDays": 14,
+      "note": "Shortest evidence-led routes include the first automatically opened location in each case and assume normal-success clue progression. Optional visits, repeated locations, countdown interventions, complicated scenes and failed ground travel add time.",
+      "estimatedMainRouteShifts": 59,
+      "estimatedMainRouteDays": 15,
       "estimatedExhaustiveShifts": 82,
       "estimatedExhaustiveDays": 21
     },
