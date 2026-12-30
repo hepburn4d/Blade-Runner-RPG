@@ -51,7 +51,7 @@ function recordVisit(progress,name,renderAfter=true){
  progress.visited=[...new Set([...(progress.visited||[]),scene.name])];progress.activeScene=scene.id;progress.visitCounts=progress.visitCounts||{};progress.sceneChecks=progress.sceneChecks||{};
  if(!alreadyHere){
   const count=(progress.visitCounts[scene.id]||0)+1;progress.visitCounts[scene.id]=count;progress.activeVisitId=scene.id+'-'+count;
-  progress.sceneChecks[progress.activeVisitId]=null;progress.countdownStarted=true;progress.visitLog=Array.isArray(progress.visitLog)?progress.visitLog:[];
+  progress.sceneChecks[progress.activeVisitId]=null;progress.countdownStarted=true;progress.countdownMigrationV122=true;progress.visitLog=Array.isArray(progress.visitLog)?progress.visitLog:[];
   progress.visitLog.push({visitId:progress.activeVisitId,sceneId:scene.id,location:scene.name,caseShift:(progress.elapsedShifts||0)+1,recordedAt:new Date().toISOString()});
   state.lastVisit={caseId:c.id,sceneId:scene.id,visitId:progress.activeVisitId};
  }else if(!progress.activeVisitId){progress.activeVisitId=scene.id+'-legacy';progress.sceneChecks[progress.activeVisitId]=null;state.lastVisit={caseId:c.id,sceneId:scene.id,visitId:progress.activeVisitId};}
@@ -148,9 +148,9 @@ function renderConclusion(p,c,pr){
   const reasons=[['fugitive','Failed to apprehend a wanted fugitive when given the opportunity.'],['authority','Abused authority or acted unbecomingly as an officer.'],['order','Ignored or directly violated an order.'],['equipment','Lost LAPD-issued equipment.'],['innocent','Harmed or killed an innocent suspect or bystander.'],['media','Allowed negative media exposure or public controversy.'],['confidentiality','Exposed confidential case information to the media.'],['wallace','Accused Wallace Corp of wrongdoing without evidence.'],['baseline','Failed a Replicant Baseline Test.']];
   const lossSelect=el('select','case-assessment-select');lossSelect.setAttribute('aria-label','Promotion Point loss reason');const blank=el('option','','SELECT A REPORTED BREACH');blank.value='';lossSelect.append(blank);reasons.forEach(([id,text])=>{const option=el('option','',text);option.value=id;lossSelect.append(option)});losses.append(lossSelect);
   const lossButton=el('button','outline-button case-promotion-loss-button','RECORD BREACH · −1 PROMOTION POINT');lossButton.type='button';
-const refreshLossButton=()=>{const used=(pr.promotionLosses||[]).some(x=>x.id===lossSelect.value);lossButton.disabled=!lossSelect.value||used;lossButton.textContent=used?'BREACH ALREADY RECORDED':'RECORD BREACH · −1 PROMOTION POINT'};
+const refreshLossButton=()=>{const used=(pr.promotionLosses||[]).some(x=>x.id===lossSelect.value);lossButton.disabled=!lossSelect.value;lossButton.textContent=used?'RECORD ANOTHER INCIDENT · −1':'RECORD BREACH · −1 PROMOTION POINT'};
 lossSelect.addEventListener('change',refreshLossButton);refreshLossButton();
-lossButton.addEventListener('click',()=>{const selected=reasons.find(x=>x[0]===lossSelect.value);if(!selected)return;pr.promotionLosses=Array.isArray(pr.promotionLosses)?pr.promotionLosses:[];if(pr.promotionLosses.some(x=>x.id===selected[0]))return;const entry={id:selected[0],reason:selected[1],recordedAt:new Date().toISOString()};pr.promotionLosses.push(entry);state.progress[c.id]=pr;save();const payload={promotion:-1,humanity:0,caseId:c.id,caseTitle:c.title};window.dispatchEvent(new CustomEvent('br-solo-award-points',{detail:payload}));entry.applied=payload.applied?.promotion??0;state.progress[c.id]=pr;save();render()});losses.append(lossButton);
+lossButton.addEventListener('click',()=>{const selected=reasons.find(x=>x[0]===lossSelect.value);if(!selected)return;pr.promotionLosses=Array.isArray(pr.promotionLosses)?pr.promotionLosses:[];if(pr.promotionLosses.some(x=>x.id===selected[0])&&!confirm('A breach of this type is already recorded. Is this a separate, additional incident?'))return;const entry={id:selected[0],reason:selected[1],recordedAt:new Date().toISOString()};pr.promotionLosses.push(entry);state.progress[c.id]=pr;save();const payload={promotion:-1,humanity:0,caseId:c.id,caseTitle:c.title};window.dispatchEvent(new CustomEvent('br-solo-award-points',{detail:payload}));entry.applied=payload.applied?.promotion??0;state.progress[c.id]=pr;save();render()});losses.append(lossButton);
   (pr.promotionLosses||[]).forEach(entry=>para(losses,'−1 · '+entry.reason+' · RECORDED'));box.append(losses);
   const report=el('div','case-conclusion-debrief');label(report,'CHIEF’S FINAL REPORT');para(report,c.truth);box.append(report);p.append(box);return;
  }
@@ -345,6 +345,11 @@ function renderContactReputation(panel,scene){
 function renderInvestigation(p,c,pr){
  if(pr.coldReopenMessage&&!pr.coldReopenShown){const notice=el('section','case-campaign-status');notice.append(el('span','data-label','COLD CASE REOPENED'));para(notice,pr.coldReopenMessage);p.append(notice);pr.coldReopenShown=true;state.progress[c.id]=pr;save()}
  const scenes=Array.isArray(c.scenes)&&c.scenes.length?c.scenes:c.locations.map((name,i)=>({id:'scene-'+i,name,overview:'Investigate this location and follow the leads available here.',actions:c.clues.map((cl,j)=>({id:'clue-'+j,title:cl[0],prompt:'Choose an approach and resolve an appropriate check using the Core Rulebook.',success:{text:cl[1],clueIndex:j},failure:{text:'The primary evidence remains out of reach. Another person or record may provide a different route.',alternateText:'A secondary detail points to another lead.'}})).filter(x=>c.clues[x.success.clueIndex]?.[2]===name)}));
+ if(pr.countdownStarted&&!pr.countdownMigrationV122){
+  const priorVisits=Math.max((pr.visitLog||[]).length,(pr.visited||[]).length);pr.elapsedShifts=Math.max(Number(pr.elapsedShifts)||0,priorVisits);
+  pr.countdownEventStatus=pr.countdownEventStatus||{};(c.countdownEvents||[]).forEach((event,index)=>{if(pr.elapsedShifts>=Number(event.shift||Infinity)&&!pr.countdownEventStatus[index])pr.countdownEventStatus[index]='pending'});
+  pr.countdownMigrationV122=true;state.progress[c.id]=pr;save();
+ }
  if(c.id==='familiar-signature'&&Array.isArray(pr.unlockedScenes)&&pr.unlockedScenes.includes('bar')){
   const barVisited=(pr.visited||[]).some(name=>normalizeLocationName(name)==='bar');
   const tenantLeadResolved=!!pr.sceneResults?.['apartment-followup'];
@@ -589,5 +594,5 @@ window.addEventListener('br-shift-removed',event=>{
  });
  if(changed)save();if(state.active)render();
 });
-Promise.all([fetch('./data/solo-cases.json?build=05385').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json').then(r=>r.json())]).then(([d,c])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
+Promise.all([fetch('./data/solo-cases.json?build=05386').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json').then(r=>r.json())]).then(([d,c])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
 })();
