@@ -5792,3 +5792,9 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .case-photo-player-prompt p{margin:5px 0 0;color:var(--text);font-size:14px;line-height:1.55}
 .case-task-photo-notes{border-left:3px solid #c77a68}.case-task-photo-notes>strong{color:#d99a8d}
 @media(max-width:600px){.case-photo-evidence{padding:9px;margin:10px 0}.case-photo-evidence-image{max-height:340px}.case-photo-player-prompt p{font-size:14px}}
+
+
+/* BUILD 0.5.403 — case-file close control restored to a prominent mobile target. */
+.case-overlay-close{box-sizing:border-box!important;flex:0 0 56px!important;width:56px!important;min-width:56px!important;height:56px!important;min-height:56px!important;margin-left:auto!important;padding:0 0 4px!important;justify-content:center!important;border:1px solid var(--line-soft)!important;border-radius:3px!important;background:rgba(5,8,11,.98)!important;font-size:42px!important;line-height:1!important;}
+.case-detail-overlay>.case-overlay-close{position:sticky;float:right;top:0;margin-top:-15px!important;margin-right:-13px!important;margin-bottom:8px!important;}
+@media(max-width:390px){.case-overlay-close{width:56px!important;min-width:56px!important;height:56px!important;min-height:56px!important;font-size:42px!important}.case-detail-overlay>.case-overlay-close{margin-top:-13px!important;margin-right:-11px!important}}
