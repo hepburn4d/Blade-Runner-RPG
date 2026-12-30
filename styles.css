@@ -5037,3 +5037,7 @@ body:has(#view-player-city-map.active){
   box-shadow:0 0 9px color-mix(in srgb,var(--heat-colour,#b8d99b) 22%,transparent);
 }
 .shift-heat-max{display:none!important}
+
+
+/* BUILD 0.5.295 — simplify the journal entry trigger and focus the narrative field. */
+.journal-new-entry-button{justify-content:center;text-align:center;}
