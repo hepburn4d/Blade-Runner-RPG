@@ -1,5 +1,5 @@
 {
-  "version": "1.1.9",
+  "version": "1.2.0",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -159,7 +159,8 @@
         {
           "caseId": "internal-affairs",
           "clueIndex": 3,
-          "trigger": "The retired-identity access trail exposes a sealed internal-affairs reference."
+          "trigger": "The retired-identity access trail exposes a sealed internal-affairs reference.",
+          "nextStep": "Open INTERNAL AFFAIRS and compare its disputed retirement order with the archived access trail."
         }
       ],
       "initialSceneIds": [
@@ -307,7 +308,8 @@
               }
             }
           ],
-          "unlockLead": "The replaced panel carries a supplier mark, and the neighbour remembers a maintenance case leaving the apartment. The Office's delivery ledger can identify who supplied the replacement and who signed for it."
+          "unlockLead": "The replaced panel carries a supplier mark, and the neighbour remembers a maintenance case leaving the apartment. The Office's delivery ledger can identify who supplied the replacement and who signed for it.",
+          "nextStep": "Ask Sander Pim to trace the supplier entry and identify who signed for the replacement panel."
         },
         {
           "id": "lapd-tower",
@@ -358,7 +360,8 @@
               }
             }
           ],
-          "unlockLead": "The supply ledger was signed using a retired identity credential. LAPD Tower can trace that credential's access history and establish who used it."
+          "unlockLead": "The supply ledger was signed using a retired identity credential. LAPD Tower can trace that credential's access history and establish who used it.",
+          "nextStep": "Take the retired credential to Inspector Crowley and retrieve its archived access history."
         },
         {
           "id": "records-transfer",
@@ -413,7 +416,8 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "mapLocation": "LAPD Tower"
+          "mapLocation": "LAPD Tower",
+          "nextStep": "Stop the pending purge, secure the remaining fragments and question Merrily about the contractor handover."
         }
       ],
       "caseAudit": {
@@ -515,7 +519,8 @@
           "caseId": "internal-affairs",
           "clueIndex": 3,
           "kind": "unlocks",
-          "text": "The retired archive credential exposes an internal-affairs reference."
+          "text": "The retired archive credential exposes an internal-affairs reference.",
+          "nextStep": "Open INTERNAL AFFAIRS and compare its disputed retirement order with the archived access trail."
         }
       ]
     },
@@ -680,7 +685,8 @@
         {
           "caseId": "dead-air",
           "clueIndex": 2,
-          "trigger": "The diagnostic's second profile has a municipal power-maintenance relay reference matching the district outage investigated in DEAD AIR."
+          "trigger": "The diagnostic's second profile has a municipal power-maintenance relay reference matching the district outage investigated in DEAD AIR.",
+          "nextStep": "Review the separate power-plant incident and establish whether the maintenance relay appears in that investigation too."
         }
       ],
       "scenes": [
@@ -710,7 +716,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A physical access point shows signs of manual bypass. A second detail links it to the wider corporate intrigue & technology thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 0,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "workshop"
                 ],
@@ -747,7 +752,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The engineer arranged a meeting but never arrived. A second detail links it to the wider corporate intrigue & technology thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 3,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "workshop"
                 ],
@@ -782,7 +786,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: Badge reader residue, A repeated phrase, Maintenance diagnostic, A personal message. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "workshop"
                 ],
@@ -829,7 +832,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A diagnostic contains a second active identity profile. A second detail links it to the wider corporate intrigue & technology thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 2,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "nightclub"
                 ],
@@ -864,7 +866,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: Badge reader residue, A repeated phrase, Maintenance diagnostic, A personal message. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "nightclub"
                 ],
@@ -884,7 +885,8 @@
               }
             }
           ],
-          "unlockLead": "The badge reader was manually bypassed, and the engineer's message shows a meeting that never happened. Ash's workshop holds the diagnostic hardware and maintenance records needed to identify who handled the access system."
+          "unlockLead": "The badge reader was manually bypassed, and the engineer's message shows a meeting that never happened. Ash's workshop holds the diagnostic hardware and maintenance records needed to identify who handled the access system.",
+          "nextStep": "Have Ash examine the bypass hardware and compare its maintenance history with the missing engineer's credentials."
         },
         {
           "id": "nightclub",
@@ -908,7 +910,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: Two unrelated staff use an identical unusual phrase. A second detail links it to the wider corporate intrigue & technology thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 1,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": []
               },
               "failure": {
@@ -937,7 +938,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "nextStep": "Check the staff communications terminal and question Jelle Schylar about the duplicate profile. Establish who has been using the account."
         }
       ],
       "initialSceneIds": [
@@ -1055,7 +1057,8 @@
           "caseId": "dead-air",
           "clueIndex": 2,
           "kind": "unlocks",
-          "text": "The second profile's service trail includes a municipal power-maintenance relay connected to the DEAD AIR outage."
+          "text": "The second profile's service trail includes a municipal power-maintenance relay connected to the DEAD AIR outage.",
+          "nextStep": "Review the separate power-plant incident and establish whether the maintenance relay appears in that investigation too."
         }
       ]
     },
@@ -1219,7 +1222,8 @@
         {
           "caseId": "memory-of-someone-else",
           "clueIndex": 1,
-          "trigger": "The coded payment references an unauthorised memory procedure."
+          "trigger": "The coded payment references an unauthorised memory procedure.",
+          "nextStep": "Compare the payment reference with the unauthorised memory-procedure file and establish whether the same broker arranged the session."
         }
       ],
       "scenes": [
@@ -1249,7 +1253,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The damage suggests the occupant left under their own power. A second detail links it to the wider organised & underground threats thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 0,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "bar"
                 ],
@@ -1284,7 +1287,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: An empty restraint point, A coded payment, A manifest discrepancy, A frightened intermediary. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "bar"
                 ],
@@ -1331,7 +1333,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A payment links the owner to a street broker. A second detail links it to the wider organised & underground threats thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 1,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "warehouse"
                 ],
@@ -1368,7 +1369,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The intermediary knows the route but fears the broker. A second detail links it to the wider organised & underground threats thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 3,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "warehouse"
                 ],
@@ -1403,7 +1403,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: An empty restraint point, A coded payment, A manifest discrepancy, A frightened intermediary. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "warehouse"
                 ],
@@ -1423,7 +1422,8 @@
               }
             }
           ],
-          "unlockLead": "The restraint point shows no sign of forced removal, while the neighbour's account suggests the Replicant left voluntarily. Mariette is believed to meet contacts at the bar and may know the route."
+          "unlockLead": "The restraint point shows no sign of forced removal, while the neighbour's account suggests the Replicant left voluntarily. Mariette is believed to meet contacts at the bar and may know the route.",
+          "nextStep": "Find Mariette among the bar's regulars and establish who arranged the Replicant's departure."
         },
         {
           "id": "warehouse",
@@ -1446,7 +1446,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: One passenger is listed under two identities. A second detail links it to the wider organised & underground threats thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 2,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": []
               },
               "failure": {
@@ -1477,7 +1476,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "nextStep": "Compare the shipment manifest with the broker's route and ask Mikhail Bodrov who moved the unlisted passenger."
         }
       ],
       "initialSceneIds": [
@@ -1594,7 +1594,8 @@
           "caseId": "memory-of-someone-else",
           "clueIndex": 1,
           "kind": "unlocks",
-          "text": "The coded payment references an unauthorised memory procedure."
+          "text": "The coded payment references an unauthorised memory procedure.",
+          "nextStep": "Compare the payment reference with the unauthorised memory-procedure file and establish whether the same broker arranged the session."
         }
       ]
     },
@@ -1742,7 +1743,8 @@
         {
           "caseId": "below-waterline",
           "clueIndex": 1,
-          "trigger": "The altered maintenance record names the Sea Wall project."
+          "trigger": "The altered maintenance record names the Sea Wall project.",
+          "nextStep": "Open BELOW THE WATERLINE and compare the Sea Wall work order with the pump-delivery and staffing records."
         }
       ],
       "scenes": [
@@ -1772,7 +1774,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The failure pattern is inconsistent with deliberate overload. A second detail links it to the wider replicant crimes & punishment thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 0,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "office"
                 ],
@@ -1807,7 +1808,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A fused component, A maintenance note, A worker's testimony. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "office"
                 ],
@@ -1854,7 +1854,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A warning was logged, then removed from the official record. A second detail links it to the wider replicant crimes & punishment thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 1,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "power-plant"
                 ],
@@ -1889,7 +1888,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A fused component, A maintenance note, A worker's testimony. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "power-plant"
                 ],
@@ -1909,7 +1907,8 @@
               }
             }
           ],
-          "unlockLead": "The fused component's failure pattern does not support deliberate sabotage. The maintenance office holds the shift notes that can show who knew about the fault and when."
+          "unlockLead": "The fused component's failure pattern does not support deliberate sabotage. The maintenance office holds the shift notes that can show who knew about the fault and when.",
+          "nextStep": "Ask Aemon Piek for both versions of the shift record and identify who removed the warning."
         },
         {
           "id": "power-plant",
@@ -1932,7 +1931,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A witness saw the supervisor alter the shift record. A second detail links it to the wider replicant crimes & punishment thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 2,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": []
               },
               "failure": {
@@ -1964,7 +1962,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "nextStep": "Speak with Misha away from the supervisor, then compare the control-room log with the recorded maintenance decision."
         }
       ],
       "initialSceneIds": [
@@ -2071,7 +2070,8 @@
           "caseId": "below-waterline",
           "clueIndex": 1,
           "kind": "unlocks",
-          "text": "The removed maintenance note names the Sea Wall project."
+          "text": "The removed maintenance note names the Sea Wall project.",
+          "nextStep": "Open BELOW THE WATERLINE and compare the Sea Wall work order with the pump-delivery and staffing records."
         }
       ]
     },
@@ -2236,7 +2236,8 @@
         {
           "caseId": "internal-affairs",
           "clueIndex": 2,
-          "trigger": "The asset-transfer records were approved using a dormant LAPD credential."
+          "trigger": "The asset-transfer records were approved using a dormant LAPD credential.",
+          "nextStep": "Open INTERNAL AFFAIRS and check whether the dormant credential appears in its disputed retirement order."
         }
       ],
       "scenes": [
@@ -2266,7 +2267,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The new habits began before the executive's absence ended. A second detail links it to the wider corporate intrigue & identity thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 0,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "office"
                 ],
@@ -2301,7 +2301,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "office"
                 ],
@@ -2348,7 +2347,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The records confirm a memory intervention but not identity replacement. A second detail links it to the wider corporate intrigue & identity thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 1,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "courthouse"
                 ],
@@ -2383,7 +2381,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "courthouse"
                 ],
@@ -2403,7 +2400,8 @@
               }
             }
           ],
-          "unlockLead": "The family's account of the executive's changed routine does not fit the timeline. The office's treatment file can establish what intervention occurred and when."
+          "unlockLead": "The family's account of the executive's changed routine does not fit the timeline. The office's treatment file can establish what intervention occurred and when.",
+          "nextStep": "Ask Vinita to establish the exact intervention timeline and identify which records were created during the executive's absence."
         },
         {
           "id": "courthouse",
@@ -2431,7 +2429,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The adviser benefits from the disputed assets. A second detail links it to the wider corporate intrigue & identity thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 2,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "private-security-office"
                 ],
@@ -2466,7 +2463,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "private-security-office"
                 ],
@@ -2486,7 +2482,8 @@
               }
             }
           ],
-          "unlockLead": "The treatment records confirm an intervention but do not prove an identity replacement. The court transfer file can show who benefited from the dispute over the executive's assets."
+          "unlockLead": "The treatment records confirm an intervention but do not prove an identity replacement. The court transfer file can show who benefited from the dispute over the executive's assets.",
+          "nextStep": "Trace the court transfer to its beneficiary and establish who requested the change in ownership."
         },
         {
           "id": "private-security-office",
@@ -2512,7 +2509,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "asset-registry"
                 ],
@@ -2546,7 +2542,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "asset-registry"
                 ],
@@ -2586,7 +2581,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "nextStep": "Have Plume reconstruct the entry log around the adviser's visits and identify which gaps were deliberately edited."
         },
         {
           "id": "asset-registry",
@@ -2612,7 +2608,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "executive-residence-annex"
                 ],
@@ -2646,7 +2641,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "executive-residence-annex"
                 ],
@@ -2671,7 +2665,8 @@
             1,
             2
           ],
-          "unlockLead": "The edited security log aligns with the adviser's visits, and the court transfer identifies the adviser as beneficiary. The registry can trace the legal approvals and ownership chain."
+          "unlockLead": "The edited security log aligns with the adviser's visits, and the court transfer identifies the adviser as beneficiary. The registry can trace the legal approvals and ownership chain.",
+          "nextStep": "Ask Vinita to reconstruct the ownership chain and identify the approval added after the medical intervention."
         },
         {
           "id": "executive-residence-annex",
@@ -2693,7 +2688,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": []
               },
               "failure": {
@@ -2725,7 +2719,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "nextStep": "Recover the duplicate correspondence and establish whether the executive authorised the transfer or was kept out of it."
         }
       ],
       "initialSceneIds": [
@@ -2832,7 +2827,8 @@
           "caseId": "internal-affairs",
           "clueIndex": 2,
           "kind": "unlocks",
-          "text": "The asset transfer used a dormant LAPD credential."
+          "text": "The asset transfer used a dormant LAPD credential.",
+          "nextStep": "Open INTERNAL AFFAIRS and check whether the dormant credential appears in its disputed retirement order."
         }
       ]
     },
@@ -2973,12 +2969,14 @@
         {
           "caseId": "beautiful-little-lies",
           "clueIndex": 2,
-          "trigger": "The procurement trail leads to a private memory-service venue."
+          "trigger": "The procurement trail leads to a private memory-service venue.",
+          "nextStep": "Investigate the private venue named in the contract and preserve its service and guest records."
         },
         {
           "caseId": "familiar-signature",
           "clueIndex": 2,
-          "trigger": "A procurement amendment carries a maintenance-support signature that resembles the wider access anomaly."
+          "trigger": "A procurement amendment carries a maintenance-support signature that resembles the wider access anomaly.",
+          "nextStep": "Treat this as a separate contractor-token complaint until independent evidence establishes who misused it."
         }
       ],
       "scenes": [
@@ -3009,7 +3007,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A paragraph was removed after the final proof. A second detail links it to the wider political machinations & media thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 0,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "bar"
                 ],
@@ -3046,7 +3043,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The editor knows where the journalist went but fears the source. A second detail links it to the wider political machinations & media thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 3,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "bar"
                 ],
@@ -3081,7 +3077,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: An unfinished layout, A meeting receipt, A procurement record, A witness statement. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "bar"
                 ],
@@ -3128,7 +3123,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The journalist met a source using an alias. A second detail links it to the wider political machinations & media thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 1,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "courthouse"
                 ],
@@ -3163,7 +3157,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: An unfinished layout, A meeting receipt, A procurement record, A witness statement. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "courthouse"
                 ],
@@ -3183,7 +3176,8 @@
               }
             }
           ],
-          "unlockLead": "The removed paragraph and the editor's statement identify a source meeting under an alias; the receipt places the journalist at the bar. Gaff's contacts can verify whether the journalist left voluntarily or was moved."
+          "unlockLead": "The removed paragraph and the editor's statement identify a source meeting under an alias; the receipt places the journalist at the bar. Gaff's contacts can verify whether the journalist left voluntarily or was moved.",
+          "nextStep": "Use Gaff's contacts to find the staff who remember the alias and establish whether the journalist left under their own power."
         },
         {
           "id": "courthouse",
@@ -3206,7 +3200,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A legitimate contract contains an unexplained amendment. A second detail links it to the wider political machinations & media thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 2,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": []
               },
               "failure": {
@@ -3238,7 +3231,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "nextStep": "Obtain the original contract and trace the amendment to the office that approved it."
         }
       ],
       "initialSceneIds": [
@@ -3355,13 +3349,15 @@
           "caseId": "beautiful-little-lies",
           "clueIndex": 2,
           "kind": "unlocks",
-          "text": "The procurement trail names a private memory-service venue."
+          "text": "The procurement trail names a private memory-service venue.",
+          "nextStep": "Investigate the private venue named in the contract and preserve its service and guest records."
         },
         {
           "caseId": "familiar-signature",
           "clueIndex": 2,
           "kind": "unlocks",
-          "text": "The procurement file contains a maintenance-support signature that resembles the anomalous access pattern. A separate complaint may explain whether it is significant."
+          "text": "The procurement file contains a maintenance-support signature that resembles the anomalous access pattern. A separate complaint may explain whether it is significant.",
+          "nextStep": "Treat this as a separate contractor-token complaint until independent evidence establishes who misused it."
         }
       ]
     },
@@ -3499,7 +3495,8 @@
         {
           "caseId": "memory-of-someone-else",
           "clueIndex": 2,
-          "trigger": "The memory cache contains a reference to a false-confession case."
+          "trigger": "The memory cache contains a reference to a false-confession case.",
+          "nextStep": "Compare the cache's false-recall marker with the confession file's implant records and establish whether the same technique was used."
         }
       ],
       "scenes": [
@@ -3529,7 +3526,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: Guest accounts share the same missing interval. A second detail links it to the wider monitored entities & entertainment thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 0,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "workshop"
                 ],
@@ -3566,7 +3562,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A token links the venue to a private technician. A second detail links it to the wider monitored entities & entertainment thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 1,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "workshop"
                 ],
@@ -3601,7 +3596,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A repeated gap, A service token, A corrupted cache. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "workshop"
                 ],
@@ -3648,7 +3642,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The cache contains copied session metadata and an unauthorised core-memory implant access trace. A second detail links it to the wider monitored entities & entertainment thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 2,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "apartment"
                 ],
@@ -3684,7 +3677,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A repeated gap, A service token, A corrupted cache. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "apartment"
                 ],
@@ -3705,7 +3697,8 @@
               "unlockReasons": {}
             }
           ],
-          "unlockLead": "The gap in the guests' accounts and the service token show that recordings were altered using off-book venue equipment. The token names a private technician; the workshop holds the equipment and maintenance trail."
+          "unlockLead": "The gap in the guests' accounts and the service token show that recordings were altered using off-book venue equipment. The token names a private technician; the workshop holds the equipment and maintenance trail.",
+          "nextStep": "Ask Quell to compare the venue's service token with the off-book maintenance records and identify the technician who handled the equipment."
         },
         {
           "id": "apartment",
@@ -3726,7 +3719,6 @@
               },
               "strong": {
                 "text": "You verify the record against the nightclub's service token and establish the technician's off-site maintenance route. The copy is preserved without exposing the guests' private information.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": []
               },
               "failure": {
@@ -3757,7 +3749,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "nextStep": "Find Szal's duplicate service record and establish who had access to the copied session data."
         }
       ],
       "initialSceneIds": [
@@ -3875,7 +3868,8 @@
           "caseId": "memory-of-someone-else",
           "clueIndex": 2,
           "kind": "unlocks",
-          "text": "The cache contains a reference to a false-confession procedure."
+          "text": "The cache contains a reference to a false-confession procedure.",
+          "nextStep": "Compare the cache's false-recall marker with the confession file's implant records and establish whether the same technique was used."
         }
       ]
     },
@@ -4087,7 +4081,8 @@
         {
           "caseId": "last-edition",
           "clueIndex": 3,
-          "trigger": "The survivor's transmission includes a journalist's source code."
+          "trigger": "The survivor's transmission includes a journalist's source code.",
+          "nextStep": "Open THE LAST EDITION and authenticate the journalist's source code embedded in the survivor's transmission."
         }
       ],
       "scenes": [
@@ -4117,7 +4112,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The cut is clean and made with a tool not used by the site crew. A second detail links it to the wider replicant crimes & corporate intrigue thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 0,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "warehouse"
                 ],
@@ -4154,7 +4148,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A short transmission comes from below the waterline. A second detail links it to the wider replicant crimes & corporate intrigue thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 3,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "warehouse"
                 ],
@@ -4189,7 +4182,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "warehouse"
                 ],
@@ -4236,7 +4228,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A pump was delivered outside the approved maintenance schedule. A second detail links it to the wider replicant crimes & corporate intrigue thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 2,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "office"
                 ],
@@ -4271,7 +4262,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "office"
                 ],
@@ -4291,7 +4281,8 @@
               }
             }
           ],
-          "unlockLead": "The cut safety line and the survivor's signal point to an unauthorised operation below the Sea Wall. Warehouse delivery records may identify the unapproved pump and who brought it on site."
+          "unlockLead": "The cut safety line and the survivor's signal point to an unauthorised operation below the Sea Wall. Warehouse delivery records may identify the unapproved pump and who brought it on site.",
+          "nextStep": "Ask Sander Pim to trace the pump shipment, including the person who authorised delivery outside the maintenance window."
         },
         {
           "id": "office",
@@ -4319,7 +4310,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The missing workers were recorded as transferred before the incident. A second detail links it to the wider replicant crimes & corporate intrigue thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 1,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "pump-control-station"
                 ],
@@ -4354,7 +4344,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "pump-control-station"
                 ],
@@ -4374,7 +4363,8 @@
               }
             }
           ],
-          "unlockLead": "The pump arrived outside the approved maintenance schedule. The site office holds revised shift sheets that identify who was recorded as transferred before the incident."
+          "unlockLead": "The pump arrived outside the approved maintenance schedule. The site office holds revised shift sheets that identify who was recorded as transferred before the incident.",
+          "nextStep": "Compare the original shift sheet with the revised copy and establish who reclassified the missing workers."
         },
         {
           "id": "pump-control-station",
@@ -4400,7 +4390,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "maintenance-barge"
                 ],
@@ -4434,7 +4423,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "maintenance-barge"
                 ],
@@ -4458,7 +4446,8 @@
             0,
             2
           ],
-          "unlockLead": "The cut line and out-of-window pump delivery point to deliberate interference with the water controls. Compare the live pressure readings with the control station's manual override log."
+          "unlockLead": "The cut line and out-of-window pump delivery point to deliberate interference with the water controls. Compare the live pressure readings with the control station's manual override log.",
+          "nextStep": "Read the pressure cycle against the manual override log and establish when the lower access route was sealed."
         },
         {
           "id": "maintenance-barge",
@@ -4484,7 +4473,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "floodgate-access"
                 ],
@@ -4518,7 +4506,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "floodgate-access"
                 ],
@@ -4543,7 +4530,8 @@
             1,
             2
           ],
-          "unlockLead": "The cut line, revised shift record and unapproved pump shipment converge on equipment brought in by the maintenance barge. Inspect its tools, crew statement and missing delivery paperwork."
+          "unlockLead": "The cut line, revised shift record and unapproved pump shipment converge on equipment brought in by the maintenance barge. Inspect its tools, crew statement and missing delivery paperwork.",
+          "nextStep": "Inspect the barge's tools and delivery paperwork, then question the crew about the unregistered pump movement."
         },
         {
           "id": "floodgate-access",
@@ -4569,7 +4557,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "submerged-service-tunnel"
                 ],
@@ -4603,7 +4590,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "submerged-service-tunnel"
                 ],
@@ -4629,7 +4615,8 @@
             2,
             3
           ],
-          "unlockLead": "The survivor's signal, tampered shift sheet and unapproved pump delivery point to the floodgate route. The mechanism can show whether someone sealed the lower access from this side."
+          "unlockLead": "The survivor's signal, tampered shift sheet and unapproved pump delivery point to the floodgate route. The mechanism can show whether someone sealed the lower access from this side.",
+          "nextStep": "Examine the gate mechanism for signs of manual operation and establish which side was used to seal it."
         },
         {
           "id": "submerged-service-tunnel",
@@ -4655,7 +4642,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "pressure-chamber"
                 ],
@@ -4689,7 +4675,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "pressure-chamber"
                 ],
@@ -4732,7 +4717,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "nextStep": "Follow the intermittent transmission and establish whether the missing workers reached the lower chamber."
         },
         {
           "id": "pressure-chamber",
@@ -4759,7 +4745,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "sea-wall-floodgate-return"
                 ],
@@ -4802,7 +4787,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "nextStep": "Reconstruct the pressure cycle and inspect the secured door to establish how the workers were isolated."
         },
         {
           "id": "sea-wall-floodgate-return",
@@ -4865,7 +4851,8 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "unlockLead": "The pressure chamber records show that the floodgate was reset after the initial incident. Return to the Sea Wall to identify who changed the settings and whether the lower route is still passable."
+          "unlockLead": "The pressure chamber records show that the floodgate was reset after the initial incident. Return to the Sea Wall to identify who changed the settings and whether the lower route is still passable.",
+          "nextStep": "Identify who reset the control panel after the incident and determine whether the lower route can still be used."
         }
       ],
       "initialSceneIds": [
@@ -4990,7 +4977,8 @@
           "caseId": "last-edition",
           "clueIndex": 3,
           "kind": "unlocks",
-          "text": "The survivor's transmission header includes a journalist's source code, giving the team a route into THE LAST EDITION."
+          "text": "The survivor's transmission header includes a journalist's source code, giving the team a route into THE LAST EDITION.",
+          "nextStep": "Open THE LAST EDITION and authenticate the journalist's source code embedded in the survivor's transmission."
         }
       ]
     },
@@ -5187,7 +5175,8 @@
         {
           "caseId": "perfect-replacement",
           "clueIndex": 0,
-          "trigger": "The forensic mismatch references an executive identity file."
+          "trigger": "The forensic mismatch references an executive identity file.",
+          "nextStep": "Open THE PERFECT REPLACEMENT and test whether the executive's identity file explains the physical mismatch."
         }
       ],
       "scenes": [
@@ -5217,7 +5206,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The physical evidence contradicts one detail in the confession. A second detail links it to the wider replicant crimes & memory manipulation thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 0,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "workshop"
                 ],
@@ -5252,7 +5240,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "workshop"
                 ],
@@ -5299,7 +5286,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A diagnostic records an unauthorised alteration to the Replicant's core memory implant. A second detail links it to the wider replicant crimes & memory manipulation thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 1,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "clinic"
                 ],
@@ -5334,7 +5320,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "clinic"
                 ],
@@ -5354,7 +5339,8 @@
               }
             }
           ],
-          "unlockLead": "The physical evidence contradicts a detail in the confession. Ash's workshop holds the diagnostic equipment needed to check for an implant session omitted from the clinic's official records."
+          "unlockLead": "The physical evidence contradicts a detail in the confession. Ash's workshop holds the diagnostic equipment needed to check for an implant session omitted from the clinic's official records.",
+          "nextStep": "Have Ash compare the physical inconsistency with the implant diagnostic and identify the unregistered session."
         },
         {
           "id": "clinic",
@@ -5382,7 +5368,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The appointment was booked under a false identity. A second detail links it to the wider replicant crimes & memory manipulation thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 2,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "memory-archive"
                 ],
@@ -5417,7 +5402,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "memory-archive"
                 ],
@@ -5437,7 +5421,8 @@
               }
             }
           ],
-          "unlockLead": "The diagnostic reveals an unauthorised alteration to the core-memory implant. The clinic appointment system can identify who booked the session under a false identity and whether the patient was coerced."
+          "unlockLead": "The diagnostic reveals an unauthorised alteration to the core-memory implant. The clinic appointment system can identify who booked the session under a false identity and whether the patient was coerced.",
+          "nextStep": "Trace the appointment under the false identity and establish who booked it and who was present."
         },
         {
           "id": "memory-archive",
@@ -5463,7 +5448,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "forensic-lab"
                 ],
@@ -5497,7 +5481,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "forensic-lab"
                 ],
@@ -5521,7 +5504,8 @@
             0,
             1
           ],
-          "unlockLead": "The forensic mismatch and unauthorised implant trace suggest a fabricated recall cue. The archive holds copied implant data and provenance records that can confirm what was altered; it is not a copy of anyone's lived memory."
+          "unlockLead": "The forensic mismatch and unauthorised implant trace suggest a fabricated recall cue. The archive holds copied implant data and provenance records that can confirm what was altered; it is not a copy of anyone's lived memory.",
+          "nextStep": "Compare the copied implant data with the workshop trace and establish the provenance of the fabricated recall cue."
         },
         {
           "id": "forensic-lab",
@@ -5547,7 +5531,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "safehouse"
                 ],
@@ -5581,7 +5564,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "safehouse"
                 ],
@@ -5606,7 +5588,8 @@
             1,
             2
           ],
-          "unlockLead": "The mismatch, implant trace and clinic appointment form one evidential chain. A forensic lab can test the physical inconsistency against the diagnostic record."
+          "unlockLead": "The mismatch, implant trace and clinic appointment form one evidential chain. A forensic lab can test the physical inconsistency against the diagnostic record.",
+          "nextStep": "Have Ash test the disputed physical detail against the implant record and distinguish deliberate alteration from ordinary degradation."
         },
         {
           "id": "safehouse",
@@ -5627,7 +5610,6 @@
               },
               "strong": {
                 "text": "The witness identifies a detail that can be independently checked and agrees to preserve the account under protection. The investigators now have a way to test the confession without relying on the memory alone.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": []
               },
               "failure": {
@@ -5659,7 +5641,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "nextStep": "Speak with the Replicant away from the clinic and establish which parts of the account can be independently corroborated."
         }
       ],
       "initialSceneIds": [
@@ -5767,7 +5750,8 @@
           "caseId": "perfect-replacement",
           "clueIndex": 0,
           "kind": "unlocks",
-          "text": "The forensic mismatch references an executive identity file."
+          "text": "The forensic mismatch references an executive identity file.",
+          "nextStep": "Open THE PERFECT REPLACEMENT and test whether the executive's identity file explains the physical mismatch."
         }
       ]
     },
@@ -6020,7 +6004,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The order was approved from a terminal the officer could not access. A second detail links it to the wider political machinations & internal affairs thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 0,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "courthouse"
                 ],
@@ -6055,7 +6038,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "courthouse"
                 ],
@@ -6102,7 +6084,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The target had filed a complaint about missing evidence. A second detail links it to the wider political machinations & internal affairs thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 1,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "office"
                 ],
@@ -6137,7 +6118,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "office"
                 ],
@@ -6157,7 +6137,8 @@
               }
             }
           ],
-          "unlockLead": "The Tower audit shows that the officer could not have approved their own retirement. The sealed complaint is the next independent record; the courthouse keeps it outside the ordinary case index."
+          "unlockLead": "The Tower audit shows that the officer could not have approved their own retirement. The sealed complaint is the next independent record; the courthouse keeps it outside the ordinary case index.",
+          "nextStep": "Ask Amara Jhaveri for the sealed complaint and establish whether it predates the disputed retirement order."
         },
         {
           "id": "office",
@@ -6185,7 +6166,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A clerk saw the administrator use a dormant credential. A second detail links it to the wider political machinations & internal affairs thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 2,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "records-annex"
                 ],
@@ -6220,7 +6200,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "records-annex"
                 ],
@@ -6244,7 +6223,8 @@
             0,
             1
           ],
-          "unlockLead": "The signature anomaly and sealed complaint both point to a dormant credential and missing evidence. The records clerk at the Office can confirm who used the credential and when."
+          "unlockLead": "The signature anomaly and sealed complaint both point to a dormant credential and missing evidence. The records clerk at the Office can confirm who used the credential and when.",
+          "nextStep": "Speak with the records clerk through Gaff and establish who used the dormant credential."
         },
         {
           "id": "records-annex",
@@ -6270,7 +6250,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "evidence-intake"
                 ],
@@ -6304,7 +6283,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "evidence-intake"
                 ],
@@ -6332,7 +6310,8 @@
             [
               0
             ]
-          ]
+          ],
+          "nextStep": "Have Crowley retrieve the duplicate register and compare it with the disputed order before the archive is purged."
         },
         {
           "id": "evidence-intake",
@@ -6358,7 +6337,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "internal-review-suite"
                 ],
@@ -6392,7 +6370,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "internal-review-suite"
                 ],
@@ -6426,7 +6403,8 @@
               1,
               2
             ]
-          ]
+          ],
+          "nextStep": "Trace the file's custody record from receipt to amendment and identify the point where the chain was broken."
         },
         {
           "id": "internal-review-suite",
@@ -6452,7 +6430,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "secure-interview-room"
                 ],
@@ -6486,7 +6463,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "secure-interview-room"
                 ],
@@ -6520,7 +6496,8 @@
               0,
               2
             ]
-          ]
+          ],
+          "nextStep": "Ask Amara to separate the original authorised review from the material inserted afterwards."
         },
         {
           "id": "secure-interview-room",
@@ -6546,7 +6523,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "archive-sublevel"
                 ],
@@ -6580,7 +6556,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "archive-sublevel"
                 ],
@@ -6614,7 +6589,8 @@
               1,
               2
             ]
-          ]
+          ],
+          "nextStep": "Use Gaff's protection to take the clerk's statement off-record and establish what they saw without exposing their identity."
         },
         {
           "id": "archive-sublevel",
@@ -6640,7 +6616,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "communications-hub"
                 ],
@@ -6674,7 +6649,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "communications-hub"
                 ],
@@ -6704,7 +6678,8 @@
               0,
               2
             ]
-          ]
+          ],
+          "nextStep": "Have Crowley identify the legacy credential series and establish who still had authority to use it."
         },
         {
           "id": "communications-hub",
@@ -6730,7 +6705,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "parking-structure"
                 ],
@@ -6764,7 +6738,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "parking-structure"
                 ],
@@ -6798,7 +6771,8 @@
               0,
               2
             ]
-          ]
+          ],
+          "nextStep": "Trace the disputed instruction's relay path and identify the terminal or account that originated it."
         },
         {
           "id": "parking-structure",
@@ -6824,7 +6798,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "commissioner-s-office"
                 ],
@@ -6858,7 +6831,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "commissioner-s-office"
                 ],
@@ -6888,7 +6860,8 @@
               1,
               2
             ]
-          ]
+          ],
+          "nextStep": "Compare vehicle and access records to establish who physically moved the evidence file."
         },
         {
           "id": "commissioner-s-office",
@@ -6914,7 +6887,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "evidence-transfer-bay"
                 ],
@@ -6948,7 +6920,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "evidence-transfer-bay"
                 ],
@@ -6998,7 +6969,8 @@
               1,
               2
             ]
-          ]
+          ],
+          "nextStep": "Seek Havelock's authorisation, but decide how much of the evidence to disclose before the chain of command is alerted."
         },
         {
           "id": "evidence-transfer-bay",
@@ -7025,7 +6997,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "lapd-tower-archive-return"
                 ],
@@ -7076,7 +7047,8 @@
               1,
               2
             ]
-          ]
+          ],
+          "nextStep": "Compare the intake record with the outgoing manifest and identify the handover where the evidence disappeared."
         },
         {
           "id": "lapd-tower-archive-return",
@@ -7154,7 +7126,8 @@
               1,
               2
             ]
-          ]
+          ],
+          "nextStep": "Recover the original transfer record before it is moved, then compare its audit trail with the clerk's account."
         }
       ],
       "initialSceneIds": [
@@ -7271,7 +7244,8 @@
           "caseId": "silent-witness",
           "clueIndex": 2,
           "kind": "reopens",
-          "text": "The archive reference reopens the cold case."
+          "text": "The archive reference reopens the cold case.",
+          "nextStep": "Reopen THE SILENT WITNESS and compare its archived access trace with the clerk's account; the reference may restore the cold file."
         }
       ]
     },
@@ -7464,7 +7438,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The same dormant credential architecture appears in records from several earlier cases. A second detail links it to the wider conspiracy & reckoning thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 0,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "independent-sentinel"
                 ],
@@ -7499,7 +7472,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A common identity signature, A suppressed transmission, The architect's access key, A transfer manifest, The live control signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "independent-sentinel"
                 ],
@@ -7546,7 +7518,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A journalist's recovered fragment identifies the transfer window and its route. A second detail links it to the wider conspiracy & reckoning thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 1,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "workshop"
                 ],
@@ -7581,7 +7552,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A common identity signature, A suppressed transmission, The architect's access key, A transfer manifest, The live control signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "workshop"
                 ],
@@ -7601,7 +7571,8 @@
               }
             }
           ],
-          "unlockLead": "The same dormant identity architecture appears across earlier files. The Sentinel holds a suppressed transmission fragment that can verify when and where the transfer is due; Gaff can help protect the source."
+          "unlockLead": "The same dormant identity architecture appears across earlier files. The Sentinel holds a suppressed transmission fragment that can verify when and where the transfer is due; Gaff can help protect the source.",
+          "nextStep": "Meet the Sentinel's source through Gaff and authenticate the transmission fragment before the transfer window closes."
         },
         {
           "id": "workshop",
@@ -7629,7 +7600,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: A diagnostic links the identity architecture to Dr. Soren Vale. A second detail links it to the wider conspiracy & reckoning thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 2,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "warehouse"
                 ],
@@ -7664,7 +7634,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A common identity signature, A suppressed transmission, The architect's access key, A transfer manifest, The live control signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "warehouse"
                 ],
@@ -7688,7 +7657,8 @@
             0,
             1
           ],
-          "unlockLead": "A shared identity signature and the suppressed transmission indicate that the same architecture operated across cases. Ash's diagnostic holds the original access key and may identify a human controller."
+          "unlockLead": "A shared identity signature and the suppressed transmission indicate that the same architecture operated across cases. Ash's diagnostic holds the original access key and may identify a human controller.",
+          "nextStep": "Ask Ash to identify the access key's origin and establish who could have commissioned the identity architecture."
         },
         {
           "id": "warehouse",
@@ -7716,7 +7686,6 @@
               "strong": {
                 "text": "You recover and corroborate the evidence: The manifest places the final archive and its witnesses at the Sea Wall. A second detail links it to the wider conspiracy & reckoning thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 3,
-                "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "sea-wall"
                 ],
@@ -7751,7 +7720,6 @@
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A common identity signature, A suppressed transmission, The architect's access key, A transfer manifest, The live control signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "sea-wall"
                 ],
@@ -7793,7 +7761,8 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "nextStep": "Have Luv trace the manifest through the loading sequence and identify the least-protected route to the archive shipment."
         },
         {
           "id": "sea-wall",
@@ -7872,7 +7841,8 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           },
-          "mapLocation": "Sea Wall"
+          "mapLocation": "Sea Wall",
+          "nextStep": "Locate the live control point, verify the transfer signal and confront Vale before Quell completes the operation."
         }
       ],
       "caseAudit": {
@@ -8317,7 +8287,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "nextStep": "Trace the maintenance token through the property terminal and compare its use with Kessler's rent accounts."
         },
         {
           "id": "bar",
@@ -8358,7 +8329,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "nextStep": "Find Nia through Dorian's contact before Kessler's runner reaches her; establish what she can safely confirm."
         },
         {
           "id": "property-office-final",
@@ -8397,7 +8369,8 @@
             }
           ],
           "mapLocation": "Office",
-          "unlockLead": "The generic token, fabricated rent ledger and Nia's account together establish Kessler's extortion scheme. Return to the property office to secure the original records before they are removed."
+          "unlockLead": "The generic token, fabricated rent ledger and Nia's account together establish Kessler's extortion scheme. Return to the property office to secure the original records before they are removed.",
+          "nextStep": "Secure the terminal and original ledger before Kessler can destroy them, then obtain his payment instructions."
         }
       ]
     }
