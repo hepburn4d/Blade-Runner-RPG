@@ -92,6 +92,19 @@
           <div class="runner-event-heat-heading"><span class="data-label">CURRENT HEAT LEVEL</span></div>
           <div class="runner-event-heat-control"><div class="shift-heat-row"><span class="runner-heat-description" id="currentHeatDescription">QUIET — The investigation is largely under the radar. Routine enquiries attract little notice.</span><div><button type="button" class="shift-heat-value" id="reportHeatValue" aria-label="Change Heat level">1</button><button class="info-link" id="heatInfoToggle" type="button" aria-label="About Heat levels" aria-haspopup="dialog" aria-controls="heatInfoDialog">i</button></div></div></div>
         </div>
+        <div class="compact-panel downtime-event-panel">
+          <div class="downtime-event-heading"><div><span class="data-label">DOWNTIME EVENTS</span><p class="source-note">A MOMENT AWAY FROM THE CASE</p></div></div>
+          <div class="downtime-event-mode" role="group" aria-label="Downtime setting">
+            <button type="button" class="downtime-mode-button active" data-downtime-mode="home" aria-pressed="true">HOME</button>
+            <button type="button" class="downtime-mode-button" data-downtime-mode="street" aria-pressed="false">STREET</button>
+          </div>
+          <button class="outline-button downtime-roll-button" id="rollDowntimeEvent" type="button">ROLL DOWNTIME EVENT · D12</button>
+          <div class="downtime-event-result" id="downtimeEventResult" hidden aria-live="polite">
+            <div class="downtime-event-result-top"><span class="data-label" id="downtimeEventModeLabel">HOME EVENT</span><span class="downtime-event-roll" id="downtimeEventRoll"></span></div>
+            <p class="downtime-event-primary" id="downtimeEventPrimary"></p>
+            <div class="downtime-event-detail" id="downtimeEventDetail" hidden><span class="data-label">ADDITIONAL INSPIRATION · D8</span><p id="downtimeEventDetailText"></p></div>
+          </div>
+        </div>
         <div class="compact-panel countdown-event-panel">
           <div class="countdown-event-heading"><div><span class="data-label">COUNTDOWN EVENT TIMER</span><p class="source-note">ROLL ONCE PER SHIFT WHEN MOVING TO A NEW LOCATION</p></div><div class="countdown-progress" id="countdownProgress" role="img" aria-label="0 of 8 countdown checks without an event"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
           <div class="countdown-dice-readout"><span class="countdown-roll-summary" id="countdownLastRoll" aria-live="polite">AWAITING FIRST COUNTDOWN CHECK</span><strong id="countdownDice">D6</strong></div>
