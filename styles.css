@@ -5010,3 +5010,19 @@ body:has(#view-player-city-map.active){
 .journal-entry-dialog .journal-entry-form input,.journal-entry-dialog .journal-entry-form select,.journal-entry-dialog .journal-entry-form textarea{width:100%;box-sizing:border-box}
 .journal-entry-dialog .journal-shift-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .journal-entry-dialog #saveStoryEntry{width:100%;margin-top:4px}
+
+
+/* BUILD 0.5.293 — shift reset and last-record removal controls. */
+.shift-action-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px;align-items:stretch}
+.shift-action-row .shift-next-button{margin:0;min-width:0}
+.shift-reset-button{min-width:76px;margin:0;border:1px solid rgba(205,65,58,.85)!important;color:#e56a62!important;background:rgba(120,25,25,.08)!important;letter-spacing:1.1px}
+.shift-reset-button:active,.shift-reset-button:focus-visible{background:rgba(150,35,35,.2)!important}
+.shift-block-last{cursor:pointer;outline:1px solid rgba(220,190,125,.75);outline-offset:2px}
+.shift-block-last:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shift-entry-dialog{width:min(390px,calc(100% - 28px));max-height:85vh}
+.shift-entry-details{margin:14px 0 18px;padding:12px;border:1px solid var(--line-soft);background:rgba(0,0,0,.24)}
+.shift-entry-details p{margin:0 0 8px;font-size:12px;line-height:1.45}
+.shift-entry-details p:last-child{margin-bottom:0;color:var(--muted);font-size:10px}
+.shift-entry-dialog .dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shift-entry-dialog .dialog-actions button{width:100%;margin:0}
+.danger-outline{border-color:rgba(205,65,58,.85)!important;color:#e56a62!important}
