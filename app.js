@@ -2031,8 +2031,21 @@
   const heatDialog=document.getElementById('reportHeatDialog');
   let reportHeat=Number(localStorage.getItem(reportHeatKey)||1);
   if(!Number.isInteger(reportHeat)||reportHeat<1||reportHeat>6)reportHeat=1;
+  const heatDescriptions=[
+    ['QUIET','The investigation is largely under the radar. Routine enquiries attract little notice.'],
+    ['NOTICED','Someone has begun to notice the Blade Runners’ activity. Questions or minor scrutiny may follow.'],
+    ['WATCHED','People connected to the case are alert to the investigation. Information may become harder to obtain.'],
+    ['EXPOSED','The investigation is becoming visible. Subjects may obstruct, mislead or try to influence the Blade Runners.'],
+    ['ESCALATING','Significant pressure is building. Active interference, threats or official scrutiny are plausible.'],
+    ['CRITICAL','The case is at breaking point. The opposition is fully alert and serious consequences are imminent.']
+  ];
   function renderReportHeat(){
     const heatColours=['#b8d99b','#b8cf79','#d1c45e','#d6a34f','#d47b45','#c94b43'];
+    const description=document.getElementById('currentHeatDescription');
+    if(description){
+      const [level,detail]=heatDescriptions[reportHeat-1];
+      description.textContent=level+' — '+detail;
+    }
     if(heatValue){
       heatValue.textContent=String(reportHeat);
       heatValue.style.setProperty('--heat-colour',heatColours[reportHeat-1]);
