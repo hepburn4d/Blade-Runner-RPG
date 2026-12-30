@@ -5128,3 +5128,10 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .runner-location-actions{display:flex;flex:0 0 auto;flex-direction:column;align-items:stretch;gap:6px}
 .runner-location-actions button{min-width:58px}
 .runner-location-edit{min-height:34px;height:34px;padding:0 10px;font-size:9px;letter-spacing:1px}
+
+
+/* BUILD 0.5.306 — move Heat control from Player Report to Game Runner Events. */
+.runner-event-heat-panel{padding:15px 14px}
+.runner-event-heat-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.runner-event-heat-heading .source-note{margin:0}
+.runner-event-heat-control .shift-heat-row{margin:0;padding-top:0;border-top:0}
