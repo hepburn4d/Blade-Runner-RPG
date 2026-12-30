@@ -1964,7 +1964,7 @@
   heatInfoDialog?.addEventListener('click',event=>{
     if(event.target===heatInfoDialog)heatInfoDialog.close();
   });
-  // Player journal: entries are created in a focused dialog; case-file name persists between entries.
+  // Player journal: entries open directly on the narrative field; case-file name persists between entries.
   const storyKey='br-player-story-journal',storyCaseNameKey='br-player-story-case-name';
   let storyEntries=[];try{storyEntries=JSON.parse(localStorage.getItem(storyKey)||'[]')}catch(_){storyEntries=[]}
   const storyCaseName=document.getElementById('storyCaseName'),storyDay=document.getElementById('storyDay'),storyShift=document.getElementById('storyShift'),storyBody=document.getElementById('storyBody'),storyList=document.getElementById('storyEntries'),storyDialog=document.getElementById('storyEntryDialog');
@@ -1984,7 +1984,7 @@
     if(!storyDay)return;const count=Array.isArray(characterDraft.shiftHistory)?characterDraft.shiftHistory.length:0,suggestedDay=Math.floor(count/4)+1,selected=Math.max(1,Number(storyDay.value)||suggestedDay),maxDay=Math.max(7,suggestedDay+7,selected,...storyEntries.map(entry=>Number(entry.day)||1));
     storyDay.replaceChildren(...Array.from({length:maxDay},(_,i)=>{const option=document.createElement('option');option.value=String(i+1);option.textContent='Day '+(i+1);return option;}));storyDay.value=String(selected);
   }
-  function openStoryEntry(){if(!storyDialog)return;const count=Array.isArray(characterDraft.shiftHistory)?characterDraft.shiftHistory.length:0;if(storyDay)storyDay.value=String(Math.floor(count/4)+1);if(storyShift)storyShift.value=String(count%4+1);refreshStoryDayOptions();storyDialog.showModal();storyCaseName?.focus();}
+  function openStoryEntry(){if(!storyDialog)return;const count=Array.isArray(characterDraft.shiftHistory)?characterDraft.shiftHistory.length:0;if(storyDay)storyDay.value=String(Math.floor(count/4)+1);if(storyShift)storyShift.value=String(count%4+1);refreshStoryDayOptions();storyDialog.showModal();storyBody?.focus();}
   document.getElementById('newStoryEntry')?.addEventListener('click',openStoryEntry);
   document.getElementById('closeStoryEntry')?.addEventListener('click',()=>storyDialog?.close());
   storyDialog?.addEventListener('click',event=>{if(event.target===storyDialog)storyDialog.close();});
