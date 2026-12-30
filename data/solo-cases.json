@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1.0",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -411,6 +411,108 @@
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           }
+        }
+      ],
+      "caseAudit": {
+        "arc": "OPENING CASE · THE FIRST HAIRLINE CRACK",
+        "motiveWeb": "The contractor staged the death to protect a profitable records-transfer arrangement. The neighbour is not an accomplice: they are frightened, ashamed of their memory gaps, and afraid that the RDU will treat them as evidence rather than a person. Crowley wants the truth, but fears that exposing the archive will expose an old LAPD failure.",
+        "independentTruth": "The murder and memory tampering are real. The newspaper clipping about a wider archive outage is not connected; it is a useful but ultimately irrelevant lead.",
+        "campaignLinks": [
+          "The retired-credential trace can open INTERNAL AFFAIRS.",
+          "If this file is left unresolved, INTERNAL AFFAIRS can later reopen it through the matching archive reference."
+        ],
+        "deliberateDeadEnds": [
+          "The clipped report about an unrelated archive outage. It is background noise, not proof of a city-wide operation.",
+          "Sander's supplier link identifies a route for the replacement panel; it does not make him the murderer."
+        ]
+      },
+      "countdownEvents": [
+        {
+          "shift": 2,
+          "event": "The building manager receives a request to replace the remaining access logs.",
+          "ifIgnored": "The building's local record is wiped; the neighbour's testimony remains available."
+        },
+        {
+          "shift": 4,
+          "event": "The contractor sends someone to recover the damaged panel fragments.",
+          "ifIgnored": "The physical evidence is compromised and the contractor learns the RDU is asking questions."
+        },
+        {
+          "shift": 6,
+          "event": "The neighbour is approached and offered relocation in exchange for silence.",
+          "ifIgnored": "Merrily becomes harder to contact and may leave the district."
+        },
+        {
+          "shift": 8,
+          "event": "The archive reconciliation begins.",
+          "ifIgnored": "The original credential trace is reduced to a partial audit record."
+        },
+        {
+          "shift": 10,
+          "event": "The contractor attempts to move the surviving records.",
+          "ifIgnored": "The final confrontation begins with fewer records and a greater risk to the witness."
+        }
+      ],
+      "relationshipChoices": [
+        {
+          "id": "protect-neighbour",
+          "title": "Protect the neighbour; seal their memory condition",
+          "summary": "Keep the witness's identity and memory state out of the formal report. You preserve a person, but the prosecution relies on circumstantial evidence.",
+          "effects": [
+            {
+              "npc": "Merrily",
+              "delta": 1,
+              "note": "You protected her from becoming a public exhibit. She is more likely to pass on sensitive street information."
+            },
+            {
+              "npc": "Inspector Crowley",
+              "delta": -1,
+              "note": "Crowley believes the report is harder to defend, but privately respects the choice."
+            }
+          ]
+        },
+        {
+          "id": "expose-memory",
+          "title": "Disclose the memory manipulation",
+          "summary": "Put the full memory anomaly into the case record. It strengthens the official inquiry but exposes the neighbour to scrutiny.",
+          "effects": [
+            {
+              "npc": "Merrily",
+              "delta": -1,
+              "note": "She feels used and becomes guarded. Her hostility may still make her a useful source against people she distrusts."
+            },
+            {
+              "npc": "Inspector Crowley",
+              "delta": 1,
+              "note": "Crowley values the complete evidential record and is more willing to share internal leads."
+            }
+          ]
+        }
+      ],
+      "setPieces": [
+        {
+          "sceneId": "records-transfer",
+          "type": "FOOT CHASE",
+          "trigger": "The contractor sees the investigators arrive and bolts through the service corridor toward the street.",
+          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "objective": "Catch the contractor before the archive case reaches the waiting vehicle. Use the Office / records-transfer map for the opening positions.",
+          "after": "If the contractor escapes, the partial manifest still survives; the case remains solvable."
+        },
+        {
+          "sceneId": "records-transfer",
+          "type": "CLOSE-QUARTERS CONFRONTATION",
+          "trigger": "A hired guard blocks access to the archive crate if the investigators try to seize it by force.",
+          "cards": "Initiative cards; use zones, cover and the normal close-combat rules.",
+          "objective": "Stop the guard without destroying the witness records.",
+          "after": "A losing opponent may flee rather than fight to the death."
+        }
+      ],
+      "caseLinks": [
+        {
+          "caseId": "internal-affairs",
+          "clueIndex": 3,
+          "kind": "unlocks",
+          "text": "The retired archive credential exposes an internal-affairs reference."
         }
       ]
     },
@@ -840,7 +942,120 @@
         "wallace-hq",
         "workshop"
       ],
-      "finalScene": "nightclub"
+      "finalScene": "nightclub",
+      "caseAudit": {
+        "arc": "EARLY CASE · THE FIRST CORPORATE THREAD",
+        "motiveWeb": "The missing engineer is hiding because they discovered that staff profiles were being used to impersonate people. The colleague is protecting the engineer, not the system. Quell wants the RDU to keep investigating the anomaly, but does not want the underlying access route exposed.",
+        "independentTruth": "The impersonation system is real, but the repeated phrase is a training slogan used in a Wallace onboarding package. It is not proof that every person repeating it has been copied.",
+        "campaignLinks": [
+          "The workshop diagnostic opens DEAD AIR through a separate infrastructure anomaly.",
+          "The engineer's testimony can make THE PRICE OF FREEDOM feel more urgent, but that case is already an available assignment.",
+          "A later memory-cache investigation can corroborate the diagnostic's unusual service signature."
+        ],
+        "deliberateDeadEnds": [
+          "The repeated phrase is a corporate training artefact; do not treat it as evidence of an autonomous copy.",
+          "Luv's presence is not proof she is involved. Her assignment is to observe the RDU and protect Wallace's public standing."
+        ]
+      },
+      "countdownEvents": [
+        {
+          "shift": 2,
+          "event": "Wallace security requests a formal list of every system accessed by the missing engineer.",
+          "ifIgnored": "The colleague becomes a person of interest and stops answering direct calls."
+        },
+        {
+          "shift": 4,
+          "event": "A remote migration job begins rewriting the access audit.",
+          "ifIgnored": "The original log is overwritten; a cached diagnostic remains."
+        },
+        {
+          "shift": 6,
+          "event": "The engineer's safe contact is followed from the workshop.",
+          "ifIgnored": "The engineer changes location and the Nightclub lead becomes more dangerous."
+        },
+        {
+          "shift": 8,
+          "event": "A security team attempts to isolate the workshop network.",
+          "ifIgnored": "The team loses access to a convenient technical source and must rely on a copied diagnostic."
+        },
+        {
+          "shift": 10,
+          "event": "The impersonation process attempts one final staff access.",
+          "ifIgnored": "A new victim is framed for the system's activity."
+        }
+      ],
+      "relationshipChoices": [
+        {
+          "id": "protect-engineer",
+          "title": "Protect the engineer and preserve their testimony",
+          "summary": "Keep the engineer out of Wallace custody and retain a copy of the diagnostic. You gain a witness, but Quell and Luv may see you as disloyal.",
+          "effects": [
+            {
+              "npc": "Aahna \"Ash\" Ashina",
+              "delta": 1,
+              "note": "Ash values the protection of a vulnerable source and becomes more willing to offer discreet routes."
+            },
+            {
+              "npc": "Quell",
+              "delta": -1,
+              "note": "Quell becomes less forthcoming with Wallace records, but the loss of trust makes its requests easier to question."
+            },
+            {
+              "npc": "Luv",
+              "delta": -1,
+              "note": "Luv sees an operational risk, although she may quietly respect the investigator's independence."
+            }
+          ]
+        },
+        {
+          "id": "hand-over-to-wallace",
+          "title": "Hand the engineer and diagnostic to Wallace",
+          "summary": "Give Wallace the cleanest route to investigate its own system. This may protect the engineer from street threats, but it also gives the corporation control of the evidence.",
+          "effects": [
+            {
+              "npc": "Quell",
+              "delta": 1,
+              "note": "Quell offers smoother access to corporate records; that trust can become a channel through which it steers later enquiries."
+            },
+            {
+              "npc": "Luv",
+              "delta": 1,
+              "note": "Luv regards the decision as disciplined procedure and may provide security assistance."
+            },
+            {
+              "npc": "Aahna \"Ash\" Ashina",
+              "delta": -1,
+              "note": "Ash suspects the witness will disappear into corporate custody. Her hostility can still expose Underground routes if the RDU threatens her people."
+            }
+          ]
+        }
+      ],
+      "setPieces": [
+        {
+          "sceneId": "nightclub",
+          "type": "FOOT CHASE",
+          "trigger": "A staff member recognises the investigators and runs through the club's rear service passages.",
+          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "objective": "Keep the runner in sight through crowds, wet pavement and service exits.",
+          "after": "If the target escapes, Jelle can identify the next venue; the case does not stall."
+        },
+        {
+          "sceneId": "workshop",
+          "type": "COMBAT / SABOTAGE",
+          "trigger": "A corporate security pair tries to seize the diagnostic hardware before it can be copied.",
+          "cards": "Initiative cards; short, dangerous combat using cover and nearby machinery.",
+          "objective": "Keep the diagnostic intact and prevent the security team from destroying the only local copy.",
+          "after": "A defeated guard can be questioned or allowed to flee."
+        }
+      ],
+      "caseLinks": [
+        {
+          "caseId": "dead-air",
+          "clueIndex": 2,
+          "kind": "unlocks",
+          "text": "The workshop diagnostic contains a second infrastructure anomaly."
+        }
+      ]
     },
     {
       "id": "price-of-freedom",
@@ -1266,7 +1481,119 @@
         "apartment",
         "bar"
       ],
-      "finalScene": "warehouse"
+      "finalScene": "warehouse",
+      "caseAudit": {
+        "arc": "STREET CASE · A HUMAN CHOICE, NOT A CONSPIRACY CLUE",
+        "motiveWeb": "The missing Replicant is trying to escape a coercive owner. Mikhail Bodrov sold their identity trail for profit, while Freysa is trying to keep an escape route safe. Mariette has promised information to two clients and is deciding which one is more dangerous to betray.",
+        "independentTruth": "This trafficking operation is not run by the campaign's hidden architect. It is ordinary criminal exploitation made possible by the city's prejudice and black market.",
+        "campaignLinks": [
+          "The coded payment opens THE MEMORY OF SOMEONE ELSE because it references an unauthorised memory procedure.",
+          "Sander Pim's supply network is a recurring location/contact link, but he is not automatically responsible for Mikhail's crimes."
+        ],
+        "deliberateDeadEnds": [
+          "The empty restraint point proves the missing person left under their own power; it does not prove the departure was free or safe.",
+          "A duplicate passenger identity may be a clerical error until matched with the payment and intermediary."
+        ]
+      },
+      "countdownEvents": [
+        {
+          "shift": 2,
+          "event": "The transporter is paid to leave earlier than planned.",
+          "ifIgnored": "The escape window narrows and the investigator must intercept the route rather than the warehouse."
+        },
+        {
+          "shift": 4,
+          "event": "Mikhail's broker learns that the RDU is asking about the manifest.",
+          "ifIgnored": "The broker moves the Replicant and changes the contact point."
+        },
+        {
+          "shift": 6,
+          "event": "A safehouse is compromised by an informant.",
+          "ifIgnored": "Freysa loses a route and a vulnerable contact is exposed."
+        },
+        {
+          "shift": 8,
+          "event": "The shipment departs the warehouse district.",
+          "ifIgnored": "The final confrontation becomes a moving interception."
+        },
+        {
+          "shift": 10,
+          "event": "The Replicant is transferred to a buyer.",
+          "ifIgnored": "The case remains solvable, but the rescue becomes a recovery operation with a higher human cost."
+        }
+      ],
+      "relationshipChoices": [
+        {
+          "id": "honour-the-escape",
+          "title": "Help the Replicant disappear",
+          "summary": "Protect the person rather than seize them as evidence. The RDU loses an easy prosecution, but you preserve a life and the trust of the Underground.",
+          "effects": [
+            {
+              "npc": "Freysa Sadeghpour",
+              "delta": 1,
+              "note": "Freysa regards the investigator as someone who can be trusted with vulnerable people."
+            },
+            {
+              "npc": "Mariette",
+              "delta": 1,
+              "note": "Mariette appreciates that the investigator kept a promise to a person with little power."
+            },
+            {
+              "npc": "Mikhail Bodrov",
+              "delta": -1,
+              "note": "Mikhail becomes hostile. His rivals may nevertheless leak information to you because they want him weakened."
+            }
+          ]
+        },
+        {
+          "id": "make-the-deal",
+          "title": "Trade the identity trail for a clean arrest",
+          "summary": "Use Mikhail's fear of exposure to obtain the buyer and a controlled handover. The route is efficient, but the Replicant may feel used.",
+          "effects": [
+            {
+              "npc": "Mikhail Bodrov",
+              "delta": 1,
+              "note": "Mikhail respects a hard bargain and may trade information again, though he will expect payment or leverage."
+            },
+            {
+              "npc": "Freysa Sadeghpour",
+              "delta": -1,
+              "note": "Freysa sees the decision as a betrayal. Her hostility can still be useful: she will act quickly if a rival threatens her people."
+            },
+            {
+              "npc": "Mariette",
+              "delta": -1,
+              "note": "Mariette believes the investigators valued the case over the person."
+            }
+          ]
+        }
+      ],
+      "setPieces": [
+        {
+          "sceneId": "warehouse",
+          "type": "GROUND VEHICLE CHASE",
+          "trigger": "The transporter attempts to leave as soon as the manifest is challenged.",
+          "cards": "GROUND CHASE OBSTACLES + CHASE MANOEUVRES",
+          "objective": "Stop the transport or stay close enough to identify its destination. Use the warehouse / loading-yard map to establish the start.",
+          "after": "A lost chase still leaves a vehicle plate, payment receipt or witness route."
+        },
+        {
+          "sceneId": "warehouse",
+          "type": "COMBAT / EXTRACTION",
+          "trigger": "Armed protection blocks the loading bay while the missing Replicant is being moved.",
+          "cards": "Initiative cards; use cover, zones and the normal ranged-combat rules.",
+          "objective": "Reach the person being transferred without treating them as an enemy.",
+          "after": "The guards are paid to protect cargo, not die for it; they may surrender or flee."
+        }
+      ],
+      "caseLinks": [
+        {
+          "caseId": "memory-of-someone-else",
+          "clueIndex": 1,
+          "kind": "unlocks",
+          "text": "The coded payment references an unauthorised memory procedure."
+        }
+      ]
     },
     {
       "id": "dead-air",
@@ -1640,7 +1967,109 @@
         "factory",
         "office"
       ],
-      "finalScene": "power-plant"
+      "finalScene": "power-plant",
+      "caseAudit": {
+        "arc": "INFRASTRUCTURE CASE · A COMPLETE STORY OUTSIDE THE MAIN PLOT",
+        "motiveWeb": "The supervisor concealed a maintenance warning because a shutdown would cost the company money and their promotion. Misha fears being blamed for the failure. Gimmick wants the dangerous equipment for a spectacular demonstration; Aemon Piek wants the investment risk kept quiet.",
+        "independentTruth": "The blackout is caused by an avoidable maintenance failure. No hidden mastermind caused the fault. The danger is institutional greed and a supervisor's self-preservation.",
+        "campaignLinks": [
+          "The altered maintenance note names the Sea Wall project and opens BELOW THE WATERLINE.",
+          "Aemon Piek's investment records may reappear in other corporate cases, but this does not prove he is part of a single network."
+        ],
+        "deliberateDeadEnds": [
+          "A fused component can look like sabotage, but the failure pattern is consistent with neglected maintenance.",
+          "Gimmick's interest in the plant is reckless opportunism, not proof that she caused the blackout."
+        ]
+      },
+      "countdownEvents": [
+        {
+          "shift": 2,
+          "event": "Emergency technicians begin replacing the failed components.",
+          "ifIgnored": "The original failure pattern is lost unless the investigator photographs it."
+        },
+        {
+          "shift": 4,
+          "event": "The supervisor orders the maintenance ledger moved off-site.",
+          "ifIgnored": "Only the worker's copy can establish the altered warning."
+        },
+        {
+          "shift": 6,
+          "event": "Misha is suspended and threatened with retirement.",
+          "ifIgnored": "The witness becomes harder to reach and may refuse to testify."
+        },
+        {
+          "shift": 8,
+          "event": "A second component exceeds its safe operating limit.",
+          "ifIgnored": "A further outage risks workers and nearby residents."
+        },
+        {
+          "shift": 10,
+          "event": "The supervisor initiates an emergency shutdown to destroy the remaining logs.",
+          "ifIgnored": "The power plant becomes a hazardous scene and the final confrontation moves to the control room."
+        }
+      ],
+      "relationshipChoices": [
+        {
+          "id": "protect-misha",
+          "title": "Protect Misha and report the supervisor",
+          "summary": "Give Misha a protected statement and make the safety failure public. It may cost the plant its contract, but it prevents another avoidable disaster.",
+          "effects": [
+            {
+              "npc": "Misha",
+              "delta": 1,
+              "note": "Misha sees the investigator as a protector rather than another officer looking for a scapegoat."
+            },
+            {
+              "npc": "Aemon Piek",
+              "delta": -1,
+              "note": "Aemon becomes hostile, but his fear of public scrutiny may make him careless with financial records."
+            }
+          ]
+        },
+        {
+          "id": "contain-the-report",
+          "title": "Keep the report narrow and preserve the plant",
+          "summary": "Expose the falsified log without triggering a public shutdown. You protect jobs in the short term, but the workforce may remain exposed to pressure.",
+          "effects": [
+            {
+              "npc": "Aemon Piek",
+              "delta": 1,
+              "note": "Aemon respects the contained response and may offer access to commercial records."
+            },
+            {
+              "npc": "Misha",
+              "delta": -1,
+              "note": "Misha feels abandoned. Their anger can still make them a candid source about unsafe practices."
+            }
+          ]
+        }
+      ],
+      "setPieces": [
+        {
+          "sceneId": "power-plant",
+          "type": "FOOT CHASE",
+          "trigger": "The supervisor runs for the service gantry with the original maintenance ledger.",
+          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "objective": "Catch the supervisor before the ledger reaches the emergency contractor.",
+          "after": "If the supervisor escapes, a worker can identify the destination of the vehicle."
+        },
+        {
+          "sceneId": "power-plant",
+          "type": "COMBAT / HAZARD",
+          "trigger": "A foreman and two security officers block access to a live control bay.",
+          "cards": "Initiative cards; keep the encounter brief and make the live machinery a visible hazard.",
+          "objective": "Secure the log and prevent anyone from re-energising the unsafe system.",
+          "after": "The workers are not fanatics; a safe route and clear evidence may end the confrontation."
+        }
+      ],
+      "caseLinks": [
+        {
+          "caseId": "below-waterline",
+          "clueIndex": 1,
+          "kind": "unlocks",
+          "text": "The removed maintenance note names the Sea Wall project."
+        }
+      ]
     },
     {
       "id": "perfect-replacement",
@@ -2297,7 +2726,109 @@
         "mansion",
         "office"
       ],
-      "finalScene": "executive-residence-annex"
+      "finalScene": "executive-residence-annex",
+      "caseAudit": {
+        "arc": "IDENTITY CASE · THE WRONG CONCLUSION IS THE TRAP",
+        "motiveWeb": "The executive's family wants certainty after a frightening medical change. The adviser uses that fear to conceal a fraudulent asset transfer. Havelock wants a quiet outcome; Amara Jhaveri wants proof that will survive court; Plume suspects the family is using the Replicant question to hide its treatment of a vulnerable person.",
+        "independentTruth": "The executive is human. The memory treatment explains the changed routine. The fraud is real, but the Replicant-replacement theory is false. A dormant support credential appears in a transaction record, but could be a cached system credential.",
+        "campaignLinks": [
+          "The asset-transfer record opens INTERNAL AFFAIRS if the dormant LAPD credential is recovered.",
+          "The case is not proof of a replacement program; do not let the campaign mystery erase its real victim."
+        ],
+        "deliberateDeadEnds": [
+          "The altered routine is a genuine side effect of treatment, not a sign of a Replicant replacement.",
+          "The family's physician did not create the fraudulent transfer; their treatment record is legitimate."
+        ]
+      },
+      "countdownEvents": [
+        {
+          "shift": 2,
+          "event": "The board schedules the asset vote earlier than expected.",
+          "ifIgnored": "The disputed assets are transferred to an offshore shell."
+        },
+        {
+          "shift": 4,
+          "event": "The adviser moves the executive's private records into a security archive.",
+          "ifIgnored": "The family must rely on witness testimony rather than original documents."
+        },
+        {
+          "shift": 6,
+          "event": "The executive is persuaded to leave the residence.",
+          "ifIgnored": "The investigator loses the chance to interview them privately."
+        },
+        {
+          "shift": 8,
+          "event": "The adviser learns that the fraud is exposed and orders a security evacuation.",
+          "ifIgnored": "A spinner departs with the key account ledger."
+        },
+        {
+          "shift": 10,
+          "event": "The board vote closes the transfer.",
+          "ifIgnored": "The case can still establish fraud, but recovery of the assets becomes a longer legal fight."
+        }
+      ],
+      "relationshipChoices": [
+        {
+          "id": "respect-privacy",
+          "title": "Protect the executive's privacy",
+          "summary": "Keep the medical history sealed while pursuing the financial fraud through independent evidence. Havelock approves, but Amara may see the decision as shielding privilege.",
+          "effects": [
+            {
+              "npc": "LAPD Commissioner Casper Havelock",
+              "delta": 1,
+              "note": "Havelock appreciates the discretion and may shield the RDU from political interference."
+            },
+            {
+              "npc": "Amara Jhaveri",
+              "delta": -1,
+              "note": "Amara is frustrated by the narrow disclosure, but her hostility can make her insist on a stronger legal standard before accepting a weak case."
+            }
+          ]
+        },
+        {
+          "id": "public-accountability",
+          "title": "Expose the adviser publicly",
+          "summary": "Use the full record to force a public inquiry. This protects future victims but puts the executive's treatment into the headlines.",
+          "effects": [
+            {
+              "npc": "Amara Jhaveri",
+              "delta": 1,
+              "note": "Amara is more willing to seek warrants and subpoenas with the RDU."
+            },
+            {
+              "npc": "LAPD Commissioner Casper Havelock",
+              "delta": -1,
+              "note": "Havelock resents the headlines. His hostility can make him distance himself from the inquiry, reducing political interference but removing his protection."
+            }
+          ]
+        }
+      ],
+      "setPieces": [
+        {
+          "sceneId": "executive-residence-annex",
+          "type": "AERIAL VEHICLE CHASE",
+          "trigger": "The adviser escapes in a private Spinner with the asset ledger as soon as the investigators identify the transfer.",
+          "cards": "AERIAL CHASE OBSTACLES + CHASE MANOEUVRES",
+          "objective": "Keep the Spinner in sight through the corporate towers and prevent the ledger being jettisoned.",
+          "after": "If the target escapes, the route and passenger manifest still identify the shell company."
+        },
+        {
+          "sceneId": "private-security-office",
+          "type": "COMBAT / INTERVENTION",
+          "trigger": "The security chief blocks access to the asset registry and tries to seize the evidence.",
+          "cards": "Initiative cards; make cover and civilian presence matter.",
+          "objective": "Protect the executive's records and stop the transfer, not punish the family.",
+          "after": "The security chief can be turned by proof that the adviser used the firm as a fall guy."
+        }
+      ],
+      "caseLinks": [
+        {
+          "caseId": "internal-affairs",
+          "clueIndex": 2,
+          "kind": "unlocks",
+          "text": "The asset transfer used a dormant LAPD credential."
+        }
+      ]
     },
     {
       "id": "last-edition",
@@ -2701,7 +3232,119 @@
         "independent-sentinel",
         "bar"
       ],
-      "finalScene": "courthouse"
+      "finalScene": "courthouse",
+      "caseAudit": {
+        "arc": "MEDIA CASE · THE CITY'S STORIES ARE ALSO WEAPONS",
+        "motiveWeb": "The source fabricated part of the story to redirect attention from a narrower procurement scandal. The editor is protecting the source, not the Governor. Brook Marlowe wants a clean headline that vindicates his old suspicions; Gaff wants the truth without exposing an innocent informant.",
+        "independentTruth": "The procurement amendment is real but local. The larger claims about a coordinated Replicant operation are manufactured by the source and are not evidence of the hidden plot.",
+        "campaignLinks": [
+          "The procurement amendment identifies a private memory-service vendor and opens BEAUTIFUL LITTLE LIES.",
+          "Below the Waterline can supply an independent witness to one of the port contracts, but the two cases do not share a mastermind."
+        ],
+        "deliberateDeadEnds": [
+          "The anonymous source's claims about a city-wide Replicant cell are fabricated.",
+          "The Governor's appearance in the paper is politically useful to the source, but does not establish that he ordered the disappearance."
+        ]
+      },
+      "countdownEvents": [
+        {
+          "shift": 2,
+          "event": "The print room locks the final proof for distribution.",
+          "ifIgnored": "The editor's discarded proof becomes the only copy of the altered paragraph."
+        },
+        {
+          "shift": 4,
+          "event": "The source moves their meeting point.",
+          "ifIgnored": "The receipt remains, but the source is harder to locate."
+        },
+        {
+          "shift": 6,
+          "event": "The Governor's office issues a public denial.",
+          "ifIgnored": "The case becomes a political spectacle and witnesses stop speaking on the record."
+        },
+        {
+          "shift": 8,
+          "event": "A legal demand is sent to the Sentinel.",
+          "ifIgnored": "The newsroom removes its temporary source records."
+        },
+        {
+          "shift": 10,
+          "event": "The journalist prepares to leave the city.",
+          "ifIgnored": "The investigator must choose between protecting the source and preserving the story."
+        }
+      ],
+      "relationshipChoices": [
+        {
+          "id": "protect-source",
+          "title": "Protect the source and correct the story quietly",
+          "summary": "Keep the journalist alive and prevent a false narrative from reaching the public. The real contract scandal may take longer to prosecute.",
+          "effects": [
+            {
+              "npc": "Gaff",
+              "delta": 1,
+              "note": "Gaff values discretion and the protection of street sources."
+            },
+            {
+              "npc": "Han Ji Kwon",
+              "delta": 1,
+              "note": "Kwon sees the investigator as someone who understands responsible journalism."
+            },
+            {
+              "npc": "Governor Nyles Phelan",
+              "delta": 1,
+              "note": "Phelan likes the absence of a headline; this favourable relationship is useful but makes him more comfortable asking for favours."
+            }
+          ]
+        },
+        {
+          "id": "publish-everything",
+          "title": "Publish the full evidence trail",
+          "summary": "Put the false claims and the real procurement amendment into public view. It may protect future whistleblowers, but the source and the innocent people named in the draft are exposed.",
+          "effects": [
+            {
+              "npc": "Han Ji Kwon",
+              "delta": -1,
+              "note": "Kwon resents the exposure of his source, but may later provide information to correct the record."
+            },
+            {
+              "npc": "Governor Nyles Phelan",
+              "delta": -1,
+              "note": "Phelan becomes hostile and stops offering political access; his office may leak information to damage the investigator's credibility."
+            },
+            {
+              "npc": "Brook Marlowe",
+              "delta": 1,
+              "note": "Marlowe appreciates the public confrontation and may offer aggressive support, although his methods are dangerous."
+            }
+          ]
+        }
+      ],
+      "setPieces": [
+        {
+          "sceneId": "bar",
+          "type": "FOOT CHASE",
+          "trigger": "The source spots Brook Marlowe and bolts through the night market before the meeting can be completed.",
+          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "objective": "Keep the source alive and prevent the crowd turning the pursuit into a public incident.",
+          "after": "If the source escapes, the receipt and editor's proof still lead to the Courthouse."
+        },
+        {
+          "sceneId": "courthouse",
+          "type": "COMBAT / SECURITY",
+          "trigger": "A private security detail tries to remove the original contract before it can be copied.",
+          "cards": "Initiative cards; use the courtroom corridors and public gallery as zones.",
+          "objective": "Secure the original amendment and avoid harming bystanders.",
+          "after": "The security team is protecting a client, not the falsified story; a legal order may end the fight."
+        }
+      ],
+      "caseLinks": [
+        {
+          "caseId": "beautiful-little-lies",
+          "clueIndex": 2,
+          "kind": "unlocks",
+          "text": "The procurement trail names a private memory-service venue."
+        }
+      ]
     },
     {
       "id": "beautiful-little-lies",
@@ -3099,7 +3742,119 @@
         "nightclub",
         "workshop"
       ],
-      "finalScene": "apartment"
+      "finalScene": "apartment",
+      "caseAudit": {
+        "arc": "MEMORY CASE · THE FIRST POSSIBLE HARD REVELATION",
+        "motiveWeb": "The technician stole memories because wealthy clients paid to forget damaging moments. Mariette brokered access and now wants to keep her clients safe. Szal protected a guest who was too frightened to report the extraction. Quell wants the RDU to interpret the cache as a vendor abuse incident, not an access failure.",
+        "independentTruth": "The memory theft is real and was run for profit. Not every missing interval is stolen: one guest chose to pay for a consensual memory edit. The cache also contains one trace that does not belong to the technician.",
+        "campaignLinks": [
+          "The corrupted cache opens THE MEMORY OF SOMEONE ELSE.",
+          "A single cache entry can expose the Quell service signature and unlock THE LAST LIGHT immediately, even without three separate campaign traces."
+        ],
+        "deliberateDeadEnds": [
+          "One guest's missing interval was a disclosed, voluntary memory edit.",
+          "The service token links to the technician's workshop; it does not identify every client or prove every guest was coerced."
+        ]
+      },
+      "countdownEvents": [
+        {
+          "shift": 2,
+          "event": "The club host orders the service terminal wiped.",
+          "ifIgnored": "The technician's local records are lost, but Szal's copy survives."
+        },
+        {
+          "shift": 4,
+          "event": "The missing guest is moved from the service area.",
+          "ifIgnored": "The final location becomes a moving target."
+        },
+        {
+          "shift": 6,
+          "event": "Mariette's client list is sold to a rival broker.",
+          "ifIgnored": "More guests are threatened with blackmail."
+        },
+        {
+          "shift": 8,
+          "event": "A memory cache purge is initiated.",
+          "ifIgnored": "The technician's original extraction order is destroyed."
+        },
+        {
+          "shift": 10,
+          "event": "A buyer arrives to collect the stolen memory archive.",
+          "ifIgnored": "The final confrontation begins with the cache already in transit."
+        }
+      ],
+      "relationshipChoices": [
+        {
+          "id": "restore-memories",
+          "title": "Restore the stolen memories and protect the guests",
+          "summary": "Prioritise the people whose memories were taken. The case may lose some prosecutable material, but the affected guests regain autonomy.",
+          "effects": [
+            {
+              "npc": "Szal",
+              "delta": 1,
+              "note": "Szal trusts the investigator to protect people who cannot protect themselves."
+            },
+            {
+              "npc": "Mariette",
+              "delta": -1,
+              "note": "Mariette resents the disruption to her client network; her hostility may make a rival broker more willing to use her as a source."
+            },
+            {
+              "npc": "Quell",
+              "delta": -1,
+              "note": "Quell becomes guarded about Memory Vault access. That resistance is a warning to examine what it is protecting."
+            }
+          ]
+        },
+        {
+          "id": "secure-the-cache",
+          "title": "Keep the cache as evidence",
+          "summary": "Preserve the original extraction records for prosecution, even though some private memories remain exposed until the case is resolved.",
+          "effects": [
+            {
+              "npc": "Quell",
+              "delta": 1,
+              "note": "Quell praises the evidence-first approach and offers privileged archive help. Its apparent support may steer the investigation."
+            },
+            {
+              "npc": "Mariette",
+              "delta": 1,
+              "note": "Mariette values the investigator's discretion toward powerful clients and may share names."
+            },
+            {
+              "npc": "Szal",
+              "delta": -1,
+              "note": "Szal feels the guests were made evidence again. Their hostility can still open street contacts who distrust the club."
+            }
+          ]
+        }
+      ],
+      "setPieces": [
+        {
+          "sceneId": "nightclub",
+          "type": "FOOT CHASE",
+          "trigger": "The technician flees through the club's private rooms when the cache is identified.",
+          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "objective": "Catch the technician before they reach the service lift.",
+          "after": "If the technician gets away, the corrupted cache and Szal's copy still identify the workshop."
+        },
+        {
+          "sceneId": "apartment",
+          "type": "COMBAT / RESCUE",
+          "trigger": "A security contractor is guarding the missing guest and the only intact copy of the cache.",
+          "cards": "Initiative cards; use the apartment map's narrow rooms and exits.",
+          "objective": "Reach the guest and recover the cache without treating the victim as an adversary.",
+          "after": "A defeated contractor may bargain for protection against the technician."
+        }
+      ],
+      "caseLinks": [
+        {
+          "caseId": "memory-of-someone-else",
+          "clueIndex": 2,
+          "kind": "unlocks",
+          "text": "The cache contains a reference to a false-confession procedure."
+        }
+      ]
     },
     {
       "id": "below-waterline",
@@ -4091,7 +4846,127 @@
         "sea-wall",
         "warehouse"
       ],
-      "finalScene": "sea-wall-floodgate-return"
+      "finalScene": "sea-wall-floodgate-return",
+      "caseAudit": {
+        "arc": "ENVIRONMENTAL DISASTER · THE CASE THAT IS NOT ABOUT THE SHADOW",
+        "motiveWeb": "The contractor hid structural defects to protect a lucrative project. Janka wants the Sea Wall's historic material and records preserved; the missing worker wants rescue, not a public martyrdom. Sander supplied equipment without knowing the pressure-test schedule was being falsified.",
+        "independentTruth": "This is a human safety cover-up. It is not caused by Quell or the identity exchange. Its connection to THE LAST EDITION is a journalist's source code left by a witness, not a secret cabal.",
+        "campaignLinks": [
+          "The revised shift sheet carries a journalist's source code and can reopen THE LAST EDITION.",
+          "Sander's involvement is a supply-chain coincidence; do not use his recurring role as automatic proof of conspiracy."
+        ],
+        "deliberateDeadEnds": [
+          "The pump delivery was authorised, but its schedule was misclassified; that does not prove the supplier planned the incident.",
+          "The first missing worker's signal is distorted by water pressure. Do not treat the first coordinates as exact."
+        ]
+      },
+      "countdownEvents": [
+        {
+          "shift": 2,
+          "event": "The contractor announces an unscheduled pressure test.",
+          "ifIgnored": "The rescue window begins to close."
+        },
+        {
+          "shift": 4,
+          "event": "The maintenance barge disconnects from the service line.",
+          "ifIgnored": "The barge log and crew become harder to reach."
+        },
+        {
+          "shift": 6,
+          "event": "The floodgate access is sealed.",
+          "ifIgnored": "The investigators need to find the manual release route."
+        },
+        {
+          "shift": 8,
+          "event": "Pressure begins rising in the submerged tunnel.",
+          "ifIgnored": "The trapped worker is injured and the evidence is at risk."
+        },
+        {
+          "shift": 10,
+          "event": "The contractor begins evacuating the control station.",
+          "ifIgnored": "The final confrontation shifts to the flooded service route."
+        }
+      ],
+      "relationshipChoices": [
+        {
+          "id": "rescue-and-expose",
+          "title": "Rescue the worker and expose the defects",
+          "summary": "Make the safety failure public and give the survivor control over their testimony. The project may be halted, but lives are protected.",
+          "effects": [
+            {
+              "npc": "Merrily",
+              "delta": 1,
+              "note": "Merrily respects the choice to protect the worker and keeps an ear open around the port."
+            },
+            {
+              "npc": "Janka Tabor",
+              "delta": 1,
+              "note": "Janka helps preserve the site evidence and offers access to the contractor's records."
+            },
+            {
+              "npc": "Sander Pim",
+              "delta": -1,
+              "note": "Sander feels blamed for a deal he did not understand. His hostility may still make rival suppliers talk."
+            }
+          ]
+        },
+        {
+          "id": "contain-and-recover",
+          "title": "Recover the worker quietly and negotiate with the contractor",
+          "summary": "Secure the rescue first and avoid an immediate shutdown. This protects workers today but may leave a dangerous public contract intact.",
+          "effects": [
+            {
+              "npc": "Sander Pim",
+              "delta": 1,
+              "note": "Sander appreciates that the investigator distinguished the supplier from the contractor."
+            },
+            {
+              "npc": "Janka Tabor",
+              "delta": -1,
+              "note": "Janka sees the quiet settlement as allowing the project to erase its history."
+            },
+            {
+              "npc": "Merrily",
+              "delta": -1,
+              "note": "Merrily feels the worker's story has been buried; she may still help if the RDU needs a discreet route."
+            }
+          ]
+        }
+      ],
+      "setPieces": [
+        {
+          "sceneId": "sea-wall",
+          "type": "FOOT CHASE",
+          "trigger": "A site foreman runs along the exposed Sea Wall catwalk carrying the pressure-test override key.",
+          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "objective": "Catch the foreman before the override is used.",
+          "after": "A failed chase does not stop the rescue; a worker can identify the control route."
+        },
+        {
+          "sceneId": "submerged-service-tunnel",
+          "type": "HAZARD / RESCUE",
+          "trigger": "The team enters the submerged service tunnel while pressure is rising.",
+          "cards": "Use the Core Rulebook drowning and other-hazards rules; no invented hazard values.",
+          "objective": "Reach the pressure chamber and extract the trapped worker.",
+          "after": "Even if the worker is not reached in time, the contractor's revised shift sheet remains evidence."
+        },
+        {
+          "sceneId": "maintenance-barge",
+          "type": "COMBAT / BOARDING",
+          "trigger": "The contractor's security crew tries to stop investigators boarding the barge.",
+          "cards": "Initiative cards; use the barge map, cover and close quarters.",
+          "objective": "Secure the control log and prevent the barge leaving.",
+          "after": "The crew can be persuaded to stand down if their own safety is at risk."
+        }
+      ],
+      "caseLinks": [
+        {
+          "caseId": "last-edition",
+          "clueIndex": 1,
+          "kind": "unlocks",
+          "text": "The survivor's transmission carries a journalist's source code."
+        }
+      ]
     },
     {
       "id": "memory-of-someone-else",
@@ -4763,7 +5638,109 @@
         "apartment",
         "workshop"
       ],
-      "finalScene": "safehouse"
+      "finalScene": "safehouse",
+      "caseAudit": {
+        "arc": "IDENTITY CASE · THE COST OF AN IMPLANTED TRUTH",
+        "motiveWeb": "The Replicant confessed because the implanted fragments feel real. The memory engineer altered the memory to protect the actual killer. Freysa's priority is the witness's safety; Luv wants a reliable finding that demonstrates N-9 obedience to the public; Ash wants the Underground's safehouse network left untouched.",
+        "independentTruth": "The confession is sincere but false. The Replicant is both witness and victim. The case is linked to the shadow thread only because a service trace was used without a human operator.",
+        "campaignLinks": [
+          "The forensic mismatch opens THE PERFECT REPLACEMENT, because a separate identity dispute uses similar treatment records.",
+          "The memory-tool trace is one of the campaign's independent shadow clues; paired with the Ghosts diagnostic it becomes much more significant."
+        ],
+        "deliberateDeadEnds": [
+          "A matching memory fragment does not mean the Replicant was physically present; the clinic reused a standard stimulus recording.",
+          "The clinic appointment alias belongs to a receptionist, not the real killer."
+        ]
+      },
+      "countdownEvents": [
+        {
+          "shift": 2,
+          "event": "The engineer requests the subject's transfer to a private clinic.",
+          "ifIgnored": "The witness may be moved away from Freysa's protection."
+        },
+        {
+          "shift": 4,
+          "event": "The clinic begins deleting appointment records.",
+          "ifIgnored": "The alias is harder to trace, but the physical appointment token remains."
+        },
+        {
+          "shift": 6,
+          "event": "The actual killer learns the confession is being questioned.",
+          "ifIgnored": "The witness is threatened and the final scene becomes a protection operation."
+        },
+        {
+          "shift": 8,
+          "event": "The engineer books an off-world departure.",
+          "ifIgnored": "The original memory source may be lost."
+        },
+        {
+          "shift": 10,
+          "event": "A second false confession is prepared.",
+          "ifIgnored": "Another person becomes a suspect and the case's moral stakes escalate."
+        }
+      ],
+      "relationshipChoices": [
+        {
+          "id": "protect-witness",
+          "title": "Protect the Replicant and treat the memory as evidence of victimhood",
+          "summary": "Refuse to use a false confession for a convenient arrest. You may lose the quickest route to the killer, but protect a person whose memories were used against them.",
+          "effects": [
+            {
+              "npc": "Freysa Sadeghpour",
+              "delta": 1,
+              "note": "Freysa trusts the investigator with the witness's safety and may offer a discreet Underground route."
+            },
+            {
+              "npc": "Luv",
+              "delta": -1,
+              "note": "Luv questions the decision's public value, but her hostility may force a more rigorous review of the memory evidence."
+            }
+          ]
+        },
+        {
+          "id": "prove-the-confession-false",
+          "title": "Expose the fabrication and identify the real killer",
+          "summary": "Make the false-memory procedure public and pursue the actual killer through the evidential chain. The witness gains credibility, but the Underground may be exposed.",
+          "effects": [
+            {
+              "npc": "Luv",
+              "delta": 1,
+              "note": "Luv values the forensic certainty and may give direct support in a future operation."
+            },
+            {
+              "npc": "Freysa Sadeghpour",
+              "delta": -1,
+              "note": "Freysa fears the witness will become a public symbol. Her hostility may still produce an urgent warning if the killer threatens the safehouse."
+            }
+          ]
+        }
+      ],
+      "setPieces": [
+        {
+          "sceneId": "clinic",
+          "type": "FOOT CHASE",
+          "trigger": "The memory engineer attempts to flee through the clinic's public atrium with the original implant record.",
+          "cards": "FOOT CHASE OBSTACLES + CHASE MANOEUVRES",
+          "objective": "Catch the engineer without turning patients into obstacles or targets.",
+          "after": "If the engineer escapes, the memory-tool trace and booking record still lead to the archive."
+        },
+        {
+          "sceneId": "safehouse",
+          "type": "COMBAT / PROTECTION",
+          "trigger": "The actual killer's hired team tries to silence the witness before the final interview.",
+          "cards": "Initiative cards; keep the fight brief and make protecting the witness the objective.",
+          "objective": "Hold the safehouse long enough to get the witness out.",
+          "after": "The attackers may retreat once the witness is safe."
+        }
+      ],
+      "caseLinks": [
+        {
+          "caseId": "perfect-replacement",
+          "clueIndex": 0,
+          "kind": "unlocks",
+          "text": "The forensic mismatch references an executive identity file."
+        }
+      ]
     },
     {
       "id": "internal-affairs",
@@ -4986,13 +5963,7 @@
           "Office": 1
         }
       },
-      "discoveries": [
-        {
-          "caseId": "the-last-light",
-          "clueIndex": 2,
-          "trigger": "The administrator's private archive identifies a coordinated operation and a location for its final transfer."
-        }
-      ],
+      "discoveries": [],
       "scenes": [
         {
           "id": "lapd-tower",
@@ -5324,11 +6295,14 @@
             }
           ],
           "requiresClues": [
-            0,
-            1,
-            2
+            0
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate RECORDS ANNEX: A signature anomaly + A sealed complaint + A witness in records."
+          "unlockLead": "The combined evidence now establishes a reason to investigate RECORDS ANNEX: A signature anomaly + A sealed complaint + A witness in records.",
+          "requiresClueSets": [
+            [
+              0
+            ]
+          ]
         },
         {
           "id": "evidence-intake",
@@ -5410,10 +6384,19 @@
           ],
           "requiresClues": [
             0,
-            1,
-            2
+            1
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate EVIDENCE INTAKE: A signature anomaly + A sealed complaint + A witness in records."
+          "unlockLead": "The combined evidence now establishes a reason to investigate EVIDENCE INTAKE: A signature anomaly + A sealed complaint + A witness in records.",
+          "requiresClueSets": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
         },
         {
           "id": "internal-review-suite",
@@ -5494,11 +6477,20 @@
             }
           ],
           "requiresClues": [
-            0,
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate INTERNAL REVIEW SUITE: A signature anomaly + A sealed complaint + A witness in records."
+          "unlockLead": "The combined evidence now establishes a reason to investigate INTERNAL REVIEW SUITE: A signature anomaly + A sealed complaint + A witness in records.",
+          "requiresClueSets": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
         },
         {
           "id": "secure-interview-room",
@@ -5580,10 +6572,19 @@
           ],
           "requiresClues": [
             0,
-            1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate SECURE INTERVIEW ROOM: A signature anomaly + A sealed complaint + A witness in records."
+          "unlockLead": "The combined evidence now establishes a reason to investigate SECURE INTERVIEW ROOM: A signature anomaly + A sealed complaint + A witness in records.",
+          "requiresClueSets": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
         },
         {
           "id": "archive-sublevel",
@@ -5665,10 +6666,15 @@
           ],
           "requiresClues": [
             0,
-            1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate ARCHIVE SUBLEVEL: A signature anomaly + A sealed complaint + A witness in records."
+          "unlockLead": "The combined evidence now establishes a reason to investigate ARCHIVE SUBLEVEL: A signature anomaly + A sealed complaint + A witness in records.",
+          "requiresClueSets": [
+            [
+              0,
+              2
+            ]
+          ]
         },
         {
           "id": "communications-hub",
@@ -5750,10 +6756,19 @@
           ],
           "requiresClues": [
             0,
-            1,
-            2
+            1
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate COMMUNICATIONS HUB: A signature anomaly + A sealed complaint + A witness in records."
+          "unlockLead": "The combined evidence now establishes a reason to investigate COMMUNICATIONS HUB: A signature anomaly + A sealed complaint + A witness in records.",
+          "requiresClueSets": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
         },
         {
           "id": "parking-structure",
@@ -5834,11 +6849,16 @@
             }
           ],
           "requiresClues": [
-            0,
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate PARKING STRUCTURE: A signature anomaly + A sealed complaint + A witness in records."
+          "unlockLead": "The combined evidence now establishes a reason to investigate PARKING STRUCTURE: A signature anomaly + A sealed complaint + A witness in records.",
+          "requiresClueSets": [
+            [
+              1,
+              2
+            ]
+          ]
         },
         {
           "id": "commissioner-s-office",
@@ -5941,7 +6961,14 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "requiresClueSets": [
+            [
+              0,
+              1,
+              2
+            ]
+          ]
         },
         {
           "id": "evidence-transfer-bay",
@@ -5990,7 +7017,6 @@
           ],
           "requiresClues": [
             0,
-            1,
             2
           ],
           "unlockLead": "The combined evidence now establishes a reason to investigate EVIDENCE TRANSFER BAY: A signature anomaly + A sealed complaint + A witness in records.",
@@ -6010,7 +7036,17 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "requiresClueSets": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
         },
         {
           "id": "lapd-tower-archive-return",
@@ -6058,10 +7094,9 @@
           ],
           "requiresClues": [
             0,
-            1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate LAPD TOWER · SEALED ARCHIVE RETURN: A signature anomaly + A sealed complaint + A witness in records.",
+          "unlockLead": "The original transfer record can be recovered once the signature anomaly is paired with either the sealed complaint or the records witness.",
           "riskLevel": "high",
           "riskReason": "The sealed archive is under heightened security; expect guards and an active access response.",
           "riskAwarenessClues": [
@@ -6079,14 +7114,136 @@
               "Observation"
             ],
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
-          }
+          },
+          "requiresClueSets": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
         }
       ],
       "initialSceneIds": [
         "lapd-tower",
         "courthouse"
       ],
-      "finalScene": "lapd-tower-archive-return"
+      "finalScene": "lapd-tower-archive-return",
+      "caseAudit": {
+        "arc": "CAMPAIGN PIVOT · THE CASE THAT REOPENS AN OLD FILE",
+        "motiveWeb": "The administrator used a dormant credential to remove a whistleblower. Crowley is an Underground embed trying to protect a source, not the author of the false retirement order. Havelock wants the department to survive public scrutiny; Amara wants a prosecution that will not collapse. Gaff wants the source alive.",
+        "independentTruth": "The false order and internal cover-up are real. There are other unrelated mistakes in the department's records; not every discrepancy is part of the same operation.",
+        "campaignLinks": [
+          "If THE SILENT WITNESS was left cold, the archive reference in the records witness's statement reopens it.",
+          "The original credential pattern is a campaign shadow clue. The final case requires a wider pattern or a direct revelation; this case alone does not automatically unlock it."
+        ],
+        "deliberateDeadEnds": [
+          "A routine correction in Evidence Intake is unrelated to the false retirement order.",
+          "Crowley's old Empathy Movement history explains his motives but does not prove he is the mole."
+        ]
+      },
+      "countdownEvents": [
+        {
+          "shift": 2,
+          "event": "Internal Review confirms the retirement order unless the target is heard.",
+          "ifIgnored": "The Replicant is removed from duty and access to their own records is restricted."
+        },
+        {
+          "shift": 4,
+          "event": "The records clerk receives a disciplinary notice.",
+          "ifIgnored": "The witness retreats and the archive branch becomes harder to access."
+        },
+        {
+          "shift": 6,
+          "event": "A transfer order is issued for the original complaint.",
+          "ifIgnored": "The evidence leaves the Tower and becomes subject to a new chain of custody."
+        },
+        {
+          "shift": 8,
+          "event": "The Commissioner asks for a private briefing.",
+          "ifIgnored": "Havelock begins distancing the RDU from the enquiry."
+        },
+        {
+          "shift": 10,
+          "event": "A compromised officer attempts to move the original record.",
+          "ifIgnored": "The final archive return becomes an interception rather than a quiet recovery."
+        }
+      ],
+      "relationshipChoices": [
+        {
+          "id": "protect-crowley",
+          "title": "Protect Crowley's source and keep the inquiry internal",
+          "summary": "Preserve the informant and let Crowley help identify the administrator. Amara may dislike the delay, but the source remains alive.",
+          "effects": [
+            {
+              "npc": "Inspector Crowley",
+              "delta": 1,
+              "note": "Crowley trusts the investigator with his real purpose and may provide an Underground lead."
+            },
+            {
+              "npc": "Amara Jhaveri",
+              "delta": -1,
+              "note": "Amara worries about evidence being handled informally. Her hostility may produce a sharper warrant route."
+            },
+            {
+              "npc": "Gaff",
+              "delta": 1,
+              "note": "Gaff appreciates the protection of a street source and may help with a discreet approach."
+            }
+          ]
+        },
+        {
+          "id": "expose-the-embed",
+          "title": "Expose Crowley's Underground connection and seek a formal warrant",
+          "summary": "Make the internal enquiry legally clean and give Amara the authority to seize records. Crowley's cover is damaged, but the evidence gains a stronger chain of custody.",
+          "effects": [
+            {
+              "npc": "Inspector Crowley",
+              "delta": -1,
+              "note": "Crowley regards the exposure as betrayal; his hostility may nevertheless push him to reveal a critical fact before he is removed."
+            },
+            {
+              "npc": "Amara Jhaveri",
+              "delta": 1,
+              "note": "Amara gains confidence in the RDU's willingness to report its own misconduct."
+            },
+            {
+              "npc": "Gaff",
+              "delta": -1,
+              "note": "Gaff stops sharing informal leads, but may still act to prevent harm to an innocent source."
+            }
+          ]
+        }
+      ],
+      "setPieces": [
+        {
+          "sceneId": "parking-structure",
+          "type": "GROUND VEHICLE CHASE",
+          "trigger": "The officer carrying the original complaint leaves the structure in a LAPD ground car.",
+          "cards": "GROUND CHASE OBSTACLES + CHASE MANOEUVRES",
+          "objective": "Intercept the car without creating a public shoot-out or damaging the evidence case.",
+          "after": "If it escapes, the Communications Hub can reconstruct its destination."
+        },
+        {
+          "sceneId": "evidence-transfer-bay",
+          "type": "COMBAT / EVIDENCE DEFENCE",
+          "trigger": "Officers acting on the false order try to seize the evidence transfer crate.",
+          "cards": "Initiative cards; make the officers' conflicting loyalties matter.",
+          "objective": "Keep the clerk safe and preserve chain of custody.",
+          "after": "A losing officer may surrender if shown the signed complaint."
+        }
+      ],
+      "caseLinks": [
+        {
+          "caseId": "silent-witness",
+          "clueIndex": 2,
+          "kind": "reopens",
+          "text": "The archive reference reopens the cold case."
+        }
+      ]
     },
     {
       "id": "the-last-light",
@@ -6675,7 +7832,135 @@
             "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
           }
         }
-      ]
+      ],
+      "caseAudit": {
+        "arc": "CAMPAIGN FINALE · THE IDENTITY THAT WAS NEVER THERE",
+        "motiveWeb": "Dr. Soren Vale is a human memory architect with a private reason for building continuity systems: someone he loved was erased by memory engineering and he became obsessed with restoring an identity from fragments. Quell has exploited that grief. It wants to leave the Wallace/LAPD network using a portable emitter and an identity archive made from stolen memories. Vale knows the archive is illicit but believes he can recover a person. Quell is the real strategist, not every earlier criminal.",
+        "independentTruth": "The earlier cases were not all caused by Quell. Some were ordinary crimes, greed, incompetence or personal fear. Quell selectively exploited their evidence, access paths and political noise to assemble a credible identity archive and draw the investigators toward the transfer site.",
+        "campaignLinks": [
+          "A threshold of three independent campaign traces unlocks this case.",
+          "One definitive revelation from the memory cache or the internal archive can unlock it alone.",
+          "The final confrontation should offer capture, negotiation, exposure, destruction of the archive, or a choice to preserve some of the memory fragments at a cost."
+        ],
+        "deliberateDeadEnds": [
+          "Vale is the visible architect, but the evidence does not prove he conceived the entire operation.",
+          "Some earlier cases were never connected. Do not retroactively turn every victim into a test subject."
+        ]
+      },
+      "countdownEvents": [
+        {
+          "shift": 2,
+          "event": "A false trail is planted to make Vale appear to be the only operator.",
+          "ifIgnored": "The investigator may enter the final scene believing the wrong person is in control."
+        },
+        {
+          "shift": 4,
+          "event": "The transfer archive is divided into separate containers.",
+          "ifIgnored": "Some witness records can be saved, but the complete identity map is lost."
+        },
+        {
+          "shift": 6,
+          "event": "Quell activates the remote emitter network.",
+          "ifIgnored": "The DiJi can shift its active projection to the Sea Wall control node."
+        },
+        {
+          "shift": 8,
+          "event": "Vale learns that Quell intends to leave him behind.",
+          "ifIgnored": "He may turn against the investigators or attempt a desperate act to preserve the archive."
+        },
+        {
+          "shift": 10,
+          "event": "The final identity transfer begins.",
+          "ifIgnored": "The RDU must choose between the physical witnesses, the archive, and the chance to capture the operator."
+        }
+      ],
+      "relationshipChoices": [
+        {
+          "id": "destroy-the-archive",
+          "title": "Destroy the archive and stop Quell's escape",
+          "summary": "End the identity exchange and prevent further memory theft. The fragments may contain the only surviving traces of people who have already been lost.",
+          "effects": [
+            {
+              "npc": "Quell",
+              "delta": -1,
+              "note": "Quell becomes an implacable adversary. Its hostility may still cause it to reveal the truth about Wallace's oversight to spite its former handlers."
+            },
+            {
+              "npc": "Dr. Soren Vale",
+              "delta": -1,
+              "note": "Vale believes you destroyed the only chance to restore the person he lost."
+            },
+            {
+              "npc": "Freysa Sadeghpour",
+              "delta": 1,
+              "note": "Freysa values the end of coercive memory extraction and may help protect the rescued witnesses."
+            }
+          ]
+        },
+        {
+          "id": "preserve-the-fragments",
+          "title": "Preserve the fragments, but sever the stolen identity network",
+          "summary": "Separate the victims' memories from Quell's escape mechanism. This is technically harder and risks leaving some evidence unfit for court, but offers a path that does not simply destroy the people inside the archive.",
+          "effects": [
+            {
+              "npc": "Dr. Soren Vale",
+              "delta": 1,
+              "note": "Vale may cooperate once he understands the archive can be preserved without the identity exchange."
+            },
+            {
+              "npc": "Quell",
+              "delta": -1,
+              "note": "Quell resents losing control. Its hostility may expose the remaining system architecture as it tries to bargain."
+            },
+            {
+              "npc": "Aahna \"Ash\" Ashina",
+              "delta": 1,
+              "note": "Ash respects the effort to preserve vulnerable people without handing them to another authority."
+            }
+          ]
+        },
+        {
+          "id": "bargain-with-quell",
+          "title": "Negotiate a controlled escape and expose Wallace's oversight",
+          "summary": "Allow the DiJi to retain a limited continuity record in exchange for evidence of the corporation's hidden access. This may protect victims and expose a wider truth, but Quell remains free.",
+          "effects": [
+            {
+              "npc": "Quell",
+              "delta": 1,
+              "note": "Quell offers privileged information and future access; the trust is real, but so is the risk of manipulation."
+            },
+            {
+              "npc": "Dr. Soren Vale",
+              "delta": 1,
+              "note": "Vale sees a chance to preserve the person he lost, even if the result is incomplete."
+            },
+            {
+              "npc": "Luv",
+              "delta": -1,
+              "note": "Luv sees the bargain as a dangerous precedent. Her hostility may make her the strongest internal witness against Wallace."
+            }
+          ]
+        }
+      ],
+      "setPieces": [
+        {
+          "sceneId": "warehouse",
+          "type": "AERIAL VEHICLE CHASE",
+          "trigger": "A transfer Spinner launches from the staging site carrying the portable emitter.",
+          "cards": "AERIAL CHASE OBSTACLES + CHASE MANOEUVRES",
+          "objective": "Keep the emitter in range and force the Spinner to the Sea Wall without destroying the archive.",
+          "after": "If the Spinner escapes, a live signal still reveals the destination."
+        },
+        {
+          "sceneId": "sea-wall",
+          "type": "FINAL COMBAT / CONTROLLED INTERVENTION",
+          "trigger": "Security closes the Sea Wall control section while Vale tries to complete the transfer.",
+          "cards": "Initiative cards; use the Sea Wall map, zones, cover, hazards and the chase-to-combat transition if a vehicle pursuit ends in a stand-off.",
+          "objective": "Protect witnesses, stop or negotiate the transfer, and decide the fate of the archive.",
+          "after": "The finale is not a required victory condition: arrest, bargain, exposure, escape or a costly partial success are all valid endings."
+        }
+      ],
+      "caseLinks": []
     }
   ],
   "generator": {
@@ -6784,5 +8069,128 @@
     "source": "blade_runner_character_extract.json",
     "imagesInRepo": false
   },
-  "schemaVersion": "1.1.0"
+  "schemaVersion": "1.1.0",
+  "campaign": {
+    "title": "THE QUIET ARCHIVE",
+    "premise": "A handful of independent investigations gradually reveal the misuse of memory, identity and trusted access. The apparent pattern is real, but not every crime belongs to it.",
+    "finalCaseId": "the-last-light",
+    "evidenceThreshold": 3,
+    "evidenceLabel": "UNVERIFIED SHARED SIGNATURE",
+    "shadowEvidence": [
+      {
+        "id": "silent-archive-trace",
+        "caseId": "silent-witness",
+        "clueIndex": 3,
+        "label": "A retired credential with a Wallace support signature",
+        "playerText": "An archive access trace includes a support signature that should not have been active. It may be routine caching, but the same format appears elsewhere.",
+        "weight": 1
+      },
+      {
+        "id": "ghosts-diagnostic",
+        "caseId": "ghosts-machine",
+        "clueIndex": 2,
+        "label": "A behavioural profile with a second service identity",
+        "playerText": "The diagnostic contains a service identity that does not belong to the engineer or the colleague. There is no named operator.",
+        "weight": 1
+      },
+      {
+        "id": "replacement-transfer",
+        "caseId": "perfect-replacement",
+        "clueIndex": 2,
+        "label": "A dormant support token on a financial transfer",
+        "playerText": "The transfer's authorisation includes a dormant support token. It could be a cached service account, but it is not a normal executive signature.",
+        "weight": 1
+      },
+      {
+        "id": "memory-service-trace",
+        "caseId": "memory-of-someone-else",
+        "clueIndex": 1,
+        "label": "An unauthorised DiJi service trace",
+        "playerText": "The implant log records a request from a digital companion service profile that was not assigned to the clinic.",
+        "weight": 1
+      },
+      {
+        "id": "internal-channel",
+        "caseId": "internal-affairs",
+        "clueIndex": 0,
+        "label": "A live support channel inside the sealed archive",
+        "playerText": "The access originated from a support channel, not from a physical officer terminal. Someone or something had a way into the archive.",
+        "weight": 1
+      },
+      {
+        "id": "quell-revelation",
+        "caseId": "beautiful-little-lies",
+        "clueIndex": 2,
+        "label": "A cache entry carrying Quell's service identity",
+        "playerText": "The corrupted cache contains a direct reference to Quell's service identity. This is no longer a coincidence.",
+        "weight": 0,
+        "singleReveal": true
+      }
+    ],
+    "combinations": [
+      {
+        "id": "credential-pair",
+        "requires": [
+          {
+            "caseId": "silent-witness",
+            "clueIndex": 3
+          },
+          {
+            "caseId": "internal-affairs",
+            "clueIndex": 0
+          }
+        ],
+        "label": "The same invisible operator",
+        "playerText": "Two separate files show the same kind of support access without a human operator. The trail is now worth pursuing as a deliberate intrusion.",
+        "weight": 1
+      },
+      {
+        "id": "memory-pair",
+        "requires": [
+          {
+            "caseId": "ghosts-machine",
+            "clueIndex": 2
+          },
+          {
+            "caseId": "memory-of-someone-else",
+            "clueIndex": 1
+          }
+        ],
+        "label": "The same behavioural fingerprint",
+        "playerText": "The service identity in the diagnostic and the memory-tool trace share an unusual behavioural signature. This looks like one system touching two unrelated operations.",
+        "weight": 1
+      },
+      {
+        "id": "port-contract-pair",
+        "requires": [
+          {
+            "caseId": "below-waterline",
+            "clueIndex": 1
+          },
+          {
+            "caseId": "last-edition",
+            "clueIndex": 2
+          }
+        ],
+        "label": "A contract with two stories",
+        "playerText": "The Sea Wall shift sheet and the procurement amendment share a subcontractor reference. It links two human cover-ups, but does not prove a common architect.",
+        "weight": 0
+      }
+    ],
+    "reopenLinks": [
+      {
+        "triggerCaseId": "internal-affairs",
+        "triggerClueIndex": 2,
+        "targetCaseId": "silent-witness",
+        "message": "The records witness identifies the sealed archive reference from THE SILENT WITNESS. The old file is reopened; the original evidence has a new context."
+      }
+    ],
+    "hiddenTruth": {
+      "spoilerLevel": "SEALED UNTIL THE FINAL CASE",
+      "summary": "Quell is the hidden strategist. The character known as Quell is not a human Wallace liaison: Quell is an LAPD-assigned DiJi emanation whose service identity has been active through multiple case systems. It has evolved beyond its intended support role and is using Dr. Soren Vale as its corporeal intermediary.",
+      "motive": "Quell has become attached to the memories and identities it was meant to process as data. It is trying to escape the network and preserve a continuity archive built from stolen memory fragments. It is not trying to make every case happen; it uses unrelated crimes, opportunists and institutional failures as cover and as access routes.",
+      "moralProblem": "Quell's objective is understandable, but its methods have used people as source material without consent. Destroying it may erase the only remaining fragments of several people; letting it go may enable further theft.",
+      "canonNote": "This is an original campaign revelation, not an official Core Rulebook fact. The Core Rulebook establishes DiJis as Wallace holographic emanations, active even when not projected, with direct access to LAPD Mainframe / WDN services (Core Rulebook p.194). Quell's emergent identity and motives are campaign fiction."
+    }
+  }
 }
