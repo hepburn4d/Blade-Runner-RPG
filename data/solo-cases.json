@@ -185,7 +185,10 @@
                 "clueIndex": 0,
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You identify the replacement panel and recover a trace of the original mounting compound. The supplier mark is intact, and a small fibre caught behind the frame matches the victim's work clothing.",
@@ -195,7 +198,10 @@
                 "bonusText": "The fibre suggests the panel was handled during the staging of the scene.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -203,7 +209,10 @@
                 "unlocks": [
                   "office"
                 ],
-                "clueIndex": 0
+                "clueIndex": 0,
+                "unlockReasons": {
+                  "office": "The evidence points to Sander Pim; locate or interview them here."
+                }
               }
             },
             {
@@ -215,7 +224,10 @@
                 "clueIndex": 1,
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "The neighbour admits the sound is embedded in a memory they cannot fully trust. They describe a second person leaving with a maintenance case.",
@@ -225,7 +237,10 @@
                 "bonusText": "The maintenance case had a distinctive municipal service marking. Check the records at the Office.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -233,7 +248,10 @@
                 "unlocks": [
                   "office"
                 ],
-                "clueIndex": 1
+                "clueIndex": 1,
+                "unlockReasons": {
+                  "office": "The evidence points to Sander Pim; locate or interview them here."
+                }
               }
             }
           ]
@@ -256,7 +274,10 @@
                 "clueIndex": 2,
                 "unlocks": [
                   "lapd-tower"
-                ]
+                ],
+                "unlockReasons": {
+                  "lapd-tower": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You identify the false signature and the person who authorised the delivery. A copy of the dispatch record includes an internal LAPD reference.",
@@ -267,7 +288,11 @@
                 "unlocks": [
                   "lapd-tower",
                   "records-transfer"
-                ]
+                ],
+                "unlockReasons": {
+                  "lapd-tower": "The evidence points to Inspector Crowley; locate or interview them here.",
+                  "records-transfer": "The evidence points to Inspector Crowley and their connection to this enquiry; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -275,7 +300,10 @@
                 "unlocks": [
                   "lapd-tower"
                 ],
-                "clueIndex": 2
+                "clueIndex": 2,
+                "unlockReasons": {
+                  "lapd-tower": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               }
             }
           ]
@@ -298,7 +326,10 @@
                 "clueIndex": 3,
                 "unlocks": [
                   "records-transfer"
-                ]
+                ],
+                "unlockReasons": {
+                  "records-transfer": "The evidence points to Merrily; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover the access trace and identify the contractor account that initiated the archive session. The account points directly to the records-transfer office.",
@@ -308,7 +339,10 @@
                 "bonusText": "The audit trail also reveals that the archive purge has been scheduled.",
                 "unlocks": [
                   "records-transfer"
-                ]
+                ],
+                "unlockReasons": {
+                  "records-transfer": "The evidence points to Merrily; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -316,7 +350,10 @@
                 "unlocks": [
                   "records-transfer"
                 ],
-                "clueIndex": 3
+                "clueIndex": 3,
+                "unlockReasons": {
+                  "records-transfer": "The evidence points to Merrily; locate or interview them here."
+                }
               }
             }
           ]
@@ -539,7 +576,10 @@
                 "clueIndex": 0,
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: A physical access point shows signs of manual bypass. A second detail links it to the wider corporate intrigue & technology thread, giving the team a firmer basis for the next enquiry.",
@@ -547,7 +587,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -555,7 +598,10 @@
                 "unlocks": [
                   "workshop"
                 ],
-                "clueIndex": 0
+                "clueIndex": 0,
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               }
             },
             {
@@ -567,7 +613,10 @@
                 "clueIndex": 3,
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The engineer arranged a meeting but never arrived. A second detail links it to the wider corporate intrigue & technology thread, giving the team a firmer basis for the next enquiry.",
@@ -575,7 +624,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -583,7 +635,10 @@
                 "unlocks": [
                   "workshop"
                 ],
-                "clueIndex": 3
+                "clueIndex": 3,
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               }
             },
             {
@@ -594,21 +649,30 @@
                 "text": "The wallace hq enquiry produces a corroborating lead. A Wallace research engineer is missing. Their credentials continue to authorise restricted system access, although the identity file reports them deceased.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: Badge reader residue, A repeated phrase, Maintenance diagnostic, A personal message. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Quell identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               }
             }
           ]
@@ -631,7 +695,10 @@
                 "clueIndex": 2,
                 "unlocks": [
                   "nightclub"
-                ]
+                ],
+                "unlockReasons": {
+                  "nightclub": "The evidence points to Jelle Schylar and their connection to this enquiry; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: A diagnostic contains a second active identity profile. A second detail links it to the wider corporate intrigue & technology thread, giving the team a firmer basis for the next enquiry.",
@@ -639,7 +706,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "nightclub"
-                ]
+                ],
+                "unlockReasons": {
+                  "nightclub": "The evidence points to Jelle Schylar and their connection to this enquiry; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -647,7 +717,10 @@
                 "unlocks": [
                   "nightclub"
                 ],
-                "clueIndex": 2
+                "clueIndex": 2,
+                "unlockReasons": {
+                  "nightclub": "The evidence points to Jelle Schylar and their connection to this enquiry; locate or interview them here."
+                }
               }
             },
             {
@@ -658,21 +731,30 @@
                 "text": "The workshop enquiry produces a corroborating lead. A Wallace research engineer is missing. Their credentials continue to authorise restricted system access, although the identity file reports them deceased.",
                 "unlocks": [
                   "nightclub"
-                ]
+                ],
+                "unlockReasons": {
+                  "nightclub": "The evidence points to Jelle Schylar and their connection to this enquiry; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: Badge reader residue, A repeated phrase, Maintenance diagnostic, A personal message. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "nightclub"
-                ]
+                ],
+                "unlockReasons": {
+                  "nightclub": "The evidence points to Jelle Schylar and their connection to this enquiry; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Aahna \"Ash\" Ashina identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "nightclub"
-                ]
+                ],
+                "unlockReasons": {
+                  "nightclub": "The evidence points to Jelle Schylar and their connection to this enquiry; locate or interview them here."
+                }
               }
             }
           ]
@@ -900,7 +982,10 @@
                 "clueIndex": 0,
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "unlockReasons": {
+                  "bar": "The evidence points to Mariette; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The damage suggests the occupant left under their own power. A second detail links it to the wider organised & underground threats thread, giving the team a firmer basis for the next enquiry.",
@@ -908,7 +993,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "unlockReasons": {
+                  "bar": "The evidence points to Mariette; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -916,7 +1004,10 @@
                 "unlocks": [
                   "bar"
                 ],
-                "clueIndex": 0
+                "clueIndex": 0,
+                "unlockReasons": {
+                  "bar": "The evidence points to Mariette; locate or interview them here."
+                }
               }
             },
             {
@@ -927,21 +1018,30 @@
                 "text": "The apartment enquiry produces a corroborating lead. A Replicant has disappeared from a private residence. The owner insists they were stolen; a street contact says they left voluntarily.",
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "unlockReasons": {
+                  "bar": "The evidence points to Mariette; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: An empty restraint point, A coded payment, A manifest discrepancy, A frightened intermediary. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "unlockReasons": {
+                  "bar": "The evidence points to Mariette; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Freysa Sadeghpour identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "unlockReasons": {
+                  "bar": "The evidence points to Mariette; locate or interview them here."
+                }
               }
             }
           ]
@@ -964,7 +1064,10 @@
                 "clueIndex": 1,
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Mikhail Bodrov; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: A payment links the owner to a street broker. A second detail links it to the wider organised & underground threats thread, giving the team a firmer basis for the next enquiry.",
@@ -972,7 +1075,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Mikhail Bodrov; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -980,7 +1086,10 @@
                 "unlocks": [
                   "warehouse"
                 ],
-                "clueIndex": 1
+                "clueIndex": 1,
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Mikhail Bodrov; locate or interview them here."
+                }
               }
             },
             {
@@ -992,7 +1101,10 @@
                 "clueIndex": 3,
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Mikhail Bodrov; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The intermediary knows the route but fears the broker. A second detail links it to the wider organised & underground threats thread, giving the team a firmer basis for the next enquiry.",
@@ -1000,7 +1112,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Mikhail Bodrov; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -1008,7 +1123,10 @@
                 "unlocks": [
                   "warehouse"
                 ],
-                "clueIndex": 3
+                "clueIndex": 3,
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Mikhail Bodrov; locate or interview them here."
+                }
               }
             },
             {
@@ -1019,21 +1137,30 @@
                 "text": "The bar enquiry produces a corroborating lead. A Replicant has disappeared from a private residence. The owner insists they were stolen; a street contact says they left voluntarily.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Mikhail Bodrov; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: An empty restraint point, A coded payment, A manifest discrepancy, A frightened intermediary. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Mikhail Bodrov; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Mariette identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Mikhail Bodrov; locate or interview them here."
+                }
               }
             }
           ]
@@ -1244,7 +1371,10 @@
                 "clueIndex": 0,
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Aemon Piek; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The failure pattern is inconsistent with deliberate overload. A second detail links it to the wider replicant crimes & punishment thread, giving the team a firmer basis for the next enquiry.",
@@ -1252,7 +1382,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Aemon Piek; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -1260,7 +1393,10 @@
                 "unlocks": [
                   "office"
                 ],
-                "clueIndex": 0
+                "clueIndex": 0,
+                "unlockReasons": {
+                  "office": "The evidence points to Aemon Piek; locate or interview them here."
+                }
               }
             },
             {
@@ -1271,21 +1407,30 @@
                 "text": "The factory enquiry produces a corroborating lead. A district power failure has caused deaths and damaged critical infrastructure. Human workers accuse a Replicant technician of sabotage.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Aemon Piek; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A fused component, A maintenance note, A worker's testimony. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Aemon Piek; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Gimmick identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Aemon Piek; locate or interview them here."
+                }
               }
             }
           ]
@@ -1308,7 +1453,10 @@
                 "clueIndex": 1,
                 "unlocks": [
                   "power-plant"
-                ]
+                ],
+                "unlockReasons": {
+                  "power-plant": "The evidence points to Misha; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: A warning was logged, then removed from the official record. A second detail links it to the wider replicant crimes & punishment thread, giving the team a firmer basis for the next enquiry.",
@@ -1316,7 +1464,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "power-plant"
-                ]
+                ],
+                "unlockReasons": {
+                  "power-plant": "The evidence points to Misha; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -1324,7 +1475,10 @@
                 "unlocks": [
                   "power-plant"
                 ],
-                "clueIndex": 1
+                "clueIndex": 1,
+                "unlockReasons": {
+                  "power-plant": "The evidence points to Misha; locate or interview them here."
+                }
               }
             },
             {
@@ -1335,21 +1489,30 @@
                 "text": "The office enquiry produces a corroborating lead. A district power failure has caused deaths and damaged critical infrastructure. Human workers accuse a Replicant technician of sabotage.",
                 "unlocks": [
                   "power-plant"
-                ]
+                ],
+                "unlockReasons": {
+                  "power-plant": "The evidence points to Misha; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A fused component, A maintenance note, A worker's testimony. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "power-plant"
-                ]
+                ],
+                "unlockReasons": {
+                  "power-plant": "The evidence points to Misha; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Aemon Piek identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "power-plant"
-                ]
+                ],
+                "unlockReasons": {
+                  "power-plant": "The evidence points to Misha; locate or interview them here."
+                }
               }
             }
           ]
@@ -1577,7 +1740,10 @@
                 "clueIndex": 0,
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Vinita Bhaduri; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The new habits began before the executive's absence ended. A second detail links it to the wider corporate intrigue & identity thread, giving the team a firmer basis for the next enquiry.",
@@ -1585,7 +1751,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Vinita Bhaduri; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -1593,7 +1762,10 @@
                 "unlocks": [
                   "office"
                 ],
-                "clueIndex": 0
+                "clueIndex": 0,
+                "unlockReasons": {
+                  "office": "The evidence points to Vinita Bhaduri; locate or interview them here."
+                }
               }
             },
             {
@@ -1604,21 +1776,30 @@
                 "text": "The mansion enquiry produces a corroborating lead. A prominent executive's family reports that the person who returned from an extended absence is not the same individual. Corporate records insist nothing changed.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Vinita Bhaduri; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Vinita Bhaduri; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Plume identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Vinita Bhaduri; locate or interview them here."
+                }
               }
             }
           ]
@@ -1641,7 +1822,10 @@
                 "clueIndex": 1,
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The records confirm a memory intervention but not identity replacement. A second detail links it to the wider corporate intrigue & identity thread, giving the team a firmer basis for the next enquiry.",
@@ -1649,7 +1833,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -1657,7 +1844,10 @@
                 "unlocks": [
                   "courthouse"
                 ],
-                "clueIndex": 1
+                "clueIndex": 1,
+                "unlockReasons": {
+                  "courthouse": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
+                }
               }
             },
             {
@@ -1668,21 +1858,30 @@
                 "text": "The office enquiry produces a corroborating lead. A prominent executive's family reports that the person who returned from an extended absence is not the same individual. Corporate records insist nothing changed.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Vinita Bhaduri identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
+                }
               }
             }
           ]
@@ -1705,7 +1904,10 @@
                 "clueIndex": 2,
                 "unlocks": [
                   "private-security-office"
-                ]
+                ],
+                "unlockReasons": {
+                  "private-security-office": "The evidence points to Plume; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The adviser benefits from the disputed assets. A second detail links it to the wider corporate intrigue & identity thread, giving the team a firmer basis for the next enquiry.",
@@ -1713,7 +1915,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "private-security-office"
-                ]
+                ],
+                "unlockReasons": {
+                  "private-security-office": "The evidence points to Plume; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -1721,7 +1926,10 @@
                 "unlocks": [
                   "private-security-office"
                 ],
-                "clueIndex": 2
+                "clueIndex": 2,
+                "unlockReasons": {
+                  "private-security-office": "The evidence points to Plume; locate or interview them here."
+                }
               }
             },
             {
@@ -1732,21 +1940,30 @@
                 "text": "The courthouse enquiry produces a corroborating lead. A prominent executive's family reports that the person who returned from an extended absence is not the same individual. Corporate records insist nothing changed.",
                 "unlocks": [
                   "private-security-office"
-                ]
+                ],
+                "unlockReasons": {
+                  "private-security-office": "The evidence points to Plume; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "private-security-office"
-                ]
+                ],
+                "unlockReasons": {
+                  "private-security-office": "The evidence points to Plume; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but LAPD Commissioner Casper Havelock identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "private-security-office"
-                ]
+                ],
+                "unlockReasons": {
+                  "private-security-office": "The evidence points to Plume; locate or interview them here."
+                }
               }
             }
           ]
@@ -1768,21 +1985,30 @@
                 "text": "The private security office enquiry produces a corroborating lead. A prominent executive's family reports that the person who returned from an extended absence is not the same individual. Corporate records insist nothing changed.",
                 "unlocks": [
                   "asset-registry"
-                ]
+                ],
+                "unlockReasons": {
+                  "asset-registry": "The evidence points to Vinita Bhaduri; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "asset-registry"
-                ]
+                ],
+                "unlockReasons": {
+                  "asset-registry": "The evidence points to Vinita Bhaduri; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Plume identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "asset-registry"
-                ]
+                ],
+                "unlockReasons": {
+                  "asset-registry": "The evidence points to Vinita Bhaduri; locate or interview them here."
+                }
               }
             },
             {
@@ -1793,21 +2019,30 @@
                 "text": "The private security office enquiry produces a corroborating lead. A prominent executive's family reports that the person who returned from an extended absence is not the same individual. Corporate records insist nothing changed.",
                 "unlocks": [
                   "asset-registry"
-                ]
+                ],
+                "unlockReasons": {
+                  "asset-registry": "The evidence points to Vinita Bhaduri; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "asset-registry"
-                ]
+                ],
+                "unlockReasons": {
+                  "asset-registry": "The evidence points to Vinita Bhaduri; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Plume identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "asset-registry"
-                ]
+                ],
+                "unlockReasons": {
+                  "asset-registry": "The evidence points to Vinita Bhaduri; locate or interview them here."
+                }
               }
             }
           ]
@@ -1829,21 +2064,30 @@
                 "text": "The asset registry enquiry produces a corroborating lead. A prominent executive's family reports that the person who returned from an extended absence is not the same individual. Corporate records insist nothing changed.",
                 "unlocks": [
                   "executive-residence-annex"
-                ]
+                ],
+                "unlockReasons": {
+                  "executive-residence-annex": "The evidence points to Plume and their connection to this enquiry; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "executive-residence-annex"
-                ]
+                ],
+                "unlockReasons": {
+                  "executive-residence-annex": "The evidence points to Plume and their connection to this enquiry; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Vinita Bhaduri identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "executive-residence-annex"
-                ]
+                ],
+                "unlockReasons": {
+                  "executive-residence-annex": "The evidence points to Plume and their connection to this enquiry; locate or interview them here."
+                }
               }
             },
             {
@@ -1854,21 +2098,30 @@
                 "text": "The asset registry enquiry produces a corroborating lead. A prominent executive's family reports that the person who returned from an extended absence is not the same individual. Corporate records insist nothing changed.",
                 "unlocks": [
                   "executive-residence-annex"
-                ]
+                ],
+                "unlockReasons": {
+                  "executive-residence-annex": "The evidence points to Plume and their connection to this enquiry; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "executive-residence-annex"
-                ]
+                ],
+                "unlockReasons": {
+                  "executive-residence-annex": "The evidence points to Plume and their connection to this enquiry; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Vinita Bhaduri identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "executive-residence-annex"
-                ]
+                ],
+                "unlockReasons": {
+                  "executive-residence-annex": "The evidence points to Plume and their connection to this enquiry; locate or interview them here."
+                }
               }
             }
           ]
@@ -2071,7 +2324,10 @@
                 "clueIndex": 0,
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "unlockReasons": {
+                  "bar": "The receipt places the journalist in a bar under an alias."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: A paragraph was removed after the final proof. A second detail links it to the wider political machinations & media thread, giving the team a firmer basis for the next enquiry.",
@@ -2079,7 +2335,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "unlockReasons": {
+                  "bar": "The receipt places the journalist in a bar under an alias."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -2087,7 +2346,10 @@
                 "unlocks": [
                   "bar"
                 ],
-                "clueIndex": 0
+                "clueIndex": 0,
+                "unlockReasons": {
+                  "bar": "The receipt places the journalist in a bar under an alias."
+                }
               }
             },
             {
@@ -2099,7 +2361,10 @@
                 "clueIndex": 3,
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "unlockReasons": {
+                  "bar": "The receipt places the journalist in a bar under an alias."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The editor knows where the journalist went but fears the source. A second detail links it to the wider political machinations & media thread, giving the team a firmer basis for the next enquiry.",
@@ -2107,7 +2372,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "unlockReasons": {
+                  "bar": "The receipt places the journalist in a bar under an alias."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -2115,7 +2383,10 @@
                 "unlocks": [
                   "bar"
                 ],
-                "clueIndex": 3
+                "clueIndex": 3,
+                "unlockReasons": {
+                  "bar": "The receipt places the journalist in a bar under an alias."
+                }
               }
             },
             {
@@ -2126,21 +2397,30 @@
                 "text": "The independent sentinel enquiry produces a corroborating lead. An Independent Sentinel journalist has vanished after telling an editor they had evidence of an illegal operation involving public officials.",
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "unlockReasons": {
+                  "bar": "The receipt places the journalist in a bar under an alias."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: An unfinished layout, A meeting receipt, A procurement record, A witness statement. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "unlockReasons": {
+                  "bar": "The receipt places the journalist in a bar under an alias."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Brook Marlowe identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "bar"
-                ]
+                ],
+                "unlockReasons": {
+                  "bar": "The receipt places the journalist in a bar under an alias."
+                }
               }
             }
           ]
@@ -2163,7 +2443,10 @@
                 "clueIndex": 1,
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to Governor Nyles Phelan; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The journalist met a source using an alias. A second detail links it to the wider political machinations & media thread, giving the team a firmer basis for the next enquiry.",
@@ -2171,7 +2454,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to Governor Nyles Phelan; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -2179,7 +2465,10 @@
                 "unlocks": [
                   "courthouse"
                 ],
-                "clueIndex": 1
+                "clueIndex": 1,
+                "unlockReasons": {
+                  "courthouse": "The evidence points to Governor Nyles Phelan; locate or interview them here."
+                }
               }
             },
             {
@@ -2190,21 +2479,30 @@
                 "text": "The bar enquiry produces a corroborating lead. An Independent Sentinel journalist has vanished after telling an editor they had evidence of an illegal operation involving public officials.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to Governor Nyles Phelan; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: An unfinished layout, A meeting receipt, A procurement record, A witness statement. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to Governor Nyles Phelan; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Gaff identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to Governor Nyles Phelan; locate or interview them here."
+                }
               }
             }
           ]
@@ -2405,7 +2703,10 @@
                 "clueIndex": 0,
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Quell; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: Guest accounts share the same missing interval. A second detail links it to the wider monitored entities & entertainment thread, giving the team a firmer basis for the next enquiry.",
@@ -2413,7 +2714,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Quell; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -2421,7 +2725,10 @@
                 "unlocks": [
                   "workshop"
                 ],
-                "clueIndex": 0
+                "clueIndex": 0,
+                "unlockReasons": {
+                  "workshop": "The evidence points to Quell; locate or interview them here."
+                }
               }
             },
             {
@@ -2433,7 +2740,10 @@
                 "clueIndex": 1,
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Quell; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: A token links the venue to a private technician. A second detail links it to the wider monitored entities & entertainment thread, giving the team a firmer basis for the next enquiry.",
@@ -2441,7 +2751,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Quell; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -2449,7 +2762,10 @@
                 "unlocks": [
                   "workshop"
                 ],
-                "clueIndex": 1
+                "clueIndex": 1,
+                "unlockReasons": {
+                  "workshop": "The evidence points to Quell; locate or interview them here."
+                }
               }
             },
             {
@@ -2460,21 +2776,30 @@
                 "text": "The nightclub enquiry produces a corroborating lead. Several guests at an exclusive venue have suffered unexplained blackouts. One guest is missing; management describes the incidents as ordinary intoxication.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Quell; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A repeated gap, A service token, A corrupted cache. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Quell; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Mariette identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Quell; locate or interview them here."
+                }
               }
             }
           ]
@@ -2497,7 +2822,10 @@
                 "clueIndex": 2,
                 "unlocks": [
                   "apartment"
-                ]
+                ],
+                "unlockReasons": {
+                  "apartment": "The evidence points to Szal; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The cache contains traces of unauthorised extraction. A second detail links it to the wider monitored entities & entertainment thread, giving the team a firmer basis for the next enquiry.",
@@ -2505,7 +2833,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "apartment"
-                ]
+                ],
+                "unlockReasons": {
+                  "apartment": "The evidence points to Szal; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -2513,7 +2844,10 @@
                 "unlocks": [
                   "apartment"
                 ],
-                "clueIndex": 2
+                "clueIndex": 2,
+                "unlockReasons": {
+                  "apartment": "The evidence points to Szal; locate or interview them here."
+                }
               }
             },
             {
@@ -2524,21 +2858,30 @@
                 "text": "The workshop enquiry produces a corroborating lead. Several guests at an exclusive venue have suffered unexplained blackouts. One guest is missing; management describes the incidents as ordinary intoxication.",
                 "unlocks": [
                   "apartment"
-                ]
+                ],
+                "unlockReasons": {
+                  "apartment": "The evidence points to Szal; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A repeated gap, A service token, A corrupted cache. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "apartment"
-                ]
+                ],
+                "unlockReasons": {
+                  "apartment": "The evidence points to Szal; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Quell identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "apartment"
-                ]
+                ],
+                "unlockReasons": {
+                  "apartment": "The evidence points to Szal; locate or interview them here."
+                }
               }
             }
           ]
@@ -2810,7 +3153,10 @@
                 "clueIndex": 0,
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The cut is clean and made with a tool not used by the site crew. A second detail links it to the wider replicant crimes & corporate intrigue thread, giving the team a firmer basis for the next enquiry.",
@@ -2818,7 +3164,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -2826,7 +3175,10 @@
                 "unlocks": [
                   "warehouse"
                 ],
-                "clueIndex": 0
+                "clueIndex": 0,
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Sander Pim; locate or interview them here."
+                }
               }
             },
             {
@@ -2838,7 +3190,10 @@
                 "clueIndex": 3,
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: A short transmission comes from below the waterline. A second detail links it to the wider replicant crimes & corporate intrigue thread, giving the team a firmer basis for the next enquiry.",
@@ -2846,7 +3201,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -2854,7 +3212,10 @@
                 "unlocks": [
                   "warehouse"
                 ],
-                "clueIndex": 3
+                "clueIndex": 3,
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Sander Pim; locate or interview them here."
+                }
               }
             },
             {
@@ -2865,21 +3226,30 @@
                 "text": "The sea wall enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Merrily identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Sander Pim; locate or interview them here."
+                }
               }
             }
           ]
@@ -2902,7 +3272,10 @@
                 "clueIndex": 2,
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Janka Tabor; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: A pump was delivered outside the approved maintenance schedule. A second detail links it to the wider replicant crimes & corporate intrigue thread, giving the team a firmer basis for the next enquiry.",
@@ -2910,7 +3283,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Janka Tabor; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -2918,7 +3294,10 @@
                 "unlocks": [
                   "office"
                 ],
-                "clueIndex": 2
+                "clueIndex": 2,
+                "unlockReasons": {
+                  "office": "The evidence points to Janka Tabor; locate or interview them here."
+                }
               }
             },
             {
@@ -2929,21 +3308,30 @@
                 "text": "The warehouse enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Janka Tabor; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Janka Tabor; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Sander Pim identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Janka Tabor; locate or interview them here."
+                }
               }
             }
           ]
@@ -2966,7 +3354,10 @@
                 "clueIndex": 1,
                 "unlocks": [
                   "pump-control-station"
-                ]
+                ],
+                "unlockReasons": {
+                  "pump-control-station": "The control station's pressure readings do not match the maintenance log."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The missing workers were recorded as transferred before the incident. A second detail links it to the wider replicant crimes & corporate intrigue thread, giving the team a firmer basis for the next enquiry.",
@@ -2974,7 +3365,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "pump-control-station"
-                ]
+                ],
+                "unlockReasons": {
+                  "pump-control-station": "The control station's pressure readings do not match the maintenance log."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -2982,7 +3376,10 @@
                 "unlocks": [
                   "pump-control-station"
                 ],
-                "clueIndex": 1
+                "clueIndex": 1,
+                "unlockReasons": {
+                  "pump-control-station": "The control station's pressure readings do not match the maintenance log."
+                }
               }
             },
             {
@@ -2993,21 +3390,30 @@
                 "text": "The office enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
                 "unlocks": [
                   "pump-control-station"
-                ]
+                ],
+                "unlockReasons": {
+                  "pump-control-station": "The control station's pressure readings do not match the maintenance log."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "pump-control-station"
-                ]
+                ],
+                "unlockReasons": {
+                  "pump-control-station": "The control station's pressure readings do not match the maintenance log."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Janka Tabor identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "pump-control-station"
-                ]
+                ],
+                "unlockReasons": {
+                  "pump-control-station": "The control station's pressure readings do not match the maintenance log."
+                }
               }
             }
           ]
@@ -3029,21 +3435,30 @@
                 "text": "The pump control station enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
                 "unlocks": [
                   "maintenance-barge"
-                ]
+                ],
+                "unlockReasons": {
+                  "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "maintenance-barge"
-                ]
+                ],
+                "unlockReasons": {
+                  "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Janka Tabor identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "maintenance-barge"
-                ]
+                ],
+                "unlockReasons": {
+                  "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
+                }
               }
             },
             {
@@ -3054,21 +3469,30 @@
                 "text": "The pump control station enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
                 "unlocks": [
                   "maintenance-barge"
-                ]
+                ],
+                "unlockReasons": {
+                  "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "maintenance-barge"
-                ]
+                ],
+                "unlockReasons": {
+                  "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Janka Tabor identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "maintenance-barge"
-                ]
+                ],
+                "unlockReasons": {
+                  "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
+                }
               }
             }
           ]
@@ -3090,21 +3514,30 @@
                 "text": "The maintenance barge enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
                 "unlocks": [
                   "floodgate-access"
-                ]
+                ],
+                "unlockReasons": {
+                  "floodgate-access": "The evidence points to Merrily; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "floodgate-access"
-                ]
+                ],
+                "unlockReasons": {
+                  "floodgate-access": "The evidence points to Merrily; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Sander Pim identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "floodgate-access"
-                ]
+                ],
+                "unlockReasons": {
+                  "floodgate-access": "The evidence points to Merrily; locate or interview them here."
+                }
               }
             },
             {
@@ -3115,21 +3548,30 @@
                 "text": "The maintenance barge enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
                 "unlocks": [
                   "floodgate-access"
-                ]
+                ],
+                "unlockReasons": {
+                  "floodgate-access": "The evidence points to Merrily; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "floodgate-access"
-                ]
+                ],
+                "unlockReasons": {
+                  "floodgate-access": "The evidence points to Merrily; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Sander Pim identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "floodgate-access"
-                ]
+                ],
+                "unlockReasons": {
+                  "floodgate-access": "The evidence points to Merrily; locate or interview them here."
+                }
               }
             }
           ]
@@ -3151,21 +3593,30 @@
                 "text": "The floodgate access enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
                 "unlocks": [
                   "submerged-service-tunnel"
-                ]
+                ],
+                "unlockReasons": {
+                  "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "submerged-service-tunnel"
-                ]
+                ],
+                "unlockReasons": {
+                  "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Merrily identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "submerged-service-tunnel"
-                ]
+                ],
+                "unlockReasons": {
+                  "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
+                }
               }
             },
             {
@@ -3176,21 +3627,30 @@
                 "text": "The floodgate access enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
                 "unlocks": [
                   "submerged-service-tunnel"
-                ]
+                ],
+                "unlockReasons": {
+                  "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "submerged-service-tunnel"
-                ]
+                ],
+                "unlockReasons": {
+                  "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Merrily identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "submerged-service-tunnel"
-                ]
+                ],
+                "unlockReasons": {
+                  "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
+                }
               }
             }
           ]
@@ -3212,21 +3672,30 @@
                 "text": "The submerged service tunnel enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
                 "unlocks": [
                   "pressure-chamber"
-                ]
+                ],
+                "unlockReasons": {
+                  "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "pressure-chamber"
-                ]
+                ],
+                "unlockReasons": {
+                  "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Merrily identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "pressure-chamber"
-                ]
+                ],
+                "unlockReasons": {
+                  "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
+                }
               }
             },
             {
@@ -3237,21 +3706,30 @@
                 "text": "The submerged service tunnel enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
                 "unlocks": [
                   "pressure-chamber"
-                ]
+                ],
+                "unlockReasons": {
+                  "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "pressure-chamber"
-                ]
+                ],
+                "unlockReasons": {
+                  "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Merrily identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "pressure-chamber"
-                ]
+                ],
+                "unlockReasons": {
+                  "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
+                }
               }
             }
           ]
@@ -3274,21 +3752,30 @@
                 "text": "The pressure chamber enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
                 "unlocks": [
                   "sea-wall-floodgate-return"
-                ]
+                ],
+                "unlockReasons": {
+                  "sea-wall-floodgate-return": "The earlier evidence has drawn attention to the floodgate."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "sea-wall-floodgate-return"
-                ]
+                ],
+                "unlockReasons": {
+                  "sea-wall-floodgate-return": "The earlier evidence has drawn attention to the floodgate."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Merrily identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "sea-wall-floodgate-return"
-                ]
+                ],
+                "unlockReasons": {
+                  "sea-wall-floodgate-return": "The earlier evidence has drawn attention to the floodgate."
+                }
               }
             }
           ]
@@ -3560,7 +4047,10 @@
                 "clueIndex": 0,
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The physical evidence contradicts one detail in the confession. A second detail links it to the wider replicant crimes & memory manipulation thread, giving the team a firmer basis for the next enquiry.",
@@ -3568,7 +4058,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -3576,7 +4069,10 @@
                 "unlocks": [
                   "workshop"
                 ],
-                "clueIndex": 0
+                "clueIndex": 0,
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               }
             },
             {
@@ -3587,21 +4083,30 @@
                 "text": "The apartment enquiry produces a corroborating lead. A Replicant has confessed to a murder and provided details not released to the public. Their account conflicts with the physical evidence.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Freysa Sadeghpour identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               }
             }
           ]
@@ -3624,7 +4129,10 @@
                 "clueIndex": 1,
                 "unlocks": [
                   "clinic"
-                ]
+                ],
+                "unlockReasons": {
+                  "clinic": "The evidence points to Luv; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: A diagnostic records an unauthorised implant session. A second detail links it to the wider replicant crimes & memory manipulation thread, giving the team a firmer basis for the next enquiry.",
@@ -3632,7 +4140,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "clinic"
-                ]
+                ],
+                "unlockReasons": {
+                  "clinic": "The evidence points to Luv; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -3640,7 +4151,10 @@
                 "unlocks": [
                   "clinic"
                 ],
-                "clueIndex": 1
+                "clueIndex": 1,
+                "unlockReasons": {
+                  "clinic": "The evidence points to Luv; locate or interview them here."
+                }
               }
             },
             {
@@ -3651,21 +4165,30 @@
                 "text": "The workshop enquiry produces a corroborating lead. A Replicant has confessed to a murder and provided details not released to the public. Their account conflicts with the physical evidence.",
                 "unlocks": [
                   "clinic"
-                ]
+                ],
+                "unlockReasons": {
+                  "clinic": "The evidence points to Luv; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "clinic"
-                ]
+                ],
+                "unlockReasons": {
+                  "clinic": "The evidence points to Luv; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Aahna \"Ash\" Ashina identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "clinic"
-                ]
+                ],
+                "unlockReasons": {
+                  "clinic": "The evidence points to Luv; locate or interview them here."
+                }
               }
             }
           ]
@@ -3688,7 +4211,10 @@
                 "clueIndex": 2,
                 "unlocks": [
                   "memory-archive"
-                ]
+                ],
+                "unlockReasons": {
+                  "memory-archive": "The evidence points to Quell; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The appointment was booked under a false identity. A second detail links it to the wider replicant crimes & memory manipulation thread, giving the team a firmer basis for the next enquiry.",
@@ -3696,7 +4222,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "memory-archive"
-                ]
+                ],
+                "unlockReasons": {
+                  "memory-archive": "The evidence points to Quell; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -3704,7 +4233,10 @@
                 "unlocks": [
                   "memory-archive"
                 ],
-                "clueIndex": 2
+                "clueIndex": 2,
+                "unlockReasons": {
+                  "memory-archive": "The evidence points to Quell; locate or interview them here."
+                }
               }
             },
             {
@@ -3715,21 +4247,30 @@
                 "text": "The clinic enquiry produces a corroborating lead. A Replicant has confessed to a murder and provided details not released to the public. Their account conflicts with the physical evidence.",
                 "unlocks": [
                   "memory-archive"
-                ]
+                ],
+                "unlockReasons": {
+                  "memory-archive": "The evidence points to Quell; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "memory-archive"
-                ]
+                ],
+                "unlockReasons": {
+                  "memory-archive": "The evidence points to Quell; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Luv identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "memory-archive"
-                ]
+                ],
+                "unlockReasons": {
+                  "memory-archive": "The evidence points to Quell; locate or interview them here."
+                }
               }
             }
           ]
@@ -3751,21 +4292,30 @@
                 "text": "The memory archive enquiry produces a corroborating lead. A Replicant has confessed to a murder and provided details not released to the public. Their account conflicts with the physical evidence.",
                 "unlocks": [
                   "forensic-lab"
-                ]
+                ],
+                "unlockReasons": {
+                  "forensic-lab": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "forensic-lab"
-                ]
+                ],
+                "unlockReasons": {
+                  "forensic-lab": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Quell identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "forensic-lab"
-                ]
+                ],
+                "unlockReasons": {
+                  "forensic-lab": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               }
             },
             {
@@ -3776,21 +4326,30 @@
                 "text": "The memory archive enquiry produces a corroborating lead. A Replicant has confessed to a murder and provided details not released to the public. Their account conflicts with the physical evidence.",
                 "unlocks": [
                   "forensic-lab"
-                ]
+                ],
+                "unlockReasons": {
+                  "forensic-lab": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "forensic-lab"
-                ]
+                ],
+                "unlockReasons": {
+                  "forensic-lab": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Quell identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "forensic-lab"
-                ]
+                ],
+                "unlockReasons": {
+                  "forensic-lab": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               }
             }
           ]
@@ -3812,21 +4371,30 @@
                 "text": "The forensic lab enquiry produces a corroborating lead. A Replicant has confessed to a murder and provided details not released to the public. Their account conflicts with the physical evidence.",
                 "unlocks": [
                   "safehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "safehouse": "The evidence points to Freysa Sadeghpour; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "safehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "safehouse": "The evidence points to Freysa Sadeghpour; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Aahna \"Ash\" Ashina identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "safehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "safehouse": "The evidence points to Freysa Sadeghpour; locate or interview them here."
+                }
               }
             },
             {
@@ -3837,21 +4405,30 @@
                 "text": "The forensic lab enquiry produces a corroborating lead. A Replicant has confessed to a murder and provided details not released to the public. Their account conflicts with the physical evidence.",
                 "unlocks": [
                   "safehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "safehouse": "The evidence points to Freysa Sadeghpour; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "safehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "safehouse": "The evidence points to Freysa Sadeghpour; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Aahna \"Ash\" Ashina identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "safehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "safehouse": "The evidence points to Freysa Sadeghpour; locate or interview them here."
+                }
               }
             }
           ]
@@ -4140,7 +4717,10 @@
                 "clueIndex": 0,
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to Amara Jhaveri; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The order was approved from a terminal the officer could not access. A second detail links it to the wider political machinations & internal affairs thread, giving the team a firmer basis for the next enquiry.",
@@ -4148,7 +4728,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to Amara Jhaveri; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -4156,7 +4739,10 @@
                 "unlocks": [
                   "courthouse"
                 ],
-                "clueIndex": 0
+                "clueIndex": 0,
+                "unlockReasons": {
+                  "courthouse": "The evidence points to Amara Jhaveri; locate or interview them here."
+                }
               }
             },
             {
@@ -4167,21 +4753,30 @@
                 "text": "The lapd tower enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to Amara Jhaveri; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to Amara Jhaveri; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Inspector Crowley identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "courthouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "courthouse": "The evidence points to Amara Jhaveri; locate or interview them here."
+                }
               }
             }
           ]
@@ -4204,7 +4799,10 @@
                 "clueIndex": 1,
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The target had filed a complaint about missing evidence. A second detail links it to the wider political machinations & internal affairs thread, giving the team a firmer basis for the next enquiry.",
@@ -4212,7 +4810,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -4220,7 +4821,10 @@
                 "unlocks": [
                   "office"
                 ],
-                "clueIndex": 1
+                "clueIndex": 1,
+                "unlockReasons": {
+                  "office": "The evidence points to Gaff; locate or interview them here."
+                }
               }
             },
             {
@@ -4231,21 +4835,30 @@
                 "text": "The courthouse enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Amara Jhaveri identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "office"
-                ]
+                ],
+                "unlockReasons": {
+                  "office": "The evidence points to Gaff; locate or interview them here."
+                }
               }
             }
           ]
@@ -4268,7 +4881,10 @@
                 "clueIndex": 2,
                 "unlocks": [
                   "records-annex"
-                ]
+                ],
+                "unlockReasons": {
+                  "records-annex": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: A clerk saw the administrator use a dormant credential. A second detail links it to the wider political machinations & internal affairs thread, giving the team a firmer basis for the next enquiry.",
@@ -4276,7 +4892,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "records-annex"
-                ]
+                ],
+                "unlockReasons": {
+                  "records-annex": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -4284,7 +4903,10 @@
                 "unlocks": [
                   "records-annex"
                 ],
-                "clueIndex": 2
+                "clueIndex": 2,
+                "unlockReasons": {
+                  "records-annex": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               }
             },
             {
@@ -4295,21 +4917,30 @@
                 "text": "The office enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "records-annex"
-                ]
+                ],
+                "unlockReasons": {
+                  "records-annex": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "records-annex"
-                ]
+                ],
+                "unlockReasons": {
+                  "records-annex": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Gaff identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "records-annex"
-                ]
+                ],
+                "unlockReasons": {
+                  "records-annex": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               }
             }
           ]
@@ -4331,21 +4962,30 @@
                 "text": "The records annex enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "evidence-intake"
-                ]
+                ],
+                "unlockReasons": {
+                  "evidence-intake": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "evidence-intake"
-                ]
+                ],
+                "unlockReasons": {
+                  "evidence-intake": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Inspector Crowley identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "evidence-intake"
-                ]
+                ],
+                "unlockReasons": {
+                  "evidence-intake": "The evidence points to Gaff; locate or interview them here."
+                }
               }
             },
             {
@@ -4356,21 +4996,30 @@
                 "text": "The records annex enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "evidence-intake"
-                ]
+                ],
+                "unlockReasons": {
+                  "evidence-intake": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "evidence-intake"
-                ]
+                ],
+                "unlockReasons": {
+                  "evidence-intake": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Inspector Crowley identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "evidence-intake"
-                ]
+                ],
+                "unlockReasons": {
+                  "evidence-intake": "The evidence points to Gaff; locate or interview them here."
+                }
               }
             }
           ]
@@ -4392,21 +5041,30 @@
                 "text": "The evidence intake enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "internal-review-suite"
-                ]
+                ],
+                "unlockReasons": {
+                  "internal-review-suite": "The evidence points to Amara Jhaveri; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "internal-review-suite"
-                ]
+                ],
+                "unlockReasons": {
+                  "internal-review-suite": "The evidence points to Amara Jhaveri; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Gaff identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "internal-review-suite"
-                ]
+                ],
+                "unlockReasons": {
+                  "internal-review-suite": "The evidence points to Amara Jhaveri; locate or interview them here."
+                }
               }
             },
             {
@@ -4417,21 +5075,30 @@
                 "text": "The evidence intake enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "internal-review-suite"
-                ]
+                ],
+                "unlockReasons": {
+                  "internal-review-suite": "The evidence points to Amara Jhaveri; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "internal-review-suite"
-                ]
+                ],
+                "unlockReasons": {
+                  "internal-review-suite": "The evidence points to Amara Jhaveri; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Gaff identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "internal-review-suite"
-                ]
+                ],
+                "unlockReasons": {
+                  "internal-review-suite": "The evidence points to Amara Jhaveri; locate or interview them here."
+                }
               }
             }
           ]
@@ -4453,21 +5120,30 @@
                 "text": "The internal review suite enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "secure-interview-room"
-                ]
+                ],
+                "unlockReasons": {
+                  "secure-interview-room": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "secure-interview-room"
-                ]
+                ],
+                "unlockReasons": {
+                  "secure-interview-room": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Amara Jhaveri identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "secure-interview-room"
-                ]
+                ],
+                "unlockReasons": {
+                  "secure-interview-room": "The evidence points to Gaff; locate or interview them here."
+                }
               }
             },
             {
@@ -4478,21 +5154,30 @@
                 "text": "The internal review suite enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "secure-interview-room"
-                ]
+                ],
+                "unlockReasons": {
+                  "secure-interview-room": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "secure-interview-room"
-                ]
+                ],
+                "unlockReasons": {
+                  "secure-interview-room": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Amara Jhaveri identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "secure-interview-room"
-                ]
+                ],
+                "unlockReasons": {
+                  "secure-interview-room": "The evidence points to Gaff; locate or interview them here."
+                }
               }
             }
           ]
@@ -4514,21 +5199,30 @@
                 "text": "The secure interview room enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "archive-sublevel"
-                ]
+                ],
+                "unlockReasons": {
+                  "archive-sublevel": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "archive-sublevel"
-                ]
+                ],
+                "unlockReasons": {
+                  "archive-sublevel": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Gaff identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "archive-sublevel"
-                ]
+                ],
+                "unlockReasons": {
+                  "archive-sublevel": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               }
             },
             {
@@ -4539,21 +5233,30 @@
                 "text": "The secure interview room enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "archive-sublevel"
-                ]
+                ],
+                "unlockReasons": {
+                  "archive-sublevel": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "archive-sublevel"
-                ]
+                ],
+                "unlockReasons": {
+                  "archive-sublevel": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Gaff identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "archive-sublevel"
-                ]
+                ],
+                "unlockReasons": {
+                  "archive-sublevel": "The evidence points to Inspector Crowley; locate or interview them here."
+                }
               }
             }
           ]
@@ -4575,21 +5278,30 @@
                 "text": "The archive sublevel enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "communications-hub"
-                ]
+                ],
+                "unlockReasons": {
+                  "communications-hub": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "communications-hub"
-                ]
+                ],
+                "unlockReasons": {
+                  "communications-hub": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Inspector Crowley identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "communications-hub"
-                ]
+                ],
+                "unlockReasons": {
+                  "communications-hub": "The evidence points to Gaff; locate or interview them here."
+                }
               }
             },
             {
@@ -4600,21 +5312,30 @@
                 "text": "The archive sublevel enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "communications-hub"
-                ]
+                ],
+                "unlockReasons": {
+                  "communications-hub": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "communications-hub"
-                ]
+                ],
+                "unlockReasons": {
+                  "communications-hub": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Inspector Crowley identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "communications-hub"
-                ]
+                ],
+                "unlockReasons": {
+                  "communications-hub": "The evidence points to Gaff; locate or interview them here."
+                }
               }
             }
           ]
@@ -4636,21 +5357,30 @@
                 "text": "The communications hub enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "parking-structure"
-                ]
+                ],
+                "unlockReasons": {
+                  "parking-structure": "The parking structure's access records can test whether the administrator was present when the evidence moved."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "parking-structure"
-                ]
+                ],
+                "unlockReasons": {
+                  "parking-structure": "The parking structure's access records can test whether the administrator was present when the evidence moved."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Gaff identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "parking-structure"
-                ]
+                ],
+                "unlockReasons": {
+                  "parking-structure": "The parking structure's access records can test whether the administrator was present when the evidence moved."
+                }
               }
             },
             {
@@ -4661,21 +5391,30 @@
                 "text": "The communications hub enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "parking-structure"
-                ]
+                ],
+                "unlockReasons": {
+                  "parking-structure": "The parking structure's access records can test whether the administrator was present when the evidence moved."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "parking-structure"
-                ]
+                ],
+                "unlockReasons": {
+                  "parking-structure": "The parking structure's access records can test whether the administrator was present when the evidence moved."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Gaff identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "parking-structure"
-                ]
+                ],
+                "unlockReasons": {
+                  "parking-structure": "The parking structure's access records can test whether the administrator was present when the evidence moved."
+                }
               }
             }
           ]
@@ -4697,21 +5436,30 @@
                 "text": "The parking structure enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "commissioner-s-office"
-                ]
+                ],
+                "unlockReasons": {
+                  "commissioner-s-office": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "commissioner-s-office"
-                ]
+                ],
+                "unlockReasons": {
+                  "commissioner-s-office": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Gaff identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "commissioner-s-office"
-                ]
+                ],
+                "unlockReasons": {
+                  "commissioner-s-office": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
+                }
               }
             },
             {
@@ -4722,21 +5470,30 @@
                 "text": "The parking structure enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "commissioner-s-office"
-                ]
+                ],
+                "unlockReasons": {
+                  "commissioner-s-office": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "commissioner-s-office"
-                ]
+                ],
+                "unlockReasons": {
+                  "commissioner-s-office": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Gaff identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "commissioner-s-office"
-                ]
+                ],
+                "unlockReasons": {
+                  "commissioner-s-office": "The evidence points to LAPD Commissioner Casper Havelock; locate or interview them here."
+                }
               }
             }
           ]
@@ -4758,21 +5515,30 @@
                 "text": "The commissioner's office enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "evidence-transfer-bay"
-                ]
+                ],
+                "unlockReasons": {
+                  "evidence-transfer-bay": "The evidence points to Inspector Crowley and their connection to this enquiry; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "evidence-transfer-bay"
-                ]
+                ],
+                "unlockReasons": {
+                  "evidence-transfer-bay": "The evidence points to Inspector Crowley and their connection to this enquiry; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but LAPD Commissioner Casper Havelock identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "evidence-transfer-bay"
-                ]
+                ],
+                "unlockReasons": {
+                  "evidence-transfer-bay": "The evidence points to Inspector Crowley and their connection to this enquiry; locate or interview them here."
+                }
               }
             },
             {
@@ -4783,21 +5549,30 @@
                 "text": "The commissioner's office enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "evidence-transfer-bay"
-                ]
+                ],
+                "unlockReasons": {
+                  "evidence-transfer-bay": "The evidence points to Inspector Crowley and their connection to this enquiry; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "evidence-transfer-bay"
-                ]
+                ],
+                "unlockReasons": {
+                  "evidence-transfer-bay": "The evidence points to Inspector Crowley and their connection to this enquiry; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but LAPD Commissioner Casper Havelock identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "evidence-transfer-bay"
-                ]
+                ],
+                "unlockReasons": {
+                  "evidence-transfer-bay": "The evidence points to Inspector Crowley and their connection to this enquiry; locate or interview them here."
+                }
               }
             }
           ]
@@ -4820,21 +5595,30 @@
                 "text": "The evidence transfer bay enquiry produces a corroborating lead. An LAPD officer is accused of unlawfully retiring a Replicant. The order is valid in the system, but the officer denies submitting it.",
                 "unlocks": [
                   "lapd-tower-archive-return"
-                ]
+                ],
+                "unlockReasons": {
+                  "lapd-tower-archive-return": "The dormant credential evidence gives the investigators a new reason to return to the LAPD Tower."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "lapd-tower-archive-return"
-                ]
+                ],
+                "unlockReasons": {
+                  "lapd-tower-archive-return": "The dormant credential evidence gives the investigators a new reason to return to the LAPD Tower."
+                }
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
                 "alternateText": "The direct enquiry stalls, but Inspector Crowley identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "lapd-tower-archive-return"
-                ]
+                ],
+                "unlockReasons": {
+                  "lapd-tower-archive-return": "The dormant credential evidence gives the investigators a new reason to return to the LAPD Tower."
+                }
               }
             }
           ]
@@ -5064,7 +5848,10 @@
                 "clueIndex": 0,
                 "unlocks": [
                   "independent-sentinel"
-                ]
+                ],
+                "unlockReasons": {
+                  "independent-sentinel": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The same dormant credential architecture appears in records from several earlier cases. A second detail links it to the wider conspiracy & reckoning thread, giving the team a firmer basis for the next enquiry.",
@@ -5072,7 +5859,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "independent-sentinel"
-                ]
+                ],
+                "unlockReasons": {
+                  "independent-sentinel": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -5080,7 +5870,10 @@
                 "unlocks": [
                   "independent-sentinel"
                 ],
-                "clueIndex": 0
+                "clueIndex": 0,
+                "unlockReasons": {
+                  "independent-sentinel": "The evidence points to Gaff; locate or interview them here."
+                }
               }
             },
             {
@@ -5091,21 +5884,30 @@
                 "text": "The lapd tower enquiry produces a corroborating lead. Evidence from several closed investigations converges on a covert transfer scheduled beneath the Sea Wall. The people and organisations involved appear unrelated, but the same dormant identity architecture sits behind every operation. LAPD has one chance to identify its architect and stop the final transfer.",
                 "unlocks": [
                   "independent-sentinel"
-                ]
+                ],
+                "unlockReasons": {
+                  "independent-sentinel": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A common identity signature, A suppressed transmission, The architect's access key, A transfer manifest, The live control signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "independent-sentinel"
-                ]
+                ],
+                "unlockReasons": {
+                  "independent-sentinel": "The evidence points to Gaff; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Inspector Crowley identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "independent-sentinel"
-                ]
+                ],
+                "unlockReasons": {
+                  "independent-sentinel": "The evidence points to Gaff; locate or interview them here."
+                }
               }
             }
           ]
@@ -5128,7 +5930,10 @@
                 "clueIndex": 1,
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: A journalist's recovered fragment identifies the transfer window and its route. A second detail links it to the wider conspiracy & reckoning thread, giving the team a firmer basis for the next enquiry.",
@@ -5136,7 +5941,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -5144,7 +5952,10 @@
                 "unlocks": [
                   "workshop"
                 ],
-                "clueIndex": 1
+                "clueIndex": 1,
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               }
             },
             {
@@ -5155,21 +5966,30 @@
                 "text": "The independent sentinel enquiry produces a corroborating lead. Evidence from several closed investigations converges on a covert transfer scheduled beneath the Sea Wall. The people and organisations involved appear unrelated, but the same dormant identity architecture sits behind every operation. LAPD has one chance to identify its architect and stop the final transfer.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A common identity signature, A suppressed transmission, The architect's access key, A transfer manifest, The live control signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Gaff identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "workshop"
-                ]
+                ],
+                "unlockReasons": {
+                  "workshop": "The evidence points to Aahna \"Ash\" Ashina; locate or interview them here."
+                }
               }
             }
           ]
@@ -5192,7 +6012,10 @@
                 "clueIndex": 2,
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Luv; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: A diagnostic links the identity architecture to Dr. Soren Vale. A second detail links it to the wider conspiracy & reckoning thread, giving the team a firmer basis for the next enquiry.",
@@ -5200,7 +6023,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Luv; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -5208,7 +6034,10 @@
                 "unlocks": [
                   "warehouse"
                 ],
-                "clueIndex": 2
+                "clueIndex": 2,
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Luv; locate or interview them here."
+                }
               }
             },
             {
@@ -5219,21 +6048,30 @@
                 "text": "The workshop enquiry produces a corroborating lead. Evidence from several closed investigations converges on a covert transfer scheduled beneath the Sea Wall. The people and organisations involved appear unrelated, but the same dormant identity architecture sits behind every operation. LAPD has one chance to identify its architect and stop the final transfer.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Luv; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A common identity signature, A suppressed transmission, The architect's access key, A transfer manifest, The live control signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Luv; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Aahna \"Ash\" Ashina identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "warehouse"
-                ]
+                ],
+                "unlockReasons": {
+                  "warehouse": "The evidence points to Luv; locate or interview them here."
+                }
               }
             }
           ]
@@ -5256,7 +6094,10 @@
                 "clueIndex": 3,
                 "unlocks": [
                   "sea-wall"
-                ]
+                ],
+                "unlockReasons": {
+                  "sea-wall": "The evidence points to Dr. Soren Vale and their connection to this enquiry; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You recover and corroborate the evidence: The manifest places the final archive and its witnesses at the Sea Wall. A second detail links it to the wider conspiracy & reckoning thread, giving the team a firmer basis for the next enquiry.",
@@ -5264,7 +6105,10 @@
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
                   "sea-wall"
-                ]
+                ],
+                "unlockReasons": {
+                  "sea-wall": "The evidence points to Dr. Soren Vale and their connection to this enquiry; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The direct approach fails, but a secondary trace preserves the essential evidence. The complication costs time and draws unwanted attention.",
@@ -5272,7 +6116,10 @@
                 "unlocks": [
                   "sea-wall"
                 ],
-                "clueIndex": 3
+                "clueIndex": 3,
+                "unlockReasons": {
+                  "sea-wall": "The evidence points to Dr. Soren Vale and their connection to this enquiry; locate or interview them here."
+                }
               }
             },
             {
@@ -5283,21 +6130,30 @@
                 "text": "The warehouse enquiry produces a corroborating lead. Evidence from several closed investigations converges on a covert transfer scheduled beneath the Sea Wall. The people and organisations involved appear unrelated, but the same dormant identity architecture sits behind every operation. LAPD has one chance to identify its architect and stop the final transfer.",
                 "unlocks": [
                   "sea-wall"
-                ]
+                ],
+                "unlockReasons": {
+                  "sea-wall": "The evidence points to Dr. Soren Vale and their connection to this enquiry; locate or interview them here."
+                }
               },
               "strong": {
                 "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A common identity signature, A suppressed transmission, The architect's access key, A transfer manifest, The live control signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "sea-wall"
-                ]
+                ],
+                "unlockReasons": {
+                  "sea-wall": "The evidence points to Dr. Soren Vale and their connection to this enquiry; locate or interview them here."
+                }
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
                 "alternateText": "The direct enquiry stalls, but Luv identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "sea-wall"
-                ]
+                ],
+                "unlockReasons": {
+                  "sea-wall": "The evidence points to Dr. Soren Vale and their connection to this enquiry; locate or interview them here."
+                }
               }
             }
           ]
