@@ -5798,3 +5798,5 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .case-overlay-close{box-sizing:border-box!important;flex:0 0 56px!important;width:56px!important;min-width:56px!important;height:56px!important;min-height:56px!important;margin-left:auto!important;padding:0 0 4px!important;justify-content:center!important;border:1px solid var(--line-soft)!important;border-radius:3px!important;background:rgba(5,8,11,.98)!important;font-size:42px!important;line-height:1!important;}
 .case-detail-overlay>.case-overlay-close{position:sticky;float:right;top:0;margin-top:-15px!important;margin-right:-13px!important;margin-bottom:8px!important;}
 @media(max-width:390px){.case-overlay-close{width:56px!important;min-width:56px!important;height:56px!important;min-height:56px!important;font-size:42px!important}.case-detail-overlay>.case-overlay-close{margin-top:-13px!important;margin-right:-11px!important}}
+
+/* BUILD 0.5.404 — travel interruption deck and case dossier refinements. */
