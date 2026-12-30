@@ -5111,3 +5111,14 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .location-form input{min-height:46px}
 .location-form textarea{resize:vertical}
 .location-form #saveLocation{width:100%;margin-top:3px}
+
+
+/* BUILD 0.5.304 — location cards, alphabetical index and sector-aware creation form. */
+.location-form-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.location-form select{box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:0 9px;border:1px solid var(--line-soft);border-radius:0;background:rgba(0,0,0,.48);color:var(--text);font:500 13px Barlow,Arial,sans-serif}
+.runner-location-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.runner-location-card-details{display:grid;gap:5px;min-width:0;flex:1}
+.runner-location-card-subline{display:flex;flex-wrap:wrap;gap:5px 12px;color:var(--muted);font-size:10px;line-height:1.4}
+.runner-location-delete{flex:0 0 auto;min-height:34px;height:34px;padding:0 10px;border-color:rgba(205,65,58,.9)!important;color:#e56a62!important;background:rgba(120,25,25,.08)!important;font-size:9px;letter-spacing:1px}
+.runner-location-delete:active,.runner-location-delete:focus-visible{background:rgba(150,35,35,.2)!important}
+@media(max-width:360px){.location-form-pair{grid-template-columns:minmax(0,1fr)}}
