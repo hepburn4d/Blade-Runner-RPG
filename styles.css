@@ -5796,8 +5796,8 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 
 /* BUILD 0.5.403 — case-file close control restored to a prominent mobile target. */
 .case-overlay-close{box-sizing:border-box!important;flex:0 0 56px!important;width:56px!important;min-width:56px!important;height:56px!important;min-height:56px!important;margin-left:auto!important;padding:0 0 4px!important;justify-content:center!important;border:1px solid var(--line-soft)!important;border-radius:3px!important;background:rgba(5,8,11,.98)!important;font-size:42px!important;line-height:1!important;}
-.case-detail-overlay>.case-overlay-close{position:sticky;float:right;top:0;margin-top:-15px!important;margin-right:-13px!important;margin-bottom:8px!important;}
-@media(max-width:390px){.case-overlay-close{width:56px!important;min-width:56px!important;height:56px!important;min-height:56px!important;font-size:42px!important}.case-detail-overlay>.case-overlay-close{margin-top:-13px!important;margin-right:-11px!important}}
+.case-detail-overlay>.case-overlay-close{position:sticky;float:right;top:0;margin-top:-15px!important;margin-right:0!important;margin-bottom:8px!important;}
+@media(max-width:390px){.case-overlay-close{width:56px!important;min-width:56px!important;height:56px!important;min-height:56px!important;font-size:42px!important}.case-detail-overlay>.case-overlay-close{margin-top:-13px!important;margin-right:0!important}}
 
 /* BUILD 0.5.404 — travel interruption deck and case dossier refinements. */
 
@@ -5817,3 +5817,6 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .case-start-chase{width:100%;margin:12px 0}.case-chase-mount{min-width:0}.countdown-chase-mount{margin-top:12px}
 .br-chase-ended{padding:12px;border:1px solid var(--line);font-size:15px}
 @media(max-width:480px){.br-chase-grid{grid-template-columns:1fr}.br-chase-console{padding:11px}.br-chase-console p{font-size:15px}}
+
+/* BUILD 0.5.406 — align case close control with the right content inset. */
+.case-detail-overlay>.case-overlay-close{margin-right:0!important}
