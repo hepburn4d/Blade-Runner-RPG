@@ -1,4 +1,4 @@
-/* BUILD 0.5.415 — campaign continuity, reader-led approaches and case Heat integration. */
+/* BUILD 0.5.417 — concealed case-file discovery and staged authorisation. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations';
@@ -260,7 +260,8 @@ function closeSoloCase(p,c,pr){
 }
 function closeCase(p,c,pr){if(state.mode==='solo'){closeSoloCase(p,c,pr);return}if(state.coldCases.includes(c.id)){const cold=el('div','case-assessment-result assessment-failed');cold.append(el('strong','','COLD CASE · UNRESOLVED'),el('p','','This investigation was suspended without establishing the case. Evidence and progress have been retained.'));p.append(cold);const reopen=el('button','outline-button','REOPEN INVESTIGATION');reopen.type='button';reopen.addEventListener('click',()=>{state.coldCases=state.coldCases.filter(id=>id!==c.id);save();render()});p.append(reopen);return}const criteria=[['means','MEANS','Did the suspect have the ability and resources to commit the crime?'],['opportunity','OPPORTUNITY','Did the suspect have the chance to commit the crime?'],['motive','MOTIVE','Did the suspect have a reason to commit the crime?'],['intent','INTENT','Was the suspect in a sound state of mind?']];if(state.completed.includes(c.id)){const success=pr.caseOutcome==='success';const result=el('div','case-assessment-result '+(success?'assessment-success':'assessment-failed'));result.append(el('strong','',success?'CASE CLOSED · SUCCESS':'CASE CLOSED · FAILED'),el('p','',success?'All four burden-of-proof elements were supported by the investigation.':'One or more burden-of-proof elements were not established.'));p.append(result);return}label(p,'CASE ASSESSMENT');para(p,'Assess the evidence against each element. A case is successful only when all four are supported.');pr.assessment=pr.assessment||{};const panel=el('div','case-assessment-panel');criteria.forEach(([key,title,desc])=>{const row=el('div','case-assessment-row');row.append(el('strong','',title),el('p','',desc));const choice=el('select','case-assessment-select');choice.setAttribute('aria-label',title+' assessment');[['','NOT ASSESSED'],['supported','SUPPORTED BY EVIDENCE'],['unestablished','NOT ESTABLISHED']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;choice.append(o)});choice.value=pr.assessment[key]||'';choice.addEventListener('change',()=>{pr.assessment[key]=choice.value||null;state.progress[c.id]=pr;save();const ready=criteria.every(([k])=>!!pr.assessment[k]);done.disabled=!ready});row.append(choice);panel.append(row)});p.append(panel);const done=el('button','outline-button case-close-assessment','CLOSE CASE · RECORD ASSESSMENT');done.type='button';done.disabled=!criteria.every(([k])=>!!pr.assessment[k]);done.addEventListener('click',()=>{const success=criteria.every(([k])=>pr.assessment[k]==='supported');pr.caseOutcome=success?'success':'failed';pr.closedAt=new Date().toISOString();state.progress[c.id]=pr;state.completed.push(c.id);if(c.next)unlock(c.next);(c.discoveries||[]).forEach(d=>{if(pr.found.includes(d.clueIndex))unlock(d.caseId)});save();render()});p.append(done);const coldBtn=el('button','outline-button case-cold-button','LEAVE CASE UNRESOLVED · COLD CASE');coldBtn.type='button';coldBtn.addEventListener('click',()=>{if(!confirm('Suspend this investigation as a COLD CASE? Your progress and evidence will be preserved.'))return;state.coldCases=[...new Set([...state.coldCases,c.id])];state.progress[c.id]=pr;save();render()});p.append(coldBtn);}
 function render(){document.body.classList.toggle('case-file-open',!!state.active);if(state.mode==='solo'&&!state.active)maybeIssueChiefBriefing();const preservedScrollY=window.scrollY,preservedOverlayScroll=host.querySelector('.case-detail-overlay')?.scrollTop||0;host.replaceChildren();const mode=el('div','case-mode-switch');[['runner','GAME RUNNER'],['solo','SOLO MODE']].forEach(([v,t])=>{const b=el('button',state.mode===v?'active':'',t);b.type='button';b.setAttribute('aria-pressed',String(state.mode===v));b.addEventListener('click',()=>{if(state.mode!==v)state.lastVisit=null;state.mode=v;if(state.active&&!isUnlocked(get(state.active)||{}))state.active=null;save();render()});mode.append(b)});host.append(mode);
-const top=el('div','case-workspace-top');top.append(el('span','data-label',state.mode==='runner'?'CASE MANAGEMENT':'SOLO INVESTIGATION'),el('span','case-count',state.mode==='runner'?cases.length+' CASE FILES':availableIds().length+' / '+cases.length+' FILES AVAILABLE'));host.append(top);
+const caseCountTotal=state.mode==='solo'&&campaign.finalCaseId&&campaignProgress().stage===0?Math.max(0,cases.length-1):cases.length;
+const top=el('div','case-workspace-top');top.append(el('span','data-label',state.mode==='runner'?'CASE MANAGEMENT':'SOLO INVESTIGATION'),el('span','case-count',state.mode==='runner'?cases.length+' CASE FILES':availableIds().length+' / '+caseCountTotal+' FILES AVAILABLE'));host.append(top);
 
  if(state.mode==='solo'&&!state.chiefCaseIntroAcknowledged&&!Object.values(state.progress||{}).some(pr=>(pr.visited||[]).length||(pr.found||[]).length)){
  const intro=el('section','case-chief-intro');
@@ -289,13 +290,55 @@ const top=el('div','case-workspace-top');top.append(el('span','data-label',state
  assignments.forEach(([label,detail,title],index)=>{if(index)titles.append(document.createTextNode(' · '));const name=el('strong','',title);titles.append(name)});intro.append(titles);
  const acknowledge=el('button','outline-button case-chief-acknowledge','ACKNOWLEDGE ASSIGNMENT');acknowledge.type='button';acknowledge.addEventListener('click',()=>{state.chiefCaseIntroAcknowledged=true;save();render()});intro.append(acknowledge);host.append(intro);
 }
-const list=el('div','case-list');cases.forEach(c=>{const locked=state.mode==='solo'&&!isUnlocked(c),pr=state.progress[c.id]||{},cold=state.mode==='solo'&&state.coldCases.includes(c.id),closed=state.mode==='solo'?state.completed.includes(c.id):state.runnerClosed.includes(c.id),outcome=state.mode==='solo'?(pr.caseOutcome||'failed'):'success',status=closed?'case-closed-'+outcome:'';const b=el('button','case-list-card'+(locked?' case-redacted':'')+(cold?' case-cold':closed?' case-closed '+status:''));b.type='button';if(locked){b.disabled=true;b.append(el('strong','case-redacted-label','REDACTED'),el('small','','SEALED LAPD CASE FILE'),el('span','case-card-theme','ACCESS RESTRICTED'))}else{b.append(el('strong','',c.title),...(state.mode==='solo'?[]:[el('small','',c.subtitle)]),el('span','case-card-theme',(cold?'COLD CASE · ':closed?(state.mode==='runner'?'CASE CLOSED · ':'CASE CLOSED · '+(outcome==='success'?'SUCCESS':'FAILED')+' · '):'')+(c.theme||'CASE FILE').toUpperCase()));b.addEventListener('click',()=>{state.active=c.id;sync(c);if(state.mode==='solo'){const pr=state.progress[c.id]||(state.progress[c.id]={found:[],visited:[],sceneResults:{}}),scenes=c.scenes||[],first=scenes.find(x=>x.id===pr.activeScene)||scenes.find(x=>(c.initialSceneIds||[]).includes(x.id))||scenes[0];if(first){if(first.entryCheck&&!pr.entryChecks?.[first.id]){pr.pendingEntry=first.id}else{recordVisit(pr,first.name,false)}}}save();render()})}list.append(b)});host.append(list);
+const list=el('div','case-list');
+const dossierProgress=state.mode==='solo'?campaignProgress():{stage:3,count:3,traces:[]};
+const visibleCases=state.mode==='solo'
+ ? cases.filter(c=>c.id!==campaign.finalCaseId)
+ : [...cases];
+if(state.mode==='solo'&&dossierProgress.stage>0&&get(campaign.finalCaseId))visibleCases.push(get(campaign.finalCaseId));
+visibleCases.forEach(c=>{
+ const isDossier=state.mode==='solo'&&c.id===campaign.finalCaseId;
+ const stage=isDossier?dossierProgress.stage:3;
+ const locked=state.mode==='solo'&&!isUnlocked(c)&&!(isDossier&&stage>=3);
+ const pr=state.progress[c.id]||{},cold=state.mode==='solo'&&state.coldCases.includes(c.id);
+ const closed=state.mode==='solo'?state.completed.includes(c.id):state.runnerClosed.includes(c.id);
+ const outcome=state.mode==='solo'?(pr.caseOutcome||'failed'):'success',status=closed?'case-closed-'+outcome:'';
+ const specialClass=isDossier?' case-hidden-dossier-card'+(stage===1?' case-hidden-dossier-hunch':stage===2?' case-hidden-dossier-theory':' case-hidden-dossier-open'):'';
+ const b=el('button','case-list-card'+specialClass+(locked&&!isDossier?' case-redacted':'')+(cold?' case-cold':closed?' case-closed '+status:''));
+ b.type='button';
+ if(isDossier&&stage<3){
+  b.append(el('span','case-hidden-dossier-banner',stage===1?'HUNCH':'THEORY'),
+   el('strong','case-hidden-dossier-title','UNNUMBERED FILE'),
+   el('small','','PROVISIONAL LAPD RECORD'),
+   el('span','case-card-theme','ACCESS RESTRICTED · FURTHER CORROBORATION REQUIRED'));
+  b.addEventListener('click',()=>renderHiddenCasePreview(host,stage));
+ }else if(locked){
+  b.disabled=true;
+  b.append(el('strong','case-redacted-label','REDACTED'),el('small','','SEALED LAPD CASE FILE'),el('span','case-card-theme','ACCESS RESTRICTED'));
+ }else{
+  if(isDossier)b.append(el('span','case-hidden-dossier-banner case-hidden-dossier-open-banner','FORMAL INVESTIGATION AUTHORISED'));
+  b.append(el('strong','',c.title),...(state.mode==='solo'?[]:[el('small','',c.subtitle)]),
+   el('span','case-card-theme',(cold?'COLD CASE · ':closed?(state.mode==='runner'?'CASE CLOSED · ':'CASE CLOSED · '+(outcome==='success'?'SUCCESS':'FAILED')+' · '):'')+(c.theme||'CASE FILE').toUpperCase()));
+  b.addEventListener('click',()=>{
+   state.active=c.id;sync(c);
+   if(state.mode==='solo'){
+    const pr=state.progress[c.id]||(state.progress[c.id]={found:[],visited:[],sceneResults:{}}),scenes=c.scenes||[];
+    const first=scenes.find(x=>x.id===pr.activeScene)||scenes.find(x=>(c.initialSceneIds||[]).includes(x.id))||scenes[0];
+    if(first){if(first.entryCheck&&!pr.entryChecks?.[first.id]){pr.pendingEntry=first.id}else{recordVisit(pr,first.name,false)}}
+   }
+   save();render();
+  });
+ }
+ list.append(b);
+});
+host.append(list);
 if(state.mode==='solo'){
  const connections=[];const add=(from,to,kind='sequence')=>{if(!to||!get(to))return;const key=from+'>'+to,existing=connections.find(x=>x.key===key);if(existing){if(kind==='evidence')existing.kind='evidence';return}connections.push({key,from,to,kind,pending:!(state.progress[to]?.visited||[]).length})};
  cases.forEach(source=>{const found=state.progress[source.id]?.found||[];(source.caseLinks||[]).forEach(link=>{if(found.includes(link.clueIndex)&&state.unlocked.includes(link.caseId))add(source.id,link.caseId,'evidence')});(source.discoveries||[]).forEach(link=>{if(found.includes(link.clueIndex)&&state.unlocked.includes(link.caseId))add(source.id,link.caseId,'evidence')});if(state.completed.includes(source.id)&&source.next&&state.unlocked.includes(source.next))add(source.id,source.next,'sequence')});
- const draw=()=>{list.querySelector('.case-red-string-layer')?.remove();list.querySelectorAll('.case-string-pin').forEach(x=>x.remove());const width=list.scrollWidth,height=list.scrollHeight,ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('class','case-red-string-layer');svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('width',width);svg.setAttribute('height',height);svg.setAttribute('aria-hidden','true');const pin=(x,y,kind)=>{const node=el('i','case-string-pin case-string-pin-'+kind);node.style.left=(x-1.75)+'px';node.style.top=(y-1.75)+'px';list.append(node)};connections.forEach((edge,idx)=>{const a=list.querySelectorAll('.case-list-card')[cases.findIndex(x=>x.id===edge.from)],b=list.querySelectorAll('.case-list-card')[cases.findIndex(x=>x.id===edge.to)];if(!a||!b||a.classList.contains('case-redacted')||b.classList.contains('case-redacted'))return;const ax=a.offsetLeft,ay=a.offsetTop,aw=a.offsetWidth,ah=a.offsetHeight,bx=b.offsetLeft,by=b.offsetTop,bw=b.offsetWidth,bh=b.offsetHeight,acy=ay+ah/2,bcy=by+bh/2;const slotA=.12+((idx*0.237+0.11)%0.76),slotB=.12+(((idx+3)*0.193+0.29)%0.76);const start=bcy>=acy?{x:ax+aw*slotA,y:ay+ah}:{x:ax+aw*slotA,y:ay},end=bcy>=acy?{x:bx+bw*slotB,y:by}:{x:bx+bw*slotB,y:by+bh};const mid=(start.y+end.y)/2,path=document.createElementNS(ns,'path');path.setAttribute('d',`M ${start.x} ${start.y} C ${start.x} ${mid}, ${end.x} ${mid}, ${end.x} ${end.y}`);const colour=edge.kind==='evidence'?'green':'red';path.setAttribute('class',edge.kind==='evidence'?'case-green-string':'case-red-string');path.style.setProperty('--string-delay',idx*.08+'s');svg.append(path);pin(start.x,start.y,colour);pin(end.x,end.y,colour)});list.prepend(svg)};requestAnimationFrame(draw);window.addEventListener('resize',draw);const legend=el('div','case-string-legend');legend.append(el('span','case-string-key case-string-key-red','CASE PROGRESSION'),el('span','case-string-key case-string-key-green','CLUE-LED LINK'));host.append(legend);
+ const draw=()=>{list.querySelector('.case-red-string-layer')?.remove();list.querySelectorAll('.case-string-pin').forEach(x=>x.remove());const width=list.scrollWidth,height=list.scrollHeight,ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('class','case-red-string-layer');svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('width',width);svg.setAttribute('height',height);svg.setAttribute('aria-hidden','true');const pin=(x,y,kind)=>{const node=el('i','case-string-pin case-string-pin-'+kind);node.style.left=(x-1.75)+'px';node.style.top=(y-1.75)+'px';list.append(node)};connections.forEach((edge,idx)=>{const a=list.querySelectorAll('.case-list-card')[visibleCases.findIndex(x=>x.id===edge.from)],b=list.querySelectorAll('.case-list-card')[visibleCases.findIndex(x=>x.id===edge.to)];if(!a||!b||a.classList.contains('case-redacted')||b.classList.contains('case-redacted'))return;const ax=a.offsetLeft,ay=a.offsetTop,aw=a.offsetWidth,ah=a.offsetHeight,bx=b.offsetLeft,by=b.offsetTop,bw=b.offsetWidth,bh=b.offsetHeight,acy=ay+ah/2,bcy=by+bh/2;const slotA=.12+((idx*0.237+0.11)%0.76),slotB=.12+(((idx+3)*0.193+0.29)%0.76);const start=bcy>=acy?{x:ax+aw*slotA,y:ay+ah}:{x:ax+aw*slotA,y:ay},end=bcy>=acy?{x:bx+bw*slotB,y:by}:{x:bx+bw*slotB,y:by+bh};const mid=(start.y+end.y)/2,path=document.createElementNS(ns,'path');path.setAttribute('d',`M ${start.x} ${start.y} C ${start.x} ${mid}, ${end.x} ${mid}, ${end.x} ${end.y}`);const colour=edge.kind==='evidence'?'green':'red';path.setAttribute('class',edge.kind==='evidence'?'case-green-string':'case-red-string');path.style.setProperty('--string-delay',idx*.08+'s');svg.append(path);pin(start.x,start.y,colour);pin(end.x,end.y,colour)});list.prepend(svg)};requestAnimationFrame(draw);window.addEventListener('resize',draw);if(connections.length){const legend=el('div','case-string-legend');legend.append(el('span','case-string-key case-string-key-red','CASE PROGRESSION'),el('span','case-string-key case-string-key-green','CLUE-LED LINK'));host.append(legend)}
 }
-if(state.mode==='solo'&&!state.active)renderCampaignStatus(host);
+
+if(state.mode==='solo'&&!state.active)renderDispositionRegister(host);
 if(state.mode==='solo'){const resetAll=el('button','outline-button case-reset-all-button','RESET ALL CASE PROGRESS');resetAll.type='button';resetAll.addEventListener('click',resetAllCases);host.append(resetAll)}
 
 if(!state.active){if(state.mode==='runner')para(host,'Select a file to open its complete case and hidden truth.');else host.append(el('p','case-locked-guidance','LOCKED files can be released through case progress.'));if(state.mode==='runner'){
@@ -522,20 +565,67 @@ function campaignFindings(){
  (campaign.combinations||[]).forEach(x=>{if((x.requires||[]).length&&x.requires.every(r=>has(r.caseId,r.clueIndex)))findings.push({...x,kind:'COMBINATION'})});
  return findings;
 }
-function campaignEvidenceReady(){
- const found=campaignFindings(),weight=found.reduce((n,x)=>n+Number(x.weight||0),0);
- return found.some(x=>x.singleReveal)||weight>=Number(campaign.evidenceThreshold||3);
+function campaignRecoveredTraces(){
+ const seen=new Set();
+ return (campaign.shadowEvidence||[]).filter(x=>{
+  const key=String(x.caseId)+'|'+String(x.clueIndex);
+  if(seen.has(key))return false;
+  seen.add(key);
+  return (state.progress[x.caseId]?.found||[]).includes(x.clueIndex);
+ });
 }
-function renderCampaignStatus(parent){
- if(!campaign||!campaign.finalCaseId)return;
- const found=campaignFindings(),weight=found.reduce((n,x)=>n+Number(x.weight||0),0),direct=found.some(x=>x.singleReveal),box=el('section','case-campaign-status');
- box.append(el('span','data-label','CAMPAIGN DOSSIER · UNVERIFIED CONNECTIONS'),el('strong','',direct?'DIRECT REVELATION':weight+' / '+Number(campaign.evidenceThreshold||3)+' SHARED TRACES'));
- para(box,'Separate case files are beginning to show a pattern. One direct revelation can also open a new direction.');
- found.forEach(x=>{const item=el('article','case-campaign-finding');item.append(el('strong','',x.label||'New finding'));para(item,x.playerText||'A new connection has been recorded.');box.append(item)});
- if(state.unlocked.includes(campaign.finalCaseId))para(box,'A sealed case file has been released. The evidence is sufficient to justify a direct investigation.');
+function campaignProgress(){
+ const traces=campaignRecoveredTraces();
+ return {traces,count:traces.length,stage:Math.min(3,traces.length)};
+}
+function campaignEvidenceReady(){
+ // Only distinct recovered evidence fragments count. A direct revelation is still one trace;
+ // combinations corroborate the material but never count as extra clues.
+ return campaignRecoveredTraces().length>=3;
+}
+function renderDispositionRegister(parent){
  const ledger=Object.entries(state.dispositionLedger||{});
- if(ledger.length){const decisions=el('section','case-decision-summary');decisions.append(el('strong','','RDU DISPOSITION REGISTER'));ledger.forEach(([id,x])=>para(decisions,(x.caseTitle||id)+' · '+x.title));parent.append(decisions)}
- parent.append(box);
+ if(!ledger.length)return;
+ const decisions=el('section','case-decision-summary');
+ decisions.append(el('strong','','RDU DISPOSITION REGISTER'));
+ ledger.forEach(([id,x])=>para(decisions,(x.caseTitle||id)+' · '+x.title));
+ parent.append(decisions);
+}
+function renderHiddenCasePreview(parent,stage){
+ const traces=campaignProgress().traces,findings=campaignFindings(),dialog=el('dialog','case-hidden-preview-dialog');
+ dialog.setAttribute('aria-label',stage===1?'Unnumbered file — Hunch':'Unnumbered file — Theory');
+ const shell=el('div','case-hidden-preview-shell');
+ shell.append(el('span','data-label',stage===1?'PROVISIONAL RECORD · HUNCH':'PROVISIONAL RECORD · THEORY'));
+ shell.append(el('h2','case-hidden-preview-title','UNNUMBERED FILE'));
+ para(shell,stage===1
+  ?'An irregular record has been isolated from an investigation. The trace may be incidental, but it has been retained for review.'
+  :'A second file contains a comparable signature. The similarity is notable, but the evidence remains provisional.');
+ const material=el('section','case-hidden-preview-material');
+ material.append(el('strong','','RECOVERED MATERIAL'));
+ traces.forEach(trace=>{
+  const source=get(trace.caseId),item=el('article','case-hidden-preview-item');
+  item.append(el('small','',source?'SOURCE FILE · '+source.title.toUpperCase():'SOURCE FILE · RESTRICTED'));
+  item.append(el('strong','',trace.label||'Unclassified trace'));
+  para(item,trace.playerText||'The recovered record has been retained for comparison.');
+  material.append(item);
+ });
+ findings.filter(x=>x.kind==='COMBINATION').forEach(finding=>{
+  const item=el('article','case-hidden-preview-item case-hidden-preview-corroboration');
+  item.append(el('small','','CORROBORATING DETAIL'),el('strong','',finding.label||'Related record'));
+  para(item,finding.playerText||'The two records share a feature requiring further examination.');
+  material.append(item);
+ });
+ shell.append(material);
+ const restriction=el('div','case-hidden-preview-restriction');
+ restriction.append(el('strong','','ACCESS NOT AUTHORISED'));
+ para(restriction,'This file may be reviewed, but you cannot yet explore or investigate it without approval. Further corroboration is required.');
+ shell.append(restriction);
+ const close=el('button','outline-button case-hidden-preview-close','CLOSE FILE');
+ close.type='button';close.addEventListener('click',()=>dialog.close());
+ shell.append(close);dialog.append(shell);
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ parent.append(dialog);dialog.showModal();
 }
 function reopenLinkedColdCases(sourceCase,clueIndex){
  const links=[
@@ -629,8 +719,9 @@ function rebuildSoloUnlocks(){
    }
   });
  });
- if(campaignEvidenceReady()&&campaign.finalCaseId)allowed.add(campaign.finalCaseId);
+ if(campaign.finalCaseId){if(campaignEvidenceReady())allowed.add(campaign.finalCaseId);else allowed.delete(campaign.finalCaseId);}
  state.unlocked=[...allowed].filter(id=>get(id));
+ if(state.mode==='solo'&&campaign.finalCaseId&&state.active===campaign.finalCaseId&&!campaignEvidenceReady())state.active=null;
 }
 function resetCase(c){
  if(!confirm('Reset this case? Its clues, results and notes will be cleared. Cases unlocked by its discoveries will be relocked unless another case still provides access.'))return;
@@ -694,5 +785,5 @@ window.addEventListener('br-shift-removed',event=>{
  });
  if(changed)save();if(state.active)render();
 });
-Promise.all([fetch('./data/solo-cases.json?build=05403').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05403').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05403').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
+Promise.all([fetch('./data/solo-cases.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05417').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
 })();

@@ -5837,3 +5837,111 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .personal-history-editor-actions{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:14px}
 .personal-history-editor-actions .outline-button{margin:0!important;width:50%;height:72px;min-height:72px;flex:1 1 0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 12px}
 .personal-history-random,.personal-history-done{margin:0!important}
+
+
+/* BUILD 0.5.416 — keep approach heading on one line and choice controls aligned. */
+.case-approach-options{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+}
+.case-approach-options>strong{
+  grid-column:1/-1;
+  display:block;
+  white-space:nowrap;
+  min-width:0;
+  font-size:clamp(12px,3.2vw,16px);
+  letter-spacing:1px;
+}
+.case-approach-option{width:100%;min-width:0}
+.case-challenge-controls{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+}
+.case-challenge-controls button{
+  min-width:0;
+  width:100%;
+  padding:9px 4px;
+  font-size:clamp(9px,2.5vw,12px);
+  line-height:1.35;
+  letter-spacing:.45px;
+}
+@media(max-width:600px){
+  .case-challenge-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .case-challenge-controls button:last-child{grid-column:auto}
+}
+
+
+/* BUILD 0.5.417 — concealed, evidence-led restricted case file. */
+.case-hidden-dossier-card{
+ position:relative;
+ min-height:124px;
+ padding:12px 11px;
+ gap:7px;
+ justify-content:center;
+ align-items:flex-start;
+ text-align:left;
+ overflow:hidden;
+ border:1px solid rgba(190,164,105,.72);
+ background:linear-gradient(135deg,rgba(70,57,31,.24),rgba(5,8,11,.9) 62%),repeating-linear-gradient(0deg,transparent 0 5px,rgba(190,164,105,.025) 5px 6px);
+ box-shadow:inset 0 0 0 2px rgba(190,164,105,.07),0 3px 14px rgba(0,0,0,.25);
+}
+.case-hidden-dossier-card:before{
+ content:'RESTRICTED';
+ position:absolute;
+ right:-17px;
+ top:12px;
+ padding:3px 21px;
+ transform:rotate(35deg);
+ border:1px solid rgba(190,164,105,.55);
+ color:rgba(208,186,132,.62);
+ font:600 8px 'Barlow Condensed',Arial,sans-serif;
+ letter-spacing:1.5px;
+}
+.case-hidden-dossier-card .case-hidden-dossier-banner{
+ display:inline-block;
+ padding:4px 8px;
+ border:1px solid rgba(190,164,105,.8);
+ color:#d8c28c;
+ background:rgba(95,73,35,.27);
+ font:700 10px 'Barlow Condensed',Arial,sans-serif;
+ letter-spacing:2px;
+}
+.case-hidden-dossier-card .case-hidden-dossier-title{
+ color:#e5d7af;
+ font:600 19px 'Barlow Condensed',Arial,sans-serif;
+ letter-spacing:1.4px;
+}
+.case-hidden-dossier-card small{color:var(--muted);font-size:9px;letter-spacing:1px}
+.case-hidden-dossier-card .case-card-theme{color:#bba978;font-size:8px;letter-spacing:.8px}
+.case-hidden-dossier-card:active{border-color:#d8c28c;background:rgba(95,73,35,.28)}
+.case-hidden-dossier-open{border-color:var(--accent);background:linear-gradient(135deg,rgba(115,88,42,.26),rgba(5,8,11,.92) 68%)}
+.case-hidden-dossier-open-banner{color:#b9d1bb!important;border-color:rgba(112,167,125,.75)!important;background:rgba(44,88,53,.18)!important}
+.case-hidden-preview-dialog{
+ box-sizing:border-box;
+ width:min(540px,calc(100vw - 28px));
+ max-width:calc(100vw - 28px);
+ max-height:min(84dvh,760px);
+ padding:0;
+ border:1px solid var(--accent);
+ border-radius:0;
+ color:var(--text);
+ background:rgba(5,8,11,.99);
+ box-shadow:0 20px 70px rgba(0,0,0,.82);
+}
+.case-hidden-preview-dialog::backdrop{background:rgba(0,0,0,.84);backdrop-filter:blur(3px)}
+.case-hidden-preview-shell{max-height:min(84dvh,760px);overflow-y:auto;overscroll-behavior:contain;padding:19px 16px calc(16px + env(safe-area-inset-bottom))}
+.case-hidden-preview-shell>.data-label{display:block;color:var(--accent);font-size:10px;letter-spacing:1.5px}
+.case-hidden-preview-title{margin:8px 0 9px;color:#e5d7af;font:600 26px 'Barlow Condensed';letter-spacing:1.5px}
+.case-hidden-preview-shell>p{font-size:12px;line-height:1.6;color:var(--muted)}
+.case-hidden-preview-material{margin:18px 0}
+.case-hidden-preview-material>strong{display:block;margin-bottom:7px;color:var(--accent);font:600 11px 'Barlow Condensed';letter-spacing:1.4px}
+.case-hidden-preview-item{margin:8px 0;padding:11px;border:1px solid var(--line-soft);background:rgba(255,255,255,.025)}
+.case-hidden-preview-item small{display:block;margin-bottom:6px;color:var(--muted);font:600 9px 'Barlow Condensed';letter-spacing:1px}
+.case-hidden-preview-item strong{display:block;color:var(--text);font:600 13px 'Barlow Condensed';letter-spacing:.7px}
+.case-hidden-preview-item p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.case-hidden-preview-corroboration{border-left:2px solid var(--accent)}
+.case-hidden-preview-restriction{margin:15px 0;padding:12px;border:1px solid rgba(174,119,25,.58);background:rgba(95,73,35,.12)}
+.case-hidden-preview-restriction strong{color:#d8c28c;font:700 11px 'Barlow Condensed';letter-spacing:1px}
+.case-hidden-preview-restriction p{margin:6px 0 0;font-size:11px;line-height:1.5;color:var(--text)}
+.case-hidden-preview-close{width:100%;min-height:43px;margin-top:5px!important}
