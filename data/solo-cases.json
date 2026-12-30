@@ -8132,7 +8132,7 @@
           [
             "retire",
             "PURSUE RETIREMENT DESPITE THE CONFLICT",
-            "Proceed without resolving the contradictory evidence. This is a grave professional breach and may be wrongful.",
+            "Seek to have the subject retired despite contradictory evidence. This is an improper referral and may be a grave professional breach; it does not authorise execution.",
             "confessor-targeted"
           ]
         ]
@@ -10073,7 +10073,7 @@
           [
             "execute",
             "ENFORCE THE DISPUTED ORDER",
-            "Act on the system entry despite the officer's denial and unresolved provenance.",
+            "Attempt to enforce the disputed database entry despite the officer's denial and unresolved provenance. A database entry is not proof of a valid official order; this is an unauthorised course of action, not lawful retirement.",
             "target-order-enforced"
           ]
         ]
