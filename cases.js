@@ -113,7 +113,7 @@ function renderLocationRewards(panel,c,pr,scene){
  pr.rewardChecklist=pr.rewardChecklist||{};
  pr.rewardApplications=pr.rewardApplications||{};
  pr.rewardLocationByType=pr.rewardLocationByType||{};
- const locationRecords=Object.entries(pr.rewardApplications).filter(([id,record])=>record?.locationId===scene.id);
+ const locationRecords=Object.entries(pr.rewardApplications).filter(([,record])=>record?.locationId===scene.id);
  const legacyBundleApplied=!!(pr.conclusionResult?.rewardApplied||pr.conclusionResult?.pointsApplied);
  const finalId=c.finalScene||(c.scenes||[]).slice(-1)[0]?.id;
  const successful=pr.caseOutcome==='success'||(pr.conclusionResult&&pr.conclusionResult.tier!=='critical-failure');
@@ -206,7 +206,7 @@ function renderLocationRewards(panel,c,pr,scene){
   }
  }
  if(legacyBundleApplied)return;
- if(visibleRows||locationRecords.length)panel.append(box);
+ if(visibleRows)panel.append(box);
 }
 function renderScenePhotoEvidence(panel,c,scene){
  const photo=scene.photoEvidence;if(!photo)return;
@@ -227,7 +227,7 @@ function renderSceneAssets(panel,c,scene,pr){
   if(piece.combatants?.length&&piece.tacticId){const current=pr?.combatTactics?.[piece.tacticId];
    if(Array.isArray(current)&&current.length){const rows=el('div','case-combat-tactic-results');rows.append(el('span','data-label','ENEMY TACTICS'));current.forEach(entry=>{const row=el('p','case-combat-tactic-row');row.append(el('strong','',entry.name),document.createTextNode(' · '+entry.tactic));rows.append(row)});item.append(rows)}
    const button=el('button','outline-button case-combat-tactic-button',Array.isArray(current)&&current.length?'REROLL TACTICS':'START COMBAT · ROLL TACTICS');button.type='button';button.addEventListener('click',()=>{pr.combatTactics=pr.combatTactics||{};pr.combatTactics[piece.tacticId]=piece.combatants.map(name=>{const roll=Math.floor(Math.random()*8)+1,tactic=roll===1?'RECKLESS':roll<=4?'STRATEGIC':roll<=7?'CAREFUL':'COWARDLY';return {name,roll,tactic}});state.progress[c.id]=pr;save();render()});item.append(button);
-  }tasks.append(item)});panel.append(tasks);
+  }tasks.append(item)});if(tasks.children.length){tasks.insertBefore(el('span','data-label',state.mode==='runner'?'GAME RUNNER FIELD CHECKLIST':'LOCATION MATERIALS'),tasks.firstChild);panel.append(tasks)}
 }
 
 function isConclusionOptionKnown(option,c,pr){const scenes=c.scenes||[],visited=pr.visited||[],found=pr.found||[];const knownPeople=new Set();scenes.forEach(scene=>{if(!visited.includes(scene.name))return;(scene.npcs||[]).forEach(n=>knownPeople.add(String(n).toLowerCase()))});(c.cardRefs||[]).forEach(card=>{const scene=scenes.find(x=>{const map={apartment:['Merrily'],office:['Sander Pim'], 'lapd-tower':['Inspector Crowley'],'records-transfer':[]};return (map[x.id]||[]).includes(card.name)});if(scene&&visited.includes(scene.name))knownPeople.add(card.name.toLowerCase())});const text=String(option).toLowerCase();for(const person of [...(c.npcs||[]),...(c.cardRefs||[]).map(x=>x.name)]){const name=String(person).toLowerCase();if(name.length>2&&text.includes(name)&&!knownPeople.has(name))return false}for(const scene of scenes){if(text.includes(scene.name.toLowerCase())&&!visited.includes(scene.name))return false}for(let i=0;i<(c.clues||[]).length;i++){const clue=c.clues[i];if(clue[2]&&text.includes(String(clue[2]).toLowerCase())&&!visited.includes(String(clue[2])))return false}return true}
@@ -261,10 +261,12 @@ function renderConclusion(p,c,pr){
   const select=el('select','case-assessment-select');select.setAttribute('aria-label','Replicant or suspect disposition');
   const placeholder=el('option','','SELECT FINAL DISPOSITION');placeholder.value='';select.append(placeholder);
   br.options.forEach(([id,title,summary,flag])=>{const o=el('option','',title);o.value=id;select.append(o)});
-  const saved=pr.disposition||null;select.value=saved?.choice||'';
+  const saved=pr.disposition||null;
+  if(c.id==='the-last-light'&&pr.retirementOrderIssued&&!pr.retirementOrderRequestedAt)pr.retirementOrderRequestedAt=saved?.at||new Date().toISOString();
+  select.value=saved?.choice||'';
   const detail=el('p','case-disposition-detail');
   const updateDetail=()=>{const opt=br.options.find(x=>x[0]===select.value);detail.textContent=opt?opt[2]:saved?'Previously recorded: '+saved.title:'Choose the outcome that matches what happened in play.'};
-  updateDetail();select.addEventListener('change',updateDetail);disposition.append(select,detail);
+  updateDetail();
   const isLastLight=c.id==='the-last-light';
   const orderRequestNote=el('p','case-retirement-order-note');
   orderRequestNote.textContent='RESOURCE REQUEST · DEPUTY CHIEF · 1 SHIFT · 2 PROMOTION POINTS · CONNECTIONS CHECK. A request is not an approval.';
@@ -893,5 +895,5 @@ window.addEventListener('br-shift-removed',event=>{
  });
  if(changed)save();if(state.active)render();
 });
-Promise.all([fetch('./data/solo-cases.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05417').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
+Promise.all([fetch('./data/solo-cases.json?build=05418').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05418').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05418').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
 })();
