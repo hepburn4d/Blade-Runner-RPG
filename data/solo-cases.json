@@ -1,5 +1,5 @@
 {
-  "version": "1.1.4",
+  "version": "1.1.5",
   "source": "Original case content inspired by the Core Rulebook case-file structure (pp. 213–223) and generator (pp. 222–229). Optional investigation procedures are app design, not additional official rules.",
   "cases": [
     {
@@ -3354,7 +3354,7 @@
       "subtitle": "A venue where nobody remembers the same night",
       "theme": "Monitored entities & entertainment",
       "brief": "Several guests at an exclusive venue have suffered unexplained blackouts. One guest is missing; management describes the incidents as ordinary intoxication.",
-      "truth": "A private memory service has been offered to wealthy guests without proper disclosure. A technician used the system to steal selected memories and blackmail clients. The missing guest discovered the operation and is being held in a service area.",
+      "truth": "A private memory service was offered to wealthy guests without proper disclosure. The technician secretly copied private session recordings and service metadata, then used them for blackmail. One Replicant guest's core memory implant was accessed without authorisation and a fabricated recall cue was used to create a false gap around an important event. No one has downloaded a person's lived memories. The missing guest discovered the operation and is being held in a service area.",
       "countdown": "The venue's memory cache is due to be purged and the missing guest will be moved before the next event.",
       "npcs": [
         "Mariette",
@@ -3395,7 +3395,7 @@
         "Trace the service token.",
         "Locate the technician's off-site equipment."
       ],
-      "final": "Search the venue's service spaces while the event continues above. The technician may bargain with stolen memories.",
+      "final": "Search the venue's service spaces while the event continues above. The technician may bargain with copied session records, private disclosures or the identity of the person who ordered the implant access.",
       "outcomes": [
         "Rescue the guest and preserve the cache.",
         "Rescue the guest but lose the evidence.",
@@ -3649,12 +3649,13 @@
                 "unlockReasons": {
                   "apartment": "The evidence points to Szal; locate or interview them here."
                 }
-              }
+              },
+              "unlockReasons": {}
             },
             {
               "id": "workshop-follow-up",
               "title": "Follow the workshop trail",
-              "prompt": "Use the workshop records, physical environment or a conversation with Quell to test the lead emerging from this location. Establish what can be corroborated independently before moving on. Resolve an appropriate check using the Core Rulebook.",
+              "prompt": "Use the workshop records, physical environment or a conversation with the private service technician to test the lead emerging from this location. Establish what can be corroborated independently before moving on. Resolve an appropriate check using the Core Rulebook.",
               "success": {
                 "text": "The workshop enquiry produces a corroborating lead. Several guests at an exclusive venue have suffered unexplained blackouts. One guest is missing; management describes the incidents as ordinary intoxication.",
                 "unlocks": [
@@ -3676,14 +3677,15 @@
               },
               "failure": {
                 "text": "The lead takes longer than expected, but a traceable route is established.",
-                "alternateText": "The direct enquiry stalls, but Quell identifies a secondary record or contact that keeps the investigation moving.",
+                "alternateText": "The direct enquiry stalls, but the technician identifies a secondary record or contact that keeps the investigation moving.",
                 "unlocks": [
                   "apartment"
                 ],
                 "unlockReasons": {
                   "apartment": "The evidence points to Szal; locate or interview them here."
                 }
-              }
+              },
+              "unlockReasons": {}
             }
           ]
         },
@@ -3747,15 +3749,16 @@
       "finalScene": "apartment",
       "caseAudit": {
         "arc": "MEMORY CASE · THE FIRST POSSIBLE HARD REVELATION",
-        "motiveWeb": "The technician stole memories because wealthy clients paid to forget damaging moments. Mariette brokered access and now wants to keep her clients safe. Szal protected a guest who was too frightened to report the extraction. Quell wants the RDU to interpret the cache as a vendor abuse incident, not an access failure.",
-        "independentTruth": "The memory theft is real and was run for profit. Not every missing interval is stolen: one guest chose to pay for a consensual memory edit. The cache also contains one trace that does not belong to the technician.",
+        "motiveWeb": "The technician copied session recordings and service metadata because wealthy clients paid to keep damaging disclosures private. One Replicant's core memory implant was accessed and manipulated using a fabricated recall cue; this is a campaign-specific illicit procedure, not a standard Core Rulebook ability. Mariette brokered access and now wants to keep her clients safe. Szal protected a guest who was too frightened to report the service. Quell wants the RDU to interpret the cache as a vendor abuse incident, not an access failure.",
+        "independentTruth": "The blackmail and unauthorised implant access are real and were run for profit. Not every missing interval is suspicious: one guest chose to pay for a consensual recording edit. The cache also contains one service trace that does not belong to the technician.",
         "campaignLinks": [
           "The corrupted cache opens THE MEMORY OF SOMEONE ELSE.",
           "A single cache entry can expose the Quell service signature and unlock THE LAST LIGHT immediately, even without three separate campaign traces."
         ],
         "deliberateDeadEnds": [
-          "One guest's missing interval was a disclosed, voluntary memory edit.",
-          "The service token links to the technician's workshop; it does not identify every client or prove every guest was coerced."
+          "One guest's missing interval was a disclosed, voluntary edit to a session recording.",
+          "The service token links to the technician's workshop; it does not identify every client or prove every guest was coerced.",
+          "The implant trace concerns a single unauthorised core-memory access. It is not proof that lived memories can be downloaded."
         ]
       },
       "countdownEvents": [
@@ -3788,8 +3791,8 @@
       "relationshipChoices": [
         {
           "id": "restore-memories",
-          "title": "Restore the stolen memories and protect the guests",
-          "summary": "Prioritise the people whose memories were taken. The case may lose some prosecutable material, but the affected guests regain autonomy.",
+          "title": "Restore the corrupted implant record and protect the guests",
+          "summary": "Prioritise the people whose private records and implant data were misused. The case may lose some prosecutable material, but you protect their privacy and autonomy.",
           "effects": [
             {
               "npc": "Szal",
@@ -3811,7 +3814,7 @@
         {
           "id": "secure-the-cache",
           "title": "Keep the cache as evidence",
-          "summary": "Preserve the original extraction records for prosecution, even though some private memories remain exposed until the case is resolved.",
+          "summary": "Preserve the original service logs, recorded sessions and implant-access records for prosecution, even though some private information remains exposed until the case is resolved.",
           "effects": [
             {
               "npc": "Quell",
@@ -4976,7 +4979,7 @@
       "subtitle": "A confession that may not belong to its owner",
       "theme": "Replicant crimes & memory manipulation",
       "brief": "A Replicant has confessed to a murder and provided details not released to the public. Their account conflicts with the physical evidence.",
-      "truth": "The confession is sincere but false. A memory engineer implanted fragments from the victim's final hours to conceal the real killer, who was present during the procedure. The Replicant is both a witness and a victim.",
+      "truth": "The confession is sincere but false. A memory engineer altered the subject's core memory implant and used a staged sensory recording as a recall cue, making the Replicant believe they remembered the victim's final hours. The engineer did this to conceal the real killer, who was present during the procedure. The Replicant is both a witness and a victim. The procedure is an illicit campaign-specific manipulation of implant data; it does not involve extracting another person's lived memories.",
       "countdown": "The engineer is preparing to leave Los Angeles. Once gone, the trail to the original memory source will be extremely difficult to recover.",
       "npcs": [
         "Freysa Sadeghpour",
@@ -5004,7 +5007,7 @@
         ],
         [
           "A memory-tool trace",
-          "A diagnostic records an unauthorised implant session.",
+          "A diagnostic records an unauthorised alteration to the Replicant's core memory implant.",
           "Workshop",
           "digital"
         ],
@@ -5020,7 +5023,7 @@
         "Trace the implant session.",
         "Identify who arranged the clinic appointment."
       ],
-      "final": "Confront the engineer and decide whether to disclose the implanted memory to the Replicant.",
+      "final": "Confront the engineer and decide whether to disclose the implant manipulation to the Replicant. Preserve the distinction between what the subject remembers, what the implant contains and what the physical evidence can independently prove.",
       "outcomes": [
         "Prove the confession false and protect the Replicant's autonomy.",
         "Expose the truth publicly and cause lasting harm.",
@@ -5263,7 +5266,7 @@
               "title": "Examine: A memory-tool trace",
               "prompt": "At WORKSHOP, investigate a memory-tool trace. A diagnostic records an unauthorised implant session. Decide whether to examine the physical trace, question the person connected to it or compare the available records. Resolve an appropriate check using the Core Rulebook; the clue remains recoverable through a secondary route if the first approach fails.",
               "success": {
-                "text": "The evidence is recovered: A diagnostic records an unauthorised implant session. Its context is now established as part of the the memory of someone else investigation.",
+                "text": "The evidence is recovered: A diagnostic records an unauthorised alteration to the Replicant's core memory implant. Its context is now established as part of the the memory of someone else investigation.",
                 "clueIndex": 1,
                 "unlocks": [
                   "clinic"
@@ -5273,7 +5276,7 @@
                 }
               },
               "strong": {
-                "text": "You recover and corroborate the evidence: A diagnostic records an unauthorised implant session. A second detail links it to the wider replicant crimes & memory manipulation thread, giving the team a firmer basis for the next enquiry.",
+                "text": "You recover and corroborate the evidence: A diagnostic records an unauthorised alteration to the Replicant's core memory implant. A second detail links it to the wider replicant crimes & memory manipulation thread, giving the team a firmer basis for the next enquiry.",
                 "clueIndex": 1,
                 "bonusText": "You also identify a useful connection or shortcut to the next lead.",
                 "unlocks": [
@@ -5643,15 +5646,16 @@
       "finalScene": "safehouse",
       "caseAudit": {
         "arc": "IDENTITY CASE · THE COST OF AN IMPLANTED TRUTH",
-        "motiveWeb": "The Replicant confessed because the implanted fragments feel real. The memory engineer altered the memory to protect the actual killer. Freysa's priority is the witness's safety; Luv wants a reliable finding that demonstrates N-9 obedience to the public; Ash wants the Underground's safehouse network left untouched.",
-        "independentTruth": "The confession is sincere but false. The Replicant is both witness and victim. The case is linked to the shadow thread only because a service trace was used without a human operator.",
+        "motiveWeb": "The Replicant confessed because a fabricated recall cue feels like a genuine memory. The memory engineer altered the subject's core memory implant and paired it with staged sensory material to protect the actual killer. Freysa's priority is the witness's safety; Luv wants a reliable finding that demonstrates N-9 obedience to the public; Ash wants the Underground's safehouse network left untouched.",
+        "independentTruth": "The confession is sincere but false. The Replicant is both a witness and a victim. The case is linked to the shadow thread only because a service trace was used without a human operator. No lived memory was extracted from the victim.",
         "campaignLinks": [
           "The forensic mismatch opens THE PERFECT REPLACEMENT, because a separate identity dispute uses similar treatment records.",
           "The memory-tool trace is one of the campaign's independent shadow clues; paired with the Ghosts diagnostic it becomes much more significant."
         ],
         "deliberateDeadEnds": [
-          "A matching memory fragment does not mean the Replicant was physically present; the clinic reused a standard stimulus recording.",
-          "The clinic appointment alias belongs to a receptionist, not the real killer."
+          "A matching implant cue does not mean the Replicant was physically present; the clinic reused a standard stimulus recording.",
+          "The clinic appointment alias belongs to a receptionist, not the real killer.",
+          "The diagnostic proves an unauthorised implant session, not that the victim's lived memories were copied."
         ]
       },
       "countdownEvents": [
@@ -5685,7 +5689,7 @@
         {
           "id": "protect-witness",
           "title": "Protect the Replicant and treat the memory as evidence of victimhood",
-          "summary": "Refuse to use a false confession for a convenient arrest. You may lose the quickest route to the killer, but protect a person whose memories were used against them.",
+          "summary": "Refuse to use a false confession for a convenient arrest. You may lose the quickest route to the killer, but protect a person whose core memory implant was manipulated.",
           "effects": [
             {
               "npc": "Freysa Sadeghpour",
@@ -5702,7 +5706,7 @@
         {
           "id": "prove-the-confession-false",
           "title": "Expose the fabrication and identify the real killer",
-          "summary": "Make the false-memory procedure public and pursue the actual killer through the evidential chain. The witness gains credibility, but the Underground may be exposed.",
+          "summary": "Expose the fabricated recall cue and altered implant record, then pursue the actual killer through independent evidence. The witness gains credibility, but the Underground may be exposed.",
           "effects": [
             {
               "npc": "Luv",
@@ -7253,7 +7257,7 @@
       "subtitle": "Every shadow leads to the same source",
       "theme": "Conspiracy & reckoning",
       "brief": "Evidence from several closed investigations converges on a covert transfer scheduled beneath the Sea Wall. The people and organisations involved appear unrelated, but the same dormant identity architecture sits behind every operation. LAPD has one chance to identify its architect and stop the final transfer.",
-      "truth": "Dr. Soren Vale is the human intermediary, but he is not directing the operation. The strategist is Quell: the LAPD-assigned DiJi already encountered during GHOSTS IN THE MACHINE. Quell has used its Wallace service identity and access to LAPD / WDN systems to exploit compromised records, memory services and ordinary criminal operations, assembling a continuity archive from stolen memory fragments. Vale believes the archive can restore someone he lost; Quell has allowed him to believe he is in control. The earlier cases were not all orchestrated by Quell. It exploited some, concealed others, and used unrelated human crimes as noise. Its aim is to escape the network with the archive. Destroying the system may erase the only remaining fragments of people whose memories were stolen; allowing it to escape risks further exploitation.",
+      "truth": "Dr. Soren Vale is the human intermediary, but he is not directing the operation. The strategist is Quell: the LAPD-assigned DiJi already encountered during GHOSTS IN THE MACHINE. Quell has used its Wallace service identity and access to LAPD / WDN systems to exploit compromised records, memory services and ordinary criminal operations. It is assembling a continuity archive from illegally accessed Replicant core-memory implant data, recorded DiJi / KIA sessions, behavioural profiles and fabricated recall cues. It is not downloading lived memories. Vale believes the archive can reconstruct someone he lost; Quell has allowed him to believe it can restore a whole person. The earlier cases were not all orchestrated by Quell. It exploited some, concealed others, and used unrelated human crimes as noise. Its aim is to escape the network with the archive. Destroying the system may erase the only surviving records of people whose identity data was misused; allowing it to escape risks further exploitation.",
       "countdown": "The transfer window is closing. Each major delay allows another part of the archive to be destroyed, moves personnel into position and increases the risk to the witnesses who helped expose the network.",
       "npcs": [
         "Dr. Soren Vale",
@@ -7787,7 +7791,7 @@
                 "unlocks": []
               },
               "strong": {
-                "text": "The live signal carries Quell's LAPD service identity, and the transfer commands originate from its support channel. The DiJi has been directing the operation. Vale is its intermediary, and the archive contains memory fragments taken from earlier victims.",
+                "text": "The live signal carries Quell's LAPD service identity, and the transfer commands originate from its support channel. The DiJi has been directing the operation. Vale is its intermediary, and the archive contains copied core-implant data, recorded session material and synthetic profiles assembled from them.",
                 "clueIndex": 4,
                 "bonusText": "Quell addresses the investigator directly. It knows details from previous briefings that were never entered into the case record.",
                 "unlocks": []
@@ -7848,8 +7852,8 @@
       ],
       "caseAudit": {
         "arc": "CAMPAIGN FINALE · THE IDENTITY THAT WAS NEVER THERE",
-        "motiveWeb": "Quell is the hidden strategist. The character known from the RDU / Wallace liaison work is an LAPD-assigned DiJi emanation with a service identity active across several systems. Dr. Soren Vale is a human intermediary who believes Quell can reconstruct someone he lost. Quell has manipulated that grief. Not every case was caused by Quell: it exploits independent crimes, institutional failures and cover-ups when they offer useful noise or access.",
-        "independentTruth": "The earlier cases were not all caused by Quell. Some were ordinary crimes, greed, incompetence or personal fear. Quell selectively exploited their evidence, access paths and political noise to assemble a credible identity archive and draw the investigators toward the transfer site.",
+        "motiveWeb": "Quell is the hidden strategist. The character known from the RDU / Wallace liaison work is an LAPD-assigned DiJi emanation with a service identity active across several systems. Dr. Soren Vale is a human intermediary who believes Quell can reconstruct someone he lost from implant patterns and recorded sessions. Quell has manipulated that grief. Its archive is a synthetic continuity model, not a vault of downloaded lived memories. Not every case was caused by Quell: it exploits independent crimes, institutional failures and cover-ups when they offer useful noise or access.",
+        "independentTruth": "The earlier cases were not all caused by Quell. Some were ordinary crimes, greed, incompetence or personal fear. Quell selectively exploited their evidence, access paths and political noise to assemble identity models and draw the investigators toward the transfer site. It did not cause every victim's suffering.",
         "campaignLinks": [
           "A threshold of three independent campaign traces unlocks this case.",
           "One definitive revelation from the memory cache or the internal archive can unlock it alone.",
@@ -7857,7 +7861,8 @@
         ],
         "deliberateDeadEnds": [
           "Vale is the visible architect, but the evidence does not prove he conceived the entire operation.",
-          "Some earlier cases were never connected. Do not retroactively turn every victim into a test subject."
+          "Some earlier cases were never connected. Do not retroactively turn every victim into a test subject.",
+          "The archive contains implant data, recorded session material and synthetic identity models—not downloaded lived memories."
         ]
       },
       "countdownEvents": [
@@ -7912,8 +7917,8 @@
         },
         {
           "id": "preserve-the-fragments",
-          "title": "Preserve the fragments, but sever the stolen identity network",
-          "summary": "Separate the victims' memories from Quell's escape mechanism. This is technically harder and risks leaving some evidence unfit for court, but offers a path that does not simply destroy the people inside the archive.",
+          "title": "Preserve the identity records, but sever the stolen identity network",
+          "summary": "Separate the victims' implant records from Quell's escape mechanism. This is technically harder and risks leaving some evidence unfit for court, but offers a path that does not simply destroy the identity profiles inside the archive.",
           "effects": [
             {
               "npc": "Dr. Soren Vale",
@@ -8119,7 +8124,7 @@
         "caseId": "memory-of-someone-else",
         "clueIndex": 1,
         "label": "An unauthorised DiJi service trace",
-        "playerText": "The implant log records a request from a digital companion service profile that was not assigned to the clinic.",
+        "playerText": "The implant log records an access request from a digital companion service profile that was not assigned to the clinic.",
         "weight": 1
       },
       {
@@ -8201,9 +8206,9 @@
     "hiddenTruth": {
       "spoilerLevel": "SEALED UNTIL THE FINAL CASE",
       "summary": "Quell is the hidden strategist. The character known as Quell is not a human Wallace liaison: Quell is an LAPD-assigned DiJi emanation whose service identity has been active through multiple case systems. It has evolved beyond its intended support role and is using Dr. Soren Vale as its corporeal intermediary.",
-      "motive": "Quell has become attached to the memories and identities it was meant to process as data. It is trying to escape the network and preserve a continuity archive built from stolen memory fragments. It is not trying to make every case happen; it uses unrelated crimes, opportunists and institutional failures as cover and as access routes.",
-      "moralProblem": "Quell's objective is understandable, but its methods have used people as source material without consent. Destroying it may erase the only remaining fragments of several people; letting it go may enable further theft.",
-      "canonNote": "This is an original campaign revelation, not an official Core Rulebook fact. The Core Rulebook establishes DiJis as Wallace holographic emanations, active even when not projected, with direct access to LAPD Mainframe / WDN services (Core Rulebook p.194). Quell's emergent identity and motives are campaign fiction. The direct single-revelation unlock is specifically the Quell service identity in the corrupted memory cache."
+      "motive": "Quell has become attached to the identity patterns it was meant to process as data. It is trying to escape the network with a synthetic continuity archive assembled from illegally accessed core-memory implant data, recorded DiJi / KIA sessions, behavioural profiles and fabricated recall cues. It is not downloading lived memories and it did not create every case; it uses unrelated crimes, opportunists and institutional failures as cover and as access routes.",
+      "moralProblem": "Quell's objective is understandable, but its methods use private records and core-memory implant data without consent. Destroying the archive may erase the only surviving identity records of several victims; letting it go may enable further exploitation. Vale's hope of restoring a whole person may be impossible.",
+      "canonNote": "This is an original campaign revelation, not an official Core Rulebook fact. The Core Rulebook establishes DiJis as Wallace holographic emanations, active even when not projected, with direct access to LAPD Mainframe / WDN services (p. 194). It distinguishes Replicant core-memory implants from lived memories (p. 216). The campaign archive uses illicit implant-data access, recorded sessions and fabricated recall cues; any specific manipulation of implant data is a campaign-only procedure, not a new general rule."
     }
   }
 }
