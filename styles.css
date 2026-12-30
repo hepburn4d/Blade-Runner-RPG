@@ -5587,3 +5587,7 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 .case-suggested-checks p{margin:5px 0 0!important;font-size:10px!important;line-height:1.4!important}
 @media(max-width:390px){.case-approach-options{grid-template-columns:1fr}.case-location-count{font-size:8px}}
 @media(min-width:651px){.case-detail-overlay{padding-left:24px;padding-right:24px}}
+
+/* BUILD 0.5.375 — separated case status and less congested case-board pins. */
+.case-string-pin{width:3.5px;height:3.5px;box-sizing:border-box;border-width:.5px}
+.case-runner-close-button{margin-top:24px!important;width:100%;min-height:42px;letter-spacing:1.5px}
