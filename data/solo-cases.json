@@ -597,7 +597,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The engineer is alive and hiding after discovering an autonomous system is using archived behavioural profiles to impersonate staff. A colleague has been keeping the credentials active to buy time, not to aid the system.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: Badge reader residue, A repeated phrase, Maintenance diagnostic, A personal message. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "workshop"
@@ -661,7 +661,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The engineer is alive and hiding after discovering an autonomous system is using archived behavioural profiles to impersonate staff. A colleague has been keeping the credentials active to buy time, not to aid the system.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: Badge reader residue, A repeated phrase, Maintenance diagnostic, A personal message. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "nightclub"
@@ -930,7 +930,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The Replicant sought help from an underground escape network. A broker sold their identity trail to a trafficking group, allowing both sides to claim the person. The missing person is hiding, but the network's safe route is compromised.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: An empty restraint point, A coded payment, A manifest discrepancy, A frightened intermediary. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "bar"
@@ -1022,7 +1022,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The Replicant sought help from an underground escape network. A broker sold their identity trail to a trafficking group, allowing both sides to claim the person. The missing person is hiding, but the network's safe route is compromised.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: An empty restraint point, A coded payment, A manifest discrepancy, A frightened intermediary. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "warehouse"
@@ -1274,7 +1274,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The technician reported a dangerous fault. A supervisor concealed the warning to avoid a costly shutdown, then altered the maintenance log to make the technician appear responsible. The blackout was caused by a neglected component failure.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A fused component, A maintenance note, A worker's testimony. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "office"
@@ -1338,7 +1338,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The technician reported a dangerous fault. A supervisor concealed the warning to avoid a costly shutdown, then altered the maintenance log to make the technician appear responsible. The blackout was caused by a neglected component failure.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A fused component, A maintenance note, A worker's testimony. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "power-plant"
@@ -1607,7 +1607,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The executive is human. A medical crisis and memory treatment caused genuine changes in behaviour. A security adviser exploited the family's concern to conceal financial fraud; there is no replacement, but there is a real conspiracy.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "office"
@@ -1671,7 +1671,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The executive is human. A medical crisis and memory treatment caused genuine changes in behaviour. A security adviser exploited the family's concern to conceal financial fraud; there is no replacement, but there is a real conspiracy.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "courthouse"
@@ -1735,7 +1735,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The executive is human. A medical crisis and memory treatment caused genuine changes in behaviour. A security adviser exploited the family's concern to conceal financial fraud; there is no replacement, but there is a real conspiracy.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "private-security-office"
@@ -1771,7 +1771,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The executive is human. A medical crisis and memory treatment caused genuine changes in behaviour. A security adviser exploited the family's concern to conceal financial fraud; there is no replacement, but there is a real conspiracy.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "asset-registry"
@@ -1796,7 +1796,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The executive is human. A medical crisis and memory treatment caused genuine changes in behaviour. A security adviser exploited the family's concern to conceal financial fraud; there is no replacement, but there is a real conspiracy.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "asset-registry"
@@ -1832,7 +1832,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The executive is human. A medical crisis and memory treatment caused genuine changes in behaviour. A security adviser exploited the family's concern to conceal financial fraud; there is no replacement, but there is a real conspiracy.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "executive-residence-annex"
@@ -1857,7 +1857,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The executive is human. A medical crisis and memory treatment caused genuine changes in behaviour. A security adviser exploited the family's concern to conceal financial fraud; there is no replacement, but there is a real conspiracy.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "executive-residence-annex"
@@ -1892,7 +1892,7 @@
                 "unlocks": []
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The executive is human. A medical crisis and memory treatment caused genuine changes in behaviour. A security adviser exploited the family's concern to conceal financial fraud; there is no replacement, but there is a real conspiracy.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": []
               },
@@ -2129,7 +2129,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The journalist is alive and hiding. Their source fabricated part of the story to draw attention away from a genuine but narrower procurement scandal. The editor is withholding the final edition to protect the source.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: An unfinished layout, A meeting receipt, A procurement record, A witness statement. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "bar"
@@ -2193,7 +2193,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The journalist is alive and hiding. Their source fabricated part of the story to draw attention away from a genuine but narrower procurement scandal. The editor is withholding the final edition to protect the source.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: An unfinished layout, A meeting receipt, A procurement record, A witness statement. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "courthouse"
@@ -2463,7 +2463,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A private memory service has been offered to wealthy guests without proper disclosure. A technician used the system to steal selected memories and blackmail clients. The missing guest discovered the operation and is being held in a service area.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A repeated gap, A service token, A corrupted cache. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "workshop"
@@ -2527,7 +2527,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A private memory service has been offered to wealthy guests without proper disclosure. A technician used the system to steal selected memories and blackmail clients. The missing guest discovered the operation and is being held in a service area.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A repeated gap, A service token, A corrupted cache. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "apartment"
@@ -2547,27 +2547,27 @@
           "id": "apartment",
           "name": "APARTMENT",
           "short": "Apartment investigation",
-          "overview": "The apartment is a quiet address connected to the venue's service trail. Szal may know why the technician kept a copy of the cache away from the club, and whether that copy is still safe.",
+          "overview": "The apartment is a quiet address connected to the nightclub's private service bookings. Szal has kept a copy of a service record away from the venue; the team must establish whether it can lead to the technician without exposing the guests whose memories were taken.",
           "npcs": [
             "Szal"
           ],
           "actions": [
             {
               "id": "apartment-lead",
-              "title": "Pursue the next lead",
-              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "title": "Trace the private service record",
+              "prompt": "Examine the copy Szal retained and establish how it connects the nightclub to the private technician. Compare its dates and service identifiers with the token recovered at the venue. Resolve an appropriate check using the Core Rulebook.",
               "success": {
-                "text": "You establish the next lead.",
+                "text": "The service record confirms that the technician maintained equipment away from the nightclub. It provides a traceable route to the service area without identifying the affected guests.",
                 "unlocks": []
               },
               "strong": {
-                "text": "You establish the next lead and uncover an additional useful detail.",
+                "text": "You verify the record against the nightclub's service token and establish the technician's off-site maintenance route. The copy is preserved without exposing the guests' private information.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": []
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
-                "alternateText": "A contact or record provides a way forward.",
+                "alternateText": "The copy cannot be authenticated on its own, but Szal identifies a second record that can be compared with the nightclub's service token.",
                 "unlocks": []
               }
             }
@@ -2868,7 +2868,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "warehouse"
@@ -2932,7 +2932,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "office"
@@ -2996,7 +2996,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "pump-control-station"
@@ -3032,7 +3032,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "maintenance-barge"
@@ -3057,7 +3057,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "maintenance-barge"
@@ -3093,7 +3093,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "floodgate-access"
@@ -3118,7 +3118,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "floodgate-access"
@@ -3154,7 +3154,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "submerged-service-tunnel"
@@ -3179,7 +3179,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "submerged-service-tunnel"
@@ -3215,7 +3215,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "pressure-chamber"
@@ -3240,7 +3240,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "pressure-chamber"
@@ -3277,7 +3277,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "sea-wall-floodgate-return"
@@ -3590,7 +3590,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The confession is sincere but false. A memory engineer implanted fragments from the victim's final hours to conceal the real killer, who was present during the procedure. The Replicant is both a witness and a victim.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "workshop"
@@ -3654,7 +3654,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The confession is sincere but false. A memory engineer implanted fragments from the victim's final hours to conceal the real killer, who was present during the procedure. The Replicant is both a witness and a victim.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "clinic"
@@ -3718,7 +3718,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The confession is sincere but false. A memory engineer implanted fragments from the victim's final hours to conceal the real killer, who was present during the procedure. The Replicant is both a witness and a victim.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "memory-archive"
@@ -3754,7 +3754,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The confession is sincere but false. A memory engineer implanted fragments from the victim's final hours to conceal the real killer, who was present during the procedure. The Replicant is both a witness and a victim.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "forensic-lab"
@@ -3779,7 +3779,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The confession is sincere but false. A memory engineer implanted fragments from the victim's final hours to conceal the real killer, who was present during the procedure. The Replicant is both a witness and a victim.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "forensic-lab"
@@ -3815,7 +3815,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The confession is sincere but false. A memory engineer implanted fragments from the victim's final hours to conceal the real killer, who was present during the procedure. The Replicant is both a witness and a victim.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "safehouse"
@@ -3840,7 +3840,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: The confession is sincere but false. A memory engineer implanted fragments from the victim's final hours to conceal the real killer, who was present during the procedure. The Replicant is both a witness and a victim.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A forensic mismatch, A memory-tool trace, A clinic appointment. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "safehouse"
@@ -3860,27 +3860,27 @@
           "id": "safehouse",
           "name": "SAFEHOUSE",
           "short": "Safehouse investigation",
-          "overview": "The safehouse is the first place where the subject can speak without the clinic or broker controlling the conversation. Freysa can help protect the subject while the investigators establish what they remember independently.",
+          "overview": "The safehouse offers the Replicant a place to speak beyond the clinic's influence. The confession remains sincere, but the physical mismatch and implant trace leave open the possibility that parts of the memory were placed there. Freysa is focused on keeping the witness safe while the team verifies the account.",
           "npcs": [
             "Freysa Sadeghpour"
           ],
           "actions": [
             {
               "id": "safehouse-lead",
-              "title": "Pursue the next lead",
-              "prompt": "Use the location, its people and available records to establish the next step. Resolve an appropriate check using the Core Rulebook.",
+              "title": "Reconstruct the witness's account",
+              "prompt": "Speak with the Replicant away from the clinic and compare their recollection with the forensic mismatch and implant-session trace. Do not treat a recovered memory as proof by itself; establish which details can be independently corroborated. Resolve an appropriate check using the Core Rulebook.",
               "success": {
-                "text": "You establish the next lead.",
+                "text": "The witness separates what they remember directly from the fragments they cannot place. Their account gives the team a specific detail to test against the physical evidence.",
                 "unlocks": []
               },
               "strong": {
-                "text": "You establish the next lead and uncover an additional useful detail.",
+                "text": "The witness identifies a detail that can be independently checked and agrees to preserve the account under protection. The investigators now have a way to test the confession without relying on the memory alone.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": []
               },
               "failure": {
                 "text": "The first approach is blocked, but a secondary source indicates another route.",
-                "alternateText": "A contact or record provides a way forward.",
+                "alternateText": "The interview becomes too distressing to continue, but Freysa secures a separate route to corroboration through the clinic or forensic record.",
                 "unlocks": []
               }
             }
@@ -4170,7 +4170,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "courthouse"
@@ -4234,7 +4234,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "office"
@@ -4298,7 +4298,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "records-annex"
@@ -4334,7 +4334,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "evidence-intake"
@@ -4359,7 +4359,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "evidence-intake"
@@ -4395,7 +4395,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "internal-review-suite"
@@ -4420,7 +4420,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "internal-review-suite"
@@ -4456,7 +4456,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "secure-interview-room"
@@ -4481,7 +4481,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "secure-interview-room"
@@ -4517,7 +4517,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "archive-sublevel"
@@ -4542,7 +4542,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "archive-sublevel"
@@ -4578,7 +4578,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "communications-hub"
@@ -4603,7 +4603,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "communications-hub"
@@ -4639,7 +4639,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "parking-structure"
@@ -4664,7 +4664,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "parking-structure"
@@ -4700,7 +4700,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "commissioner-s-office"
@@ -4725,7 +4725,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "commissioner-s-office"
@@ -4761,7 +4761,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "evidence-transfer-bay"
@@ -4786,7 +4786,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "evidence-transfer-bay"
@@ -4823,7 +4823,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A signature anomaly, A sealed complaint, A witness in records. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "The next location is identified more quickly.",
                 "unlocks": [
                   "lapd-tower-archive-return"
@@ -5094,7 +5094,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: Dr. Soren Vale, a former identity-systems architect who now operates through a network of proxies, has been using compromised records, memory services and corporate intermediaries to build a covert identity exchange. The earlier cases were not all directly orchestrated by Vale, but their evidence and cover-ups were exploited to conceal the network. Vale intends to erase the remaining audit trail and disappear during the transfer.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A common identity signature, A suppressed transmission, The architect's access key, A transfer manifest, The live control signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "independent-sentinel"
@@ -5158,7 +5158,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: Dr. Soren Vale, a former identity-systems architect who now operates through a network of proxies, has been using compromised records, memory services and corporate intermediaries to build a covert identity exchange. The earlier cases were not all directly orchestrated by Vale, but their evidence and cover-ups were exploited to conceal the network. Vale intends to erase the remaining audit trail and disappear during the transfer.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A common identity signature, A suppressed transmission, The architect's access key, A transfer manifest, The live control signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "workshop"
@@ -5222,7 +5222,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: Dr. Soren Vale, a former identity-systems architect who now operates through a network of proxies, has been using compromised records, memory services and corporate intermediaries to build a covert identity exchange. The earlier cases were not all directly orchestrated by Vale, but their evidence and cover-ups were exploited to conceal the network. Vale intends to erase the remaining audit trail and disappear during the transfer.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A common identity signature, A suppressed transmission, The architect's access key, A transfer manifest, The live control signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "warehouse"
@@ -5286,7 +5286,7 @@
                 ]
               },
               "strong": {
-                "text": "The enquiry produces a corroborating lead and an additional detail that narrows the next step: Dr. Soren Vale, a former identity-systems architect who now operates through a network of proxies, has been using compromised records, memory services and corporate intermediaries to build a covert identity exchange. The earlier cases were not all directly orchestrated by Vale, but their evidence and cover-ups were exploited to conceal the network. Vale intends to erase the remaining audit trail and disappear during the transfer.",
+                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A common identity signature, A suppressed transmission, The architect's access key, A transfer manifest, The live control signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
                 "bonusText": "You gain a clearer picture of what awaits.",
                 "unlocks": [
                   "sea-wall"
