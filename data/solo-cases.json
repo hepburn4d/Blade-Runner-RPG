@@ -391,10 +391,26 @@
             }
           ],
           "requiresClues": [
+            2
+          ],
+          "unlockLead": "The first corroborated lead is enough to justify an early visit to RECORDS-TRANSFER OFFICE; further evidence can sharpen the approach.",
+          "riskLevel": "high",
+          "riskReason": "The records contractor may attempt to destroy evidence or flee once confronted.",
+          "riskAwarenessClues": [
             2,
             3
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate RECORDS-TRANSFER OFFICE: A supply ledger + Archive access trace."
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         }
       ]
     },
@@ -798,10 +814,26 @@
             }
           ],
           "requiresClues": [
-            0,
+            0
+          ],
+          "unlockLead": "The first corroborated lead is enough to justify an early visit to NIGHTCLUB; further evidence can sharpen the approach.",
+          "riskLevel": "high",
+          "riskReason": "Staff may be operating under an active impersonation system; the venue is monitored.",
+          "riskAwarenessClues": [
+            1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate NIGHTCLUB: Badge reader residue + Maintenance diagnostic."
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         }
       ],
       "initialSceneIds": [
@@ -1208,10 +1240,26 @@
             }
           ],
           "requiresClues": [
+            1
+          ],
+          "unlockLead": "The first corroborated lead is enough to justify an early visit to WAREHOUSE; further evidence can sharpen the approach.",
+          "riskLevel": "high",
+          "riskReason": "The manifest and broker connection indicate an organised trafficking operation with armed protection.",
+          "riskAwarenessClues": [
             1,
             3
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate WAREHOUSE: A coded payment + A frightened intermediary."
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         }
       ],
       "initialSceneIds": [
@@ -1568,7 +1616,24 @@
             0,
             1
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate POWER PLANT: A fused component + A maintenance note."
+          "unlockLead": "The combined evidence now establishes a reason to investigate POWER PLANT: A fused component + A maintenance note.",
+          "riskLevel": "high",
+          "riskReason": "The supervisor may destroy the altered maintenance record and has control of the plant security response.",
+          "riskAwarenessClues": [
+            1,
+            2
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         }
       ],
       "initialSceneIds": [
@@ -2070,7 +2135,23 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate PRIVATE SECURITY OFFICE: Treatment records + A concealed transfer."
+          "unlockLead": "The combined evidence now establishes a reason to investigate PRIVATE SECURITY OFFICE: Treatment records + A concealed transfer.",
+          "riskLevel": "high",
+          "riskReason": "Private security personnel are on site and may obstruct access or detain investigators.",
+          "riskAwarenessClues": [
+            2
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         },
         {
           "id": "asset-registry",
@@ -2192,7 +2273,24 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate EXECUTIVE RESIDENCE ANNEX: A changed routine + Treatment records + A concealed transfer."
+          "unlockLead": "The combined evidence now establishes a reason to investigate EXECUTIVE RESIDENCE ANNEX: A changed routine + Treatment records + A concealed transfer.",
+          "riskLevel": "high",
+          "riskReason": "The adviser is likely to be present with private security; this may become an arrest or confrontation.",
+          "riskAwarenessClues": [
+            1,
+            2
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         }
       ],
       "initialSceneIds": [
@@ -2580,7 +2678,23 @@
             0,
             1
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate COURTHOUSE: An unfinished layout + A meeting receipt."
+          "unlockLead": "The combined evidence now establishes a reason to investigate COURTHOUSE: An unfinished layout + A meeting receipt.",
+          "riskLevel": "high",
+          "riskReason": "The procurement trail reaches a politically protected office; expect security and obstruction.",
+          "riskAwarenessClues": [
+            2
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         }
       ],
       "initialSceneIds": [
@@ -2962,7 +3076,23 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate APARTMENT: A repeated gap + A service token + A corrupted cache."
+          "unlockLead": "The combined evidence now establishes a reason to investigate APARTMENT: A repeated gap + A service token + A corrupted cache.",
+          "riskLevel": "high",
+          "riskReason": "The technician may be protecting stolen memory data and could attempt to destroy the cache or escape.",
+          "riskAwarenessClues": [
+            2
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         }
       ],
       "initialSceneIds": [
@@ -3805,7 +3935,24 @@
             2,
             3
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate SUBMERGED SERVICE TUNNEL: A cut safety line + A revised shift sheet + A delivery record + A survivor's signal."
+          "unlockLead": "The combined evidence now establishes a reason to investigate SUBMERGED SERVICE TUNNEL: A cut safety line + A revised shift sheet + A delivery record + A survivor's signal.",
+          "riskLevel": "high",
+          "riskReason": "The route is flooded and unstable; an immediate rescue or hazardous encounter is possible.",
+          "riskAwarenessClues": [
+            0,
+            3
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         },
         {
           "id": "pressure-chamber",
@@ -3858,7 +4005,24 @@
             2,
             3
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate PRESSURE CHAMBER: A cut safety line + A revised shift sheet + A delivery record + A survivor's signal."
+          "unlockLead": "The combined evidence now establishes a reason to investigate PRESSURE CHAMBER: A cut safety line + A revised shift sheet + A delivery record + A survivor's signal.",
+          "riskLevel": "high",
+          "riskReason": "The chamber may contain trapped workers and a hostile contractor presence; prepare for a rescue under pressure.",
+          "riskAwarenessClues": [
+            0,
+            2
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         },
         {
           "id": "sea-wall-floodgate-return",
@@ -3903,7 +4067,24 @@
                 "alternateText": "A manual release can still be reached from the maintenance walkway."
               }
             }
-          ]
+          ],
+          "riskLevel": "high",
+          "riskReason": "Security has tightened around the floodgate and the access panel may be guarded.",
+          "riskAwarenessClues": [
+            0,
+            1
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         }
       ],
       "initialSceneIds": [
@@ -4558,7 +4739,24 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate SAFEHOUSE: A forensic mismatch + A memory-tool trace + A clinic appointment."
+          "unlockLead": "The combined evidence now establishes a reason to investigate SAFEHOUSE: A forensic mismatch + A memory-tool trace + A clinic appointment.",
+          "riskLevel": "high",
+          "riskReason": "The memory engineer or their agents may attempt to silence the witness; protect the subject.",
+          "riskAwarenessClues": [
+            1,
+            2
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         }
       ],
       "initialSceneIds": [
@@ -5725,7 +5923,25 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate COMMISSIONER'S OFFICE: A signature anomaly + A sealed complaint + A witness in records."
+          "unlockLead": "The combined evidence now establishes a reason to investigate COMMISSIONER'S OFFICE: A signature anomaly + A sealed complaint + A witness in records.",
+          "riskLevel": "high",
+          "riskReason": "The commissioner is a potential confrontation point; the chain of command may turn hostile.",
+          "riskAwarenessClues": [
+            0,
+            1,
+            2
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         },
         {
           "id": "evidence-transfer-bay",
@@ -5777,7 +5993,24 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate EVIDENCE TRANSFER BAY: A signature anomaly + A sealed complaint + A witness in records."
+          "unlockLead": "The combined evidence now establishes a reason to investigate EVIDENCE TRANSFER BAY: A signature anomaly + A sealed complaint + A witness in records.",
+          "riskLevel": "high",
+          "riskReason": "The evidence transfer may be intercepted by officers acting on the false order.",
+          "riskAwarenessClues": [
+            0,
+            2
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         },
         {
           "id": "lapd-tower-archive-return",
@@ -5828,7 +6061,25 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate LAPD TOWER · SEALED ARCHIVE RETURN: A signature anomaly + A sealed complaint + A witness in records."
+          "unlockLead": "The combined evidence now establishes a reason to investigate LAPD TOWER · SEALED ARCHIVE RETURN: A signature anomaly + A sealed complaint + A witness in records.",
+          "riskLevel": "high",
+          "riskReason": "The sealed archive is under heightened security; expect guards and an active access response.",
+          "riskAwarenessClues": [
+            0,
+            1,
+            2
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         }
       ],
       "initialSceneIds": [
@@ -6329,7 +6580,23 @@
             1,
             2
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate WAREHOUSE: A common identity signature + A suppressed transmission + The architect's access key."
+          "unlockLead": "The combined evidence now establishes a reason to investigate WAREHOUSE: A common identity signature + A suppressed transmission + The architect's access key.",
+          "riskLevel": "high",
+          "riskReason": "The transfer manifest places security personnel at the staging site.",
+          "riskAwarenessClues": [
+            3
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         },
         {
           "id": "sea-wall",
@@ -6389,7 +6656,24 @@
             2,
             3
           ],
-          "unlockLead": "The combined evidence now establishes a reason to investigate SEA WALL: A common identity signature + A suppressed transmission + The architect's access key + A transfer manifest."
+          "unlockLead": "The combined evidence now establishes a reason to investigate SEA WALL: A common identity signature + A suppressed transmission + The architect's access key + A transfer manifest.",
+          "riskLevel": "high",
+          "riskReason": "The final transfer is underway and Dr. Soren Vale is present. Arrest or confrontation is likely.",
+          "riskAwarenessClues": [
+            2,
+            3
+          ],
+          "entryCheck": {
+            "type": "approach",
+            "prompt": "Choose how to approach the location. Resolve an appropriate check using the Core Rulebook. A failed approach may trigger an immediate complication, chase or encounter.",
+            "skillOptions": [
+              "Manipulation",
+              "Connections",
+              "Stealth",
+              "Observation"
+            ],
+            "failureEvent": "Your approach is compromised. The opposition reacts: the Game Runner should trigger an appropriate event, encounter or chase using the location's situation."
+          }
         }
       ]
     }
