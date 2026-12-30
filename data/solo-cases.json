@@ -919,9 +919,7 @@
               }
             }
           ],
-          "requiresClues": [
-            2
-          ],
+          "requiresClues": [],
           "unlockLead": "The workshop diagnostic reveals a second active identity profile. Its relay record points to the Nightclub's staff system, where Jelle Schylar is listed as the account contact. The investigators can now test whether the profile is being echoed through the staff.",
           "riskLevel": "high",
           "riskReason": "Staff may be operating under an active impersonation system; the venue is monitored.",
@@ -7128,7 +7126,7 @@
             0,
             2
           ],
-          "unlockLead": "The dormant credential trail now has independent support from the sealed complaint or the records witness. Return to the sealed archive to recover the original transfer record before it is moved.",
+          "unlockLead": "The records witness is now corroborated by either the Tower signature anomaly or the sealed complaint. That gives the team a defensible reason to return to the sealed archive before the original transfer record is moved.",
           "riskLevel": "high",
           "riskReason": "The sealed archive is under heightened security; expect guards and an active access response.",
           "riskAwarenessClues": [
