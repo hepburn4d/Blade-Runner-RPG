@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.1.0",
+  "templateType": "blade-runner-solo-case",
+  "case": {
+    "id": "unique-kebab-case-id",
+    "title": "CASE TITLE",
+    "subtitle": "Short mobile-friendly hook",
+    "theme": "Investigation theme",
+    "brief": "Player-facing opening briefing. Keep concise; split longer details into revealable blocks.",
+    "truth": "Game Runner-only solution. Never display in Solo mode.",
+    "countdown": "What changes as shifts pass. Ensure the investigation remains completable within seven days.",
+    "npcs": [
+      {
+        "name": "NPC name",
+        "role": "Role",
+        "appearance": "",
+        "goal": "",
+        "knowledge": "",
+        "lies": "",
+        "cardRef": null
+      }
+    ],
+    "locations": [
+      {
+        "name": "Location name",
+        "purpose": "",
+        "shiftCost": 1,
+        "actions": [
+          "Search",
+          "Interview"
+        ],
+        "checks": [
+          {
+            "skill": "",
+            "purpose": "Use official Core Rulebook check; do not invent a difficulty."
+          }
+        ],
+        "clueIds": [
+          "clue-01"
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "id": "clue-01",
+        "title": "Clue title",
+        "playerText": "Text revealed after discovery",
+        "location": "Location name",
+        "discoveryMethod": "physical|witness|document|digital|media",
+        "prerequisites": [],
+        "alternativeRoutes": []
+      }
+    ],
+    "leads": [
+      {
+        "text": "Short lead",
+        "targetLocation": "Location name",
+        "clueIds": [
+          "clue-01"
+        ]
+      }
+    ],
+    "discoveries": [
+      {
+        "caseId": "another-case-id",
+        "clueIndex": 0,
+        "trigger": "Player-facing discovery condition"
+      }
+    ],
+    "final": "Final confrontation and possible approaches",
+    "outcomes": [
+      "Outcome one",
+      "Outcome two"
+    ],
+    "next": null,
+    "pacing": {
+      "maxDays": 7,
+      "shiftsPerDay": 4,
+      "locationCosts": {
+        "Location name": 1
+      }
+    },
+    "mapScenes": [],
+    "cardRefs": [],
+    "newspaperRefs": [],
+    "hypothesisQuestions": [
+      "What happened?",
+      "Who was responsible?",
+      "What evidence supports the conclusion?"
+    ],
+    "tags": [
+      "SOLO CASES"
+    ]
+  },
+  "notes": {
+    "playerFacing": "brief, leads, location descriptions and clue text only",
+    "gameRunnerOnly": "truth, countdown, NPC secrets, hidden clue information and outcomes",
+    "timeBudget": "Each location visit costs 1 or 2 shifts. Keep the planned mandatory route within 28 shifts (seven days at four shifts per day). Offer alternative clue routes; never require every location.",
+    "rules": "Use Core Rulebook mechanics and page references. Do not invent target numbers or checks. Clearly label optional app procedures."
+  }
+}
