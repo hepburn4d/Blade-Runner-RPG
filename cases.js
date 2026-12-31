@@ -501,7 +501,7 @@ if(state.mode==='solo'){
 }
 
 // Disposition history remains stored, but the redundant register panel is hidden.
-if(state.mode==='solo'&&!state.active)host.append(el('p','case-locked-guidance','LOCKED files can be released through case progress.'));
+if(state.mode==='solo'&&!state.active)host.append(el('p','case-locked-guidance','LOCKED files open through case progress.'));
 if(state.mode==='solo'){const resetAll=el('button','outline-button case-reset-all-button','RESET ALL CASE PROGRESS');resetAll.type='button';resetAll.addEventListener('click',resetAllCases);host.append(resetAll)}
 
 if(!state.active){if(state.mode==='runner')para(host,'Select a file to open its complete case and hidden truth.');if(state.mode==='runner'){
