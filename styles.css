@@ -7678,3 +7678,25 @@ body.br-dialog-scroll-locked{
   stroke:none;
   filter:drop-shadow(0 0 4px rgba(135,233,243,.95)) drop-shadow(0 0 9px rgba(135,233,243,.62));
 }
+
+
+/* BUILD 0.5.505 — crisp shallow route bends and compact ETA label. */
+.city-map-route-line{
+  stroke-linejoin:miter;
+  stroke-linecap:butt;
+}
+.city-map-route-eta rect{
+  fill:rgba(3,12,15,.94);
+  stroke:rgba(135,233,243,.92);
+  stroke-width:2;
+  vector-effect:non-scaling-stroke;
+}
+.city-map-route-eta text{
+  fill:#e5fcff;
+  font-family:'Barlow Condensed',Arial,sans-serif;
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-anchor:middle;
+  pointer-events:none;
+}
