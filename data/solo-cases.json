@@ -17,7 +17,7 @@
       ],
       "locations": [
         "Apartment",
-        "Street Store",
+        "Office",
         "LAPD Tower",
         "Records-Transfer Office"
       ],
@@ -303,7 +303,7 @@
         },
         {
           "id": "office",
-          "name": "STREET STORE",
+          "name": "OFFICE",
           "short": "A supplier who knows the city's unofficial routes",
           "overview": "A narrow parts shop in a market arcade. Sander Pim keeps the legitimate delivery ledgers beside a second set of handwritten notes. A new wall panel is stacked behind the counter, its maker's mark partly filed away.",
           "npcs": [
@@ -1512,8 +1512,8 @@
       ],
       "locations": [
         "Apartment",
-        "Bibi's Bar",
-        "Trash Mesa Yard"
+        "Bar",
+        "Warehouse"
       ],
       "maps": [
         "SMALL · APARTMENT MAP",
@@ -1776,7 +1776,7 @@
         },
         {
           "id": "bar",
-          "name": "BIBI'S BAR",
+          "name": "BAR",
           "short": "A safe meeting place with a compromised back room",
           "overview": "Bibi's Bar is loud enough to hide a conversation and familiar enough to notice an outsider. Mariette has a coded payment to explain; Plume watches the back entrance, still grieving the last person Freysa asked her to help.",
           "npcs": [
@@ -1928,7 +1928,7 @@
         },
         {
           "id": "warehouse",
-          "name": "TRASH MESA YARD",
+          "name": "WAREHOUSE",
           "short": "A transfer yard among the scrap mounds",
           "overview": "At the edge of Trash Mesa, a corrugated freight shed hides a loading lane between stacked wrecks. The manifest counts one passenger twice under different identities. Mikhail's people are already moving the next shipment.",
           "npcs": [
@@ -3687,7 +3687,7 @@
         },
         {
           "id": "executive-residence-annex",
-          "name": "AUCTION HOUSE",
+          "name": "EXECUTIVE RESIDENCE ANNEX",
           "short": "The asset transfer becomes a public sale",
           "overview": "A private auction is already underway. The executive's disputed collection is catalogued for sale under the adviser's authority. The family has arrived, the bidders have been told not to ask questions, and the transfer can be completed with one signature.",
           "npcs": [
@@ -4043,7 +4043,7 @@
       ],
       "locations": [
         "Independent Sentinel",
-        "Street Handoff",
+        "Bar",
         "Courthouse"
       ],
       "maps": [
@@ -4339,7 +4339,7 @@
         },
         {
           "id": "bar",
-          "name": "STREET HANDOFF",
+          "name": "BAR",
           "short": "A courier meet under the city lights",
           "overview": "A messenger is due at the corner with the reporter's last envelope. Traffic, food stalls and late-shift crowds make it easy to tail someone and just as easy to lose them. Brook Marlowe is watching the approach.",
           "npcs": [
@@ -5630,15 +5630,15 @@
         "Merrily"
       ],
       "locations": [
-        "Sea Wall Access Road",
+        "Sea Wall",
         "Warehouse",
-        "Protein Farm",
+        "Office",
         "Pump Control Station",
         "Maintenance Barge",
         "Floodgate Access",
         "Submerged Service Tunnel",
         "Pressure Chamber",
-        "Floodgate Return"
+        "SEA WALL · FLOODGATE RETURN"
       ],
       "maps": [
         "LARGE · HIGHWAY MAP",
@@ -5808,7 +5808,7 @@
       "scenes": [
         {
           "id": "sea-wall",
-          "name": "SEA WALL ACCESS ROAD",
+          "name": "SEA WALL",
           "short": "The access road and the cut safety line",
           "overview": "The Sea Wall's service causeway is slick with spray. A safety line has been cut cleanly, not torn by the storm. A flood of emergency vehicles blocks the direct route, while a weak signal pulses from below.",
           "npcs": [
@@ -6062,7 +6062,7 @@
         },
         {
           "id": "office",
-          "name": "PROTEIN FARM",
+          "name": "OFFICE",
           "short": "A worker roster that sends people who never arrived",
           "overview": "The protein farm's shift office holds the revised roster. It lists the missing crew as reassigned to this site, but the foreman has no record of them arriving. The farm's feeding lines and service lanes provide several ways to approach the terminal.",
           "npcs": [
@@ -6692,7 +6692,7 @@
         },
         {
           "id": "sea-wall-floodgate-return",
-          "name": "FLOODGATE RETURN",
+          "name": "SEA WALL · FLOODGATE RETURN",
           "mapLocation": "Sea Wall",
           "short": "The last route to the trapped worker",
           "overview": "The pressure drop has exposed a narrow service panel. A concealed latch opens a maintenance route; beyond it, the worker's signal is now close enough to hear clearly.",
@@ -7083,7 +7083,7 @@
         "Clinic",
         "Memory Archive",
         "Forensic Lab",
-        "Safe House"
+        "Safehouse"
       ],
       "maps": [
         "SMALL · APARTMENT MAP",
@@ -7771,7 +7771,7 @@
         },
         {
           "id": "safehouse",
-          "name": "SAFE HOUSE",
+          "name": "SAFEHOUSE",
           "short": "The witness's last secure room",
           "overview": "The witness has moved to a borrowed room above a closed business. Freysa's people have secured the entrance, but someone has found the location. The next decision may matter more than the next question.",
           "npcs": [
@@ -10976,7 +10976,7 @@
         "Apartment",
         "Property Office",
         "Bar",
-        "Auto Repair"
+        "Property Office · Final Confrontation"
       ],
       "maps": [
         "SMALL · APARTMENT MAP",
@@ -11476,7 +11476,7 @@
         },
         {
           "id": "property-office-final",
-          "name": "AUTO REPAIR",
+          "name": "PROPERTY OFFICE · FINAL CONFRONTATION",
           "short": "Kessler's runner and the copied tenant ledger",
           "overview": "The property manager's runner uses this garage to change vehicles and keep copied building-access cards. Kessler has come to collect the original records before the shift changes.",
           "npcs": [
