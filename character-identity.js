@@ -17,7 +17,7 @@
   function refreshReplicantIdentity(generateIfNeeded=false){
     const isReplicant=document.querySelector('[data-character="type"]')?.value==='Replicant';
     const nameLine=document.querySelector('.identity-name-line');
-    const designationPattern=/^[A-Z]{2}\\d-\\d\\.\\d{2}$/;
+    const designationPattern=/^[A-Z]{2}\d-\d\.\d{2}$/;
     if(replicantNicknameField)replicantNicknameField.hidden=!isReplicant;
     nameLine?.classList.toggle('is-replicant',isReplicant);
     if(characterNameField)characterNameField.placeholder=isReplicant?'Serial designation':'Enter your name';
