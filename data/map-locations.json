@@ -135,8 +135,8 @@
       "name": "LAPD Headquarters",
       "sectorId": "sector-5",
       "sector": "Sector 5 — Central District",
-      "x": 0.44730000000000003,
-      "y": 0.616
+      "x": 0.4973,
+      "y": 0.566
     },
     {
       "id": "sector-5-city-hall",
