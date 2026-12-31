@@ -319,7 +319,7 @@
     const height = cityImage.naturalHeight;
     const cx = clamp(Number(location.x) || 0.5, 0.01, 0.99) * width;
     const cy = clamp(Number(location.y) || 0.5, 0.01, 0.99) * height;
-    const dotRadius = width * 0.0022 + 2;
+    const dotRadius = width * 0.0022 + 4;
     const haloRadius = width * 0.0046;
     markerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     markerLayer.setAttribute('preserveAspectRatio', 'none');
@@ -341,7 +341,7 @@
     const marker = svgNode('g', { class: 'city-map-selected-marker' });
     marker.append(
       svgNode('circle', { cx, cy, r: dotRadius, class: 'city-map-marker-dot' }),
-      svgNode('circle', { cx, cy, r: 2 / Math.max(scale, 0.01), class: 'city-map-marker-core' })
+      svgNode('circle', { cx, cy, r: 10 / Math.max(scale, 0.01), class: 'city-map-marker-core' })
     );
 
     if (!location.mapLabelPresent) {
