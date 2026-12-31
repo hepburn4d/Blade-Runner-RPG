@@ -486,7 +486,7 @@ visibleCases.forEach(c=>{
  }else{
   if(isDossier)b.append(el('span','case-hidden-dossier-banner case-hidden-dossier-open-banner','FORMAL INVESTIGATION AUTHORISED'));
   b.append(el('strong','',c.title),...(state.mode==='solo'?[]:[el('small','',c.subtitle)]),
-   el('span','case-card-theme',state.mode==='solo'?(soloCaseFileNumbers[c.id]||'LAPD CASE FILE'):(cold?'COLD CASE · ':closed?'CASE CLOSED · ':'')+(c.theme||'CASE FILE').toUpperCase()));
+   el('span','case-card-theme',state.mode==='solo'?(cold?'COLD CASE · ':closed?'CASE CLOSED · '+(outcome==='success'?'SUCCESS':'FAILED')+' · ':'')+(soloCaseFileNumbers[c.id]||'LAPD CASE FILE'):(cold?'COLD CASE · ':closed?'CASE CLOSED · ':'')+(c.theme||'CASE FILE').toUpperCase()));
   b.addEventListener('click',()=>{
    state.active=c.id;sync(c);
    if(state.mode==='solo'){
