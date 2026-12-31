@@ -1,4 +1,4 @@
-/* BUILD 0.5.477 — restore visible images without forcing startup downloads. */
+/* BUILD 0.5.478 — restore visible images without forcing startup downloads. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
