@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090d12">
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILE</title>
-  <link rel="stylesheet" href="./styles.css?build=05440">
+  <link rel="stylesheet" href="./styles.css?build=05445">
   <script src="./core.js?build=05440" defer></script>
   <script src="./chase.js?build=05441" defer></script>
   <script src="./character-identity.js?build=05442" defer></script>
@@ -14,7 +14,7 @@
   <script src="./character-history.js?build=05441" defer></script>
   <script src="./character-attributes.js?build=05443" defer></script>
   <script src="./character-status.js?build=05444" defer></script>
-  <script src="./app.js?build=05444" defer></script>
+  <script src="./app.js?build=05445" defer></script>
   <script src="./player-reference.js?build=05441" defer></script>
   <script src="./cases.js?build=05442" defer></script>
   <script src="./city-map.js?build=05441" defer></script>
@@ -115,8 +115,37 @@
 
       <section class="view" id="view-campaign" aria-labelledby="campaignTitle">
         <div class="compact-panel runner-event-heat-panel">
-          <div class="runner-event-heat-heading"><span class="data-label">HEAT METER</span><button class="info-link" id="heatInfoToggle" type="button" aria-label="About Heat levels" aria-haspopup="dialog" aria-controls="heatInfoDialog">i</button></div>
-          <div class="runner-event-heat-control"><div class="shift-heat-row"><span class="runner-heat-description" id="currentHeatDescription">QUIET — The investigation is largely under the radar. Routine enquiries attract little notice.</span><div><button type="button" class="shift-heat-value" id="reportHeatValue" aria-label="Change Heat level">1</button></div></div></div>
+          <div class="runner-event-heat-heading">
+            <div class="runner-event-heat-heading-copy">
+              <span class="runner-event-heat-kicker">FIELD OPERATIONS</span>
+              <span class="data-label">HEAT METER</span>
+            </div>
+            <button class="info-link" id="heatInfoToggle" type="button" aria-label="About Heat levels" aria-haspopup="dialog" aria-controls="heatInfoDialog">i</button>
+          </div>
+          <div class="runner-event-heat-control">
+            <div class="runner-event-heat-readout" id="currentHeatReadout" aria-live="polite" aria-label="Current threat level 1 of 6: Quiet">
+              <div class="runner-event-heat-level">
+                <span class="runner-event-heat-caption">CURRENT THREAT LEVEL</span>
+                <strong id="currentHeatName">QUIET</strong>
+              </div>
+              <div class="runner-event-heat-score" aria-hidden="true">
+                <output id="reportHeatValue">01</output><span>/ 06</span>
+              </div>
+            </div>
+            <div class="runner-event-heat-segments" id="reportHeatSegments" role="img" aria-label="Heat level 1 of 6: QUIET">
+              <span class="is-filled is-current" data-heat-segment="1"></span>
+              <span data-heat-segment="2"></span>
+              <span data-heat-segment="3"></span>
+              <span data-heat-segment="4"></span>
+              <span data-heat-segment="5"></span>
+              <span data-heat-segment="6"></span>
+            </div>
+            <div class="runner-event-heat-assessment">
+              <span>OPERATIONAL ASSESSMENT</span>
+              <p class="runner-heat-description" id="currentHeatDescription">The investigation is largely under the radar. Routine enquiries attract little notice.</p>
+            </div>
+            <button class="outline-button runner-event-heat-adjust" id="reportHeatAdjust" type="button" aria-haspopup="dialog" aria-controls="reportHeatDialog">ADJUST HEAT LEVEL</button>
+          </div>
         </div>
         <div class="compact-panel downtime-event-panel">
           <div class="downtime-event-heading"><span class="data-label">DOWNTIME EVENTS</span></div>
