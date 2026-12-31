@@ -5,13 +5,13 @@
   const modeSwitch = document.getElementById('modeSwitch');
   const modeLabel = document.getElementById('modeLabel');
   const welcomeText = document.getElementById('welcomeText');
-  let mode = localStorage.getItem('br-companion-mode') || 'runner';
+  let mode = BRStorage.getItem('br-companion-mode') || 'runner';
   const lastViewKeys = { runner: 'br-last-runner-view', player: 'br-last-player-view' };
   const defaultViews = { runner: 'cases', player: 'player-profile' };
 
   function setMode(next) {
     mode = next;
-    localStorage.setItem('br-companion-mode', mode);
+    BRStorage.setItem('br-companion-mode', mode);
     document.documentElement.dataset.mode = mode;
     modeLabel.textContent = mode === 'runner' ? 'GAME RUNNER' : 'BLADE RUNNER';
     if (welcomeText) welcomeText.textContent = mode === 'runner'
@@ -20,7 +20,7 @@
     document.querySelectorAll('.bottom-nav > .nav-item').forEach(item => item.hidden = mode !== 'runner');
     if (playerNav) playerNav.hidden = mode !== 'player';
     document.querySelectorAll('.runner-home').forEach(item => item.hidden = mode !== 'runner');
-    const rememberedView = localStorage.getItem(lastViewKeys[mode]);
+    const rememberedView = BRStorage.getItem(lastViewKeys[mode]);
     showView(rememberedView || defaultViews[mode]);
   }
   function showView(name) {
@@ -32,7 +32,7 @@
       ? (target.classList.contains('player-view') || name.startsWith('player-'))
       : (!target.classList.contains('player-view') && !name.startsWith('player-'));
     if (belongsToMode) {
-      try { localStorage.setItem(lastViewKeys[activeMode], name); } catch (_) {}
+      try { BRStorage.setItem(lastViewKeys[activeMode], name); } catch (_) {}
     }
     views.forEach(view => {
       const active = view === target;
@@ -75,22 +75,22 @@
   const officialLocationSeed=[["Sector 1 — Entertainment District","Nightclub Row",["1–2 The Snake Pit","3–4 Early Q","5–6 Metropolis"]],["Sector 1 — Entertainment District","Red Light District",["1–2 Happy Jack’s Casino","3–4 Paradise Evolution","5–6 Kumite"]],["Sector 1 — Entertainment District","Beauty Parlors",["1–2 Bright Eyes Beauty Salon","3–4 Aphrodite","5–6 Roxbox"]],["Sector 1 — Entertainment District","Mid-City",["1–2 Rag Row","3–4 Magazine Mile","5–6 A & B Sports Arena"]],["Sector 2 — Arts District","Hysteria Hall",["1–2 Arcade","3–4 Multiplex","5–6 Crazy Legs Larry Used Autos"]],["Sector 2 — Arts District","University of Los Angeles",["1–2 University Library","3–4 Dean’s Office","5–6 Student Dorms"]],["Sector 2 — Arts District","University of Los Angeles Medical Center",["1–2 Medical Research Lab","3–4 Coma Ward","5–6 Hospital Basement"]],["Sector 4 — Industrial District","Wallace HQ",["1–2 Reception Area","3 Wallace Records Library","4 Memory Vaults","5–6 Executive Suite"]],["Sector 4 — Industrial District","Chinatown",["1–2 Ona Bar","3–4 Shanghai Export & Import","5–6 Hutong Alley"]],["Sector 4 — Industrial District","DNA Row",["1–2 MirrorWare Industries","3–4 Atinko Biowares","5–6 Nekko Corporation"]],["Sector 4 — Industrial District","Hawker’s Circle",["1 Kingston Kitchen","2 Runner Surplus","3 Piss Alley","4 Howey Lee’s","5 Karma Bar","6 Kabukicho Arcade"]],["Sector 4 — Industrial District","Animoid Row",["1 Van Ness Pet Hospital","2 The Fish Ladies","3 Runciters Zoological","4 The Dragonfly","5 Prawn Shop & Aquatic Emporium","6 Abdul Ben Hassan’s Reptiles"]],["Sector 5 — Central District","LAPD Headquarters",["1 Rep Detect Unit","2 Armory","3 Crime Lab","4 Mainframe","5 Morgue","6 Training Grounds"]],["Sector 5 — Central District","City Hall",["1 City Hall Grand Stairs","2 LA Courthouse","3 Press Area","4 Independent Sentinel","5 Mayor’s Office","6 District Attorney’s Office"]],["Sector 5 — Central District","Little Tokyo Shopping District",["1 White Dragon Noodle Bar","2 Burger Burger Burger","3 Shinjuku Alley","4–5 Vending Mall","6 Edo Megastore"]],["Sector 5 — Central District","Bar District",["1–2 Naplopo","3–4 Bibi’s Bar","5–6 Level 44"]],["Sector 5 — Central District","LAPD Housing",["1–2 Burt Jackson Block","3–4 Venderton Gardens","5–6 Black’n’Blue Bar"]],["Sector 9 — Commercial District","Fashion District",["1–2 Razdora Eatery","3–4 Markova Ballroom","5–6 Ogilvy’s Auction"]],["Sector 9 — Commercial District","Financial District",["1–2 LA Stock Exchange","3–4 Walton Gardens","5–6 Shaw Financial"]],["Sector 9 — Commercial District","Grand Central Market",["1–2 Wakasani’s Seafood","3–4 Mumbai Spice Co","5–6 Walter & Knecht Antique Books"]],["Sector 9 — Commercial District","La Central Library",["1–2 Grand Lobby","3–4 Newspaper Archive","5–6 Special Collection Vault"]],["Sector 9 — Commercial District","Retirement Row",["1–2 LA Viaduct","3–4 Abandoned Subway Station","5–6 Crashed Spinner"]],["Sector 12 — LAX Spaceport","LAX",["1–2 Off-World Spaceport Terminal","3 On-World Domestic Terminal","4 Control Tower","5 Customs Office","6 Hotel Madison"]],["Sector 12 — LAX Spaceport","Warehouse District",["1–2 Logistics Hub D","3–4 Maeve’s Bar","5–6 Container Crane 141"]],["Sector 12 — LAX Spaceport","Sea Wall Docks",["1–2 LA Queen, Smuggler Ship","3–4 Sea Wall Watch Station","5–6 Wreck of Empress Sarah"]],["Beyond Downtown","The Energy Empire",["1–2 Protein Farm","3–4 Power Plant","5–6 Transport Hub"]],["Beyond Downtown","Los Angeles Hills",["1–2 Refugee Camp","3–4 Low Income Housing Project","5–6 Abandoned Building Site"]],["Beyond Downtown","Santa Barbara",["1–2 De Vries Mansion","3–4 Jenkins Family Estate","5–6 Abandoned Resort"]],["Beyond Downtown","San Diego Trash Mesa",["1–2 Labor Camp","3–4 Off-Grid R&D Lab","5–6 Scavenge Yard"]],["Beyond Downtown","The Kipple",["1–2 Crashed Transport","3–4 Scavenger Camp","5–6 Waste Processing Station"]]];
   const officialLocationSeedKey='br-runner-official-locations-p226-227';
 
-  let runnerLocations=[];try{runnerLocations=JSON.parse(localStorage.getItem(locationStorageKey)||'[]')}catch(_){runnerLocations=[]}
+  let runnerLocations=[];try{runnerLocations=JSON.parse(BRStorage.getItem(locationStorageKey)||'[]')}catch(_){runnerLocations=[]}
   if(!Array.isArray(runnerLocations))runnerLocations=[];
-  if(!localStorage.getItem(officialLocationSeedKey)){
+  if(!BRStorage.getItem(officialLocationSeedKey)){
     const existingIds=new Set(runnerLocations.map(item=>item.id));
     officialLocationSeed.forEach(([sector,area,entries],index)=>{
       const id='official-p226-227-'+String(index+1).padStart(2,'0');
       if(!existingIds.has(id))runnerLocations.push({id,name:area,place:'',environment:'DEFAULT LOCATION',sector,description:entries.join('\\n')+'\\n\\nSource: Core Rulebook, pp. 226–227.',official:true});
     });
-    try{localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));localStorage.setItem(officialLocationSeedKey,'1');}catch(_){}
+    try{BRStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));BRStorage.setItem(officialLocationSeedKey,'1');}catch(_){}
   }
 
   const shopDataSeed=[{"id":"shop-runner-surplus","name":"RUNNER SURPLUS","place":"Hawker’s Circle · Chinatown","sector":"Sector 4 — Industrial District","environment":"BLACK MARKET ARMOURER","description":"An unlicensed backroom dealer dealing in civilian weapons and equipment. Prices are steep, serial numbers are sometimes filed away, and anything resembling LAPD issue is conspicuously absent.","shop":true,"stock":[".357 Subcompact",".357 Magnum","PK-D M1887 20 Gauge","Ender Scope Rifle","Ender Assault Rifle","Survival Knife","Brass Knuckles","Pepper Spray"]},{"id":"shop-mirrorware","name":"MIRRORWARE EXCHANGE","place":"DNA Row · Chinatown","sector":"Sector 4 — Industrial District","environment":"SYNTHETIC SYSTEMS & AUGMENTATION","description":"A polished showroom of biometric interfaces, ocular systems and discreet synthetic upgrades. The sales staff never ask why you need a replacement part.","shop":true,"stock":["Biometric Reader","Ocular Implant","Cochlear Implants","Medical Implant","Prosthetic Arm","Prosthetic Leg","Synaptic Implants"]},{"id":"shop-piss-alley","name":"NEON NECESSITIES","place":"Piss Alley · Chinatown","sector":"Sector 4 — Industrial District","environment":"STREET MARKET / GENERAL GOODS","description":"A narrow counter beneath flickering signage, selling field essentials, medical supplies and small conveniences to people who prefer not to be remembered. No official LAPD equipment is stocked.","shop":true,"stock":["Glue Medical Adhesive","Instant Fix","Soviet Happy","Ko-Kuma","Premium clothes"]},{"id":"shop-lapd-armory","name":"LAPD RDU ARMORY","place":"LAPD Tower · Sector 5","sector":"Sector 5 — Central District","environment":"AUTHORISED DEPARTMENT ISSUE","description":"The primary source for police equipment, service weapons, approved ammunition and protective gear. Purchases are recorded against the officer’s personnel file and supplied at standard issue prices.","shop":true,"restricted":false,"stock":["PK-D 5223 Blaster","PK-D FKM890 Blaster","Police Undershirt Armor","Police Multi-Tool Bracer","Police Heavy Duty Street Gear","Police Truncheon","PK-D 5223 Blaster · .44 Caseless","PK-D 5223 Blaster · Sonic Round","PK-D 5223 Blaster · .222 Rifle Round","PK-D FKM890 · Sonic Round","PK-D FKM890 · Sonic Blast"]}];
   const shopSeedKey='br-runner-shop-locations-v2';
-  if(!localStorage.getItem(shopSeedKey)){
+  if(!BRStorage.getItem(shopSeedKey)){
     shopDataSeed.forEach(shop=>{const existing=runnerLocations.find(x=>x.id===shop.id);if(existing){existing.stock=shop.stock;existing.description=shop.description;existing.restricted=shop.restricted||false;existing.environment=shop.environment;}else runnerLocations.push({...shop,official:true});});
-    try{localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));localStorage.setItem(shopSeedKey,'1');}catch(_){}
+    try{BRStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));BRStorage.setItem(shopSeedKey,'1');}catch(_){}
   }
   runnerLocations.sort((x,y)=>(x.name||x.place||'').localeCompare(y.name||y.place||'',undefined,{sensitivity:'base'}));
   const locationList=document.getElementById('runnerLocationList');
@@ -160,11 +160,11 @@
       if(location.official){
         const visibility=document.createElement('button');visibility.type='button';visibility.className='outline-button runner-location-visibility';visibility.textContent=location.hidden?'SHOW':'HIDE';
         visibility.setAttribute('aria-label',(location.hidden?'Show ':'Hide ')+(location.name||location.place));
-        visibility.addEventListener('click',event=>{event.stopPropagation();location.hidden=!location.hidden;try{localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));}catch(_){}renderRunnerLocations();});
+        visibility.addEventListener('click',event=>{event.stopPropagation();location.hidden=!location.hidden;try{BRStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));}catch(_){}renderRunnerLocations();});
         actions.append(visibility);
       }else{
         const remove=document.createElement('button');remove.type='button';remove.className='outline-button danger-outline runner-location-delete';remove.textContent='DELETE';remove.setAttribute('aria-label','Delete '+(location.name||location.place));
-        remove.addEventListener('click',event=>{event.stopPropagation();runnerLocations=runnerLocations.filter(item=>item.id!==location.id);localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));renderRunnerLocations();});
+        remove.addEventListener('click',event=>{event.stopPropagation();runnerLocations=runnerLocations.filter(item=>item.id!==location.id);BRStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));renderRunnerLocations();});
         const edit=document.createElement('button');edit.type='button';edit.className='outline-button runner-location-edit';edit.textContent='EDIT';edit.setAttribute('aria-label','Edit '+(location.name||location.place));
         edit.addEventListener('click',event=>{event.stopPropagation();openEditLocation(location.id);});actions.append(edit,remove);
       }
@@ -212,7 +212,7 @@
       runnerLocations.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,environment,place,sector,description,createdAt:new Date().toISOString()});
     }
     runnerLocations.sort((x,y)=>(x.name||x.place).localeCompare(y.name||y.place,undefined,{sensitivity:'base'}));
-    try{localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));}catch(_){}
+    try{BRStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));}catch(_){}
     renderRunnerLocations();editingLocationId=null;locationDialog.close();
   });
   // Initial location rendering is deferred until character and shop data are initialized.
@@ -246,14 +246,14 @@
   // Game Runner NPC files — private browser-local records.
   const runnerNpcStorageKey='br-runner-npc-files';
   let runnerNpcFiles=[];
-  try{runnerNpcFiles=JSON.parse(localStorage.getItem(runnerNpcStorageKey)||'[]');}catch(_){runnerNpcFiles=[];}
+  try{runnerNpcFiles=JSON.parse(BRStorage.getItem(runnerNpcStorageKey)||'[]');}catch(_){runnerNpcFiles=[];}
   if(!Array.isArray(runnerNpcFiles))runnerNpcFiles=[];
   const runnerNpcDialog=document.getElementById('runnerNpcDialog');
   const createRunnerNpcDialog=document.getElementById('createRunnerNpcDialog');
   const runnerNpcList=document.getElementById('runnerNpcList');
   const runnerNpcForm=document.getElementById('runnerNpcForm');
   let editingRunnerNpcId=null;
-  function saveRunnerNpcFiles(){try{localStorage.setItem(runnerNpcStorageKey,JSON.stringify(runnerNpcFiles));}catch(_){}renderRunnerNpcFiles();}
+  function saveRunnerNpcFiles(){try{BRStorage.setItem(runnerNpcStorageKey,JSON.stringify(runnerNpcFiles));}catch(_){}renderRunnerNpcFiles();}
   function renderRunnerNpcFiles(){
     if(!runnerNpcList)return;runnerNpcList.replaceChildren();
     if(!runnerNpcFiles.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No NPC files recorded. Create an NPC to begin your personnel index.';runnerNpcList.append(empty);return;}
@@ -395,14 +395,14 @@
 
   // Persistent four-Shift clock.
   const shifts = ['MORNING','DAY','EVENING','NIGHT'];
-  const storedCampaignClock=localStorage.getItem('br-campaign-state')||localStorage.getItem('br-runner-shift');
+  const storedCampaignClock=BRStorage.getItem('br-campaign-state')||BRStorage.getItem('br-runner-shift');
   let existingShiftSlots=0;
-  try{const savedCharacterDraft=JSON.parse(localStorage.getItem('br-player-character-draft')||'{}');existingShiftSlots=Array.isArray(savedCharacterDraft.shiftHistory)?savedCharacterDraft.shiftHistory.length:0;}catch(_){}
+  try{const savedCharacterDraft=JSON.parse(BRStorage.getItem('br-player-character-draft')||'{}');existingShiftSlots=Array.isArray(savedCharacterDraft.shiftHistory)?savedCharacterDraft.shiftHistory.length:0;}catch(_){}
   let shiftState = JSON.parse(storedCampaignClock || JSON.stringify({day:Math.floor(existingShiftSlots/4)+1,shift:existingShiftSlots%4}));
   if(!Number.isInteger(shiftState.day)||shiftState.day<1)shiftState.day=1;
   if(!Number.isInteger(shiftState.shift)||shiftState.shift<0||shiftState.shift>3)shiftState.shift=0;
   const campaignEventKey='br-campaign-events';
-  let campaignEvents=[];try{campaignEvents=JSON.parse(localStorage.getItem(campaignEventKey)||'[]')}catch(_){campaignEvents=[]}
+  let campaignEvents=[];try{campaignEvents=JSON.parse(BRStorage.getItem(campaignEventKey)||'[]')}catch(_){campaignEvents=[]}
   if(!Array.isArray(campaignEvents))campaignEvents=[];
   function renderCampaignEvents(){
     const host=document.getElementById('campaignEventFeed');if(!host)return;
@@ -415,10 +415,10 @@
       row.append(meta,detail);host.append(row);
     });
   }
-  function saveCampaignState(){localStorage.setItem('br-campaign-state',JSON.stringify(shiftState));localStorage.setItem('br-runner-shift',JSON.stringify(shiftState));}
-  function recordCampaignEvent(type,detail,characterId=localStorage.getItem('br-player-active-file')||''){
+  function saveCampaignState(){BRStorage.setItem('br-campaign-state',JSON.stringify(shiftState));BRStorage.setItem('br-runner-shift',JSON.stringify(shiftState));}
+  function recordCampaignEvent(type,detail,characterId=BRStorage.getItem('br-player-active-file')||''){
     campaignEvents.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type,detail,characterId,day:shiftState.day,shift:shifts[shiftState.shift],createdAt:new Date().toISOString()});
-    campaignEvents=campaignEvents.slice(0,250);localStorage.setItem(campaignEventKey,JSON.stringify(campaignEvents));renderCampaignEvents();
+    campaignEvents=campaignEvents.slice(0,250);BRStorage.setItem(campaignEventKey,JSON.stringify(campaignEvents));renderCampaignEvents();
   }
   function refreshCampaignClockDependents(){
     if(typeof renderSpecialtyRecovery==='function')renderSpecialtyRecovery();
@@ -502,31 +502,31 @@
   const characterKey = 'br-player-character-draft';
   const characterFilesKey = 'br-player-character-files';
   let characterDraft = {};
-  try { characterDraft = JSON.parse(localStorage.getItem(characterKey) || '{}'); } catch (_) {}
+  try { characterDraft = JSON.parse(BRStorage.getItem(characterKey) || '{}'); } catch (_) {}
   let characterFiles=[];
-  try { characterFiles=JSON.parse(localStorage.getItem(characterFilesKey)||'[]'); } catch (_) { characterFiles=[]; }
+  try { characterFiles=JSON.parse(BRStorage.getItem(characterFilesKey)||'[]'); } catch (_) { characterFiles=[]; }
   if(!Array.isArray(characterFiles))characterFiles=[];
   const rollStartingChinyen=()=>String(Math.floor(Math.random()*8)+1);
   if(!characterFiles.length){
     const initialId='file-'+Date.now();
     if(!Object.keys(characterDraft).length)characterDraft['chinyen points']=rollStartingChinyen();
     characterFiles=[{id:initialId,name:characterDraft.name||'Untitled file',data:characterDraft}];
-    localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
-    localStorage.setItem('br-player-active-file',initialId);
+    BRStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
+    BRStorage.setItem('br-player-active-file',initialId);
   }
-  let activeCharacterFileId=localStorage.getItem('br-player-active-file')||characterFiles[0].id;
+  let activeCharacterFileId=BRStorage.getItem('br-player-active-file')||characterFiles[0].id;
   let activeCharacterFile=characterFiles.find(file=>file.id===activeCharacterFileId)||characterFiles[0];
   activeCharacterFileId=activeCharacterFile.id;
   characterDraft=activeCharacterFile.data||characterDraft;
   characterDraft.permanentResolveLoss=Number(characterDraft.permanentResolveLoss||0);
   if(!characterDraft.weaponAmmo||typeof characterDraft.weaponAmmo!=='object')characterDraft.weaponAmmo={};
   if(!characterDraft.weaponAmmo['PK-D 5223 Blaster'])characterDraft.weaponAmmo['PK-D 5223 Blaster']='.44 Caseless';
-  localStorage.setItem(characterKey,JSON.stringify(characterDraft));
+  BRStorage.setItem(characterKey,JSON.stringify(characterDraft));
   function persistCharacterDraft(){
-    localStorage.setItem(characterKey,JSON.stringify(characterDraft));
+    BRStorage.setItem(characterKey,JSON.stringify(characterDraft));
     const file=characterFiles.find(item=>item.id===activeCharacterFileId);
     if(file){file.data=characterDraft;file.name=(characterDraft.name||'Untitled file').trim()||'Untitled file';}
-    localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
+    BRStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
   }
 
   // Each character keeps a chronological shift history, grouped into four blocks per day.
@@ -562,7 +562,7 @@
     const entry=history[history.length-1];history.pop();
     if(Number.isInteger(entry.campaignDay)&&Number.isInteger(shifts.indexOf(entry.campaignShift))&&shifts.indexOf(entry.campaignShift)>=0){shiftState.day=Math.max(1,entry.campaignDay);shiftState.shift=shifts.indexOf(entry.campaignShift)}
     else if(shiftState.shift>0){shiftState.shift--}else if(shiftState.day>1){shiftState.day--;shiftState.shift=3}else{shiftState.day=1;shiftState.shift=0}
-    saveCampaignState();renderShift();window.dispatchEvent(new CustomEvent('br-shift-removed',{detail:{...entry}}));
+    saveCampaignState();renderShift();BREvents.emit(BREvents.types.SHIFT_REMOVED,{...entry});
     if(entry.stressApplied){
       characterDraft.resolveCurrent=String(Math.min(6,Number(characterDraft.resolveCurrent||0)+1));
       const resolveField=document.querySelector('[data-character="resolveCurrent"]');if(resolveField)resolveField.value=characterDraft.resolveCurrent;
@@ -588,7 +588,7 @@
     if(!['normal','downtime','baseline'].includes(type))return;if(!Array.isArray(characterDraft.shiftHistory))characterDraft.shiftHistory=[];
     const history=characterDraft.shiftHistory;let consecutive=0;for(let i=history.length-1;i>=0;i--){if(history[i].type==='downtime')break;consecutive++;}
     const threshold=(characterDraft.specialties||[]).includes('Married to the Job')?4:3;
-    let countdownCaseIds=[];try{const caseState=JSON.parse(localStorage.getItem('br-case-workspace-v1')||'{}');if(caseState.mode==='solo'){const completed=caseState.completed||[],cold=caseState.coldCases||[];countdownCaseIds=Object.entries(caseState.progress||{}).filter(([id,progress])=>progress?.countdownStarted&&!completed.includes(id)&&!cold.includes(id)).map(([id])=>id)}}catch(_){}
+    let countdownCaseIds=[];try{const caseState=JSON.parse(BRStorage.getItem('br-case-workspace-v1')||'{}');if(caseState.mode==='solo'){const completed=caseState.completed||[],cold=caseState.coldCases||[];countdownCaseIds=Object.entries(caseState.progress||{}).filter(([id,progress])=>progress?.countdownStarted&&!completed.includes(id)&&!cold.includes(id)).map(([id])=>id)}}catch(_){}
     const record={type,recordedAt:new Date().toISOString(),stressApplied:false,source:context.source||'player-clock',caseId:context.caseId||'',caseTitle:context.caseTitle||'',location:context.location||'',countdownCaseIds,countdownEventIndex:Number.isInteger(context.countdownEventIndex)?context.countdownEventIndex:null,visitId:context.visitId||'',campaignDay:shiftState.day,campaignShift:shifts[shiftState.shift]};
     if(type==='downtime'){history.push(record);if(shiftStressNotice){shiftStressNotice.hidden=true;shiftStressNotice.textContent='';}}
     else{
@@ -608,11 +608,11 @@ if(context.source==='solo-case-visit')recordCampaignEvent('LOCATION VISIT',(cont
 if(context.source==='solo-event-intervention')recordCampaignEvent('COUNTDOWN INTERVENTION',(context.caseTitle||'CASE')+' · '+(context.location||'EVENT')+' · one additional Shift spent trying to avert the event.',activeCharacterFileId);
 if(context.source==='scene-check-complication')recordCampaignEvent('SCENE COMPLICATION',(context.caseTitle||'CASE')+' · '+(context.location||'LOCATION')+' · one extra Shift spent overcoming a complicated arrival.',activeCharacterFileId);
 const consumedDay=shiftState.day,consumedShift=shifts[shiftState.shift];shiftState.shift++;if(shiftState.shift>=4){shiftState.shift=0;shiftState.day++;}saveCampaignState();renderShift();
-persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEvent('br-shift-recorded',{detail:{type,source:context.source||'player-clock',caseId:context.caseId||'',caseTitle:context.caseTitle||'',location:context.location||'',countdownCaseIds:record.countdownCaseIds,countdownEventIndex:record.countdownEventIndex,visitId:record.visitId,consumedDay,consumedShift}}));
+persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT_RECORDED,{type,source:context.source||'player-clock',caseId:context.caseId||'',caseTitle:context.caseTitle||'',location:context.location||'',countdownCaseIds:record.countdownCaseIds,countdownEventIndex:record.countdownEventIndex,visitId:record.visitId,consumedDay,consumedShift});
   }
-  window.addEventListener('br-solo-location-visited',event=>{const detail=event.detail||{};addShiftRecord('normal',{...detail,source:'solo-case-visit'})});
-  window.addEventListener('br-solo-extra-shift',event=>{const detail=event.detail||{};addShiftRecord('normal',{...detail,source:detail.source||'solo-event-intervention'})});
-  window.addEventListener('br-solo-award-points',event=>{
+  BREvents.on(BREvents.types.SOLO_LOCATION_VISITED,event=>{const detail=event.detail||{};addShiftRecord('normal',{...detail,source:'solo-case-visit'})});
+  BREvents.on(BREvents.types.SOLO_EXTRA_SHIFT,event=>{const detail=event.detail||{};addShiftRecord('normal',{...detail,source:detail.source||'solo-event-intervention'})});
+  BREvents.on(BREvents.types.SOLO_AWARD_POINTS,event=>{
     const detail=event.detail||{},requestedPromotion=Number(detail.promotion||0),requestedHumanity=Number(detail.humanity||0);
     const beforePromotion=Number(characterDraft['promotion points']||0),beforeHumanity=Number(characterDraft['humanity points']||0);
     const afterPromotion=Math.max(0,beforePromotion+requestedPromotion),afterHumanity=Math.max(0,beforeHumanity+requestedHumanity);
@@ -735,7 +735,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     const fresh=Object.fromEntries([...document.querySelectorAll('[data-character]')].map(field=>[field.dataset.character,'']));
     Object.assign(fresh,{lifecycle:'creating',permanentResolveLoss:0,'chinyen points':rollStartingChinyen(),specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant'],currentVehicle:'Detective Special Spinner',weaponsList:['PK-D 5223 Blaster'],injuryRecords:[],stressEffects:[],advancementHistory:[]});
     characterFiles.push({id,name:'Untitled file',data:fresh});
-    localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
+    BRStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
     loadCharacterFileInPlace(id);
   });
   document.getElementById('deleteCharacterFile')?.addEventListener('click',()=>{
@@ -746,7 +746,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
       characterFiles=[{id,name:'Untitled file',data:{lifecycle:'creating',permanentResolveLoss:0,'chinyen points':rollStartingChinyen(),specialties:[],standardGear:[],standardGearMigrated:true,additionalGear:['Badge','Knowledge Integration Assistant','Detective Special Spinner'],weaponsList:['PK-D 5223 Blaster']}}];
     }
     const next=characterFiles[0];
-    localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
+    BRStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
     loadCharacterFileInPlace(next.id);
     refreshCharacterFileControls();
   });
@@ -1952,7 +1952,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
   const dieByRating={A:12,B:10,C:8,D:6};
   const skillAttribute={'close combat':'strength','force':'strength','stamina':'strength','firearms':'agility','mobility':'agility','stealth':'agility','medical aid':'intelligence','observation':'intelligence','tech':'intelligence','connections':'empathy','manipulation':'empathy','insight':'empathy'};
   const rollKey='br-player-roll-history';
-  let rollHistory=[];try{rollHistory=JSON.parse(localStorage.getItem(rollKey)||'[]')}catch(_){rollHistory=[]}
+  let rollHistory=[];try{rollHistory=JSON.parse(BRStorage.getItem(rollKey)||'[]')}catch(_){rollHistory=[]}
   let activeRoll=null;
   const rollSkill=document.getElementById('rollSkill'),rollModifier=document.getElementById('rollModifier'),rollPreview=document.getElementById('rollPoolPreview'),rollResult=document.getElementById('rollResult'),pushButton=document.getElementById('pushDice'),pushInfoButton=document.getElementById('pushInfo');
   const rollName=s=>s.replace(/\b\w/g,c=>c.toUpperCase());
@@ -2052,7 +2052,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     const pushControls=document.createElement('div');pushControls.className='roll-push-controls';pushControls.append(pushButton,pushInfoButton);pushControls.hidden=false;
     const resultRow=document.createElement('div');resultRow.className='roll-result-row';resultRow.append(dice,pushControls);
     rollResult.append(title,resultRow,cost);
-    const session=Number(localStorage.getItem('br-campaign-session')||1);
+    const session=Number(BRStorage.getItem('br-campaign-session')||1);
     const memoryButton=document.createElement('button');memoryButton.type='button';memoryButton.className='outline-button key-memory-use-button';
     memoryButton.textContent='USE KEY MEMORY · ADD D'+Math.min(activeRoll.attributeDie,activeRoll.skillDie);
     memoryButton.disabled=!!activeRoll.finalized;
@@ -2099,7 +2099,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
   function saveRollHistory(){
     if(!activeRoll)return;
     rollHistory.unshift({skill:rollName(activeRoll.skill),dice:activeRoll.dice.map(d=>'D'+d.sides+':'+d.value).join(' / '),successes:successes(activeRoll.dice),at:Date.now()});
-    rollHistory=rollHistory.slice(0,10);localStorage.setItem(rollKey,JSON.stringify(rollHistory));renderRollHistory();
+    rollHistory=rollHistory.slice(0,10);BRStorage.setItem(rollKey,JSON.stringify(rollHistory));renderRollHistory();
   }
   function rollCondition(){
     const activeInjuries=(characterDraft.injuryRecords||[]).filter(item=>item.status!=='healed'&&item.status!=='dead');
@@ -2176,12 +2176,12 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
   const specialtySelect=document.getElementById('rollSpecialty');
   const keyMemoryStatus=document.getElementById('keyMemoryStatus');
   function refreshKeyMemoryControl(){
-    const session=Number(localStorage.getItem('br-campaign-session')||1),hasMemory=['memoryWhen','memoryWho','memoryWhere','memoryWhat','memoryFeeling','memory'].some(key=>String(characterDraft[key]||'').trim()),available=characterDraft.keyMemoryUsedSession!==session&&hasMemory;
+    const session=Number(BRStorage.getItem('br-campaign-session')||1),hasMemory=['memoryWhen','memoryWho','memoryWhere','memoryWhat','memoryFeeling','memory'].some(key=>String(characterDraft[key]||'').trim()),available=characterDraft.keyMemoryUsedSession!==session&&hasMemory;
     if(keyMemoryStatus)keyMemoryStatus.textContent=!hasMemory?'ADD A KEY MEMORY TO YOUR PROFILE':available?'AVAILABLE · ONCE PER GAME SESSION':'USED THIS SESSION';
   }
   document.querySelectorAll('#personalHistoryEditor [data-character]').forEach(field=>field.addEventListener('input',refreshKeyMemoryControl));
   document.getElementById('newGameSession')?.addEventListener('click',()=>{
-    const session=Number(localStorage.getItem('br-campaign-session')||1)+1;localStorage.setItem('br-campaign-session',String(session));
+    const session=Number(BRStorage.getItem('br-campaign-session')||1)+1;BRStorage.setItem('br-campaign-session',String(session));
     if((characterDraft.specialties||[]).includes('Sycophant')){characterDraft['promotion points']=String(Number(characterDraft['promotion points']||0)+1);recordCampaignEvent('SESSION AWARD','Sycophant: +1 Promotion Point for the completed session.',activeCharacterFileId);persistCharacterDraft();refreshCurrencyValues();}
     recordCampaignEvent('SESSION','New game session started · SESSION '+session,activeCharacterFileId);refreshKeyMemoryControl();refreshSignatureItemUseControl();
   });
@@ -2247,7 +2247,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
   document.getElementById('closePushInfo')?.addEventListener('click',()=>pushInfoDialog?.close());
   pushInfoDialog?.addEventListener('click',event=>{if(event.target===pushInfoDialog)pushInfoDialog.close();});
   pushButton?.addEventListener('click',pushActiveRoll);
-  document.getElementById('clearRollHistory')?.addEventListener('click',()=>{rollHistory=[];localStorage.removeItem(rollKey);renderRollHistory()});
+  document.getElementById('clearRollHistory')?.addEventListener('click',()=>{rollHistory=[];BRStorage.removeItem(rollKey);renderRollHistory()});
   refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();refreshKeyMemoryControl();refreshSignatureItemUseControl();
   // Rulebook-backed once-per-Shift recovery specialties.
   const specialtyRecoveryHost=document.getElementById('specialtyRecoveryControls');
@@ -2275,7 +2275,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
           if(Number(data.resolveCurrent)>0){data.stressEffects='';data.stressRoll=null;}
           characterDraft.specialtyRecoveryUses=characterDraft.specialtyRecoveryUses||{};
           characterDraft.specialtyRecoveryUses.Counselor=currentCampaignSlot();
-          localStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
+          BRStorage.setItem(characterFilesKey,JSON.stringify(characterFiles));
           recordCampaignEvent('COUNSELOR',characterDraft.name+' helped '+(target.name||'another Runner')+' recover 1 Resolve.',activeCharacterFileId);
           persistCharacterDraft();renderSpecialtyRecovery();
         });
@@ -2371,7 +2371,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
   const reportHeatKey='br-runner-event-heat';
   const heatValue=document.getElementById('reportHeatValue');
   const heatDialog=document.getElementById('reportHeatDialog');
-  let reportHeat=Number(localStorage.getItem(reportHeatKey)||1);
+  let reportHeat=Number(BRStorage.getItem(reportHeatKey)||1);
   if(!Number.isInteger(reportHeat)||reportHeat<1||reportHeat>6)reportHeat=1;
   const heatDescriptions=[
     ['QUIET','The investigation is largely under the radar. Routine enquiries attract little notice.'],
@@ -2406,7 +2406,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     const button=event.target.closest('[data-report-heat]');
     if(!button)return;
     reportHeat=Number(button.dataset.reportHeat);
-    localStorage.setItem(reportHeatKey,String(reportHeat));
+    BRStorage.setItem(reportHeatKey,String(reportHeat));
     renderReportHeat();
     heatDialog.close();
   });
@@ -2414,11 +2414,11 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
   function changeReportHeat(delta,reason,source='case-event'){
     const previous=reportHeat,next=Math.max(1,Math.min(6,previous+Number(delta||0)));
     if(next===previous)return false;
-    reportHeat=next;localStorage.setItem(reportHeatKey,String(reportHeat));renderReportHeat();
+    reportHeat=next;BRStorage.setItem(reportHeatKey,String(reportHeat));renderReportHeat();
     recordCampaignEvent(next>previous?'HEAT INCREASED':'HEAT REDUCED',previous+' → '+next+' · '+(reason||source||'Investigation attention changed.'),activeCharacterFileId);
     return true;
   }
-  window.addEventListener('br-runner-heat-change',event=>{
+  BREvents.on(BREvents.types.RUNNER_HEAT_CHANGE,event=>{
     const detail=event.detail||{};changeReportHeat(detail.delta,detail.reason,detail.source||'case-event');
   });
   document.getElementById('resetReportHeat')?.addEventListener('click',()=>{
@@ -2462,7 +2462,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
   const countdownResult=document.getElementById('countdownEventResult');
   let countdownState={stage:0,misses:0,lastRoll:null,event:null,drawnEvents:[]};
   try{
-    const saved=JSON.parse(localStorage.getItem(countdownKey)||'null');
+    const saved=JSON.parse(BRStorage.getItem(countdownKey)||'null');
     if(saved&&Number.isInteger(saved.stage)){
       countdownState={...countdownState,...saved,stage:Math.max(0,Math.min(7,saved.stage)),misses:Math.max(0,Math.min(8,Number(saved.misses)||0)),drawnEvents:Array.isArray(saved.drawnEvents)?saved.drawnEvents:[]};
       if(countdownState.event&&!countdownState.event.id)countdownState.event=null;
@@ -2517,7 +2517,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
       }else if(detailHost){detailHost.replaceChildren();}
     }
   }
-  function saveCountdown(){try{localStorage.setItem(countdownKey,JSON.stringify(countdownState));}catch(_){}renderCountdown();}
+  function saveCountdown(){try{BRStorage.setItem(countdownKey,JSON.stringify(countdownState));}catch(_){}renderCountdown();}
   document.getElementById('rollCountdown')?.addEventListener('click',()=>{
     const dice=countdownStages[countdownState.stage];
     const rolls=dice.map(size=>({size,value:Math.floor(Math.random()*size)+1,success:false,successes:0}));
@@ -2631,10 +2631,10 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
 
   // Player journal: entries open directly on the narrative field; case-file name persists between entries.
   const storyKey='br-player-story-journal',storyCaseNameKey='br-player-story-case-name';
-  let storyEntries=[];try{storyEntries=JSON.parse(localStorage.getItem(storyKey)||'[]')}catch(_){storyEntries=[]}
+  let storyEntries=[];try{storyEntries=JSON.parse(BRStorage.getItem(storyKey)||'[]')}catch(_){storyEntries=[]}
   const storyCaseName=document.getElementById('storyCaseName'),storyDay=document.getElementById('storyDay'),storyShift=document.getElementById('storyShift'),storyBody=document.getElementById('storyBody'),storyList=document.getElementById('storyEntries'),storyDialog=document.getElementById('storyEntryDialog');
-  if(storyCaseName)storyCaseName.value=localStorage.getItem(storyCaseNameKey)||'';
-  storyCaseName?.addEventListener('change',()=>localStorage.setItem(storyCaseNameKey,storyCaseName.value.trim()));
+  if(storyCaseName)storyCaseName.value=BRStorage.getItem(storyCaseNameKey)||'';
+  storyCaseName?.addEventListener('change',()=>BRStorage.setItem(storyCaseNameKey,storyCaseName.value.trim()));
   function refreshHomeJournal(){
     const latestButton=document.getElementById('homeLatestEntry'),empty=document.getElementById('homeJournalEmpty'),meta=document.getElementById('homeLatestMeta'),title=document.getElementById('homeLatestTitle'),body=document.getElementById('homeLatestBody');
     const latest=storyEntries.length?[...storyEntries].sort((x,y)=>new Date(y.createdAt)-new Date(x.createdAt))[0]:null;if(latestButton)latestButton.hidden=!latest;if(empty)empty.hidden=!!latest;
@@ -2643,7 +2643,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
   function renderStoryEntries(){
     if(!storyList)return;storyList.replaceChildren();const count=document.getElementById('storyCount');if(count)count.textContent=storyEntries.length+(storyEntries.length===1?' ENTRY':' ENTRIES');refreshHomeJournal();
     if(!storyEntries.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Your case journal is empty. Record your first discovery.';storyList.append(empty);return;}
-    [...storyEntries].reverse().forEach(entry=>{const article=document.createElement('article');article.className='story-entry';const header=document.createElement('div');header.className='story-entry-header';const title=document.createElement('strong');title.textContent='DAY '+(entry.day||1)+' · SHIFT '+(entry.shift||1);const meta=document.createElement('div');meta.className='story-entry-meta';meta.textContent=(entry.caseName||'Untitled case file')+' · '+new Date(entry.createdAt).toLocaleString('en-GB');const body=document.createElement('p');body.textContent=entry.body;const remove=document.createElement('button');remove.type='button';remove.className='outline-button delete-entry-button';remove.textContent='DELETE ENTRY';remove.addEventListener('click',()=>{storyEntries=storyEntries.filter(item=>item.id!==entry.id);localStorage.setItem(storyKey,JSON.stringify(storyEntries));renderStoryEntries();});header.append(title,remove);article.append(header,meta,body);storyList.append(article);});
+    [...storyEntries].reverse().forEach(entry=>{const article=document.createElement('article');article.className='story-entry';const header=document.createElement('div');header.className='story-entry-header';const title=document.createElement('strong');title.textContent='DAY '+(entry.day||1)+' · SHIFT '+(entry.shift||1);const meta=document.createElement('div');meta.className='story-entry-meta';meta.textContent=(entry.caseName||'Untitled case file')+' · '+new Date(entry.createdAt).toLocaleString('en-GB');const body=document.createElement('p');body.textContent=entry.body;const remove=document.createElement('button');remove.type='button';remove.className='outline-button delete-entry-button';remove.textContent='DELETE ENTRY';remove.addEventListener('click',()=>{storyEntries=storyEntries.filter(item=>item.id!==entry.id);BRStorage.setItem(storyKey,JSON.stringify(storyEntries));renderStoryEntries();});header.append(title,remove);article.append(header,meta,body);storyList.append(article);});
   }
   function refreshStoryDayOptions(){
     if(!storyDay)return;const count=Array.isArray(characterDraft.shiftHistory)?characterDraft.shiftHistory.length:0,suggestedDay=Math.floor(count/4)+1,selected=Math.max(1,Number(storyDay.value)||suggestedDay),maxDay=Math.max(7,suggestedDay+7,selected,...storyEntries.map(entry=>Number(entry.day)||1));
@@ -2653,7 +2653,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
   document.getElementById('newStoryEntry')?.addEventListener('click',openStoryEntry);
   document.getElementById('closeStoryEntry')?.addEventListener('click',()=>storyDialog?.close());
   storyDialog?.addEventListener('click',event=>{if(event.target===storyDialog)storyDialog.close();});
-  document.getElementById('saveStoryEntry')?.addEventListener('click',()=>{const caseName=storyCaseName?.value.trim(),body=storyBody?.value.trim();if(!caseName||!body){(!caseName?storyCaseName:storyBody)?.focus();return;}localStorage.setItem(storyCaseNameKey,caseName);const entryDay=Math.max(1,Number(storyDay?.value)||1),entryShift=Math.min(4,Math.max(1,Number(storyShift?.value)||1));storyEntries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),caseName,day:entryDay,shift:entryShift,body,createdAt:new Date().toISOString()});recordCampaignEvent('JOURNAL ENTRY',caseName+': '+body.slice(0,160),activeCharacterFileId);localStorage.setItem(storyKey,JSON.stringify(storyEntries));storyBody.value='';renderStoryEntries();storyDialog?.close();});
+  document.getElementById('saveStoryEntry')?.addEventListener('click',()=>{const caseName=storyCaseName?.value.trim(),body=storyBody?.value.trim();if(!caseName||!body){(!caseName?storyCaseName:storyBody)?.focus();return;}BRStorage.setItem(storyCaseNameKey,caseName);const entryDay=Math.max(1,Number(storyDay?.value)||1),entryShift=Math.min(4,Math.max(1,Number(storyShift?.value)||1));storyEntries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),caseName,day:entryDay,shift:entryShift,body,createdAt:new Date().toISOString()});recordCampaignEvent('JOURNAL ENTRY',caseName+': '+body.slice(0,160),activeCharacterFileId);BRStorage.setItem(storyKey,JSON.stringify(storyEntries));storyBody.value='';renderStoryEntries();storyDialog?.close();});
   renderStoryEntries();
 
   // Keep secondary character-sheet sections accessible without forcing long scrolls.
@@ -2820,8 +2820,8 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     if(!Array.isArray(characterDraft.standardGear))characterDraft.standardGear=[];
     if(!Array.isArray(characterDraft[injuryKey]))characterDraft[injuryKey]=[];
 
-    localStorage.setItem('br-player-active-file',selected.id);
-    localStorage.setItem(characterKey,JSON.stringify(characterDraft));
+    BRStorage.setItem('br-player-active-file',selected.id);
+    BRStorage.setItem(characterKey,JSON.stringify(characterDraft));
 
     // Restore every character field, adding saved legacy/custom select values where needed.
     document.querySelectorAll('[data-character]').forEach(field=>{
