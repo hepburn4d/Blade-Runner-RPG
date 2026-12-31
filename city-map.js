@@ -1,11 +1,13 @@
-/* BUILD 0.5.438 — isolated city map pan, pinch and zoom controller. */
+/* BUILD 0.5.477 — lifecycle-safe city map pan, pinch and zoom controller. */
 (() => {
   'use strict';
   const cityStage=document.getElementById('cityMapStage'), cityImage=document.getElementById('cityMapImage');
   if(cityStage&&cityImage){
     const target=document.getElementById('cityMapTarget'),flash=document.getElementById('cityMapFlash'),readout=document.getElementById('cityMapReadout'),zoomInButton=document.getElementById('cityMapZoomIn'),zoomOutButton=document.getElementById('cityMapZoomOut');
     const MIN_ZOOM=2.6,MAX_ZOOM=10;
-    let scale=MIN_ZOOM,x=0,y=0,busy=false,down=null,moved=false;
+    let scale=MIN_ZOOM,x=0,y=0,busy=false,down=null,moved=false,transitionTimer=0;
+    const activePointers=new Map();
+    let pinchStart=0,pinchScale=1;
     const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
     function limits(){
       const r=cityStage.getBoundingClientRect(),iw=cityImage.naturalWidth||r.width,ih=cityImage.naturalHeight||r.height;
@@ -13,7 +15,26 @@
       return {x:Math.max(0,(w-r.width)/2),y:Math.max(0,(h-r.height)/2)};
     }
     const constrain=()=>{const l=limits();x=clamp(x,-l.x,l.x);y=clamp(y,-l.y,l.y);};
-    const paint=()=>{constrain();cityImage.style.transform='translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px)) scale('+scale+')';readout.textContent='ZOOM '+scale.toFixed(1)+'×';if(zoomInButton)zoomInButton.hidden=scale>=MAX_ZOOM-.001;if(zoomOutButton)zoomOutButton.hidden=scale<=MIN_ZOOM+.001;};
+    const paint=()=>{constrain();cityImage.style.transform='translate3d(calc(-50% + '+x+'px),calc(-50% + '+y+'px),0) scale('+scale+')';readout.textContent='ZOOM '+scale.toFixed(1)+'×';if(zoomInButton)zoomInButton.hidden=scale>=MAX_ZOOM-.001;if(zoomOutButton)zoomOutButton.hidden=scale<=MIN_ZOOM+.001;};
+    function clearPointerState(){
+      activePointers.clear();pinchStart=0;down=null;moved=false;
+    }
+    function cancelForBackground(){
+      if(transitionTimer){clearTimeout(transitionTimer);transitionTimer=0;}
+      busy=false;target.classList.remove('active');target.style.transform='translate(-50%,-50%)';
+      flash.classList.remove('flicker');clearPointerState();
+    }
+    function refreshAfterResume(){
+      clearPointerState();
+      if(cityImage.complete&&cityImage.naturalWidth>0&&typeof cityImage.decode==='function'){
+        cityImage.decode().then(paint).catch(paint);
+      }else paint();
+    }
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelForBackground();else refreshAfterResume();});
+    window.addEventListener('pagehide',cancelForBackground);
+    window.addEventListener('pageshow',refreshAfterResume);
+    window.addEventListener('blur',cancelForBackground);
+    window.addEventListener('focus',refreshAfterResume);
     function transition(ns,nx,ny,tx,ty){
       if(busy)return;busy=true;
       const os=scale,ox=x,oy=y;
@@ -40,13 +61,13 @@
         scale=os+(ns-os)*t;x=ox+(nx-ox)*t;y=oy+(ny-oy)*t;
         if(showTarget)target.style.transform='translate(-50%,-50%) scale('+(1-.72*t)+','+(1-.72*t)+')';
         paint();
-        if(stage<stages){setTimeout(step,stageDuration);return;}
+        if(stage<stages){transitionTimer=setTimeout(step,stageDuration);return;}
         scale=ns;x=nx;y=ny;paint();
         target.classList.remove('active');
         target.style.transform='translate(-50%,-50%)';
-        busy=false;
+        busy=false;transitionTimer=0;
       };
-      setTimeout(step,stageDuration);
+      transitionTimer=setTimeout(step,stageDuration);
     }
     function zoomAt(cx,cy,factor){
       const r=cityStage.getBoundingClientRect(),px=cx-r.left-r.width/2,py=cy-r.top-r.height/2,n=clamp(scale*factor,MIN_ZOOM,MAX_ZOOM),ratio=n/scale;
@@ -55,9 +76,10 @@
       transition(n,nx,ny,tx,ty);
     }
     cityStage.addEventListener('click',e=>{if(busy||moved||e.target.closest('button')||scale>=MAX_ZOOM-.001)return;zoomAt(e.clientX,e.clientY,2.15);});
-    const activePointers=new Map();let pinchStart=0,pinchScale=1;
     cityStage.addEventListener('pointerdown',e=>{
-      if(busy||e.target.closest('button'))return;cityStage.setPointerCapture(e.pointerId);activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(busy||e.target.closest('button'))return;
+      try{cityStage.setPointerCapture(e.pointerId);}catch(_){}
+      activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
       if(activePointers.size===1){moved=false;down={id:e.pointerId,x:e.clientX,y:e.clientY,mx:x,my:y};}
       else if(activePointers.size===2){const pts=[...activePointers.values()];pinchStart=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);pinchScale=scale;down=null;}
     });
@@ -66,8 +88,19 @@
       if(activePointers.size===2){const pts=[...activePointers.values()],dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);if(pinchStart>0&&Math.abs(dist-pinchStart)>3){moved=true;scale=clamp(pinchScale*dist/pinchStart,MIN_ZOOM,MAX_ZOOM);paint();}}
       else if(down&&down.id===e.pointerId){const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>7)moved=true;if(moved){x=down.mx+dx;y=down.my+dy;paint();}}
     });
-    const endPointer=e=>{activePointers.delete(e.pointerId);if(activePointers.size<2)pinchStart=0;if(!activePointers.size)down=null;};
-    cityStage.addEventListener('pointerup',endPointer);cityStage.addEventListener('pointercancel',endPointer);
+    const endPointer=e=>{
+      if(!activePointers.has(e.pointerId))return;
+      activePointers.delete(e.pointerId);
+      if(activePointers.size===1){
+        pinchStart=0;
+        const [id,point]=activePointers.entries().next().value;
+        // Keep one-finger panning available when a pinch ends with one finger still down.
+        down={id,x:point.x,y:point.y,mx:x,my:y};
+      }else if(activePointers.size===0){pinchStart=0;down=null;}
+    };
+    cityStage.addEventListener('pointerup',endPointer);
+    cityStage.addEventListener('pointercancel',endPointer);
+    cityStage.addEventListener('lostpointercapture',endPointer);
     cityStage.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.2:.84);},{passive:false});
     const center=()=>{const r=cityStage.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];};
     zoomInButton?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const [a,b]=center();zoomAt(a,b,1.5);});
