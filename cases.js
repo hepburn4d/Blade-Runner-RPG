@@ -701,7 +701,7 @@ function renderInvestigation(p,c,pr){
  const status=el('span','case-outcome-status case-outcome-'+outcome.result,outcome.result==='strong'?'STRONG SUCCESS':outcome.result==='success'?'SUCCESS':'FAILURE');
  row.append(status);
  para(row,outcome.text);
- if(/\\b(chase|pursu(?:e|it|ing)|flee|escape in the vehicle)\\b/i.test(outcome.text||'')){
+ if(/\b(chase|pursu(?:e|it|ing)|flee|escape in the vehicle)\b/i.test(outcome.text||'')){
   const chaseToggle=el('button','outline-button case-start-chase','CHASE INITIATED · OPEN CHASE SEQUENCE');chaseToggle.type='button';
   const chaseHost=el('div','case-chase-mount');chaseHost.hidden=true;
   chaseToggle.addEventListener('click',()=>{chaseHost.hidden=!chaseHost.hidden;if(!chaseHost.dataset.ready&&window.BRChase){window.BRChase.mount(chaseHost,{type:/foot|on foot|running/i.test(outcome.text)?'foot':'ground',storageKey:'br-case-chase-'+c.id+'-'+scene.id+'-'+action.id});chaseHost.dataset.ready='true'}});
