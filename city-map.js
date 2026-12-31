@@ -294,8 +294,17 @@
       if (!members.length) return;
       const x = members.reduce((sum, item) => sum + Number(item.x), 0) / members.length;
       const y = members.reduce((sum, item) => sum + Number(item.y), 0) / members.length;
-      const cx = x * width;
-      const cy = y * height;
+      const sectorOffsets = {
+        'sector-1': { x: -0.10, y: 0 },
+        'sector-2': { x: 0, y: -0.05 },
+        'sector-4': { x: 0, y: 0.05 },
+        'sector-5': { x: -0.05, y: 0 },
+        'sector-9': { x: 0, y: 0.10 },
+        'sector-12': { x: 0, y: -0.10 }
+      };
+      const offset = sectorOffsets[sector.id] || { x: 0, y: 0 };
+      const cx = clamp(x + offset.x, 0.01, 0.99) * width;
+      const cy = clamp(y + offset.y, 0.01, 0.99) * height;
       const number = sector.id.replace('sector-', '');
       const marker = svgNode('g', { class: 'city-map-sector-debug-marker' });
       marker.append(
@@ -319,7 +328,7 @@
     const height = cityImage.naturalHeight;
     const cx = clamp(Number(location.x) || 0.5, 0.01, 0.99) * width;
     const cy = clamp(Number(location.y) || 0.5, 0.01, 0.99) * height;
-    const dotRadius = width * 0.0022 + 4;
+    const dotRadius = Math.max(width * 0.0022 + 4, 34 / Math.max(scale, 0.01));
     const haloRadius = width * 0.0046;
     markerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     markerLayer.setAttribute('preserveAspectRatio', 'none');
@@ -339,9 +348,23 @@
     }
 
     const marker = svgNode('g', { class: 'city-map-selected-marker' });
+    const markerDefs = svgNode('defs');
+    const holeMask = svgNode('mask', {
+      id: 'city-map-marker-hole-mask',
+      maskUnits: 'userSpaceOnUse',
+      x: 0,
+      y: 0,
+      width,
+      height
+    });
+    holeMask.append(
+      svgNode('rect', { x: 0, y: 0, width, height, fill: '#fff' }),
+      svgNode('circle', { cx, cy, r: 25 / Math.max(scale, 0.01), fill: '#000' })
+    );
+    markerDefs.append(holeMask);
     marker.append(
-      svgNode('circle', { cx, cy, r: dotRadius, class: 'city-map-marker-dot' }),
-      svgNode('circle', { cx, cy, r: 10 / Math.max(scale, 0.01), class: 'city-map-marker-core' })
+      markerDefs,
+      svgNode('circle', { cx, cy, r: dotRadius, class: 'city-map-marker-dot', mask: 'url(#city-map-marker-hole-mask)' })
     );
 
     if (!location.mapLabelPresent) {
@@ -393,7 +416,7 @@
   function loadMapLocationData() {
     if (mapLocationData) return Promise.resolve(mapLocationData);
     if (mapLocationRequest) return mapLocationRequest;
-    mapLocationRequest = fetch('./data/map-locations.json?build=05494')
+    mapLocationRequest = fetch('./data/map-locations.json?build=05496')
       .then(response => {
         if (!response.ok) throw new Error('Location index unavailable');
         return response.json();
