@@ -14,8 +14,7 @@
   dialog.setAttribute('aria-labelledby', 'appBackupTitle');
   dialog.innerHTML = `
     <div class="app-backup-frame lapd-standard-shell">
-      <div class="lapd-dialog-header">
-        <div class="lapd-dialog-header-copy"><span class="lapd-dialog-kicker">LAPD SYSTEMS · LOCAL DATA</span></div>
+      <div class="lapd-dialog-header lapd-dialog-header-compact">
         <button type="button" class="outline-button reference-close lapd-dialog-close" data-backup-close aria-label="Close data backup">×</button>
       </div>
       <h2 class="lapd-dialog-title" id="appBackupTitle">DATA BACKUP</h2>
