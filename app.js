@@ -1487,7 +1487,6 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
     rollInitial();
   });
   const pushInfoDialog=document.getElementById('pushInfoDialog');
-  pushInfoButton?.addEventListener('click',()=>showDialogWithoutControlFocus(pushInfoDialog));
   document.getElementById('closePushInfo')?.addEventListener('click',()=>pushInfoDialog?.close());
   pushInfoDialog?.addEventListener('click',event=>{if(event.target===pushInfoDialog)pushInfoDialog.close();});
   pushButton?.addEventListener('click',pushActiveRoll);
