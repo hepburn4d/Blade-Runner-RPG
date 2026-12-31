@@ -1,4 +1,4 @@
-/* BUILD 0.5.478 — restore visible images without forcing startup downloads. */
+/* BUILD 0.5.485 — delegate city-map loading to its active-view lifecycle. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -251,16 +251,10 @@
   let mapReturnView='player-more';
   function openCityMapFrom(returnView){
     mapReturnView=returnView;
-    const image=document.getElementById('cityMapImage');
-    if(image&&image.dataset.src){
-      image.loading='eager';
-      image.decoding='async';
-      image.fetchPriority='high';
-      const source=image.dataset.src;
-      const failed=image.complete&&image.naturalWidth===0;
-      if(image.getAttribute('src')!==source||failed)image.src=source;
-    }
+    // Reveal the map first so its stage has real dimensions before image sizing
+    // and pointer geometry are calculated. The map module owns its loading lifecycle.
     showView('player-city-map');
+    requestAnimationFrame(()=>window.dispatchEvent(new Event('citymap:activate')));
   }
   document.getElementById('openRunnerCityMap')?.addEventListener('click',()=>{
     openCityMapFrom('runner-more');
