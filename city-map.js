@@ -1,4 +1,4 @@
-/* BUILD 0.5.490 — route framing, calibrated LAPD HQ marker and refined route dashes. */
+/* BUILD 0.5.491 — route framing, calibrated LAPD HQ marker and refined route dashes. */
 (() => {
   'use strict';
 
@@ -284,7 +284,7 @@
     const height = cityImage.naturalHeight;
     const cx = clamp(Number(location.x) || 0.5, 0.01, 0.99) * width;
     const cy = clamp(Number(location.y) || 0.5, 0.01, 0.99) * height;
-    const dotRadius = width * 0.0022;
+    const dotRadius = width * 0.0022 + 2;
     const haloRadius = width * 0.0046;
     markerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     markerLayer.setAttribute('preserveAspectRatio', 'none');
@@ -306,6 +306,7 @@
     marker.append(
       svgNode('circle', { cx, cy, r: haloRadius, class: 'city-map-marker-halo' }),
       svgNode('circle', { cx, cy, r: dotRadius, class: 'city-map-marker-dot' }),
+      svgNode('circle', { cx, cy, r: 2, class: 'city-map-marker-core' }),
       svgNode('path', {
         d: 'M ' + (cx - haloRadius * 1.5) + ' ' + cy + ' H ' + (cx + haloRadius * 1.5) +
           ' M ' + cx + ' ' + (cy - haloRadius * 1.5) + ' V ' + (cy + haloRadius * 1.5),
@@ -328,7 +329,7 @@
       label.append(
         svgNode('rect', {
           x: labelX, y: labelY - labelHeight * 0.55,
-          width: labelWidth, height: labelHeight, rx: labelHeight * 0.08
+          width: labelWidth, height: labelHeight, rx: 0
         })
       );
       const textNode = svgNode('text', {
