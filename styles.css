@@ -7765,3 +7765,8 @@ body.br-dialog-scroll-locked{
   .city-map-editor-controls{left:6px;bottom:6px;gap:4px}
   .city-map-editor-controls button{min-height:36px;padding:7px 8px;font-size:9px}
 }
+
+.city-map-editor-fixed{pointer-events:none;opacity:.9}
+.city-map-editor-fixed .city-map-editor-anchor{fill:#f5c86b;stroke:#16100a}
+.city-map-editor-fixed .city-map-editor-label-bg{stroke:#f5c86b}
+.city-map-editor-fixed .city-map-editor-label{fill:#ffe8ad}
