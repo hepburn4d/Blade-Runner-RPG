@@ -2188,9 +2188,9 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     const hasItem=!!String(characterDraft.signatureItem||'').trim();
     const lastUsed=characterDraft.signatureItemLastUsedAt?new Date(characterDraft.signatureItemLastUsedAt):null;
     const stamp=lastUsed&&!Number.isNaN(lastUsed.getTime())?lastUsed.toLocaleString(undefined,{weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
-    signatureItemButton.hidden=!hasItem||current<=0||current>=maximum;
+    signatureItemButton.hidden=!hasItem||current>=maximum;
     signatureItemButton.textContent='USE SIGNATURE ITEM · RECOVER 1 RESOLVE';
-    signatureItemButton.disabled=!hasItem||current<=0||current>=maximum;
+    signatureItemButton.disabled=!hasItem||current>=maximum;
     signatureItemButton.title='Recover 1 Resolve by interacting with your Signature Item.';
     let signatureStamp=document.getElementById('signatureItemLastUsed');
     let signatureControlRow=document.getElementById('signatureItemControlRow');
@@ -2204,7 +2204,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
   }
   signatureItemButton?.addEventListener('click',()=>{
     const current=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
-    if(!characterDraft.signatureItem||current<=0||current>=maximum)return;
+    if(!characterDraft.signatureItem||current>=maximum)return;
     characterDraft.resolveCurrent=String(Math.min(maximum,current+1));
     characterDraft.signatureItemLastUsedAt=new Date().toISOString();
     const field=document.querySelector('[data-character="resolveCurrent"]');if(field)field.value=characterDraft.resolveCurrent;
