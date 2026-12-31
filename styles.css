@@ -6338,3 +6338,16 @@ html[data-mode="runner"] body.case-file-open{overflow:hidden;overscroll-behavior
   background-size:contain;
 }
 .inventory-grid{position:relative;z-index:1}
+
+
+/* BUILD 0.5.440 — prevent mobile background-page movement behind native dialogs.
+   Dialog content retains its own overflow and touch scrolling. */
+body.br-dialog-scroll-locked{
+  position:fixed!important;
+  top:var(--br-dialog-scroll-top,0px)!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+}
