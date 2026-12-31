@@ -1,4 +1,4 @@
-/* BUILD 0.5.488 — high-resolution map sizing, reliable image lifecycle and resilient pointer gestures. */
+/* BUILD 0.5.489 — map finder alignment and LAPD HQ route planning. */
 (() => {
   'use strict';
 
@@ -16,6 +16,7 @@
   const retryButton = document.getElementById('cityMapRetry');
   const markerLayer = document.getElementById('cityMapMarkerLayer');
   const locationButton = document.getElementById('cityMapLocationButton');
+  const routeButton = document.getElementById('cityMapRouteButton');
   const locationPanel = document.getElementById('cityMapLocationPanel');
   const locationPanelTitle = document.getElementById('cityMapLocationTitle');
   const locationPanelBack = document.getElementById('cityMapLocationBack');
@@ -263,6 +264,7 @@
   let mapLocationRequest = null;
   let activeLocationSector = null;
   let selectedMapLocation = null;
+  let routeToHeadquarters = false;
   let pendingMapLocation = null;
 
   function svgNode(name, attributes = {}) {
@@ -282,6 +284,18 @@
     markerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     markerLayer.setAttribute('preserveAspectRatio', 'none');
     markerLayer.replaceChildren();
+
+    if (routeToHeadquarters && mapLocationData && Array.isArray(mapLocationData.groups)) {
+      const headquarters = mapLocationData.groups.find(group => group.name === 'LAPD Headquarters');
+      if (headquarters) {
+        const hqX = clamp(Number(headquarters.x) || 0.5, 0.01, 0.99) * width;
+        const hqY = clamp(Number(headquarters.y) || 0.5, 0.01, 0.99) * height;
+        markerLayer.append(
+          svgNode('path', { d: 'M ' + cx + ' ' + cy + ' L ' + hqX + ' ' + hqY, class: 'city-map-route-line' }),
+          svgNode('circle', { cx: hqX, cy: hqY, r: width * 0.0032, class: 'city-map-route-destination' })
+        );
+      }
+    }
 
     const marker = svgNode('g', { class: 'city-map-selected-marker' });
     marker.append(
@@ -424,6 +438,12 @@
     }
     pendingMapLocation = null;
     selectedMapLocation = location;
+    routeToHeadquarters = false;
+    if (routeButton) {
+      routeButton.hidden = false;
+      routeButton.textContent = 'PLAN ROUTE';
+      routeButton.setAttribute('aria-pressed', 'false');
+    }
     drawSelectedLocation(location);
     closeLocationPanel();
 
@@ -443,6 +463,13 @@
       return;
     }
     openLocationPanel();
+  });
+  routeButton?.addEventListener('click', () => {
+    if (!selectedMapLocation || !imageReady) return;
+    routeToHeadquarters = !routeToHeadquarters;
+    drawSelectedLocation(selectedMapLocation);
+    routeButton.textContent = routeToHeadquarters ? 'CLEAR ROUTE' : 'PLAN ROUTE';
+    routeButton.setAttribute('aria-pressed', routeToHeadquarters ? 'true' : 'false');
   });
   locationPanelBack?.addEventListener('click', renderMapSectors);
   locationPanelClose?.addEventListener('click', closeLocationPanel);
