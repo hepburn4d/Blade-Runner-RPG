@@ -389,7 +389,7 @@
   function loadMapLocationData() {
     if (mapLocationData) return Promise.resolve(mapLocationData);
     if (mapLocationRequest) return mapLocationRequest;
-    mapLocationRequest = fetch('./data/map-locations.json?build=05503')
+    mapLocationRequest = fetch('./data/map-locations.json?build=05504')
       .then(response => {
         if (!response.ok) throw new Error('Location index unavailable');
         return response.json();
