@@ -1644,6 +1644,7 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
             section.append(heading,body);detailHost.append(section);
           });
           const revealGroup=document.createElement('div');revealGroup.className='countdown-event-reveals';
+          const outcomeHost=document.createElement('div');outcomeHost.className='countdown-event-outcomes';
           [['SUCCESS',event.success,false],['FAIL',event.failure,true]].forEach(([label,value,isFailure])=>{
             if(!value)return;
             const button=document.createElement('button');button.type='button';button.className='outline-button countdown-reveal-button';button.textContent='REVEAL '+label;
@@ -1652,9 +1653,10 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
             const body=document.createElement('p');body.textContent=value;section.append(heading,body);
             if(isFailure&&event.continuity){const keep=document.createElement('div');keep.className='countdown-event-detail countdown-event-continuity';const keepHeading=document.createElement('span');keepHeading.className='data-label';keepHeading.textContent='KEEP THE CASE MOVING';const keepBody=document.createElement('p');keepBody.textContent=event.continuity;keep.append(keepHeading,keepBody);section.append(keep)}
             button.addEventListener('click',()=>{section.hidden=!section.hidden;button.textContent=(section.hidden?'REVEAL ':'HIDE ')+label;});
-            revealGroup.append(button,section);
+            revealGroup.append(button);
+            outcomeHost.append(section);
           });
-          detailHost.append(revealGroup);
+          detailHost.append(revealGroup,outcomeHost);
           if(event.chaseType&&window.BRChase){const chaseButton=document.createElement('button');chaseButton.type='button';chaseButton.className='outline-button countdown-start-chase';chaseButton.textContent='CHASE INITIATED · OPEN CHASE SEQUENCE';const chaseHost=document.createElement('div');chaseHost.className='countdown-chase-mount';chaseHost.hidden=true;chaseButton.addEventListener('click',()=>{chaseHost.hidden=!chaseHost.hidden;if(!chaseHost.dataset.ready){window.BRChase.mount(chaseHost,{type:event.chaseType,storageKey:'br-countdown-chase-'+event.id});chaseHost.dataset.ready='true'}});detailHost.append(chaseButton,chaseHost);}
         }
       }else if(detailHost){detailHost.replaceChildren();}
