@@ -6613,3 +6613,10 @@ body.br-dialog-scroll-locked{
 .runner-event-heat-panel .runner-event-heat-readout{margin:0;padding-top:0;padding-bottom:2px}
 .runner-event-heat-panel .runner-event-heat-level{margin:0}
 .runner-event-heat-panel .runner-event-heat-segments{margin-top:4px}
+
+
+/* BUILD 0.5.454 — compact Heat header height so the level title sits directly beneath it. */
+.runner-event-heat-panel .runner-event-heat-heading{min-height:0;height:42px;align-items:center;margin:0 0 2px;padding:0}
+.runner-event-heat-panel .runner-event-heat-heading .info-link{width:42px;height:42px;min-width:42px;min-height:42px;padding:0;line-height:1}
+.runner-event-heat-panel .runner-event-heat-readout{min-height:0;height:auto;padding:0 1px;margin:0}
+.runner-event-heat-panel .runner-event-heat-level strong{display:block;margin:0;line-height:.95}
