@@ -1,4 +1,4 @@
-/* BUILD 0.5.486 — high-resolution map sizing, reliable image lifecycle and resilient pointer gestures. */
+/* BUILD 0.5.487 — high-resolution map sizing, reliable image lifecycle and resilient pointer gestures. */
 (() => {
   'use strict';
 
@@ -254,7 +254,9 @@
     clearPointerState();
   });
   window.addEventListener('pageshow', () => {
-  
+    if (mapIsActive()) activateMap();
+  });
+
   // Sector-based location finder. Coordinates are normalised against the source
   // image and the SVG marker layer shares the image's exact size and transform.
   let mapLocationData = null;
@@ -453,8 +455,7 @@
     markerLayer.style.height = '0px';
   }
 
-  if (mapIsActive()) activateMap();
-  });
+
   window.addEventListener('resize', paint);
 
   if (typeof ResizeObserver !== 'undefined') {
