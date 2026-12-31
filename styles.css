@@ -6620,3 +6620,15 @@ body.br-dialog-scroll-locked{
 .runner-event-heat-panel .runner-event-heat-heading .info-link{width:42px;height:42px;min-width:42px;min-height:42px;padding:0;line-height:1}
 .runner-event-heat-panel .runner-event-heat-readout{min-height:0;height:auto;padding:0 1px;margin:0}
 .runner-event-heat-panel .runner-event-heat-level strong{display:block;margin:0;line-height:.95}
+
+
+/* BUILD 0.5.456 — align HEAT METER and current level on one compact top row. */
+.runner-event-heat-panel .runner-event-heat-heading{height:auto;min-height:0;align-items:flex-start;margin:0 0 4px;padding:0}
+.runner-event-heat-panel .runner-event-heat-heading-copy{display:flex;flex-direction:row;align-items:flex-start;gap:12px;min-width:0}
+.runner-event-heat-panel .runner-event-heat-heading-copy>.data-label{margin:0;padding-top:2px;line-height:1.15;white-space:nowrap}
+.runner-event-heat-panel .runner-event-heat-heading-copy .runner-event-heat-level{margin:0}
+.runner-event-heat-panel .runner-event-heat-heading-copy .runner-event-heat-level strong{font-size:clamp(25px,7vw,31px);line-height:.95}
+.runner-event-heat-panel .runner-event-heat-heading .info-link{width:38px;height:38px;min-width:38px;min-height:38px;padding:0;line-height:1}
+.runner-event-heat-panel .runner-event-heat-segments{margin:4px 1px 9px}
+.runner-event-heat-panel .runner-event-heat-assessment{padding-top:8px;padding-bottom:9px}
+.runner-event-heat-panel .runner-event-heat-stepper{margin-top:8px}
