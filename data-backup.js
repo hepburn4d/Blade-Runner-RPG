@@ -1,23 +1,24 @@
-/* BUILD 0.5.478 — whole-app backup and validated restore. */
+/* BUILD 0.5.484 — whole-app backup and validated restore. */
 (() => {
   'use strict';
 
   const FORMAT = 'blade-runner-rpg-backup';
   const SCHEMA_VERSION = 1;
-  const APP_VERSION = '0.5.478';
+  const APP_VERSION = '0.5.484';
   const PREFIX = 'br-';
   const MAX_FILE_BYTES = 25 * 1024 * 1024;
   const MAX_ENTRIES = 2000;
 
   const dialog = document.createElement('dialog');
-  dialog.className = 'app-backup-dialog';
+  dialog.className = 'app-backup-dialog lapd-standard-dialog';
   dialog.setAttribute('aria-labelledby', 'appBackupTitle');
   dialog.innerHTML = `
-    <div class="app-backup-frame">
-      <div class="app-backup-header">
-        <div><span class="data-label">LAPD SYSTEMS · LOCAL DATA</span><h2 id="appBackupTitle">DATA BACKUP</h2></div>
-        <button type="button" class="outline-button reference-close" data-backup-close aria-label="Close data backup">×</button>
+    <div class="app-backup-frame lapd-standard-shell">
+      <div class="lapd-dialog-header">
+        <div class="lapd-dialog-header-copy"><span class="lapd-dialog-kicker">LAPD SYSTEMS · LOCAL DATA</span></div>
+        <button type="button" class="outline-button reference-close lapd-dialog-close" data-backup-close aria-label="Close data backup">×</button>
       </div>
+      <h2 class="lapd-dialog-title" id="appBackupTitle">DATA BACKUP</h2>
       <p class="app-backup-intro">Protect your characters and investigations. Backups include all saved Blade Runner companion data on this device.</p>
       <section class="app-backup-section">
         <span class="data-label">01 / EXPORT CURRENT DATA</span>
