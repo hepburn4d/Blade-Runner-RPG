@@ -435,11 +435,19 @@
     $('#encounterState').dataset.state = state.status;
     $('#startEncounter').hidden = state.status === 'active';
     $('#startEncounter').textContent = state.status === 'ended' ? 'RESUME COMBAT' : 'START COMBAT';
-    $('#startEncounter').disabled = !state.combatants.length || (state.status === 'setup' && missingInitiative > 0);
+    $('#startEncounter').disabled = !state.combatants.length || (state.status !== 'active' && missingInitiative > 0);
     $('#nextEncounterTurn').hidden = state.status !== 'active';
     $('#endEncounter').hidden = state.status !== 'active';
     $('#encounterCount').textContent = state.combatants.length + (state.combatants.length === 1 ? ' COMBATANT' : ' COMBATANTS');
-    $('#encounterInitiativeGuidance').hidden = state.status === 'active';
+    const guidance = $('#encounterInitiativeGuidance');
+    guidance.hidden = state.status === 'active' && missingInitiative === 0;
+    if (missingInitiative > 0) {
+      guidance.querySelector('strong').textContent = state.status === 'active' ? 'ASSIGN INITIATIVE TO REINFORCEMENTS' : 'SET INITIATIVE BEFORE STARTING';
+      guidance.querySelector('span').textContent = 'Draw initiative cards at the table, then enter a card number from 1–10 for each unassigned combatant. The tracker will not advance while a new combatant has no card.';
+    } else {
+      guidance.querySelector('strong').textContent = 'SET INITIATIVE BEFORE STARTING';
+      guidance.querySelector('span').textContent = 'Draw initiative cards using the Core Rulebook procedure, then enter each card number (1–10) below. A fully surprising opening attack gives the attacker card #1.';
+    }
     if (state.status === 'setup') {
       $('#encounterPlayReadout').textContent = !state.combatants.length
         ? 'Add at least one player character and one or more opposing combatants.'
@@ -447,11 +455,15 @@
           ? 'Initiative cards still needed for '+missingInitiative+' combatant'+(missingInitiative === 1 ? '' : 's')+'.'
           : 'Roster ready. Start combat when the table is ready.';
     } else if (state.status === 'active') {
-      $('#encounterPlayReadout').textContent = active
-        ? 'It is '+active.name+'’s turn. Resolve one action and one move, then advance the tracker.'
-        : 'Advance to the first combatant.';
+      $('#encounterPlayReadout').textContent = missingInitiative
+        ? 'Assign initiative to the new combatant'+(missingInitiative === 1 ? '' : 's')+' before advancing the turn.'
+        : active
+          ? 'It is '+active.name+'’s turn. Resolve one action and one move, then advance the tracker.'
+          : 'Advance to the first combatant.';
     } else {
-      $('#encounterPlayReadout').textContent = 'The encounter is paused. Resume to continue from the current Round.';
+      $('#encounterPlayReadout').textContent = missingInitiative
+        ? 'Assign initiative to every new combatant before resuming.'
+        : 'The encounter is paused. Resume to continue from the current Round.';
     }
   }
 
@@ -473,16 +485,16 @@
 
   function startEncounter() {
     if (!state.combatants.length) return;
+    if (state.combatants.some(item => !item.initiativeAssigned)) {
+      $('#encounterPlayReadout').textContent = 'Assign an initiative card (1–10) to every combatant before starting or resuming.';
+      const firstMissing = dialog.querySelector('[data-field="initiative"]');
+      firstMissing?.focus();
+      return;
+    }
     if (state.status === 'ended') {
       state.status = 'active';
       state.activeTurnId = state.activeTurnId || orderedCombatants()[0].id;
     } else {
-      if (state.combatants.some(item => !item.initiativeAssigned)) {
-        $('#encounterPlayReadout').textContent = 'Assign an initiative card (1–10) to every combatant before starting.';
-        const firstMissing = dialog.querySelector('[data-field="initiative"]');
-        firstMissing?.focus();
-        return;
-      }
       state.round = 1;
       state.status = 'active';
       state.activeTurnId = orderedCombatants()[0].id;
@@ -494,6 +506,11 @@
   function nextTurn() {
     const ordered = orderedCombatants();
     if (state.status !== 'active' || !ordered.length) return;
+    if (state.combatants.some(item => !item.initiativeAssigned)) {
+      $('#encounterPlayReadout').textContent = 'Assign initiative to every new combatant before advancing the turn.';
+      dialog.querySelector('[data-field="initiative"]')?.focus();
+      return;
+    }
     const currentIndex = Math.max(0,ordered.findIndex(item => item.id === state.activeTurnId));
     const nextIndex = (currentIndex + 1) % ordered.length;
     if (nextIndex === 0) state.round += 1;
@@ -584,6 +601,10 @@
   }
 
   $('#closeEncounterDialog').addEventListener('click',() => dialog.close());
+  $('#encounterName').addEventListener('change',event => {
+    state.name = event.target.value.trim();
+    save();
+  });
   dialog.addEventListener('click',event => { if (event.target === dialog) dialog.close(); });
   $('#encounterRulesInfo').addEventListener('click',() => {
     document.dispatchEvent(new CustomEvent('br:open-reference',{detail:{category:'Combat'}}));
