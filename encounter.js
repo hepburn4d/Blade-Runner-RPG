@@ -367,10 +367,14 @@
       if (!key) return;
       const value = number(target.value);
       combatant[key] = field === 'initiative' ? Math.max(1, Math.min(10, value || 10)) : value;
-      if (field === 'health') combatant.health = Math.min(combatant.health, combatant.healthMax);
-      if (field === 'maxhealth') combatant.health = Math.min(combatant.health, combatant.healthMax);
-      if (field === 'resolve') combatant.resolve = Math.min(combatant.resolve, combatant.resolveMax);
-      if (field === 'maxresolve') combatant.resolve = Math.min(combatant.resolve, combatant.resolveMax);
+      if (field === 'health' || field === 'maxhealth') {
+        combatant.health = Math.min(combatant.health, combatant.healthMax);
+        if (field === 'health') target.value = String(combatant.health);
+      }
+      if (field === 'resolve' || field === 'maxresolve') {
+        combatant.resolve = Math.min(combatant.resolve, combatant.resolveMax);
+        if (field === 'resolve') target.value = String(combatant.resolve);
+      }
     }
     save();
     if (field === 'initiative') render();
