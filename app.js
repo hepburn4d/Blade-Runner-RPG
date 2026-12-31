@@ -34,6 +34,13 @@
     if (belongsToMode) {
       try { BRStorage.setItem(lastViewKeys[activeMode], name); } catch (_) {}
     }
+    // Reset the page scroll before revealing a fixed case-file overlay.
+    // This prevents the overlay briefly appearing at the Player view's old scroll position.
+    if(name==='cases'&&activeMode==='runner'){
+      window.scrollTo({top:0,left:0,behavior:'instant'});
+      document.documentElement.scrollTop=0;
+      document.body.scrollTop=0;
+    }
     views.forEach(view => {
       const active = view === target;
       view.classList.toggle('active', active);
@@ -62,7 +69,7 @@
       else item.removeAttribute('aria-current');
     });
     document.getElementById('mainContent')?.focus({preventScroll:true});
-    window.scrollTo({top:0,behavior:'auto'});
+    if(!(name==='cases'&&activeMode==='runner'))window.scrollTo({top:0,left:0,behavior:'auto'});
   }
   modeSwitch.addEventListener('click', () => setMode(mode === 'runner' ? 'player' : 'runner'));
   navItems.forEach(item => item.addEventListener('click', () => showView(item.dataset.view)));
