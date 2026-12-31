@@ -310,6 +310,13 @@
       marker.append(
         svgNode('circle', { cx, cy, r: width * 0.006, class: 'city-map-sector-debug-dot' })
       );
+      const numberLabel = svgNode('text', {
+        x: cx,
+        y: cy + width * 0.006,
+        class: 'city-map-sector-debug-number'
+      });
+      numberLabel.textContent = number;
+      marker.append(numberLabel);
       const label = svgNode('text', {
         x: cx + width * 0.012,
         y: cy - height * 0.012,
