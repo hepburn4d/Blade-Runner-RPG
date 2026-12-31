@@ -111,7 +111,7 @@ function renderScenePhotoEvidence(panel,c,scene){
  const photo=scene.photoEvidence;if(!photo)return;
  const box=el('section','case-photo-evidence case-photo-physical-handout');
  const head=el('div','case-photo-evidence-heading');head.append(el('span','data-label','PHYSICAL CASE FILE HANDOUT'),el('strong','',photo.ref+' · '+(photo.category||'EVIDENCE PHOTOGRAPH')));box.append(head);
- const prompt=el('div','case-photo-player-prompt');prompt.append(el('span','data-label','RETRIEVE THE ORIGINAL FILE'),el('p','',photo.playerPrompt||'Locate the physical case file photograph and examine it.'));box.append(prompt);
+ const prompt=el('div','case-photo-player-prompt');prompt.append(el('span','data-label','RETRIEVE THE ORIGINAL FILE'),el('p','', 'Take physical case file '+photo.ref+' from the supplied photograph handouts and examine it. '+(photo.playerPrompt||'Study the photograph carefully and describe what you notice.')));box.append(prompt);
  panel.append(box);
 }
 
