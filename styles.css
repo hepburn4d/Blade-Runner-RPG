@@ -6652,11 +6652,11 @@ body.br-dialog-scroll-locked{
 
 /* BUILD 0.5.461 — aligned, compact and consistent Game Runner location cards. */
 #view-runner-locations .runner-location-list{gap:8px}
-#view-runner-locations .runner-location-card{box-sizing:border-box;padding:7px 12px}
-#view-runner-locations .runner-location-card-top{box-sizing:border-box;height:66px;min-height:66px;align-items:center;gap:10px;padding:0!important}
+#view-runner-locations .runner-location-card{box-sizing:border-box;padding:6px 12px}
+#view-runner-locations .runner-location-card-top{box-sizing:border-box;height:58px;min-height:58px;align-items:center;gap:10px;padding:0!important}
 #view-runner-locations .runner-location-card-details{display:grid;align-content:center;gap:3px;min-width:0;margin:0!important;padding:0!important}
 #view-runner-locations .runner-location-card h2{margin:0!important;padding:0!important;font-size:clamp(19px,5.2vw,22px);line-height:1.02;overflow-wrap:anywhere}
 #view-runner-locations .runner-location-card-subline{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:1px;margin:0!important;padding:0!important;text-indent:0!important;font-size:10px;line-height:1.2;text-align:left}
 #view-runner-locations .runner-location-card-subline>span{display:block;min-width:0;margin:0!important;padding:0!important;text-align:left;overflow-wrap:anywhere}
-#view-runner-locations .runner-location-card-top[aria-expanded="true"]{height:66px;min-height:66px;padding-bottom:8px!important}
-@media(max-width:360px){#view-runner-locations .runner-location-card-top{height:70px;min-height:70px}}
+#view-runner-locations .runner-location-card-top[aria-expanded="true"]{height:58px;min-height:58px;padding-bottom:6px!important}
+@media(max-width:360px){#view-runner-locations .runner-location-card-top{height:62px;min-height:62px}}
