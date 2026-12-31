@@ -6605,3 +6605,11 @@ body.br-dialog-scroll-locked{
 .runner-event-heat-readout{align-items:flex-start;justify-content:flex-start;padding:0 1px 4px;border-bottom:0}
 .runner-event-heat-level{gap:0}
 .runner-event-heat-segments{margin:5px 1px 10px}
+
+
+/* BUILD 0.5.452 — remove excess vertical space above the Heat level title. */
+.runner-event-heat-panel{gap:0}
+.runner-event-heat-panel .runner-event-heat-heading{margin-bottom:2px}
+.runner-event-heat-panel .runner-event-heat-readout{margin:0;padding-top:0;padding-bottom:2px}
+.runner-event-heat-panel .runner-event-heat-level{margin:0}
+.runner-event-heat-panel .runner-event-heat-segments{margin-top:4px}
