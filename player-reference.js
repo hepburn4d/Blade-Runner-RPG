@@ -95,13 +95,21 @@
     const entries=playerReferenceEntries.filter(entry=>entry.category===playerReferenceCategory).sort((a,b)=>a.topic.localeCompare(b.topic,undefined,{sensitivity:'base'}));
     referenceResults.replaceChildren();
     if(!entries.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No reference entries in this category.';referenceResults.append(empty);return;}
+    const corePages=[...new Set(entries.filter(entry=>!entry.source&&entry.page).map(entry=>entry.page))];
+    if(corePages.length){
+      const sectionSource=document.createElement('div');sectionSource.className='player-reference-section-source';
+      sectionSource.textContent='CORE RULEBOOK · '+corePages.map(page=>'P. '+page).join(' · ');
+      referenceResults.append(sectionSource);
+    }
     entries.forEach(entry=>{
       const article=document.createElement('article');article.className='player-reference-entry';
-      const meta=document.createElement('span');meta.className='data-label';meta.textContent=entry.source||entry.category.toUpperCase()+' · CORE RULEBOOK P. '+entry.page;
+      if(entry.source){
+        const meta=document.createElement('span');meta.className='data-label';meta.textContent=entry.source;article.append(meta);
+      }
       const title=document.createElement('h3');title.textContent=entry.topic;
       const summary=document.createElement('p');summary.className='reference-entry-summary';summary.textContent=entry.summary;
       const detail=document.createElement('p');detail.className='reference-entry-detail';detail.textContent=entry.detail;
-      article.append(meta,title,summary,detail);referenceResults.append(article);
+      article.append(title,summary,detail);referenceResults.append(article);
     });
   }
   function openPlayerReference(category){
