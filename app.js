@@ -622,79 +622,7 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
   });
   document.getElementById('nextShift')?.addEventListener('click',()=>addShiftRecord('normal'));renderShiftTimeline();
 
-  // Character portraits are individual files; each character stores only its selected filename.
-  const portraitFiles=Array.from({length:16},(_,index)=>'portrait-'+String(index+1).padStart(2,'0')+'.webp');
-  const portraitBase='./assets/textures/';
-  // Start fetching the small, fixed portrait set in the background so the picker is ready when opened.
-  const portraitImageCache=new Map(portraitFiles.map(filename=>{
-    const image=new Image();
-    image.decoding='async';
-    image.src=portraitBase+filename;
-    return [filename,image];
-  }));
-  const portraitButton=document.getElementById('openPortraitPicker');
-  const portraitDialog=document.getElementById('portraitPickerDialog');
-  const portraitGrid=document.getElementById('portraitPickerGrid');
-  function renderCharacterPortrait(){
-    if(!portraitButton)return;
-    const filename=portraitFiles.includes(characterDraft.profilePortrait)?characterDraft.profilePortrait:'';
-    portraitButton.replaceChildren();
-    if(filename){
-      const image=document.createElement('img');
-      image.src=portraitBase+filename;
-      image.decoding='async';
-      image.alt='Selected character portrait';
-      image.className='profile-picture-image';
-      portraitButton.append(image);
-      portraitButton.classList.add('has-portrait');
-    }else{
-      const icon=document.createElement('span');
-      icon.className='profile-picture-icon';
-      icon.setAttribute('aria-hidden','true');
-      const prompt=document.createElement('span');
-      portraitButton.append(icon);
-      portraitButton.classList.remove('has-portrait');
-    }
-  }
-  function openPortraitPicker(){
-    if(!portraitGrid||!portraitDialog)return;
-    portraitGrid.replaceChildren();
-    portraitFiles.forEach(filename=>{
-      const option=document.createElement('button');
-      option.type='button';
-      option.className='portrait-option'+(characterDraft.profilePortrait===filename?' selected':'');
-      option.setAttribute('aria-label','Select portrait '+filename.replace('portrait-','').replace('.webp',''));
-      option.setAttribute('aria-pressed',String(characterDraft.profilePortrait===filename));
-      const image=document.createElement('img');
-      image.src=portraitBase+filename;
-      image.alt='';
-      image.loading='eager';
-      image.decoding='async';
-      option.append(image);
-      option.addEventListener('click',()=>{
-        characterDraft.profilePortrait=filename;
-        persistCharacterDraft();
-        renderCharacterPortrait();
-        portraitDialog.close();
-      });
-      portraitGrid.append(option);
-    });
-    if(typeof portraitDialog.showModal==='function')showDialogWithoutControlFocus(portraitDialog);
-    else portraitDialog.setAttribute('open','');
-  }
-  portraitButton?.addEventListener('click',openPortraitPicker);
-  document.getElementById('closePortraitPicker')?.addEventListener('click',()=>portraitDialog?.close());
-  document.getElementById('cancelPortraitPicker')?.addEventListener('click',()=>portraitDialog?.close());
-  document.getElementById('clearPortrait')?.addEventListener('click',()=>{
-    delete characterDraft.profilePortrait;
-    persistCharacterDraft();
-    renderCharacterPortrait();
-    portraitDialog?.close();
-  });
-  portraitDialog?.addEventListener('click',event=>{
-    if(event.target===portraitDialog)portraitDialog.close();
-  });
-  renderCharacterPortrait();
+  const characterPortraits=window.BRCharacterPortraits.mount({character:characterDraft,persist:persistCharacterDraft,showDialog:showDialogWithoutControlFocus});
 
   // Core Rulebook character creation picklists; narrative fields stay editable.
   const characterOptions = {"origin":["In the wake of a traumatic incident, your dreams invade your waking life. You're not sure what's real anymore.","Your vice has gotten the better of you before. To others, you're a liability.","Your methods are unorthodox and reckless, but you always get results.","You had a partner, but the case went bad. They lost their life, and you lost a friend.","You reported a crooked cop. Others don't trust you.","You've got a knack for finding trouble, and a reputation for collateral damage:","An ongoing investigation into recent actions makes you the department pariah.","After a traumatic childhood, you struggled all your life to make connections.","You returned from off-world. Earth has changed, and so have you.","A desperate gunfight left civilians bleeding in the street. You took the blame.","Amid a sensational case, you drew too much media attention.","You're part of the old guard, and your methods seem dated to young Blade Runners."],"archetypes":{"Human":["Analyst","Cityspeaker","Enforcer","Fixer","Inspector","Skimmer"],"Replicant":["Analyst","Doxie","Enforcer","Fixer","Inspector"]},"memoryWhen":["When you were a small child — now a fleeting vision","During childhood — you remember it like yesterday","When you were a young teen — it defined your view of adulthood","When you were an older teenager, turning into a young adult","Some years back","Just a few weeks ago"],"memoryWhere":["Standing in the rain on a city street corner in downtown LA","In a lavish penthouse suite overlooking the Fashion District","While ogling the synthetic fish tanks on Animoid Row","Lost in a seething crowd in a loud, dimly lit nightclub","In a serene, exclusive corporate headquarters","In the derelict housing projects of Los Angeles Hills","Off the grid in the Kibble wastelands","On a protein farm deep within the Energy Empire","On a distant farmstead, in the stillness of the rural countryside","In a wintry landscape, covered by snow","In a foreign land, surrounded by crowds speaking a language you didn’t understand","Somewhere in the off-world colonies"],"memoryWho":["Your parent(s)","Your sibling","A superior or authority figure","Your romantic partner","A trusted friend","An LAPD cop","A Blade Runner","A throng of faceless people","Masked killers","A perfect stranger","A hunted Replicant","No one but you"],"memoryWhat":["You saw something extraordinary that you cannot explain","You took part in a violent crime, or witnessed one","You witnessed a natural phenomenon","You took part in a battle or a massacre","You were physically attacked or abused","You were psychologically abused","You suffered a breach of trust or betrayal","You made an unforgivable compromise","You suffered or witnessed a horrible accident","You made or witnessed a selfless sacrifice","You suffered a moment of weakness","You witnessed a miracle"],"memoryFeeling":["Hopeful","Lost","Vulnerable","Jaded","Haunted","Blessed","Loved","Bold","Disgusted","Shameful","Terrified","Tempted"],"relationshipWho":["Parent","Sibling","Child","Spouse","Romantic partner","Old friend","Colleague","Superior","Suspect","Neighbor","Doxie","DiJi"],"relationshipNature":["Friendly","Loving","Passionate","Trusting","Protective","Estranged","Violent","Deceitful","One-sided","Hateful","Distant","Only in your head"],"relationshipSituation":["You’re in a fight about something","They have gone missing","They want something from you","They want you to quit your job","You think they are hiding something","They constantly disappoint you","You constantly disappoint them","They need help with something","Their life is in danger","They are suspected of a crime","They know your deepest secret","They threaten you with something"],"signatureItem":["A photograph","A book","A ring","A necklace","A musical instrument","An old coat","A dog tag","An origami bird","A cheap souvenir","A second-hand animoid pet","An open stool at your favorite bar","A tombstone","Create your own…"],"home":["A sparsely furnished LAPD housing apartment in Sector 5","A condo filled with old mementos and a balcony overlooking the neon-lit streets of Little Tokyo","A cheap run-down hotel room by Hawker’s Circle","A huge but dilapidated old apartment in an abandoned building on Retirement Row","A dingy flat on top of a seedy bar off Nightclub Row","A cluttered warehouse off Animoid Row, hidden from prying eyes","A serene luxury penthouse hotel suite in the Financial District","No home — drifting around and spending every night in a different place","With your Key Relationship"]};
@@ -763,206 +691,9 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
     if(key==='resolveCurrent')field.dataset.previousValue=field.value;
   });
 
-  // Replicant serial designations use the app's requested AA1-1.11-style convention.
-  const replicantNicknameField=document.getElementById('replicantNicknameField');
-  const characterNameField=document.querySelector('[data-character="name"]');
-  const replicantNicknameInput=document.querySelector('[data-character="nickname"]');
-  function generateReplicantDesignation(){
-    const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    const pick=max=>Math.floor(Math.random()*max);
-    return letters[pick(26)]+letters[pick(26)]+pick(10)+'-'+(1+pick(9))+'.'+String(pick(100)).padStart(2,'0');
-  }
-  function refreshReplicantIdentity(generateIfNeeded=false){
-    const isReplicant=document.querySelector('[data-character="type"]')?.value==='Replicant';
-    const nameLine=document.querySelector('.identity-name-line');
-    const designationPattern=/^[A-Z]{2}\\d-\\d\\.\\d{2}$/;
-    if(replicantNicknameField)replicantNicknameField.hidden=!isReplicant;
-    nameLine?.classList.toggle('is-replicant',isReplicant);
-    if(characterNameField)characterNameField.placeholder=isReplicant?'Serial designation':'Enter your name';
-    if(!isReplicant){
-      if(generateIfNeeded&&characterNameField&&designationPattern.test(characterNameField.value.trim())){
-        characterNameField.value=characterDraft.humanName||'';
-        characterDraft.name=characterNameField.value;
-        persistCharacterDraft();
-      }
-      return;
-    }
-    if(generateIfNeeded&&characterNameField&&!designationPattern.test(characterNameField.value.trim())){
-      characterDraft.humanName=characterNameField.value.trim();
-      characterNameField.value=generateReplicantDesignation();
-      characterDraft.name=characterNameField.value;
-      persistCharacterDraft();
-    }
-  }
-  document.querySelector('[data-character="type"]')?.addEventListener('change',()=>refreshReplicantIdentity(true));
-  refreshReplicantIdentity(false);
+  const characterIdentity=window.BRCharacterIdentity.mount({character:characterDraft,persist:persistCharacterDraft,refreshArchetypes});
 
-  // Keep legacy text dates when upgrading, then supply a sensible default for the selected character type.
-  const birthDateField=document.querySelector('[data-character="birthDate"]');
-  const birthDateLabel=document.getElementById('birthDateLabel');
-  const birthDateDefaults={Human:'1990-01-01',Replicant:'2036-01-01'};
-  function normaliseBirthDate(value){
-    if(!value)return '';
-    if(/^\d{4}-\d{2}-\d{2}$/.test(value))return value;
-    const match=value.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
-    if(!match)return '';
-    const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const month=months.findIndex(name=>name.toLowerCase()===match[2].toLowerCase());
-    if(month<0)return '';
-    const day=Number(match[1]),year=Number(match[3]);
-    const date=new Date(Date.UTC(year,month,day));
-    if(date.getUTCFullYear()!==year||date.getUTCMonth()!==month||date.getUTCDate()!==day)return '';
-    return year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
-  }
-  function formatIdentityDate(value){
-    if(!value)return '';
-    const parts=value.split('-').map(Number);
-    if(parts.length!==3||!parts.every(Number.isFinite))return '';
-    const date=new Date(parts[0],parts[1]-1,parts[2]);
-    return date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}).toUpperCase();
-  }
-  function refreshBirthDateDisplay(){
-    if(!birthDateLabel)return;
-    const type=document.querySelector('[data-character="type"]')?.value||'';
-    const prefix=type==='Replicant'?'INCEPT DATE':'BIRTH DATE';
-    const formatted=formatIdentityDate(birthDateField?.value||'');
-    birthDateLabel.textContent=formatted?prefix+'  ·  '+formatted:'SELECT '+prefix;
-    if(birthDateField)birthDateField.setAttribute('aria-label',prefix);
-  }
-  function refreshBirthDateType(){
-    const type=document.querySelector('[data-character="type"]')?.value||'';
-    if(!birthDateField||!birthDateDefaults[type]){refreshBirthDateDisplay();return;}
-    const current=normaliseBirthDate(birthDateField.value||characterDraft.birthDate||'');
-    if(!current||Object.values(birthDateDefaults).includes(current)){
-      birthDateField.value=birthDateDefaults[type];
-      characterDraft.birthDate=birthDateField.value;
-      persistCharacterDraft();
-    }else if(birthDateField.value!==current){
-      birthDateField.value=current;
-      characterDraft.birthDate=current;
-      persistCharacterDraft();
-    }
-    refreshBirthDateDisplay();
-  }
-  if(birthDateField){
-    const migrated=normaliseBirthDate(characterDraft.birthDate||'');
-    if(migrated){birthDateField.value=migrated;characterDraft.birthDate=migrated;}
-    birthDateField.addEventListener('change',()=>{characterDraft.birthDate=birthDateField.value;persistCharacterDraft();refreshBirthDateDisplay();});
-    // Keep the entire visible date field reliably clickable, including browsers with a small native picker indicator.
-    birthDateLabel?.parentElement?.addEventListener('click',event=>{
-      if(event.target===birthDateField)return;
-      if(typeof birthDateField.showPicker==='function'){
-        try{birthDateField.showPicker();}catch(_){birthDateField.focus();}
-      }else birthDateField.focus();
-    });
-  }
-  document.querySelector('[data-character="type"]')?.addEventListener('change',refreshBirthDateType);
-  refreshBirthDateType();
-  refreshArchetypes(); // Re-filter the list after restoring the saved Human/Replicant type.
-  // Personal history: keep the Core Rulebook prompts for editing, but present saved details as a readable character biography.
-  const personalHistoryPanel=document.getElementById('personalHistoryPanel');
-  const personalHistoryReading=document.getElementById('personalHistoryReading');
-  const personalHistoryEditor=document.getElementById('personalHistoryEditor');
-  const personalHistoryReadingHeading=document.querySelector('.personal-history-reading-heading');
-  const editPersonalHistory=document.getElementById('editPersonalHistory');
-  const donePersonalHistory=document.getElementById('donePersonalHistory');
-  function addHistoryText(parent, value, className){
-    if(!value)return;
-    const node=document.createElement('p');
-    if(className)node.className=className;
-    node.textContent=value;
-    parent.append(node);
-  }
-  function renderPersonalHistory(){
-    if(!personalHistoryPanel)return;
-    const get=key=>String(characterDraft[key]||'').trim();
-    const story=document.getElementById('personalHistoryStory');
-    const details=document.getElementById('personalHistoryDetails');
-    const title=document.getElementById('personalHistoryTitle');
-    story.replaceChildren();details.replaceChildren();
-    const origin=get('origin');
-    const originBlock=document.getElementById('personalHistoryOrigin');
-    const originText=document.getElementById('personalHistoryOriginText');
-    if(originBlock){originBlock.hidden=!origin;if(originText)originText.textContent=origin;}
-    const when=get('memoryWhen'),who=get('memoryWho'),where=get('memoryWhere'),what=get('memoryWhat'),feeling=get('memoryFeeling'),memory=get('memory');
-    const hasMemory=[origin,when,who,where,what,feeling,memory].some(Boolean);
-    title.textContent=hasMemory?'A memory worth keeping.':'Your story begins here.';
-    if(memory)addHistoryText(story,memory,'personal-history-free-text');
-    const selected=[when,who,where,what,feeling].filter(Boolean);
-    if(selected.length){
-      let narrative='';
-      if(when)narrative+='You remember a moment from '+when.charAt(0).toLowerCase()+when.slice(1)+'. ';
-      if(who)narrative+='Who was there: '+who+'. ';
-      if(where)narrative+=where+'. ';
-      if(what)narrative+=what+'. ';
-      if(feeling)narrative+='It left you feeling '+feeling.toLowerCase()+'.';
-      addHistoryText(story,narrative.trim());
-    }
-    if(!hasMemory)addHistoryText(story,'The moments, people and places that shaped this character will live here. Choose EDIT HISTORY to begin.');
-    const relationship=[get('relationshipWho'),get('relationshipNature'),get('relationshipSituation'),get('relationship')];
-    if(relationship.some(Boolean)){
-      const section=document.createElement('section');section.className='personal-history-section';
-      const heading=document.createElement('span');heading.className='personal-history-kicker';heading.textContent='KEY RELATIONSHIP';section.append(heading);
-      const [relationWho,relationNature,relationSituation,relationDetails]=relationship;
-      if(relationWho&&relationNature)addHistoryText(section,'Your relationship with '+relationWho.toLowerCase()+' is '+relationNature.toLowerCase()+'.');
-      else if(relationWho)addHistoryText(section,'Your key relationship is with '+relationWho.toLowerCase()+'.');
-      else if(relationNature)addHistoryText(section,'The relationship is '+relationNature.toLowerCase()+'.');
-      addHistoryText(section,relationSituation);addHistoryText(section,relationDetails,'personal-history-free-text');details.append(section);
-    }
-    const home=get('home'),appearance=get('appearance');
-    if(home||appearance){
-      const section=document.createElement('section');section.className='personal-history-section';
-      if(home){
-        const homeHeading=document.createElement('span');homeHeading.className='personal-history-kicker';homeHeading.textContent='HOME';section.append(homeHeading);
-        addHistoryText(section,home,'personal-history-detail-value');
-      }
-      if(appearance){
-        const appearanceHeading=document.createElement('span');appearanceHeading.className='personal-history-kicker';appearanceHeading.textContent='APPEARANCE';section.append(appearanceHeading);
-        addHistoryText(section,appearance,'personal-history-free-text');
-      }
-      details.append(section);
-    }
-    const editing=!personalHistoryEditor.hidden;
-    personalHistoryReading.hidden=editing;
-    if(personalHistoryReadingHeading)personalHistoryReadingHeading.hidden=editing;
-    editPersonalHistory.hidden=editing;
-  }
-  function setPersonalHistoryEditing(editing){
-    personalHistoryEditor.hidden=!editing;
-    personalHistoryReading.hidden=editing;
-    if(personalHistoryReadingHeading)personalHistoryReadingHeading.hidden=editing;
-    editPersonalHistory.hidden=editing;
-    if(!editing)renderPersonalHistory();
-    // Move focus before hiding the control that was just pressed. This avoids
-    // iOS Safari recalculating the visual viewport around a hidden focused button.
-    requestAnimationFrame(()=>{
-      if(editing){
-        personalHistoryEditor.setAttribute('tabindex','-1');
-        personalHistoryEditor.focus({preventScroll:true});
-      }else{
-        editPersonalHistory?.focus({preventScroll:true});
-      }
-    });
-  }
-  editPersonalHistory?.addEventListener('click',()=>setPersonalHistoryEditing(true));
-  donePersonalHistory?.addEventListener('click',()=>setPersonalHistoryEditing(false));
-  document.getElementById('randomPersonalHistory')?.addEventListener('click',()=>{
-    personalHistoryEditor?.querySelectorAll('select[data-character]').forEach(select=>{
-      const choices=Array.from(select.options).filter(option=>option.value!=='');
-      if(!choices.length)return;
-      const chosen=choices[Math.floor(Math.random()*choices.length)];
-      select.value=chosen.value;
-      select.dispatchEvent(new Event('change',{bubbles:true}));
-    });
-    renderPersonalHistory();
-  });
-  document.querySelectorAll('#personalHistoryEditor [data-character]').forEach(field=>{
-    field.addEventListener('input',renderPersonalHistory);
-    field.addEventListener('change',renderPersonalHistory);
-  });
-  renderPersonalHistory();
-  if(!['origin','memoryWhen','memoryWho','memoryWhere','memoryWhat','memoryFeeling','memory','relationshipWho','relationshipNature','relationshipSituation','relationship','home','appearance'].some(key=>String(characterDraft[key]||'').trim()))setPersonalHistoryEditing(true);
-
+  const characterHistory=window.BRCharacterHistory.mount({character:characterDraft});
 
   const dieSizes = { A: 12, B: 10, C: 8, D: 6 };
   const experienceRules = {
@@ -2695,8 +2426,11 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
     activeCharacterFileId=selected.id;
     activeCharacterFile=selected;
     characterDraft=selected.data&&typeof selected.data==='object'?selected.data:{};
+    characterPortraits.setCharacter(characterDraft);
+    characterIdentity.setCharacter(characterDraft);
+    characterHistory.setCharacter(characterDraft);
     // The profile portrait is character-specific; refresh it immediately on file switch.
-    renderCharacterPortrait();
+    characterPortraits.render();
     characterDraft.permanentResolveLoss=Number(characterDraft.permanentResolveLoss||0);
     if(!characterDraft.weaponAmmo||typeof characterDraft.weaponAmmo!=='object')characterDraft.weaponAmmo={};
     if(!characterDraft.weaponAmmo['PK-D 5223 Blaster'])characterDraft.weaponAmmo['PK-D 5223 Blaster']='.44 Caseless';
@@ -2722,8 +2456,8 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
 
     refreshCharacterFileControls();
     refreshArchetypes();
-    refreshReplicantIdentity(false);
-    refreshBirthDateType();
+    characterIdentity.refreshReplicantIdentity(false);
+    characterIdentity.refreshBirthDateType();
     refreshExperienceOptions();
     applyStartingBaselines();
     refreshLifecycleUI();
@@ -2731,7 +2465,7 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
 
     // Rebuild character-dependent history, condition, inventory and picker displays.
     stressRoll=characterDraft.stressRoll||null;
-    renderPersonalHistory();
+    characterHistory.render();
     renderStressEffect();
     renderInjuries();
     renderSelectionList('specialtyList','specialties','No specialties selected.');
