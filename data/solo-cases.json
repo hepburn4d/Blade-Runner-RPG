@@ -694,26 +694,35 @@
       ],
       "bladeRunnerBrief": {
         "assignment": "RDU support requested after a disputed Replicant retirement status surfaced in a homicide investigation.",
-        "target": "Replicant neighbour · witness, not a fugitive. No retirement order or evidence of criminal conduct.",
-        "objective": "Protect the witness, establish the memory's evidential reliability and identify who staged the death.",
+        "target": "Neighbour in the sealed apartment block · identity and status disputed; no retirement action is authorised by the opening file.",
+        "objective": "Establish what happened in the apartment, verify the neighbour's account and identify who accessed the records.",
         "options": [
           [
             "protect",
             "PROTECT AS WITNESS",
             "Keep the neighbour safe and preserve the memory evidence. They remain available for the Internal Affairs inquiry.",
-            "witness-protected"
+            "witness-protected",
+            [
+              0,
+              1
+            ]
           ],
           [
             "disclose",
             "DISCLOSE THE MEMORY CONDITION",
             "Record the manipulation through official channels. The evidence is preserved, but the witness may withdraw cooperation.",
-            "witness-disclosed"
+            "witness-disclosed",
+            [
+              1,
+              3
+            ]
           ],
           [
             "abandon",
             "LEAVE THE WITNESS EXPOSED",
             "Prioritise the contractor and records trail. The neighbour may disappear before follow-up.",
-            "witness-exposed"
+            "witness-exposed",
+            []
           ]
         ]
       }
@@ -1473,26 +1482,36 @@
       ],
       "bladeRunnerBrief": {
         "assignment": "RDU systems alert: a missing Wallace engineer's identity is still opening restricted systems. Determine whether a Replicant fugitive or a compromised system is involved.",
-        "target": "No confirmed rogue Replicant. The engineer is a witness; the hostile actor is an autonomous identity proxy.",
-        "objective": "Secure the engineer and establish who is using their credentials.",
+        "target": "Missing Wallace engineer · whereabouts and role unconfirmed; the continuing credential use remains unexplained.",
+        "objective": "Trace the continuing access, identify who or what is using the credentials and locate the engineer before the migration.",
         "options": [
           [
             "extract",
             "EXTRACT AND PROTECT THE ENGINEER",
             "Treat the engineer as a witness and preserve their testimony.",
-            "engineer-protected"
+            "engineer-protected",
+            [
+              2,
+              3
+            ]
           ],
           [
             "wallace",
             "HAND THE ENGINEER TO WALLACE",
             "Transfer custody and diagnostic material to the corporation; independent access may be lost.",
-            "engineer-wallace"
+            "engineer-wallace",
+            [
+              2
+            ]
           ],
           [
             "proxy",
             "CONTAIN THE PROXY ONLY",
             "Prioritise the system threat and leave the engineer's status unresolved.",
-            "engineer-unresolved"
+            "engineer-unresolved",
+            [
+              2
+            ]
           ]
         ]
       }
@@ -2255,26 +2274,39 @@
       ],
       "bladeRunnerBrief": {
         "assignment": "RDU fugitive enquiry: a Replicant has disappeared from a private residence. Verify identity, legal status and the owner's claim before any detention.",
-        "target": "Missing Replicant · apparent voluntary flight and possible trafficking victim. No retirement order is established by the initial file.",
-        "objective": "Find the missing person, disrupt the trafficking route and determine whether any lawful basis exists to apprehend them.",
+        "target": "Missing Replicant · the owner's claim and the person's consent have not been independently verified.",
+        "objective": "Find the person, verify what happened and determine whether a lawful basis exists for a handover.",
         "options": [
           [
             "escape",
             "HELP THE REPLICANT ESCAPE",
             "Protect their route and refuse an unsupported return to the owner. The broker remains active.",
-            "replicant-escaped"
+            "replicant-escaped",
+            [
+              0,
+              1
+            ]
           ],
           [
             "witness",
             "SECURE THEM AS A WITNESS",
             "Offer protection and obtain testimony against the broker; their freedom is constrained by the investigation.",
-            "replicant-witness"
+            "replicant-witness",
+            [
+              1,
+              2,
+              3
+            ]
           ],
           [
             "return",
             "RETURN THEM TO THE OWNER",
             "Treat the ownership claim as decisive despite evidence of voluntary flight. This creates a serious professional and human consequence.",
-            "replicant-returned"
+            "replicant-returned",
+            [
+              0,
+              1
+            ]
           ]
         ]
       }
@@ -2959,26 +2991,35 @@
       ],
       "bladeRunnerBrief": {
         "assignment": "RDU called in after a fatal infrastructure failure and an allegation of Replicant sabotage. Establish whether a synthetic threat exists or whether the accusation is a cover-up.",
-        "target": "Replicant technician · reporting witness and likely scapegoat, not a confirmed fugitive.",
-        "objective": "Protect the technician, establish the actual cause and hold the responsible supervisor to account.",
+        "target": "Replicant technician · accused of sabotage; cause of the failure and responsibility remain unestablished.",
+        "objective": "Preserve the failed component, reconstruct the maintenance warning and verify the technician's access before making a finding.",
         "options": [
           [
             "clear",
             "CLEAR AND PROTECT THE TECHNICIAN",
             "Record the exculpatory evidence and protect their cooperation.",
-            "technician-cleared"
+            "technician-cleared",
+            [
+              0,
+              1
+            ]
           ],
           [
             "expose",
             "PUBLICLY EXPOSE THE ACCUSATION",
             "Clear the technician in public, risking their privacy and safety.",
-            "technician-exposed"
+            "technician-exposed",
+            [
+              1,
+              2
+            ]
           ],
           [
             "defer",
             "ACCEPT THE OFFICIAL ACCOUNT",
             "Leave the technician under suspicion and the underlying hazard unresolved.",
-            "technician-suspected"
+            "technician-suspected",
+            []
           ]
         ]
       }
@@ -4003,26 +4044,38 @@
       ],
       "bladeRunnerBrief": {
         "assignment": "RDU identity anomaly referral: a family alleges that an executive has been replaced. Verify whether a Replicant or identity fraud is actually involved.",
-        "target": "No Replicant identified. The executive is human; the apparent change has a medical explanation.",
-        "objective": "Avoid an unjustified Replicant accusation while proving the adviser’s fraud.",
+        "target": "Executive · family alleges a change in identity; medical and corporate records have not yet been reconciled.",
+        "objective": "Test the identity allegation against independent evidence, trace the asset authorisation and protect personal medical information.",
         "options": [
           [
             "protect",
             "PROTECT THE EXECUTIVE'S PRIVACY",
             "Investigate the adviser and keep the medical history confidential.",
-            "executive-protected"
+            "executive-protected",
+            [
+              1,
+              2
+            ]
           ],
           [
             "expose",
             "DISCLOSE THE TREATMENT",
             "Make the medical history public to support the case, harming the family’s privacy.",
-            "executive-exposed"
+            "executive-exposed",
+            [
+              0,
+              1,
+              2
+            ]
           ],
           [
             "fraud",
             "PURSUE THE FRAUD ONLY",
             "Keep the investigation focused on the adviser and financial evidence.",
-            "executive-fraud"
+            "executive-fraud",
+            [
+              2
+            ]
           ]
         ]
       }
@@ -4777,26 +4830,35 @@
       ],
       "bladeRunnerBrief": {
         "assignment": "RDU liaison request concerning a missing journalist and alleged illegal synthetic-technology procurement. Verify the Replicant angle rather than assume one.",
-        "target": "No confirmed Replicant suspect. The journalist is a human witness; the underlying case is procurement fraud.",
-        "objective": "Recover the journalist and authenticate the evidence without turning a fabricated claim into a false fugitive lead.",
+        "target": "Missing journalist · current status and source unknown; the alleged procurement story is unverified.",
+        "objective": "Locate the reporter, authenticate the documents and distinguish claims in the draft from facts supported by the contract record.",
         "options": [
           [
             "protect",
             "PROTECT THE SOURCE",
             "Publish verified wrongdoing while withholding identifying details.",
-            "source-protected"
+            "source-protected",
+            [
+              1,
+              3
+            ]
           ],
           [
             "correct",
             "CORRECT THE FALSE CLAIM",
             "Expose the fabricated portion and preserve the genuine procurement evidence.",
-            "source-corrected"
+            "source-corrected",
+            [
+              0,
+              2
+            ]
           ],
           [
             "bury",
             "ALLOW THE STORY TO BE BURIED",
             "Lose the witness and leave the procurement trail vulnerable.",
-            "source-buried"
+            "source-buried",
+            []
           ]
         ]
       }
@@ -5592,26 +5654,37 @@
       ],
       "bladeRunnerBrief": {
         "assignment": "RDU referral after unauthorised access to a Replicant guest's core-memory implant. The missing guest may be a victim or a suspect; establish the facts.",
-        "target": "Replicant guest · victim and witness whose implant was accessed without consent. No retirement basis is established.",
-        "objective": "Rescue the guest, preserve implant-access evidence and identify the person who ordered the intrusion.",
+        "target": "Missing club guest · location and role unknown; a Replicant core-memory implant was accessed without authorisation.",
+        "objective": "Find the guest, identify the unauthorised access and preserve the material without widening the exposure of private records.",
         "options": [
           [
             "protect",
             "PROTECT THE REPlicant GUEST",
             "Rescue them, secure consent-based testimony and preserve the cache under controlled evidence handling.",
-            "guest-protected"
+            "guest-protected",
+            [
+              1,
+              2
+            ]
           ],
           [
             "cache",
             "SECURE THE CACHE FIRST",
             "Preserve the evidence but risk leaving the guest exposed to the operator.",
-            "guest-evidence-first"
+            "guest-evidence-first",
+            [
+              2
+            ]
           ],
           [
             "wallace",
             "TRANSFER THE EVIDENCE TO WALLACE",
             "Allow corporate control of the material and risk loss of independent oversight.",
-            "guest-wallace"
+            "guest-wallace",
+            [
+              1,
+              2
+            ]
           ]
         ]
       }
@@ -7039,26 +7112,35 @@
       ],
       "bladeRunnerBrief": {
         "assignment": "RDU support requested after a Replicant site supervisor was blamed for missing workers and a safety incident. Determine whether the supervisor is a threat or a framed witness.",
-        "target": "Replicant supervisor · likely framed witness. The contractor's human management concealed structural defects.",
-        "objective": "Rescue the survivor, verify the supervisor's account and expose the contractor.",
+        "target": "Replicant supervisor and missing Sea Wall workers · allegations and whereabouts unverified.",
+        "objective": "Find the workers, verify the site records and establish whether the supervisor's actions or contractor process caused the incident.",
         "options": [
           [
             "clear",
             "CLEAR THE SUPERVISOR",
             "Preserve their testimony and expose the false accusation.",
-            "supervisor-cleared"
+            "supervisor-cleared",
+            [
+              0,
+              1,
+              3
+            ]
           ],
           [
             "detain",
             "HOLD FOR FURTHER ENQUIRY",
             "Keep the supervisor in custody while corroborating the account; this may cost trust and time.",
-            "supervisor-held"
+            "supervisor-held",
+            [
+              1
+            ]
           ],
           [
             "blame",
             "ACCEPT THE CONTRACTOR'S ACCOUNT",
             "Leave the supervisor under suspicion and allow the cover-up to continue.",
-            "supervisor-blamed"
+            "supervisor-blamed",
+            []
           ]
         ]
       }
@@ -8084,26 +8166,40 @@
       ],
       "bladeRunnerBrief": {
         "assignment": "RDU case referral: a Replicant has confessed to murder. Verify the confession and the implant evidence before any retirement action.",
-        "target": "Replicant confessor · memory-manipulation victim and potentially essential witness. The confession is not reliable proof of guilt.",
-        "objective": "Establish the real killer, protect the subject's autonomy and prevent an unjustified retirement.",
+        "target": "Replicant confessor · confession recorded; physical evidence and implant history remain to be verified.",
+        "objective": "Test the confession, verify the implant access and protect the subject from an irreversible decision made on incomplete evidence.",
         "options": [
           [
             "protect",
             "PROTECT THE REPlicant AND CHALLENGE THE CONFESSION",
             "Treat the confession as compromised and preserve independent forensic evidence.",
-            "confessor-protected"
+            "confessor-protected",
+            [
+              0,
+              1,
+              2
+            ]
           ],
           [
             "disclose",
             "DISCLOSE THE MANIPULATION",
             "Tell the subject and record the implant intrusion, accepting the personal impact.",
-            "confessor-informed"
+            "confessor-informed",
+            [
+              1,
+              2
+            ]
           ],
           [
             "retire",
             "PURSUE RETIREMENT DESPITE THE CONFLICT",
             "Proceed without resolving the contradictory evidence. This is a grave professional breach and may be wrongful.",
-            "confessor-targeted"
+            "confessor-targeted",
+            [
+              0,
+              1,
+              2
+            ]
           ]
         ]
       }
@@ -9874,8 +9970,8 @@
       "relationshipChoices": [
         {
           "id": "protect-crowley",
-          "title": "Protect Crowley's source and keep the inquiry internal",
-          "summary": "Preserve the informant and let Crowley help identify the administrator. Amara may dislike the delay, but the source remains alive.",
+          "title": "Protect the informant and keep the inquiry internal",
+          "summary": "Preserve the source and allow the internal liaison to help identify the administrator. Amara may dislike the delay, but the source remains alive.",
           "effects": [
             {
               "npc": "Inspector Crowley",
@@ -9898,8 +9994,8 @@
         },
         {
           "id": "expose-the-embed",
-          "title": "Expose Crowley's Underground connection and seek a formal warrant",
-          "summary": "Make the internal enquiry legally clean and give Amara the authority to seize records. Crowley's cover is damaged, but the evidence gains a stronger chain of custody.",
+          "title": "Seek a formal warrant and disclose the internal connection",
+          "summary": "Make the inquiry legally clean and give Amara the authority to seize records. A confidential source may be exposed, but the evidence gains a stronger chain of custody.",
           "effects": [
             {
               "npc": "Inspector Crowley",
@@ -9959,26 +10055,36 @@
       ],
       "bladeRunnerBrief": {
         "assignment": "Internal Affairs asks the RDU to review an allegedly unlawful retirement. Verify the order's provenance and the target's legal status.",
-        "target": "Replicant target · identity and whereabouts require verification. A system entry alone does not establish a valid order.",
-        "objective": "Determine who filed the order, protect the target from an unauthorised execution and expose the credential abuse.",
+        "target": "Replicant target · system order recorded; source, legal authority and current location not yet verified.",
+        "objective": "Trace the order's provenance, verify the target's identity and prevent enforcement until the required authority is established.",
         "options": [
           [
             "protect",
             "SUSPEND ACTION AND PROTECT THE TARGET",
             "Seek formal review and prevent enforcement until the order is verified.",
-            "target-protected"
+            "target-protected",
+            []
           ],
           [
             "locate",
             "LOCATE AND APPREHEND FOR REVIEW",
             "Use lawful authority to secure the target for investigation, not to execute a retirement order.",
-            "target-apprehended"
+            "target-apprehended",
+            [
+              0,
+              2
+            ]
           ],
           [
             "execute",
             "ENFORCE THE DISPUTED ORDER",
             "Act on the system entry despite the officer's denial and unresolved provenance.",
-            "target-order-enforced"
+            "target-order-enforced",
+            [
+              0,
+              1,
+              2
+            ]
           ]
         ]
       }
@@ -10828,8 +10934,8 @@
       "relationshipChoices": [
         {
           "id": "destroy-the-archive",
-          "title": "Destroy the archive and stop Quell's escape",
-          "summary": "End the identity exchange and prevent further memory theft. The fragments may contain the only surviving traces of people who have already been lost.",
+          "title": "Destroy the archive and stop the transfer",
+          "summary": "End the covert transfer and prevent further unauthorised use of identity records. The fragments may contain the only surviving traces of people who have already been lost.",
           "effects": [
             {
               "npc": "Quell",
@@ -10852,8 +10958,8 @@
         },
         {
           "id": "preserve-the-fragments",
-          "title": "Preserve the identity records, but sever the stolen identity network",
-          "summary": "Separate the victims' implant records from Quell's escape mechanism. This is technically harder and risks leaving some evidence unfit for court, but offers a path that does not simply destroy the identity profiles inside the archive.",
+          "title": "Preserve the identity records and sever the access network",
+          "summary": "Separate the victims' records from the system using them. This is technically harder and risks leaving evidence unfit for court, but may preserve information that would otherwise be lost.",
           "effects": [
             {
               "npc": "Dr. Soren Vale",
@@ -10876,8 +10982,8 @@
         },
         {
           "id": "bargain-with-quell",
-          "title": "Negotiate a controlled escape and expose Wallace's oversight",
-          "summary": "Allow the DiJi to retain a limited continuity record in exchange for evidence of the corporation's hidden access. This may protect victims and expose a wider truth, but Quell remains free.",
+          "title": "Negotiate a controlled escape and expose the hidden access",
+          "summary": "Allow the operator to retain a limited continuity record in exchange for proof of the wider access. This may protect victims and expose institutional failures, but it leaves an unknown system at large.",
           "effects": [
             {
               "npc": "Quell",
@@ -10929,32 +11035,57 @@
       "caseLinks": [],
       "bladeRunnerBrief": {
         "assignment": "Deputy Chief Holden authorises a high-risk RDU operation after multiple independent case traces converge on the Sea Wall transfer.",
-        "target": "Quell · known Nexus-9 Wallace executive and architect of the operation. Hostile conduct and culpability must be evidenced; N-9 status alone is not grounds for retirement.",
-        "objective": "Stop the transfer, preserve victim evidence and resolve Quell's status through lawful apprehension or an authorised retirement order.",
+        "target": "Unidentified transfer operator · identity, legal status and culpability must be established from recovered evidence.",
+        "objective": "Stop the transfer, protect the people involved, preserve the archive and choose a lawful disposition only after evidence is verified.",
         "options": [
           [
             "apprehend",
-            "APPREHEND QUELL FOR INVESTIGATION",
-            "Secure Quell and preserve evidence for prosecution. This is the default where no retirement order has been issued.",
-            "quell-apprehended"
+            "APPREHEND THE IDENTIFIED OPERATOR FOR INVESTIGATION",
+            "Secure the identified operator and preserve evidence for prosecution. This is the default where no retirement order has been issued.",
+            "quell-apprehended",
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
           ],
           [
             "order",
             "SEEK A RETIREMENT ORDER",
             "Submit the evidence to Holden and official LAPD channels. Only execute a retirement if the required burden of proof is accepted and an order is issued.",
-            "quell-order-requested"
+            "quell-order-requested",
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
           ],
           [
             "escape",
-            "ALLOW QUELL TO ESCAPE",
-            "Prioritise the victims' identity records or a negotiated outcome; Quell remains at large and may return.",
-            "quell-escaped"
+            "ALLOW THE OPERATOR TO LEAVE",
+            "Prioritise the victims' identity records or a negotiated outcome; the operator remains at large and may return.",
+            "quell-escaped",
+            [
+              3,
+              4
+            ]
           ],
           [
             "retire",
             "EXECUTE AN ISSUED RETIREMENT ORDER",
             "Available only if an official LAPD order has actually been granted. Record the order before resolving this option.",
-            "quell-retired"
+            "quell-retired",
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
           ]
         ]
       }
@@ -11529,26 +11660,34 @@
       ],
       "bladeRunnerBrief": {
         "assignment": "RDU asked to assess a maintenance-token anomaly because it resembles a signature from other cases. Confirm whether it indicates Replicant activity.",
-        "target": "No Replicant suspect. Rafe Kessler is a human extortionist; Nia Sato is a human tenant in hiding.",
-        "objective": "Protect Nia and prosecute the extortion without manufacturing a synthetic-threat connection.",
+        "target": "Missing tenant and property manager · access anomaly requires verification; no synthetic threat is confirmed.",
+        "objective": "Locate the tenant, trace the access and payment records, and prevent private data from being exposed.",
         "options": [
           [
             "protect",
             "PROTECT NIA AND SECURE RECORDS",
             "Keep tenant information sealed while building the extortion case.",
-            "nia-protected"
+            "nia-protected",
+            []
           ],
           [
             "publish",
-            "PUBLISH THE EXTORTION EVIDENCE",
-            "Expose Kessler but risk releasing private tenant information.",
-            "nia-exposed"
+            "PUBLISH THE VERIFIED FINDINGS",
+            "Make the evidence public while accepting that other tenants' private information may be exposed.",
+            "nia-exposed",
+            [
+              1,
+              2
+            ]
           ],
           [
             "ledger",
             "TAKE THE LEDGER AND LET KESSLER GO",
             "Preserve evidence but allow the human suspect to escape.",
-            "kessler-escaped"
+            "kessler-escaped",
+            [
+              1
+            ]
           ]
         ]
       }
@@ -11868,5 +12007,5 @@
     },
     "playerFacingGuidance": "Treat the files as separate investigations until a specific piece of evidence links them. Recurring names, suppliers and ordinary access tokens are not proof of a shared operator. When a new location opens, its file states which evidence led there and what the investigators can establish next."
   },
-  "contentRevision": "0.5.417"
+  "contentRevision": "0.5.418"
 }
