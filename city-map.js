@@ -236,6 +236,9 @@
     cancelTransition();
     closeLocationPanel();
     requestImage();
+    loadMapLocationData().then(() => {
+      if (imageReady) drawSectorDebugMarkers();
+    }).catch(() => {});
     if (imageReady) requestAnimationFrame(() => {
       paint();
       if (pendingMapLocation) {
@@ -278,6 +281,38 @@
     return node;
   }
 
+  function drawSectorDebugMarkers() {
+    if (!markerLayer || !imageReady || !mapLocationData || !Array.isArray(mapLocationData.groups)) return;
+    const width = cityImage.naturalWidth;
+    const height = cityImage.naturalHeight;
+    markerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    markerLayer.setAttribute('preserveAspectRatio', 'none');
+    markerLayer.querySelector('.city-map-sector-debug-layer')?.remove();
+    const debugLayer = svgNode('g', { class: 'city-map-sector-debug-layer' });
+    mapLocationData.sectors.filter(sector => sector.id !== 'beyond').forEach(sector => {
+      const members = mapLocationData.groups.filter(group => group.sectorId === sector.id);
+      if (!members.length) return;
+      const x = members.reduce((sum, item) => sum + Number(item.x), 0) / members.length;
+      const y = members.reduce((sum, item) => sum + Number(item.y), 0) / members.length;
+      const cx = x * width;
+      const cy = y * height;
+      const number = sector.id.replace('sector-', '');
+      const marker = svgNode('g', { class: 'city-map-sector-debug-marker' });
+      marker.append(
+        svgNode('circle', { cx, cy, r: width * 0.006, class: 'city-map-sector-debug-dot' })
+      );
+      const label = svgNode('text', {
+        x: cx + width * 0.012,
+        y: cy - height * 0.012,
+        class: 'city-map-sector-debug-label'
+      });
+      label.textContent = 'SECTOR ' + number;
+      marker.append(label);
+      debugLayer.append(marker);
+    });
+    markerLayer.append(debugLayer);
+  }
+
   function drawSelectedLocation(location) {
     if (!markerLayer || !imageReady || !location) return;
     const width = cityImage.naturalWidth;
@@ -289,6 +324,7 @@
     markerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     markerLayer.setAttribute('preserveAspectRatio', 'none');
     markerLayer.replaceChildren();
+    drawSectorDebugMarkers();
 
     if (routeToHeadquarters && mapLocationData && Array.isArray(mapLocationData.groups)) {
       const headquarters = mapLocationData.groups.find(group => group.name === 'LAPD Headquarters');
@@ -357,7 +393,7 @@
   function loadMapLocationData() {
     if (mapLocationData) return Promise.resolve(mapLocationData);
     if (mapLocationRequest) return mapLocationRequest;
-    mapLocationRequest = fetch('./data/map-locations.json?build=05490')
+    mapLocationRequest = fetch('./data/map-locations.json?build=05494')
       .then(response => {
         if (!response.ok) throw new Error('Location index unavailable');
         return response.json();
