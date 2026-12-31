@@ -7578,3 +7578,22 @@ body.br-dialog-scroll-locked{
 .city-map-marker-label rect{
   rx:0;
 }
+
+
+/* BUILD 0.5.492 — remove redundant LAPD kicker rows from compact Game Runner tools. */
+.lapd-standard-dialog .lapd-dialog-header-compact{
+  min-height:0;
+  margin:0 0 6px;
+  padding:0;
+  border:0;
+  justify-content:flex-end;
+  align-items:center;
+  gap:0;
+}
+.lapd-standard-dialog .lapd-dialog-header-compact .lapd-dialog-close{
+  flex-basis:38px;
+  width:38px;
+  min-width:38px;
+  height:38px;
+  min-height:38px;
+}
