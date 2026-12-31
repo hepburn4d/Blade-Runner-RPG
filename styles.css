@@ -7565,3 +7565,16 @@ body.br-dialog-scroll-locked{
 .city-map-route-destination{
   stroke-width:2;
 }
+
+
+/* BUILD 0.5.491 — map-matched blue marker and square location label. */
+.city-map-marker-dot{
+  fill:rgba(0,153,255,.70);
+}
+.city-map-marker-core{
+  fill:#050708;
+  stroke:none;
+}
+.city-map-marker-label rect{
+  rx:0;
+}
