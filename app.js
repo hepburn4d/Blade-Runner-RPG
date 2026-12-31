@@ -100,6 +100,12 @@
     try{BRStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));BRStorage.setItem(shopSeedKey,'1');}catch(_){}
   }
   runnerLocations.sort((x,y)=>(x.name||x.place||'').localeCompare(y.name||y.place||'',undefined,{sensitivity:'base'}));
+  const armoryLocation=runnerLocations.find(location=>location.id==='shop-lapd-armory');
+  if(armoryLocation){
+    armoryLocation.shop=false;
+    delete armoryLocation.stock;
+    try{BRStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));}catch(_){}
+  }
   const locationList=document.getElementById('runnerLocationList');
   const locationSectorFilter=document.getElementById('locationSectorFilter');
   const locationTypeFilter=document.getElementById('locationTypeFilter');
@@ -155,7 +161,7 @@
           const source=document.createElement('span');source.className='location-source-tag';source.textContent='CORE RULEBOOK · PP. 226–227';descriptionPanel.append(source);
         }else{const description=document.createElement('p');description.textContent=location.description;descriptionPanel.append(description);}
       }
-      if(location.shop){
+      if(location.shop&&location.id!=='shop-lapd-armory'){
         const shop=document.createElement('section');shop.className='runner-shop-panel';
         const balance=document.createElement('div');balance.className='shop-balance';const current=Number(characterDraft['chinyen points']||0);balance.textContent='CURRENT CHINYEN · '+current;shop.append(balance);
         const intro=document.createElement('p');intro.className='shop-intro';intro.textContent=location.restricted?'Department issue is not available for private purchase. Use the official LAPD requisition process.':'Prices are listed in Chinyen Points. Purchased items are added directly to the active character’s Field Kit.';shop.append(intro);
