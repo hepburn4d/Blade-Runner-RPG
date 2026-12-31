@@ -6702,3 +6702,8 @@ body.br-dialog-scroll-locked{
 .case-outcome-where{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0;padding:7px 9px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:rgba(0,0,0,.12)}
 .case-outcome-where span{flex:0 0 auto;color:var(--muted);font:600 9px/1.2 'Barlow Condensed',Arial,sans-serif;letter-spacing:1px}
 .case-outcome-where strong{min-width:0;color:var(--accent);font:600 13px/1.2 'Barlow Condensed',Arial,sans-serif;letter-spacing:.5px;text-align:right;overflow-wrap:anywhere}
+
+
+/* BUILD 0.5.475 — simple return-to-location-selector control at the end of a scene. */
+.case-back-to-locations{display:flex;align-items:center;justify-content:center;width:100%;min-height:38px;margin:18px 0 4px;padding:7px 10px;border:1px solid var(--line-soft);background:rgba(0,0,0,.16);color:var(--muted);font:600 10px/1.2 'Barlow Condensed',Arial,sans-serif;letter-spacing:1.25px;text-align:center}
+.case-back-to-locations:active{border-color:var(--accent);color:var(--accent)}
