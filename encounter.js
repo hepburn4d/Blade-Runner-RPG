@@ -36,6 +36,7 @@
 
   const dialog = document.createElement('dialog');
   dialog.id = 'runnerEncounterDialog';
+  dialog.id = 'runnerEncounterDialog';
   dialog.className = 'sample-dialog runner-encounter-dialog lapd-standard-dialog';
   dialog.setAttribute('aria-labelledby', 'encounterTitle');
   dialog.innerHTML = [
