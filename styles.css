@@ -6707,3 +6707,7 @@ body.br-dialog-scroll-locked{
 /* BUILD 0.5.475 — simple return-to-location-selector control at the end of a scene. */
 .case-back-to-locations{display:flex;align-items:center;justify-content:center;width:100%;min-height:38px;margin:18px 0 4px;padding:7px 10px;border:1px solid var(--line-soft);background:rgba(0,0,0,.16);color:var(--muted);font:600 10px/1.2 'Barlow Condensed',Arial,sans-serif;letter-spacing:1.25px;text-align:center}
 .case-back-to-locations:active{border-color:var(--accent);color:var(--accent)}
+
+/* BUILD 0.5.476 — remove redundant personnel masthead and divider from Citizen Database. */
+.runner-npc-close-row{display:flex;justify-content:flex-end;min-height:0;margin:0 0 2px}
+.runner-npc-dialog .dialog-frame>h2{margin-top:0}
