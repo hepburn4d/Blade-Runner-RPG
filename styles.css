@@ -7686,3 +7686,19 @@ body.br-dialog-scroll-locked{
   stroke-linejoin:round;
   pointer-events:none;
 }
+
+
+/* BUILD 0.5.498 — restrained cyan inner glow around transparent map-marker apertures. */
+.city-map-marker-inner-glow{
+  fill:none;
+  stroke:rgba(210,250,255,.95);
+  stroke-width:3.5;
+  vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 3px rgba(135,233,243,.98)) drop-shadow(0 0 6px rgba(135,233,243,.72));
+  pointer-events:none;
+}
+.city-map-route-destination{
+  fill:rgba(135,233,243,.90);
+  stroke:none;
+  filter:drop-shadow(0 0 4px rgba(135,233,243,.95)) drop-shadow(0 0 9px rgba(135,233,243,.62));
+}
