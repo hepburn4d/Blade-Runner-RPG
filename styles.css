@@ -6179,3 +6179,74 @@ html[data-mode="runner"] body.case-file-open{overflow:hidden;overscroll-behavior
 .portrait-picker-close{
   margin:0!important;
 }
+
+
+/* BUILD 0.5.423 — neutral dialog opening, aligned location actions and status summary. */
+@media(hover:none){
+  .reference-close:hover:not(:active),
+  .dialog-close:hover:not(:active),
+  .city-map-close:hover:not(:active),
+  .portrait-picker-close:hover:not(:active){
+    border-color:rgba(150,190,190,.32)!important;
+    background:rgba(120,150,150,.06)!important;
+    color:var(--accent)!important;
+    box-shadow:none!important;
+    filter:none!important;
+  }
+  .outline-button:not(:disabled):hover:not(:active):not(:focus-visible){
+    box-shadow:none;
+    filter:none;
+  }
+}
+.runner-location-actions{
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+}
+.runner-location-actions .runner-location-edit{order:1}
+.runner-location-actions .runner-location-delete{order:2}
+.runner-location-card-top,
+.runner-location-card-details,
+.runner-location-card h2,
+.runner-location-card-subline{
+  margin-left:0!important;
+  padding-left:0!important;
+  text-indent:0!important;
+}
+.runner-location-card.official-location-card .runner-location-card-top,
+.runner-location-card.official-location-card .runner-location-card-details{
+  padding-left:0!important;
+}
+#view-player-status .condition-state{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  margin:10px 0 8px!important;
+  padding:11px 12px!important;
+  border:1px solid var(--line)!important;
+  border-left:3px solid var(--accent)!important;
+  background:rgba(var(--accent-rgb),.055)!important;
+  box-shadow:inset 0 0 14px rgba(var(--accent-rgb),.035)!important;
+  color:var(--accent)!important;
+  font:600 11px/1.5 'Barlow Condensed',Barlow,Arial,sans-serif;
+  letter-spacing:1.1px;
+  text-align:left;
+  white-space:pre-line;
+}
+#view-player-status .condition-state.is-broken{
+  border-color:rgba(163,78,78,.8)!important;
+  border-left-color:#c56b63!important;
+  background:rgba(90,20,20,.16)!important;
+  color:#e18b82!important;
+}
+#view-player-status .condition-state.is-recovery{
+  border-left-color:var(--accent)!important;
+  background:rgba(var(--accent-rgb),.10)!important;
+}
+#view-player-status .condition-state.is-recovery-loss{
+  border-color:rgba(163,78,78,.75)!important;
+  border-left-color:#c56b63!important;
+  color:#e18b82!important;
+  background:rgba(90,20,20,.16)!important;
+}
+#view-player-status .recovery-feedback:empty{display:none!important}
