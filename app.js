@@ -1504,6 +1504,8 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
   const heatReadout=document.getElementById('currentHeatReadout');
   const heatSegments=document.getElementById('reportHeatSegments');
   const heatPanel=document.querySelector('.runner-event-heat-panel');
+  const heatDecrease=document.getElementById('reportHeatDecrease');
+  const heatIncrease=document.getElementById('reportHeatIncrease');
   const heatDialog=document.getElementById('reportHeatDialog');
   let reportHeat=Number(BRStorage.getItem(reportHeatKey)||1);
   if(!Number.isInteger(reportHeat)||reportHeat<1||reportHeat>6)reportHeat=1;
@@ -1522,6 +1524,8 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
     if(description)description.textContent=detail;
     if(heatLevelName)heatLevelName.textContent=level;
     if(heatValue)heatValue.textContent=String(reportHeat).padStart(2,'0');
+    if(heatDecrease)heatDecrease.disabled=reportHeat<=1;
+    if(heatIncrease)heatIncrease.disabled=reportHeat>=6;
     if(heatPanel)heatPanel.style.setProperty('--heat-colour',heatColours[reportHeat-1]);
     const accessibleLevel='Heat level '+reportHeat+' of 6: '+level;
     if(heatReadout)heatReadout.setAttribute('aria-label','Current threat level '+reportHeat+' of 6: '+level);
