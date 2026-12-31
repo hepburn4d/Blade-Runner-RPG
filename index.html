@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090d12">
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILE</title>
-  <link rel="stylesheet" href="./styles.css?build=05451">
+  <link rel="stylesheet" href="./styles.css?build=05453">
   <script src="./core.js?build=05440" defer></script>
   <script src="./chase.js?build=05441" defer></script>
   <script src="./character-identity.js?build=05442" defer></script>
@@ -14,7 +14,7 @@
   <script src="./character-history.js?build=05441" defer></script>
   <script src="./character-attributes.js?build=05443" defer></script>
   <script src="./character-status.js?build=05444" defer></script>
-  <script src="./app.js?build=05451" defer></script>
+  <script src="./app.js?build=05453" defer></script>
   <script src="./player-reference.js?build=05441" defer></script>
   <script src="./cases.js?build=05442" defer></script>
   <script src="./city-map.js?build=05441" defer></script>
@@ -168,8 +168,7 @@
         </div>
         <div class="compact-panel countdown-event-panel">
           <div class="countdown-event-heading"><div><span class="data-label">COUNTDOWN EVENT TIMER</span></div><div class="countdown-progress" id="countdownProgress" role="img" aria-label="0 of 8 countdown checks without an event"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
-          <div class="countdown-dice-readout"><span class="countdown-roll-summary" id="countdownLastRoll" aria-live="polite">AWAITING FIRST COUNTDOWN CHECK</span><strong id="countdownDice">D6</strong></div>
-          <button class="outline-button countdown-roll-button" id="rollCountdown" type="button">NEW LOCATION · ROLL TIMER</button>
+          <button class="outline-button countdown-roll-button" id="rollCountdown" type="button">CHECK FOR EVENT</button>
           <div class="countdown-event-result" id="countdownEventResult" hidden aria-live="polite">
             <div class="countdown-event-result-top"><span id="countdownEventType" class="countdown-event-type">TRAVEL EVENT</span><span id="countdownEventRoll" class="countdown-event-roll"></span></div>
             <h3 id="countdownEventName"></h3>
