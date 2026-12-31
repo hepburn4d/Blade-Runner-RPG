@@ -7209,3 +7209,48 @@ body.br-dialog-scroll-locked{
   .lapd-standard-dialog{width:calc(100vw - 16px)}
   .lapd-standard-dialog .lapd-standard-shell{padding:calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))}
 }
+
+
+/* BUILD 0.5.485 — render map pixels at the active zoom size instead of scaling a low-resolution composited layer. */
+#view-player-city-map .city-map-stage img{
+  width:auto;
+  height:auto;
+  max-width:none;
+  max-height:none;
+  object-fit:fill;
+  transform:translate3d(-50%,-50%,0);
+  transform-origin:center;
+  image-rendering:auto;
+  will-change:auto;
+}
+#view-player-city-map .city-map-status{
+  position:absolute;
+  z-index:8;
+  top:50%;
+  left:50%;
+  max-width:calc(100% - 36px);
+  box-sizing:border-box;
+  padding:11px 14px;
+  border:1px solid rgba(151,183,181,.55);
+  background:rgba(4,10,12,.94);
+  color:var(--secondary);
+  transform:translate(-50%,-50%);
+  font:600 11px/1.4 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.3px;
+  text-align:center;
+  pointer-events:none;
+}
+#view-player-city-map .city-map-retry{
+  position:absolute;
+  z-index:9;
+  top:calc(50% + 43px);
+  left:50%;
+  min-height:44px;
+  padding:0 16px;
+  background:rgba(4,10,12,.96);
+  transform:translateX(-50%);
+}
+#view-player-city-map .city-map-retry[hidden],
+#view-player-city-map .city-map-status[hidden]{
+  display:none!important;
+}
