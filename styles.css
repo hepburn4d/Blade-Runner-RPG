@@ -6351,3 +6351,17 @@ body.br-dialog-scroll-locked{
   overflow:hidden!important;
   overscroll-behavior:none!important;
 }
+
+
+/* BUILD 0.5.441 — compact the concealed Solo dossier card to the standard case-card height. */
+.case-hidden-dossier-card{
+  min-height:0;
+  height:auto;
+  padding:9px 10px;
+  gap:4px;
+  justify-content:center;
+}
+.case-hidden-dossier-card .case-hidden-dossier-banner{padding:3px 7px;font-size:9px}
+.case-hidden-dossier-card .case-hidden-dossier-title{font-size:17px;line-height:1.05}
+.case-hidden-dossier-card:before{top:8px}
+.case-locked-guidance{margin:12px 2px 4px!important;padding:0 2px;color:var(--muted);font-size:10px;line-height:1.4;letter-spacing:.35px}
