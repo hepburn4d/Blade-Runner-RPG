@@ -213,17 +213,23 @@ function renderConclusion(p,c,pr){
   para(disposition,'Record the operational decision. This is a campaign consequence tracker, not a core game mechanic.');
   const select=el('select','case-assessment-select');select.setAttribute('aria-label','Replicant or suspect disposition');
   const placeholder=el('option','','SELECT FINAL DISPOSITION');placeholder.value='';select.append(placeholder);
-  br.options.forEach(([id,title,summary,flag])=>{const o=el('option','',title);o.value=id;select.append(o)});
+  const priorQuellEvidence=(state.progress['beautiful-little-lies']?.found||[]).includes(2);
+  const availableOptions=state.mode==='solo'
+   ?br.options.filter(([id,title,summary,flag,required=[]])=>
+     (required||[]).every(index=>(pr.found||[]).includes(index))&&
+     !(c.id==='the-last-light'&&['apprehend','order','retire'].includes(id)&&!priorQuellEvidence))
+   :br.options;
+  availableOptions.forEach(([id,title])=>{const o=el('option','',title);o.value=id;select.append(o)});
   const saved=pr.disposition||null;select.value=saved?.choice||'';
   const detail=el('p','case-disposition-detail');
-  const updateDetail=()=>{const opt=br.options.find(x=>x[0]===select.value);detail.textContent=opt?opt[2]:saved?'Previously recorded: '+saved.title:'Choose the outcome that matches what happened in play.'};
+  const updateDetail=()=>{const opt=availableOptions.find(x=>x[0]===select.value);detail.textContent=opt?opt[2]:saved?'Previously recorded: '+saved.title:'Choose an outcome supported by the evidence recovered in this case.'};
   updateDetail();select.addEventListener('change',updateDetail);disposition.append(select,detail);
-  const orderLabel=el('label','case-reward-check');const order=el('input');order.type='checkbox';order.checked=!!pr.retirementOrderIssued;order.addEventListener('change',()=>{pr.retirementOrderIssued=order.checked;state.progress[c.id]=pr;save();const retire=br.options.find(x=>x[0]==='retire');const option=select.querySelector('option[value="retire"]');if(option)option.disabled=!order.checked;});orderLabel.append(order,el('span','','OFFICIAL LAPD RETIREMENT ORDER ISSUED AND VERIFIED · Required before recording Quell’s retirement.'));if(!br.options.some(x=>x[0]==='retire'))orderLabel.hidden=true;disposition.append(orderLabel);
+  const orderLabel=el('label','case-reward-check');const order=el('input');order.type='checkbox';order.checked=!!pr.retirementOrderIssued;order.addEventListener('change',()=>{pr.retirementOrderIssued=order.checked;state.progress[c.id]=pr;save();const retire=availableOptions.find(x=>x[0]==='retire');const option=select.querySelector('option[value="retire"]');if(option)option.disabled=!order.checked;});orderLabel.append(order,el('span','','OFFICIAL LAPD RETIREMENT ORDER ISSUED AND VERIFIED · Required before recording this action.'));if(!availableOptions.some(x=>x[0]==='retire'))orderLabel.hidden=true;disposition.append(orderLabel);
   const retireOption=select.querySelector('option[value="retire"]');if(retireOption)retireOption.disabled=!pr.retirementOrderIssued;
   if(saved){const recorded=el('p','case-disposition-detail');recorded.textContent='RECORDED · '+saved.title+' · '+new Date(saved.at).toLocaleDateString();disposition.append(recorded)}
   const record=el('button','outline-button','RECORD DISPOSITION');record.type='button';record.disabled=!select.value||(select.value==='retire'&&!pr.retirementOrderIssued);
   select.addEventListener('change',()=>{record.disabled=!select.value||(select.value==='retire'&&!pr.retirementOrderIssued)});
-  record.addEventListener('click',()=>{const chosen=br.options.find(x=>x[0]===select.value);if(!chosen)return;if(chosen[0]==='retire'&&!pr.retirementOrderIssued)return;pr.disposition={choice:chosen[0],title:chosen[1],summary:chosen[2],consequence:chosen[3],at:new Date().toISOString()};state.progress[c.id]=pr;state.dispositionLedger=state.dispositionLedger||{};state.dispositionLedger[c.id]={caseTitle:c.title,...pr.disposition};save();render()});disposition.append(record);panel.append(disposition);box.append(panel);
+  record.addEventListener('click',()=>{const chosen=availableOptions.find(x=>x[0]===select.value);if(!chosen)return;if(chosen[0]==='retire'&&!pr.retirementOrderIssued)return;pr.disposition={choice:chosen[0],title:chosen[1],summary:chosen[2],consequence:chosen[3],at:new Date().toISOString()};state.progress[c.id]=pr;state.dispositionLedger=state.dispositionLedger||{};state.dispositionLedger[c.id]={caseTitle:c.title,...pr.disposition};save();render()});disposition.append(record);panel.append(disposition);box.append(panel);
  }
  if(pr.conclusionResult){
   const r=pr.conclusionResult,success=r.tier!=='critical-failure',cls=success?'assessment-success':'assessment-failed';
