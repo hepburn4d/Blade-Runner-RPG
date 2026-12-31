@@ -625,8 +625,7 @@ if(context.source==='scene-check-complication')recordCampaignEvent('SCENE COMPLI
 const consumedDay=shiftState.day,consumedShift=shifts[shiftState.shift];shiftState.shift++;if(shiftState.shift>=4){shiftState.shift=0;shiftState.day++;}saveCampaignState();renderShift();
 persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT_RECORDED,{type,source:context.source||'player-clock',caseId:context.caseId||'',caseTitle:context.caseTitle||'',location:context.location||'',countdownCaseIds:record.countdownCaseIds,countdownEventIndex:record.countdownEventIndex,visitId:record.visitId,consumedDay,consumedShift});
   }
-  BREvents.on(BREvents.types.SOLO_LOCATION_VISITED,event=>{const detail=event.detail||{};addShiftRecord('normal',{...detail,source:'solo-case-visit'})});
-  BREvents.on(BREvents.types.SOLO_EXTRA_SHIFT,event=>{const detail=event.detail||{};addShiftRecord('normal',{...detail,source:detail.source||'solo-event-intervention'})});
+  // Case-file actions never advance the Player shift clock; shifts are recorded manually.
   BREvents.on(BREvents.types.SOLO_AWARD_POINTS,event=>{
     const detail=event.detail||{},requestedPromotion=Number(detail.promotion||0),requestedHumanity=Number(detail.humanity||0);
     const beforePromotion=Number(characterDraft['promotion points']||0),beforeHumanity=Number(characterDraft['humanity points']||0);
