@@ -88,6 +88,15 @@
     document.getElementById('mainContent')?.focus({preventScroll:true});
     if(!(name==='cases'&&activeMode==='runner'))window.scrollTo({top:0,left:0,behavior:'auto'});
     queueVisibleImageDecode(target);
+    // Every route into the map (including a remembered Player view) activates
+    // its loader only after the hidden section has become measurable.
+    if(name==='player-city-map'){
+      requestAnimationFrame(()=>{
+        if(document.getElementById('view-player-city-map')?.classList.contains('active')){
+          window.dispatchEvent(new Event('citymap:activate'));
+        }
+      });
+    }
   }
   modeSwitch.addEventListener('click', () => setMode(mode === 'runner' ? 'player' : 'runner'));
   navItems.forEach(item => item.addEventListener('click', () => showView(item.dataset.view)));
@@ -254,7 +263,6 @@
     // Reveal the map first so its stage has real dimensions before image sizing
     // and pointer geometry are calculated. The map module owns its loading lifecycle.
     showView('player-city-map');
-    requestAnimationFrame(()=>window.dispatchEvent(new Event('citymap:activate')));
   }
   document.getElementById('openRunnerCityMap')?.addEventListener('click',()=>{
     openCityMapFrom('runner-more');
