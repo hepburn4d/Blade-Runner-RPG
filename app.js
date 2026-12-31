@@ -6,6 +6,8 @@
   const modeLabel = document.getElementById('modeLabel');
   const welcomeText = document.getElementById('welcomeText');
   let mode = localStorage.getItem('br-companion-mode') || 'runner';
+  const lastViewKeys = { runner: 'br-last-runner-view', player: 'br-last-player-view' };
+  const defaultViews = { runner: 'cases', player: 'player-profile' };
 
   function setMode(next) {
     mode = next;
@@ -18,12 +20,20 @@
     document.querySelectorAll('.bottom-nav > .nav-item').forEach(item => item.hidden = mode !== 'runner');
     if (playerNav) playerNav.hidden = mode !== 'player';
     document.querySelectorAll('.runner-home').forEach(item => item.hidden = mode !== 'runner');
-    showView(mode === 'player' ? 'player-profile' : 'cases');
+    const rememberedView = localStorage.getItem(lastViewKeys[mode]);
+    showView(rememberedView || defaultViews[mode]);
   }
   function showView(name) {
     if(name!=='cases'&&document.body.classList.contains('case-file-open')&&document.documentElement.dataset.mode==='runner')document.querySelector('#caseWorkspace .case-overlay-close')?.click();
     const target = document.getElementById('view-' + name);
     if (!target) return;
+    const activeMode = document.documentElement.dataset.mode === 'player' ? 'player' : 'runner';
+    const belongsToMode = activeMode === 'player'
+      ? (target.classList.contains('player-view') || name.startsWith('player-'))
+      : (!target.classList.contains('player-view') && !name.startsWith('player-'));
+    if (belongsToMode) {
+      try { localStorage.setItem(lastViewKeys[activeMode], name); } catch (_) {}
+    }
     views.forEach(view => {
       const active = view === target;
       view.classList.toggle('active', active);
