@@ -514,7 +514,7 @@
     document.body.append(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     setStatus('EXPORTED ' + payload.locations.length + ' LOCATION POSITIONS');
   }
 
@@ -775,7 +775,7 @@
   }
 
   cityStage.addEventListener('pointerdown', event => {
-    if (!imageReady || locationEditorActive || event.target.closest?.('button') || event.target.closest?.('.city-map-editor-location')) return;
+    if (!imageReady || event.target.closest?.('button') || event.target.closest?.('.city-map-editor-location')) return;
 
     cancelTransition();
     try {
@@ -807,7 +807,7 @@
   });
 
   cityStage.addEventListener('pointermove', event => {
-    if (locationEditorActive || !activePointers.has(event.pointerId) || !imageReady) return;
+    if (!activePointers.has(event.pointerId) || !imageReady) return;
     activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
 
     if (activePointers.size === 2) {
@@ -841,7 +841,7 @@
   });
 
   function endPointer(event, allowTap) {
-    if (locationEditorActive || !activePointers.has(event.pointerId)) return;
+    if (!activePointers.has(event.pointerId)) return;
     activePointers.delete(event.pointerId);
 
     if (activePointers.size === 0) {
