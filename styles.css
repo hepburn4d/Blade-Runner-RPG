@@ -6711,3 +6711,43 @@ body.br-dialog-scroll-locked{
 /* BUILD 0.5.476 — remove redundant personnel masthead and divider from Citizen Database. */
 .runner-npc-close-row{display:flex;justify-content:flex-end;min-height:0;margin:0 0 2px}
 .runner-npc-dialog .dialog-frame>h2{margin-top:0}
+
+
+/* BUILD 0.5.473 — keep printed references inside their rule cards and improve touch scrolling. */
+.player-reference-results{
+  display:grid;
+  align-content:start;
+  gap:8px;
+  min-height:0;
+  max-height:calc(88dvh - 150px);
+  overflow-x:hidden;
+  overflow-y:auto;
+  padding:0 4px 4px 0;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+  touch-action:pan-y;
+  scrollbar-width:thin;
+}
+.player-reference-section-source{display:none!important;}
+.player-reference-entry{
+  cursor:default;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:pan-y;
+  user-select:text;
+}
+.player-reference-entry .reference-entry-source{
+  display:block;
+  margin:0 0 5px;
+  color:var(--secondary);
+  font-size:8px;
+  line-height:1.4;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  pointer-events:none;
+}
+.player-reference-entry .reference-entry-source-custom{color:var(--accent-dim);}
+.player-reference-entry h3{margin:0 0 6px;}
+.player-reference-entry p{margin-top:6px;}
+@media(max-width:430px){
+  .player-reference-results{max-height:calc(88dvh - 145px);gap:7px;}
+}
