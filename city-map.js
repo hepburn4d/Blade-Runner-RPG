@@ -1,4 +1,4 @@
-/* BUILD 0.5.498 — inner-glow apertures for location and HQ route markers. */
+/* BUILD 0.5.499 — inner-glow apertures for location and HQ route markers. */
 (() => {
   'use strict';
 
@@ -290,16 +290,21 @@
     markerLayer.querySelector('.city-map-sector-debug-layer')?.remove();
     const debugLayer = svgNode('g', { class: 'city-map-sector-debug-layer' });
     mapLocationData.sectors.filter(sector => sector.id !== 'beyond').forEach(sector => {
-      const members = mapLocationData.groups.filter(group => group.sectorId === sector.id);
+      // Sector 2 and Sector 4 are deliberately plotted at each other's
+      // averaged positions while the temporary calibration markers are active.
+      const sourceSectorId = sector.id === 'sector-2'
+        ? 'sector-4'
+        : sector.id === 'sector-4' ? 'sector-2' : sector.id;
+      const members = mapLocationData.groups.filter(group => group.sectorId === sourceSectorId);
       if (!members.length) return;
       const x = members.reduce((sum, item) => sum + Number(item.x), 0) / members.length;
       const y = members.reduce((sum, item) => sum + Number(item.y), 0) / members.length;
       const sectorOffsets = {
-        'sector-1': { x: -0.10, y: 0 },
+        'sector-1': { x: -0.17, y: -0.05 },
         'sector-2': { x: 0, y: -0.05 },
         'sector-4': { x: 0, y: 0.05 },
-        'sector-5': { x: -0.05, y: 0 },
-        'sector-9': { x: 0, y: 0.10 },
+        'sector-5': { x: -0.05, y: 0.05 },
+        'sector-9': { x: 0.10, y: 0.15 },
         'sector-12': { x: 0, y: -0.10 }
       };
       const offset = sectorOffsets[sector.id] || { x: 0, y: 0 };
