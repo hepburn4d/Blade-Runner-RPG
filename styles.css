@@ -7661,3 +7661,12 @@ body.br-dialog-scroll-locked{
   stroke:#87e9f3;
   filter:drop-shadow(0 0 5px rgba(135,233,243,.8));
 }
+
+
+/* BUILD 0.5.496 — transparent 25px map-marker centre aperture. */
+.city-map-marker-core{
+  display:none;
+}
+.city-map-marker-dot{
+  stroke:none;
+}
