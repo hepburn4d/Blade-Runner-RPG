@@ -1240,9 +1240,13 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
   }
   function refreshRollPreview(){
     if(!rollPreview)return;
-    const p=poolRatings(),vehicle= p.skill==='driving';
+    const p=poolRatings(),vehicle=p.skill==='driving';
     const wrap=document.getElementById('vehicleDieWrap');if(wrap)wrap.hidden=!vehicle;
-    rollPreview.textContent=(vehicle?'VEHICLE MANEUVERABILITY':p.attribute.toUpperCase())+' D'+p.attributeDie+'  +  '+rollName(p.skill)+' D'+p.skillDie;
+    rollPreview.replaceChildren();
+    [{sides:p.attributeDie,kind:vehicle?'VEHICLE':'ATTRIBUTE'},{sides:p.skillDie,kind:'SKILL'}].forEach(d=>{
+      const die=document.createElement('span');die.className='roll-preview-die die-d'+d.sides;die.setAttribute('aria-label',d.kind+' die, '+d.sides+' sides');
+      const face=document.createElement('span');face.className='roll-preview-face';die.append(face);rollPreview.append(die);
+    });
     refreshRollWeapon();
   }
   function dieRoll(sides){return Math.floor(Math.random()*sides)+1}
@@ -1277,9 +1281,8 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
         d.selected=!d.selected;
         renderRollResult();
       });
-      const type=document.createElement('small');type.textContent='D'+d.sides;
       const value=document.createElement('strong');value.textContent=String(d.value);
-      chip.append(type,value);
+      chip.append(value);
       if(d.value===1||d.value>=6){
         const symbol=document.createElement('span');
         symbol.className='roll-symbol '+(d.value===1?'roll-symbol-unicorn':d.value>=10?'roll-symbol-eye roll-symbol-double':'roll-symbol-eye');
