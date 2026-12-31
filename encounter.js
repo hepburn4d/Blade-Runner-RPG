@@ -41,7 +41,7 @@
   dialog.setAttribute('aria-labelledby', 'encounterTitle');
   dialog.innerHTML = [
     '<div class="dialog-frame encounter-frame lapd-standard-shell">',
-      '<div class="lapd-dialog-header"><div class="lapd-dialog-header-copy"><span class="lapd-dialog-kicker">LAPD RDU · TACTICAL OPERATIONS</span></div><button type="button" class="outline-button reference-close lapd-dialog-close" id="closeEncounterDialog" aria-label="Close encounter tracker">×</button></div>',
+      '<div class="lapd-dialog-header lapd-dialog-header-compact"><button type="button" class="outline-button reference-close lapd-dialog-close" id="closeEncounterDialog" aria-label="Close encounter tracker">×</button></div>',
       '<div class="encounter-title-row"><h2 id="encounterTitle">ENCOUNTER TRACKER</h2><button type="button" class="info-link encounter-info-button" id="encounterRulesInfo" aria-label="Combat setup and rules reference" title="Combat rules">i</button></div>',
       '<p class="encounter-intro">Build the scene, add the Blade Runners and opposition, then record the initiative cards drawn at the table.</p>',
       '<label class="encounter-name-label">ENCOUNTER / SCENE<input id="encounterName" type="text" maxlength="90" placeholder="e.g. LAPD Tower · Records Floor"></label>',
