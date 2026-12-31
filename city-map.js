@@ -1,4 +1,4 @@
-/* BUILD 0.5.493 — simplified blue map marker and matching route styling. */
+/* BUILD 0.5.498 — inner-glow apertures for location and HQ route markers. */
 (() => {
   'use strict';
 
@@ -347,14 +347,28 @@
       if (headquarters) {
         const hqX = clamp(Number(headquarters.x) || 0.5, 0.01, 0.99) * width;
         const hqY = clamp(Number(headquarters.y) || 0.5, 0.01, 0.99) * height;
+        const hqHoleMask = svgNode('mask', {
+          id: 'city-map-hq-hole-mask',
+          maskUnits: 'userSpaceOnUse',
+          x: 0, y: 0, width, height
+        });
+        hqHoleMask.append(
+          svgNode('rect', { x: 0, y: 0, width, height, fill: '#fff' }),
+          svgNode('circle', { cx: hqX, cy: hqY, r: 24 / Math.max(scale, 0.01), fill: '#000' })
+        );
+        const hqDefs = svgNode('defs');
+        hqDefs.append(hqHoleMask);
         markerLayer.append(
+          hqDefs,
           svgNode('path', { d: 'M ' + cx + ' ' + cy + ' L ' + hqX + ' ' + hqY, class: 'city-map-route-line', 'stroke-dasharray': (Math.max(1.6, scale * 3.2)) + ' ' + (Math.max(1.6, scale * 3.2) * 0.72) }),
-          svgNode('circle', { cx: hqX, cy: hqY, r: width * 0.0032, class: 'city-map-route-destination' })
+          svgNode('circle', { cx: hqX, cy: hqY, r: dotRadius, class: 'city-map-route-destination', mask: 'url(#city-map-hq-hole-mask)' }),
+          svgNode('circle', { cx: hqX, cy: hqY, r: 24 / Math.max(scale, 0.01) + 2.5 / Math.max(scale, 0.01), class: 'city-map-marker-inner-glow' })
         );
       }
     }
 
     const marker = svgNode('g', { class: 'city-map-selected-marker' });
+    const holeRadius = 24 / Math.max(scale, 0.01);
     const markerDefs = svgNode('defs');
     const holeMask = svgNode('mask', {
       id: 'city-map-marker-hole-mask',
@@ -366,12 +380,17 @@
     });
     holeMask.append(
       svgNode('rect', { x: 0, y: 0, width, height, fill: '#fff' }),
-      svgNode('circle', { cx, cy, r: 25 / Math.max(scale, 0.01), fill: '#000' })
+      svgNode('circle', { cx, cy, r: holeRadius, fill: '#000' })
     );
     markerDefs.append(holeMask);
     marker.append(
       markerDefs,
-      svgNode('circle', { cx, cy, r: dotRadius, class: 'city-map-marker-dot', mask: 'url(#city-map-marker-hole-mask)' })
+      svgNode('circle', { cx, cy, r: dotRadius, class: 'city-map-marker-dot', mask: 'url(#city-map-marker-hole-mask)' }),
+      svgNode('circle', {
+        cx, cy,
+        r: holeRadius + 2.5 / Math.max(scale, 0.01),
+        class: 'city-map-marker-inner-glow'
+      })
     );
 
     if (!location.mapLabelPresent) {
@@ -423,7 +442,7 @@
   function loadMapLocationData() {
     if (mapLocationData) return Promise.resolve(mapLocationData);
     if (mapLocationRequest) return mapLocationRequest;
-    mapLocationRequest = fetch('./data/map-locations.json?build=05496')
+    mapLocationRequest = fetch('./data/map-locations.json?build=05498')
       .then(response => {
         if (!response.ok) throw new Error('Location index unavailable');
         return response.json();
