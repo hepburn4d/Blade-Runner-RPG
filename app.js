@@ -1495,7 +1495,6 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
   // Compact, character-specific Heat selector.
   // BUILD 0.5.442 — render the Events Heat Meter as a clear six-stage field indicator.
   const reportHeatKey='br-runner-event-heat';
-  const heatValue=document.getElementById('reportHeatValue');
   const heatLevelName=document.getElementById('currentHeatName');
   const heatReadout=document.getElementById('currentHeatReadout');
   const heatSegments=document.getElementById('reportHeatSegments');
@@ -1519,7 +1518,6 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
     const description=document.getElementById('currentHeatDescription');
     if(description)description.textContent=detail;
     if(heatLevelName)heatLevelName.textContent=level;
-    if(heatValue)heatValue.textContent=String(reportHeat).padStart(2,'0');
     if(heatDecrease)heatDecrease.disabled=reportHeat<=1;
     if(heatIncrease)heatIncrease.disabled=reportHeat>=6;
     if(heatPanel)heatPanel.style.setProperty('--heat-colour',heatColours[reportHeat-1]);
