@@ -133,8 +133,7 @@
       const environment=document.createElement('span');environment.className='data-label';environment.textContent=location.environment;
       const place=document.createElement('h2');place.textContent=location.name||location.place;
       const subline=document.createElement('div');subline.className='runner-location-card-subline';
-      const placeText=document.createElement('span');placeText.textContent=location.name?location.place:'';
-      subline.append(placeText);
+      if(location.name&&location.place){const placeText=document.createElement('span');placeText.textContent=location.place;subline.append(placeText);}
       if(location.sector){const sector=document.createElement('span');sector.textContent=location.sector;subline.append(sector);}
       if(location.official){details.append(place,subline);}else{details.append(environment,place,subline);}top.append(details);
       const descriptionPanel=document.createElement('div');descriptionPanel.className='runner-location-description';descriptionPanel.hidden=true;
