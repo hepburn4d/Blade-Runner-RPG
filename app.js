@@ -209,13 +209,25 @@
 
   // Return to the exact Game Runner or Player section that opened the city map.
   let mapReturnView='player-more';
-  document.getElementById('openRunnerCityMap')?.addEventListener('click',()=>{
-    mapReturnView='runner-more';
+  function openCityMapFrom(returnView){
+    mapReturnView=returnView;
     showView('player-city-map');
+  }
+  document.getElementById('openRunnerCityMap')?.addEventListener('click',()=>{
+    openCityMapFrom('runner-more');
   });
   document.getElementById('closeCityMap')?.addEventListener('click',()=>showView(mapReturnView));
 
-  document.querySelectorAll('[data-go]').forEach(item => item.addEventListener('click', () => showView(item.dataset.go)));
+  document.querySelectorAll('[data-go]').forEach(item => item.addEventListener('click', () => {
+    const destination=item.dataset.go;
+    if(destination==='player-city-map'){
+      const activeView=views.find(view=>view.classList.contains('active'));
+      const returnView=activeView?.id.replace(/^view-/,'')||(mode==='player'?'player-more':'runner-more');
+      openCityMapFrom(returnView);
+      return;
+    }
+    showView(destination);
+  }));
 
   // Game Runner NPC files — private browser-local records.
   const runnerNpcStorageKey='br-runner-npc-files';
