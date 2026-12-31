@@ -1,4 +1,4 @@
-/* BUILD 0.5.500 — inner-glow apertures for location and HQ route markers. */
+/* BUILD 0.5.501 — inner-glow apertures for location and HQ route markers. */
 (() => {
   'use strict';
 
@@ -236,9 +236,7 @@
     cancelTransition();
     closeLocationPanel();
     requestImage();
-    loadMapLocationData().then(() => {
-      if (imageReady) drawSectorDebugMarkers();
-    }).catch(() => {});
+    loadMapLocationData().catch(() => {});
     if (imageReady) requestAnimationFrame(() => {
       paint();
       if (pendingMapLocation) {
@@ -281,59 +279,6 @@
     return node;
   }
 
-  function drawSectorDebugMarkers() {
-    if (!markerLayer || !imageReady || !mapLocationData || !Array.isArray(mapLocationData.groups)) return;
-    const width = cityImage.naturalWidth;
-    const height = cityImage.naturalHeight;
-    markerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
-    markerLayer.setAttribute('preserveAspectRatio', 'none');
-    markerLayer.querySelector('.city-map-sector-debug-layer')?.remove();
-    const debugLayer = svgNode('g', { class: 'city-map-sector-debug-layer' });
-    mapLocationData.sectors.filter(sector => sector.id !== 'beyond').forEach(sector => {
-      // Sector 2 and Sector 4 are deliberately plotted at each other's
-      // averaged positions while the temporary calibration markers are active.
-      const sourceSectorId = sector.id === 'sector-2'
-        ? 'sector-4'
-        : sector.id === 'sector-4' ? 'sector-2' : sector.id;
-      const members = mapLocationData.groups.filter(group => group.sectorId === sourceSectorId);
-      if (!members.length) return;
-      const x = members.reduce((sum, item) => sum + Number(item.x), 0) / members.length;
-      const y = members.reduce((sum, item) => sum + Number(item.y), 0) / members.length;
-      const sectorOffsets = {
-        'sector-1': { x: -0.17, y: -0.05 },
-        'sector-2': { x: 0, y: -0.05 },
-        'sector-4': { x: 0, y: 0.05 },
-        'sector-5': { x: -0.05, y: 0.05 },
-        'sector-9': { x: 0.10, y: 0.15 },
-        'sector-12': { x: 0, y: -0.10 }
-      };
-      const offset = sectorOffsets[sector.id] || { x: 0, y: 0 };
-      const cx = clamp(x + offset.x, 0.01, 0.99) * width;
-      const cy = clamp(y + offset.y, 0.01, 0.99) * height;
-      const number = sector.id.replace('sector-', '');
-      const marker = svgNode('g', { class: 'city-map-sector-debug-marker' });
-      marker.append(
-        svgNode('circle', { cx, cy, r: width * 0.006, class: 'city-map-sector-debug-dot' })
-      );
-      const numberLabel = svgNode('text', {
-        x: cx,
-        y: cy + width * 0.006,
-        class: 'city-map-sector-debug-number'
-      });
-      numberLabel.textContent = number;
-      marker.append(numberLabel);
-      const label = svgNode('text', {
-        x: cx + width * 0.012,
-        y: cy - height * 0.012,
-        class: 'city-map-sector-debug-label'
-      });
-      label.textContent = 'SECTOR ' + number;
-      marker.append(label);
-      debugLayer.append(marker);
-    });
-    markerLayer.append(debugLayer);
-  }
-
   function drawSelectedLocation(location) {
     if (!markerLayer || !imageReady || !location) return;
     const width = cityImage.naturalWidth;
@@ -345,13 +290,15 @@
     markerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     markerLayer.setAttribute('preserveAspectRatio', 'none');
     markerLayer.replaceChildren();
-    drawSectorDebugMarkers();
+");
 
     if (routeToHeadquarters && mapLocationData && Array.isArray(mapLocationData.groups)) {
       const headquarters = mapLocationData.groups.find(group => group.name === 'LAPD Headquarters');
       if (headquarters) {
-        const hqX = clamp(Number(headquarters.x) || 0.5, 0.01, 0.99) * width;
-        const hqY = clamp(Number(headquarters.y) || 0.5, 0.01, 0.99) * height;
+        // Keep LAPD Headquarters independent of sector calibration: move its
+        // marker exactly 3px right and 15px up on the source map image.
+        const hqX = clamp(Number(headquarters.x) || 0.5, 0.01, 0.99) * width + 3;
+        const hqY = clamp(Number(headquarters.y) || 0.5, 0.01, 0.99) * height - 15;
         const hqHoleMask = svgNode('mask', {
           id: 'city-map-hq-hole-mask',
           maskUnits: 'userSpaceOnUse',
