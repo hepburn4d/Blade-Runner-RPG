@@ -1513,7 +1513,7 @@
       "locations": [
         "Apartment",
         "Bibi's Bar",
-        "Trash Mesa"
+        "Trash Mesa Yard"
       ],
       "maps": [
         "SMALL · APARTMENT MAP",
@@ -3074,7 +3074,7 @@
       "newspaperRefs": [],
       "mapScenes": [
         {
-          "location": "MANSION",
+          "location": "APARTMENT",
           "size": "SMALL",
           "purpose": "Establish the family timeline without exposing private medical details.",
           "setup": "Mark the front room, family study, executive's personal effects and private corridor. Place family members separately so their timelines can be compared without reinforcing each other's assumptions.",
@@ -3245,7 +3245,7 @@
           ],
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "MANSION"
+          "mapLocation": "APARTMENT"
         },
         {
           "id": "office",
@@ -5808,7 +5808,7 @@
       "scenes": [
         {
           "id": "sea-wall",
-          "name": "SEA WALL",
+          "name": "SEA WALL ACCESS ROAD",
           "short": "The access road and the cut safety line",
           "overview": "The Sea Wall's service causeway is slick with spray. A safety line has been cut cleanly, not torn by the storm. A flood of emergency vehicles blocks the direct route, while a weak signal pulses from below.",
           "npcs": [
