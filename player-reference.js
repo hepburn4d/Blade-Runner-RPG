@@ -1,4 +1,4 @@
-/* BUILD 0.5.478 — searchable, category-filtered and bookmarkable rules reference. */
+/* BUILD 0.5.483 — searchable, category-filtered and bookmarkable rules reference. */
 (() => {
   'use strict';
   function showDialogWithoutControlFocus(dialog){
