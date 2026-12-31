@@ -1,4 +1,4 @@
-/* BUILD 0.5.494 — map location finder release. */
+/* BUILD 0.5.495 — map location finder release. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
