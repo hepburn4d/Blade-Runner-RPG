@@ -5961,3 +5961,10 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
   align-items:center;
   justify-content:center;
 }
+
+
+/* BUILD 0.5.420 — keep the case overlay below the mode switch and preserve it across player view. */
+.case-detail-overlay{top:calc(env(safe-area-inset-top) + 76px)!important;}
+html[data-mode="player"] body.case-file-open{overflow:auto;overscroll-behavior:auto;}
+html[data-mode="player"] .case-detail-overlay{display:none!important;}
+html[data-mode="runner"] body.case-file-open{overflow:hidden;overscroll-behavior:none;}
