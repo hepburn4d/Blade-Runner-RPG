@@ -2341,9 +2341,9 @@ main{padding-top:8px}
 #specialtyList .specialty-description {
   display: grid;
   gap: 10px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(125,220,210,.18);
+  margin-top: 4px;
+  padding-top: 0;
+  border-top: 0;
   color: var(--muted);
   font: 14px/1.55 var(--serif);
   letter-spacing: .01em;
@@ -6662,3 +6662,6 @@ body.br-dialog-scroll-locked{
 @media(max-width:360px){#view-runner-locations .runner-location-card-top{height:62px;min-height:62px}}
 
 /* BUILD 0.5.462 — finalize compact, equal-height location headers. */
+
+
+/* BUILD 0.5.465 — remove divider and excess gap above selected specialty description. */
