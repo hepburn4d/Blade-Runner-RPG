@@ -1,4 +1,4 @@
-/* BUILD 0.5.483 — mobile-first encounter setup, NPC generation and combat flow. */
+/* BUILD 0.5.484 — mobile-first encounter setup, NPC generation and combat flow. */
 (() => {
   'use strict';
 
@@ -36,11 +36,11 @@
 
   const dialog = document.createElement('dialog');
   dialog.id = 'runnerEncounterDialog';
-  dialog.className = 'sample-dialog runner-encounter-dialog';
+  dialog.className = 'sample-dialog runner-encounter-dialog lapd-standard-dialog';
   dialog.setAttribute('aria-labelledby', 'encounterTitle');
   dialog.innerHTML = [
-    '<div class="dialog-frame encounter-frame">',
-      '<div class="dialog-topline"><span>LAPD RDU · TACTICAL OPERATIONS</span><button type="button" class="outline-button reference-close" id="closeEncounterDialog" aria-label="Close encounter tracker">×</button></div>',
+    '<div class="dialog-frame encounter-frame lapd-standard-shell">',
+      '<div class="lapd-dialog-header"><div class="lapd-dialog-header-copy"><span class="lapd-dialog-kicker">LAPD RDU · TACTICAL OPERATIONS</span></div><button type="button" class="outline-button reference-close lapd-dialog-close" id="closeEncounterDialog" aria-label="Close encounter tracker">×</button></div>',
       '<div class="encounter-title-row"><h2 id="encounterTitle">ENCOUNTER TRACKER</h2><button type="button" class="info-link encounter-info-button" id="encounterRulesInfo" aria-label="Combat setup and rules reference" title="Combat rules">i</button></div>',
       '<p class="encounter-intro">Build the scene, add the Blade Runners and opposition, then record the initiative cards drawn at the table.</p>',
       '<label class="encounter-name-label">ENCOUNTER / SCENE<input id="encounterName" type="text" maxlength="90" placeholder="e.g. LAPD Tower · Records Floor"></label>',
