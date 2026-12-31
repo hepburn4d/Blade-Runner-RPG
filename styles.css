@@ -6285,3 +6285,34 @@ html[data-mode="runner"] body.case-file-open{overflow:hidden;overscroll-behavior
 .case-chief-assignment-title{display:block;letter-spacing:.07em}
 .case-reset-all-button{border:1px solid #c84b50!important;color:#e56b70!important;background:transparent!important}
 .case-reset-all-button:hover,.case-reset-all-button:focus-visible{border-color:#f0787d!important;background:rgba(200,75,80,.09)!important}
+
+
+/* BUILD 0.5.429 — Align the NPC Files dialog with the other More panels. */
+#runnerNpcDialog{
+  width:min(760px,calc(100% - 24px));
+  height:auto;
+  max-width:760px;
+  max-height:min(88dvh,900px);
+  margin:auto;
+  padding:0;
+  border:1px solid var(--accent);
+  border-radius:0;
+  background:#0a1115;
+  color:var(--text);
+  overflow:hidden;
+  box-shadow:0 0 35px rgba(0,0,0,.65),0 0 24px rgba(var(--accent-rgb),.10);
+}
+#runnerNpcDialog::backdrop{background:rgba(0,5,8,.82);backdrop-filter:blur(5px)}
+#runnerNpcDialog .dialog-frame{
+  width:100%;
+  height:auto;
+  max-height:min(88dvh,900px);
+  overflow-y:auto;
+  padding:clamp(16px,3vw,25px);
+  background:#0a1115;
+}
+#runnerNpcDialog .dialog-topline{display:flex;align-items:center;justify-content:space-between;gap:15px}
+#runnerNpcDialog .dialog-close{display:none}
+#runnerNpcDialog .reference-close{width:46px;height:46px;min-width:46px;padding:0;font-size:25px}
+#runnerNpcDialog .dialog-frame>h2{margin:5px 0 0;font-size:clamp(25px,5vw,34px);font-weight:500;letter-spacing:1.7px}
+#runnerNpcDialog .runner-create-npc{min-height:54px;margin:16px 0 12px}
