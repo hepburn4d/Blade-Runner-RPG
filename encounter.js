@@ -164,6 +164,19 @@
     );
   }
 
+  function shareInitiativeGroup(a,b) {
+    if (!a || !b || a.id === b.id) return !!a && !!b && a.id === b.id;
+    if (a.role !== 'NPC' || b.role !== 'NPC' || !a.initiativeAssigned || !b.initiativeAssigned || a.initiative !== b.initiative) return false;
+    if (a.npcProfile && b.npcProfile) return a.npcProfile === b.npcProfile;
+    return !!a.attributes && !!a.skills && a.attributes === b.attributes && a.skills === b.skills && a.healthMax === b.healthMax;
+  }
+
+  function activeInitiativeGroup() {
+    const ordered = orderedCombatants();
+    const active = ordered.find(item => item.id === state.activeTurnId);
+    return active ? ordered.filter(item => shareInitiativeGroup(active,item)) : [];
+  }
+
   function uniqueName(base) {
     const prefix = base + ' ';
     const existing = state.combatants
@@ -353,7 +366,7 @@
   function makeCombatantCard(combatant) {
     const card = document.createElement('article');
     card.className = 'encounter-combatant';
-    if (state.status === 'active' && state.activeTurnId === combatant.id) card.classList.add('is-active-turn');
+    if (state.status === 'active' && activeInitiativeGroup().some(item => item.id === combatant.id)) card.classList.add('is-active-turn');
 
     const header = document.createElement('div');
     header.className = 'encounter-combatant-header';
@@ -430,7 +443,10 @@
     const active = ordered.find(item => item.id === state.activeTurnId);
     const missingInitiative = state.combatants.filter(item => !item.initiativeAssigned).length;
     $('#encounterRound').textContent = state.status === 'setup' ? 'SETUP' : String(state.round).padStart(2,'0');
-    $('#encounterActive').textContent = state.status === 'active' && active ? active.name : state.status === 'ended' ? 'COMBAT ENDED' : 'AWAITING SETUP';
+    const activeGroup = activeInitiativeGroup();
+    $('#encounterActive').textContent = state.status === 'active' && active
+      ? active.name + (activeGroup.length > 1 ? ' +' + (activeGroup.length - 1) + ' NPC' + (activeGroup.length > 2 ? 'S' : '') : '')
+      : state.status === 'ended' ? 'COMBAT ENDED' : 'AWAITING SETUP';
     $('#encounterState').textContent = state.status.toUpperCase();
     $('#encounterState').dataset.state = state.status;
     $('#startEncounter').hidden = state.status === 'active';
@@ -511,10 +527,16 @@
       dialog.querySelector('[data-field="initiative"]')?.focus();
       return;
     }
-    const currentIndex = Math.max(0,ordered.findIndex(item => item.id === state.activeTurnId));
-    const nextIndex = (currentIndex + 1) % ordered.length;
-    if (nextIndex === 0) state.round += 1;
-    state.activeTurnId = ordered[nextIndex].id;
+    const current = ordered.find(item => item.id === state.activeTurnId) || ordered[0];
+    const groupIndexes = ordered.map((item,index) => shareInitiativeGroup(current,item) ? index : -1).filter(index => index >= 0);
+    const lastGroupIndex = groupIndexes.length ? Math.max(...groupIndexes) : ordered.findIndex(item => item.id === current.id);
+    const next = ordered.slice(lastGroupIndex + 1).find(item => !shareInitiativeGroup(current,item));
+    if (next) {
+      state.activeTurnId = next.id;
+    } else {
+      state.round += 1;
+      state.activeTurnId = ordered[0].id;
+    }
     save();
     render();
   }
