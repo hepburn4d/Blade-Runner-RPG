@@ -6558,3 +6558,27 @@ body.br-dialog-scroll-locked{
 @media(max-width:340px){
   .downtime-event-actions{grid-template-columns:1fr}
 }
+
+
+/* BUILD 0.5.446 — dice-first compact skill check. */
+#view-player-dice > .compact-panel{padding:9px 10px;gap:7px}
+#view-player-dice .player-form{gap:7px}
+#view-player-dice .data-label{margin:0}
+#view-player-dice .roll-skill-select select,#view-player-dice .form-pair select{min-height:39px;height:39px;padding:6px 9px;font-size:14px}
+#view-player-dice .form-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+#view-player-dice #rollSpecialtyField{display:none}
+#view-player-dice #rollSpecialtyField:has(select:not([value=""])) {display:grid}
+#view-player-dice .roll-pool-preview{display:flex;justify-content:center;align-items:center;gap:12px;min-height:66px;padding:3px;border:0}
+.roll-preview-die{display:grid;place-items:center;width:58px;height:54px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:linear-gradient(145deg,rgba(130,190,180,.25),rgba(20,35,37,.92));position:relative}
+.roll-preview-face{width:calc(100% - 3px);height:calc(100% - 3px);clip-path:inherit;background:linear-gradient(145deg,#1a292b,#0b1214);display:grid;place-items:center}
+.roll-preview-face:after{content:'';width:5px;height:5px;border-radius:50%;background:rgba(150,205,195,.5)}
+#view-player-dice #rollDice{min-height:39px;padding:7px 10px}
+#view-player-dice .roll-result-panel{margin-top:7px;padding:9px 10px;gap:7px}
+#view-player-dice .roll-die{display:grid;place-items:center;width:58px;height:54px;padding:0;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:linear-gradient(145deg,#1b292b,#0a1113);border:0;position:relative;font-size:20px}
+#view-player-dice .roll-die:before{content:'';position:absolute;inset:1px;clip-path:inherit;border:1px solid rgba(130,190,180,.45);background:transparent;pointer-events:none}
+#view-player-dice .roll-die.is-success{color:#9be1d4;background:linear-gradient(145deg,#24443f,#101c1d)}
+#view-player-dice .roll-die.is-one{color:#e18b82;background:linear-gradient(145deg,#482324,#1b1113)}
+#view-player-dice .roll-die .roll-symbol{position:absolute;right:3px;bottom:2px;width:13px;height:13px}
+#view-player-dice .roll-total{font-size:23px}
+#view-player-dice .key-memory-control-row{gap:5px}
+@media(max-width:380px){#view-player-dice .form-pair{grid-template-columns:1fr 1fr}#view-player-dice .roll-preview-die,#view-player-dice .roll-die{width:52px;height:49px}}
