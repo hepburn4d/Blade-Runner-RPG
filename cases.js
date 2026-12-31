@@ -472,9 +472,7 @@ visibleCases.forEach(c=>{
  b.type='button';
  if(isDossier&&stage<3){
   b.append(el('span','case-hidden-dossier-banner',stage===1?'HUNCH':'THEORY'),
-   el('strong','case-hidden-dossier-title','UNNUMBERED FILE'),
-   el('small','','PROVISIONAL LAPD RECORD'),
-   el('span','case-card-theme','ACCESS RESTRICTED · FURTHER CORROBORATION REQUIRED'));
+   el('strong','case-hidden-dossier-title','HIDDEN FILE'));
   b.addEventListener('click',()=>renderHiddenCasePreview(host,stage));
  }else if(locked){
   b.disabled=true;
