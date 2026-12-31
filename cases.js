@@ -451,6 +451,20 @@ const visibleCases=state.mode==='solo'
  ? cases.filter(c=>c.id!==campaign.finalCaseId)
  : [...cases];
 if(state.mode==='solo'&&dossierProgress.stage>0&&get(campaign.finalCaseId))visibleCases.push(get(campaign.finalCaseId));
+const soloCaseFileNumbers={
+ 'silent-witness':'CASE 91.134-C',
+ 'ghosts-machine':'CASE 87.042-W',
+ 'price-of-freedom':'CASE 63.208-R',
+ 'dead-air':'CASE 72.116-D',
+ 'perfect-replacement':'CASE 84.203-P',
+ 'last-edition':'CASE 68.091-L',
+ 'beautiful-little-lies':'CASE 76.148-B',
+ 'below-waterline':'CASE 59.227-W',
+ 'memory-of-someone-else':'CASE 82.064-M',
+ 'internal-affairs':'CASE 93.017-I',
+ 'the-last-light':'CASE 99.001-L',
+ 'familiar-signature':'CASE 71.052-F'
+};
 visibleCases.forEach(c=>{
  const isDossier=state.mode==='solo'&&c.id===campaign.finalCaseId;
  const stage=isDossier?dossierProgress.stage:3;
@@ -463,15 +477,16 @@ visibleCases.forEach(c=>{
  b.type='button';
  if(isDossier&&stage<3){
   b.append(el('span','case-hidden-dossier-banner',stage===1?'HUNCH':'THEORY'),
-   el('strong','case-hidden-dossier-title','HIDDEN FILE'));
+   el('strong','case-hidden-dossier-title','HIDDEN FILE'),
+   el('span','case-card-theme',soloCaseFileNumbers[c.id]||'LAPD CASE FILE'));
   b.addEventListener('click',()=>renderHiddenCasePreview(host,stage));
  }else if(locked){
   b.disabled=true;
-  b.append(el('strong','case-redacted-label','REDACTED'),el('small','','SEALED LAPD CASE FILE'),el('span','case-card-theme','ACCESS RESTRICTED'));
+  b.append(el('strong','case-redacted-label','REDACTED'),el('small','',state.mode==='solo'?(soloCaseFileNumbers[c.id]||'LAPD CASE FILE'):'SEALED LAPD CASE FILE'),el('span','case-card-theme','ACCESS RESTRICTED'));
  }else{
   if(isDossier)b.append(el('span','case-hidden-dossier-banner case-hidden-dossier-open-banner','FORMAL INVESTIGATION AUTHORISED'));
   b.append(el('strong','',c.title),...(state.mode==='solo'?[]:[el('small','',c.subtitle)]),
-   el('span','case-card-theme',(cold?'COLD CASE · ':closed?(state.mode==='runner'?'CASE CLOSED · ':'CASE CLOSED · '+(outcome==='success'?'SUCCESS':'FAILED')+' · '):'')+(c.theme||'CASE FILE').toUpperCase()));
+   el('span','case-card-theme',state.mode==='solo'?(soloCaseFileNumbers[c.id]||'LAPD CASE FILE'):(cold?'COLD CASE · ':closed?'CASE CLOSED · ':'')+(c.theme||'CASE FILE').toUpperCase()));
   b.addEventListener('click',()=>{
    state.active=c.id;sync(c);
    if(state.mode==='solo'){
