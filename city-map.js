@@ -1,4 +1,4 @@
-/* BUILD 0.5.485 — high-resolution map sizing, reliable image lifecycle and resilient pointer gestures. */
+/* BUILD 0.5.486 — high-resolution map sizing, reliable image lifecycle and resilient pointer gestures. */
 (() => {
   'use strict';
 
@@ -14,6 +14,14 @@
   const resetButton = document.getElementById('cityMapReset');
   const status = document.getElementById('cityMapStatus');
   const retryButton = document.getElementById('cityMapRetry');
+  const markerLayer = document.getElementById('cityMapMarkerLayer');
+  const locationButton = document.getElementById('cityMapLocationButton');
+  const locationPanel = document.getElementById('cityMapLocationPanel');
+  const locationPanelTitle = document.getElementById('cityMapLocationTitle');
+  const locationPanelBack = document.getElementById('cityMapLocationBack');
+  const locationPanelClose = document.getElementById('cityMapLocationClose');
+  const locationPanelList = document.getElementById('cityMapLocationList');
+  const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const MIN_ZOOM = 1.6;
   const MAX_ZOOM = 10;
@@ -92,6 +100,12 @@
     cityImage.style.height = (dimensions.height * scale) + 'px';
     cityImage.style.transform =
       'translate3d(calc(-50% + ' + x + 'px),calc(-50% + ' + y + 'px),0)';
+
+    if (markerLayer) {
+      markerLayer.style.width = (dimensions.width * scale) + 'px';
+      markerLayer.style.height = (dimensions.height * scale) + 'px';
+      markerLayer.style.transform = cityImage.style.transform;
+    }
 
     if (readout) readout.textContent = 'ZOOM ' + scale.toFixed(1) + '×';
     if (zoomInButton) zoomInButton.hidden = scale >= MAX_ZOOM - 0.001;
@@ -227,7 +241,199 @@
     clearPointerState();
   });
   window.addEventListener('pageshow', () => {
-    if (mapIsActive()) activateMap();
+  
+  // Sector-based location finder. Coordinates are normalised against the source
+  // image and the SVG marker layer shares the image's exact size and transform.
+  let mapLocationData = null;
+  let mapLocationRequest = null;
+  let activeLocationSector = null;
+  let selectedMapLocation = null;
+
+  function svgNode(name, attributes = {}) {
+    const node = document.createElementNS(SVG_NS, name);
+    Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, String(value)));
+    return node;
+  }
+
+  function drawSelectedLocation(location) {
+    if (!markerLayer || !imageReady || !location) return;
+    const width = cityImage.naturalWidth;
+    const height = cityImage.naturalHeight;
+    const cx = clamp(Number(location.x) || 0.5, 0.01, 0.99) * width;
+    const cy = clamp(Number(location.y) || 0.5, 0.01, 0.99) * height;
+    const dotRadius = width * 0.0044;
+    const haloRadius = width * 0.0092;
+    markerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    markerLayer.setAttribute('preserveAspectRatio', 'none');
+    markerLayer.replaceChildren();
+
+    const marker = svgNode('g', { class: 'city-map-selected-marker' });
+    marker.append(
+      svgNode('circle', { cx, cy, r: haloRadius, class: 'city-map-marker-halo' }),
+      svgNode('circle', { cx, cy, r: dotRadius, class: 'city-map-marker-dot' }),
+      svgNode('path', {
+        d: 'M ' + (cx - haloRadius * 1.5) + ' ' + cy + ' H ' + (cx + haloRadius * 1.5) +
+          ' M ' + cx + ' ' + (cy - haloRadius * 1.5) + ' V ' + (cy + haloRadius * 1.5),
+        class: 'city-map-marker-crosshair'
+      })
+    );
+
+    if (!location.mapLabelPresent) {
+      const labelFont = width * 0.0115;
+      const labelHeight = labelFont * 1.7;
+      const labelWidth = Math.max(width * 0.105, String(location.name).length * labelFont * 0.68 + labelFont * 1.6);
+      const putRight = cx < width * 0.66;
+      const labelX = clamp(
+        putRight ? cx + haloRadius * 1.45 : cx - haloRadius * 1.45 - labelWidth,
+        width * 0.008,
+        width - labelWidth - width * 0.008
+      );
+      const labelY = clamp(cy - labelHeight * 0.5, labelHeight * 0.55, height - labelHeight * 0.55);
+      const label = svgNode('g', { class: 'city-map-marker-label' });
+      label.append(
+        svgNode('rect', {
+          x: labelX, y: labelY - labelHeight * 0.55,
+          width: labelWidth, height: labelHeight, rx: labelHeight * 0.08
+        })
+      );
+      const textNode = svgNode('text', {
+        x: labelX + labelFont * 0.75,
+        y: labelY + labelFont * 0.29,
+        'font-size': labelFont
+      });
+      textNode.textContent = String(location.name).toUpperCase();
+      label.append(textNode);
+      marker.append(label);
+    }
+
+    markerLayer.append(marker);
+  }
+
+  function closeLocationPanel() {
+    if (locationPanel) locationPanel.hidden = true;
+    locationButton?.setAttribute('aria-expanded', 'false');
+    activeLocationSector = null;
+  }
+
+  function showLocationPanelMessage(message) {
+    if (!locationPanelList) return;
+    locationPanelList.replaceChildren();
+    const note = document.createElement('p');
+    note.className = 'city-map-location-message';
+    note.textContent = message;
+    locationPanelList.append(note);
+  }
+
+  function loadMapLocationData() {
+    if (mapLocationData) return Promise.resolve(mapLocationData);
+    if (mapLocationRequest) return mapLocationRequest;
+    mapLocationRequest = fetch('./data/map-locations.json?build=05486')
+      .then(response => {
+        if (!response.ok) throw new Error('Location index unavailable');
+        return response.json();
+      })
+      .then(data => {
+        if (!data || !Array.isArray(data.sectors) || !Array.isArray(data.locations)) {
+          throw new Error('Location index has an invalid structure');
+        }
+        mapLocationData = data;
+        return data;
+      })
+      .catch(error => {
+        mapLocationRequest = null;
+        throw error;
+      });
+    return mapLocationRequest;
+  }
+
+  function renderMapSectors() {
+    if (!locationPanelList || !mapLocationData) return;
+    activeLocationSector = null;
+    locationPanelTitle.textContent = 'SELECT SECTOR';
+    locationPanelBack.hidden = true;
+    locationPanelList.replaceChildren();
+    mapLocationData.sectors.forEach(sector => {
+      const option = document.createElement('button');
+      option.type = 'button';
+      option.className = 'city-map-location-option city-map-sector-option';
+      option.textContent = sector.name;
+      option.addEventListener('click', () => renderMapSectorLocations(sector.id));
+      locationPanelList.append(option);
+    });
+  }
+
+  function renderMapSectorLocations(sectorId) {
+    if (!locationPanelList || !mapLocationData) return;
+    const sector = mapLocationData.sectors.find(item => item.id === sectorId);
+    if (!sector) return;
+    activeLocationSector = sectorId;
+    locationPanelTitle.textContent = sector.name.toUpperCase();
+    locationPanelBack.hidden = false;
+    locationPanelList.replaceChildren();
+    mapLocationData.locations
+      .filter(location => location.sectorId === sectorId)
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }))
+      .forEach(location => {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'city-map-location-option';
+        option.textContent = location.name;
+        option.addEventListener('click', () => focusMapLocation(location));
+        locationPanelList.append(option);
+      });
+    if (!locationPanelList.childElementCount) showLocationPanelMessage('NO LOCATIONS RECORDED');
+  }
+
+  async function openLocationPanel() {
+    if (!locationPanel) return;
+    locationPanel.hidden = false;
+    locationButton?.setAttribute('aria-expanded', 'true');
+    showLocationPanelMessage('LOADING LOCATION INDEX…');
+    try {
+      await loadMapLocationData();
+      if (locationPanel.hidden) return;
+      renderMapSectors();
+    } catch (_) {
+      showLocationPanelMessage('LOCATION INDEX UNAVAILABLE · TRY AGAIN');
+    }
+  }
+
+  function focusMapLocation(location) {
+    if (!imageReady) {
+      closeLocationPanel();
+      setStatus('MAP DATA IS STILL LOADING');
+      return;
+    }
+    selectedMapLocation = location;
+    drawSelectedLocation(location);
+    closeLocationPanel();
+
+    const dimensions = geometry();
+    if (!dimensions) return;
+    const targetScale = Math.max(scale, 4.0);
+    const nextX = -(location.x - 0.5) * dimensions.width * targetScale;
+    const nextY = -(location.y - 0.5) * dimensions.height * targetScale;
+    transition(targetScale, nextX, nextY, dimensions.rect.width / 2, dimensions.rect.height / 2);
+  }
+
+  locationButton?.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (locationPanel && !locationPanel.hidden) {
+      closeLocationPanel();
+      return;
+    }
+    openLocationPanel();
+  });
+  locationPanelBack?.addEventListener('click', renderMapSectors);
+  locationPanelClose?.addEventListener('click', closeLocationPanel);
+
+  if (markerLayer) {
+    markerLayer.style.width = '0px';
+    markerLayer.style.height = '0px';
+  }
+
+  if (mapIsActive()) activateMap();
   });
   window.addEventListener('resize', paint);
 
