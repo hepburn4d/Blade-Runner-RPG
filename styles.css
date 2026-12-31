@@ -6691,3 +6691,14 @@ body.br-dialog-scroll-locked{
 .case-challenge-controls .case-result-success{border-color:#438e65;background:rgba(30,112,69,.25);color:#8fcea7}
 .case-challenge-controls .case-result-failure{border-color:#b85d5d;background:rgba(126,35,39,.28);color:#f0a0a0}
 .case-challenge-controls .case-result-choice:active{filter:brightness(1.16)}
+
+
+/* BUILD 0.5.474 — compact, fixed-shape case outcome continuation cue. */
+.case-challenge.resolved{display:grid;gap:8px}
+.case-outcome-status{display:inline-flex;align-items:center;justify-self:start;min-height:20px;padding:3px 8px;border:1px solid var(--line-soft);font:600 10px/1.1 'Barlow Condensed',Arial,sans-serif;letter-spacing:1.2px}
+.case-outcome-status.case-outcome-strong{border-color:#70d69a;background:rgba(55,184,107,.22);color:#b8ffd0}
+.case-outcome-status.case-outcome-success{border-color:#438e65;background:rgba(30,112,69,.18);color:#8fcea7}
+.case-outcome-status.case-outcome-failure{border-color:#b85d5d;background:rgba(126,35,39,.2);color:#f0a0a0}
+.case-outcome-where{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0;padding:7px 9px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:rgba(0,0,0,.12)}
+.case-outcome-where span{flex:0 0 auto;color:var(--muted);font:600 9px/1.2 'Barlow Condensed',Arial,sans-serif;letter-spacing:1px}
+.case-outcome-where strong{min-width:0;color:var(--accent);font:600 13px/1.2 'Barlow Condensed',Arial,sans-serif;letter-spacing:.5px;text-align:right;overflow-wrap:anywhere}
