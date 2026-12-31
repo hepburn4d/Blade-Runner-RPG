@@ -290,7 +290,6 @@
     markerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     markerLayer.setAttribute('preserveAspectRatio', 'none');
     markerLayer.replaceChildren();
-");
 
     if (routeToHeadquarters && mapLocationData && Array.isArray(mapLocationData.groups)) {
       const headquarters = mapLocationData.groups.find(group => group.name === 'LAPD Headquarters');
