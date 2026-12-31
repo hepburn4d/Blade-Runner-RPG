@@ -196,6 +196,9 @@
       playerReferenceCategory=category;
       referenceCategoryPicker.value=category;
     }
+    bookmarksOnly=false;
+    bookmarkFilterButton?.setAttribute('aria-pressed','false');
+    if(bookmarkFilterButton)bookmarkFilterButton.textContent='BOOKMARKS';
     renderPlayerReference();
     showDialogWithoutControlFocus(referenceDialog);
   }
@@ -205,6 +208,10 @@
   referenceSearch?.addEventListener('input',()=>{referenceQuery=referenceSearch.value;renderPlayerReference();});
   bookmarkFilterButton?.addEventListener('click',()=>{
     bookmarksOnly=!bookmarksOnly;
+    if(bookmarksOnly&&referenceCategoryPicker){
+      playerReferenceCategory='ALL';
+      referenceCategoryPicker.value='ALL';
+    }
     bookmarkFilterButton.setAttribute('aria-pressed',String(bookmarksOnly));
     bookmarkFilterButton.textContent=bookmarksOnly?'ALL RULES':'BOOKMARKS';
     renderPlayerReference();
