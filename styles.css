@@ -6624,7 +6624,7 @@ body.br-dialog-scroll-locked{
 
 /* BUILD 0.5.456 — align HEAT METER and current level on one compact top row. */
 .runner-event-heat-panel .runner-event-heat-heading{height:auto;min-height:0;align-items:flex-start;margin:0 0 4px;padding:0}
-.runner-event-heat-panel .runner-event-heat-heading-copy{display:flex;flex-direction:row;align-items:flex-start;gap:12px;min-width:0}
+.runner-event-heat-panel .runner-event-heat-heading-copy{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
 .runner-event-heat-panel .runner-event-heat-heading-copy>.data-label{margin:0;padding-top:2px;line-height:1.15;white-space:nowrap}
 .runner-event-heat-panel .runner-event-heat-heading-copy .runner-event-heat-level{margin:0}
 .runner-event-heat-panel .runner-event-heat-heading-copy .runner-event-heat-level strong{font-size:clamp(25px,7vw,31px);line-height:.95}
