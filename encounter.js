@@ -1,4 +1,4 @@
-/* BUILD 0.5.482 — mobile-first encounter setup, NPC generation and combat flow. */
+/* BUILD 0.5.483 — mobile-first encounter setup, NPC generation and combat flow. */
 (() => {
   'use strict';
 
