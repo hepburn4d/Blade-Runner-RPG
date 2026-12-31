@@ -6221,7 +6221,7 @@ html[data-mode="runner"] body.case-file-open{overflow:hidden;overscroll-behavior
   display:block;
   box-sizing:border-box;
   width:100%;
-  margin:10px 0 8px!important;
+  margin:8px 0 4px!important;
   padding:11px 12px!important;
   border:1px solid var(--line)!important;
   border-left:3px solid var(--accent)!important;
@@ -6230,7 +6230,7 @@ html[data-mode="runner"] body.case-file-open{overflow:hidden;overscroll-behavior
   color:var(--accent)!important;
   font:600 11px/1.5 'Barlow Condensed',Barlow,Arial,sans-serif;
   letter-spacing:1.1px;
-  text-align:left;
+  text-align:center;
   white-space:pre-line;
 }
 #view-player-status .condition-state.is-broken{
