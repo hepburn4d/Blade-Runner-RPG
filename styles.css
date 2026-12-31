@@ -6327,3 +6327,14 @@ html[data-mode="runner"] body.case-file-open{overflow:hidden;overscroll-behavior
   cursor:pointer!important;
 }
 .identity-basics.player-form > label.birth-date-field > span{z-index:1!important;pointer-events:none!important}
+
+
+/* BUILD 0.5.434 — use the transparent wireframe figure behind Current Loadout. */
+.inventory-stage{
+  position:relative;
+  background-image:linear-gradient(rgba(7,14,17,.22),rgba(7,14,17,.22)),url("./assets/textures/loadout.png");
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:contain;
+}
+.inventory-grid{position:relative;z-index:1}
