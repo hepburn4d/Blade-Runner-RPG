@@ -635,7 +635,11 @@
             }
           ],
           "heatDelta": -1,
-          "heatReason": "You protected the witness and kept the memory condition out of public view."
+          "heatReason": "You protected the witness and kept the memory condition out of public view.",
+          "requiredClues": [
+            0,
+            1
+          ]
         },
         {
           "id": "expose-memory",
@@ -654,7 +658,11 @@
             }
           ],
           "heatDelta": 1,
-          "heatReason": "The memory manipulation is now part of the formal record and attracts scrutiny."
+          "heatReason": "The memory manipulation is now part of the formal record and attracts scrutiny.",
+          "requiredClues": [
+            1,
+            3
+          ]
         }
       ],
       "setPieces": [
@@ -1417,7 +1425,12 @@
             }
           ],
           "heatDelta": -1,
-          "heatReason": "You moved the engineer quietly and limited the circulation of the diagnostic."
+          "heatReason": "You moved the engineer quietly and limited the circulation of the diagnostic.",
+          "requiredClues": [
+            1,
+            2,
+            3
+          ]
         },
         {
           "id": "hand-over-to-wallace",
@@ -1441,7 +1454,10 @@
             }
           ],
           "heatDelta": 1,
-          "heatReason": "Wallace takes custody of the engineer and the system inquiry becomes visible beyond the RDU."
+          "heatReason": "Wallace takes custody of the engineer and the system inquiry becomes visible beyond the RDU.",
+          "requiredClues": [
+            2
+          ]
         }
       ],
       "setPieces": [
@@ -2209,7 +2225,12 @@
             }
           ],
           "heatDelta": -1,
-          "heatReason": "The Replicant is helped to disappear without a public handover."
+          "heatReason": "The Replicant is helped to disappear without a public handover.",
+          "requiredClues": [
+            0,
+            1,
+            3
+          ]
         },
         {
           "id": "make-the-deal",
@@ -2233,7 +2254,11 @@
             }
           ],
           "heatDelta": 1,
-          "heatReason": "The controlled arrest and broker deal create a visible police response."
+          "heatReason": "The controlled arrest and broker deal create a visible police response.",
+          "requiredClues": [
+            1,
+            2
+          ]
         }
       ],
       "setPieces": [
@@ -2930,7 +2955,12 @@
             }
           ],
           "heatDelta": 1,
-          "heatReason": "The safety failure is reported publicly and emergency scrutiny increases."
+          "heatReason": "The safety failure is reported publicly and emergency scrutiny increases.",
+          "requiredClues": [
+            0,
+            1,
+            2
+          ]
         },
         {
           "id": "contain-the-report",
@@ -2949,7 +2979,11 @@
             }
           ],
           "heatDelta": -1,
-          "heatReason": "The report is contained while the plant is stabilised and the workforce is protected."
+          "heatReason": "The report is contained while the plant is stabilised and the workforce is protected.",
+          "requiredClues": [
+            0,
+            1
+          ]
         }
       ],
       "setPieces": [
@@ -3985,7 +4019,11 @@
             }
           ],
           "heatDelta": -1,
-          "heatReason": "The fraud is pursued through private evidence and the executive's treatment stays sealed."
+          "heatReason": "The fraud is pursued through private evidence and the executive's treatment stays sealed.",
+          "requiredClues": [
+            0,
+            1
+          ]
         },
         {
           "id": "public-accountability",
@@ -4004,7 +4042,11 @@
             }
           ],
           "heatDelta": 1,
-          "heatReason": "The public inquiry brings the fraud and the investigation into the open."
+          "heatReason": "The public inquiry brings the fraud and the investigation into the open.",
+          "requiredClues": [
+            1,
+            2
+          ]
         }
       ],
       "setPieces": [
@@ -4758,7 +4800,12 @@
             }
           ],
           "heatDelta": -1,
-          "heatReason": "The source and journalist are protected while the verified story is corrected quietly."
+          "heatReason": "The source and journalist are protected while the verified story is corrected quietly.",
+          "requiredClues": [
+            0,
+            1,
+            3
+          ]
         },
         {
           "id": "publish-everything",
@@ -4782,7 +4829,12 @@
             }
           ],
           "heatDelta": 2,
-          "heatReason": "The complete evidence trail is published and the investigation becomes a public story."
+          "heatReason": "The complete evidence trail is published and the investigation becomes a public story.",
+          "requiredClues": [
+            0,
+            2,
+            3
+          ]
         }
       ],
       "setPieces": [
@@ -5590,7 +5642,12 @@
             }
           ],
           "heatDelta": -1,
-          "heatReason": "The guest is protected and private session data is restricted."
+          "heatReason": "The guest is protected and private session data is restricted.",
+          "requiredClues": [
+            0,
+            1,
+            2
+          ]
         },
         {
           "id": "secure-the-cache",
@@ -5614,7 +5671,11 @@
             }
           ],
           "heatDelta": 1,
-          "heatReason": "The original cache is retained for prosecution, widening the circle of people aware of the case."
+          "heatReason": "The original cache is retained for prosecution, widening the circle of people aware of the case.",
+          "requiredClues": [
+            1,
+            2
+          ]
         }
       ],
       "setPieces": [
@@ -7039,7 +7100,12 @@
             }
           ],
           "heatDelta": 1,
-          "heatReason": "The rescue and safety findings are made public."
+          "heatReason": "The rescue and safety findings are made public.",
+          "requiredClues": [
+            0,
+            1,
+            3
+          ]
         },
         {
           "id": "contain-and-recover",
@@ -7063,7 +7129,11 @@
             }
           ],
           "heatDelta": -1,
-          "heatReason": "The worker is recovered quietly and the immediate response is contained."
+          "heatReason": "The worker is recovered quietly and the immediate response is contained.",
+          "requiredClues": [
+            1,
+            2
+          ]
         }
       ],
       "setPieces": [
@@ -8106,7 +8176,11 @@
             }
           ],
           "heatDelta": -1,
-          "heatReason": "The witness is protected and the false confession is handled discreetly."
+          "heatReason": "The witness is protected and the false confession is handled discreetly.",
+          "requiredClues": [
+            0,
+            1
+          ]
         },
         {
           "id": "prove-the-confession-false",
@@ -8125,7 +8199,12 @@
             }
           ],
           "heatDelta": 1,
-          "heatReason": "The implant manipulation is exposed and the inquiry becomes public."
+          "heatReason": "The implant manipulation is exposed and the inquiry becomes public.",
+          "requiredClues": [
+            0,
+            1,
+            2
+          ]
         }
       ],
       "setPieces": [
@@ -9990,7 +10069,12 @@
             }
           ],
           "heatDelta": -1,
-          "heatReason": "The source is protected and the first response stays within the review chain."
+          "heatReason": "The source is protected and the first response stays within the review chain.",
+          "requiredClues": [
+            0,
+            1,
+            2
+          ]
         },
         {
           "id": "expose-the-embed",
@@ -10014,7 +10098,11 @@
             }
           ],
           "heatDelta": 1,
-          "heatReason": "The institutional link is exposed and a formal warrant brings wider scrutiny."
+          "heatReason": "The institutional link is exposed and a formal warrant brings wider scrutiny.",
+          "requiredClues": [
+            0,
+            2
+          ]
         }
       ],
       "setPieces": [
@@ -10954,7 +11042,11 @@
             }
           ],
           "heatDelta": 1,
-          "heatReason": "The final intervention is visible and the archive's destruction attracts attention."
+          "heatReason": "The final intervention is visible and the archive's destruction attracts attention.",
+          "requiredClues": [
+            3,
+            4
+          ]
         },
         {
           "id": "preserve-the-fragments",
@@ -10978,7 +11070,11 @@
             }
           ],
           "heatDelta": 0,
-          "heatReason": "The fragments are secured without a wider public release."
+          "heatReason": "The fragments are secured without a wider public release.",
+          "requiredClues": [
+            3,
+            4
+          ]
         },
         {
           "id": "bargain-with-quell",
@@ -11002,7 +11098,11 @@
             }
           ],
           "heatDelta": 1,
-          "heatReason": "The negotiated escape becomes a continuing intelligence and security concern."
+          "heatReason": "The negotiated escape becomes a continuing intelligence and security concern.",
+          "requiredClues": [
+            3,
+            4
+          ]
         }
       ],
       "setPieces": [
@@ -11304,7 +11404,11 @@
             }
           ],
           "heatDelta": -1,
-          "heatReason": "The tenant records are sealed and Nia is protected from public exposure."
+          "heatReason": "The tenant records are sealed and Nia is protected from public exposure.",
+          "requiredClues": [
+            0,
+            1
+          ]
         },
         {
           "id": "publish-ledger",
@@ -11328,7 +11432,11 @@
             }
           ],
           "heatDelta": 1,
-          "heatReason": "Publishing the ledger brings wider attention to the building and its tenants."
+          "heatReason": "Publishing the ledger brings wider attention to the building and its tenants.",
+          "requiredClues": [
+            1,
+            2
+          ]
         }
       ],
       "caseAudit": {
@@ -12007,5 +12115,5 @@
     },
     "playerFacingGuidance": "Treat the files as separate investigations until a specific piece of evidence links them. Recurring names, suppliers and ordinary access tokens are not proof of a shared operator. When a new location opens, its file states which evidence led there and what the investigators can establish next."
   },
-  "contentRevision": "0.5.418"
+  "contentRevision": "0.5.419"
 }
