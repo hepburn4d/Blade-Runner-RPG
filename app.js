@@ -154,9 +154,9 @@
         actions.append(visibility);
       }else{
         const remove=document.createElement('button');remove.type='button';remove.className='outline-button danger-outline runner-location-delete';remove.textContent='DELETE';remove.setAttribute('aria-label','Delete '+(location.name||location.place));
-        remove.addEventListener('click',event=>{event.stopPropagation();runnerLocations=runnerLocations.filter(item=>item.id!==location.id);localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));renderRunnerLocations();});actions.append(remove);
+        remove.addEventListener('click',event=>{event.stopPropagation();runnerLocations=runnerLocations.filter(item=>item.id!==location.id);localStorage.setItem(locationStorageKey,JSON.stringify(runnerLocations));renderRunnerLocations();});
         const edit=document.createElement('button');edit.type='button';edit.className='outline-button runner-location-edit';edit.textContent='EDIT';edit.setAttribute('aria-label','Edit '+(location.name||location.place));
-        edit.addEventListener('click',event=>{event.stopPropagation();openEditLocation(location.id);});actions.append(edit);
+        edit.addEventListener('click',event=>{event.stopPropagation();openEditLocation(location.id);});actions.append(edit,remove);
       }
       descriptionPanel.append(actions);
       card.append(top,descriptionPanel);
@@ -361,9 +361,9 @@
       section.append(heading,location,description,tableWrap);host.append(section);
     });
   }
-  document.getElementById('openRequisition')?.addEventListener('click',()=>{renderRequisition();requisitionDialog?.showModal();});
+  document.getElementById('openRequisition')?.addEventListener('click',()=>{renderRequisition();showDialogWithoutControlFocus(requisitionDialog);});
   document.getElementById('closeRequisition')?.addEventListener('click',()=>requisitionDialog?.close());
-  document.getElementById('openShops')?.addEventListener('click',()=>{renderShopsDirectory();shopsDialog?.showModal();});
+  document.getElementById('openShops')?.addEventListener('click',()=>{renderShopsDirectory();showDialogWithoutControlFocus(shopsDialog);});
   document.getElementById('closeShops')?.addEventListener('click',()=>shopsDialog?.close());
 
 
@@ -1307,7 +1307,9 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     const state=document.getElementById('conditionState');
     if(state){
       state.classList.toggle('is-broken',brokenHealth||brokenResolve);
-      state.textContent=characterDraft.permanentStress?'RETIRED · PERMANENT LOSS OF RESOLVE':brokenHealth&&brokenResolve?'BROKEN · DAMAGE & STRESS':brokenHealth?'BROKEN BY DAMAGE':brokenResolve?'BROKEN BY STRESS':'WITHIN OPERATIONAL LIMITS';
+      state.classList.remove('is-recovery','is-recovery-loss');
+      const conditionLabel=characterDraft.permanentStress?'RETIRED · PERMANENT LOSS OF RESOLVE':brokenHealth&&brokenResolve?'BROKEN · DAMAGE & STRESS':brokenHealth?'BROKEN BY DAMAGE':brokenResolve?'BROKEN BY STRESS':'WITHIN OPERATIONAL LIMITS';
+      state.textContent=conditionLabel+'\nHEALTH '+health+' / '+healthMax+' · RESOLVE '+resolve+' / '+resolveMax;
     }
     const h=document.getElementById('healthReadout'),r=document.getElementById('resolveReadout');
     if(h)h.textContent=health+' / '+healthMax;
@@ -1358,6 +1360,16 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     });
     updateStatusTabAlert();
   }
+  function showConditionFeedback(message,isLoss=false){
+    const state=document.getElementById('conditionState');if(!state)return;
+    state.classList.remove('is-broken');
+    state.classList.toggle('is-recovery',true);
+    state.classList.toggle('is-recovery-loss',!!isLoss);
+    state.textContent=message;
+  }
+  document.querySelectorAll('[data-character-tab]').forEach(button=>button.addEventListener('click',()=>{
+    if(button.dataset.characterTab==='player-status')refreshConditionUI();
+  }));
   function refreshPlayerDashboard() {
     const get = key => characterDraft[key] || '';
     const name = document.querySelector('[data-dashboard="name"]');
@@ -1426,8 +1438,10 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     const h=document.querySelector('[data-character="healthCurrent"]'),r=document.querySelector('[data-character="resolveCurrent"]'),rm=document.querySelector('[data-character="resolveMax"]');
     if(h)h.value=characterDraft.healthCurrent;if(r)r.value=characterDraft.resolveCurrent;if(rm)rm.value=characterDraft.resolveMax;
     const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';
-    const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.innerHTML=(characterDraft.type==='Replicant'?'+2 Health, ':'+1 Health, ')+resolveRecovery;
-    persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
+    const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.textContent='';
+    persistCharacterDraft();refreshPlayerDashboard();
+    showConditionFeedback('DOWNTIME RECOVERY · +'+healthGain+' HEALTH · '+resolveRecovery.replace(/<[^>]*>/g,''),resolveRecovery.includes('-1 Max Resolve'));
+    refreshSignatureItemUseControl();
     recordCampaignEvent('DOWNTIME','Recovery completed: '+healthGain+' Health; '+resolveRecovery,activeCharacterFileId);if(reportHeat>1)changeReportHeat(-1,'A full Downtime shift gives the team time to break surveillance, move contacts and lower its profile.','downtime');
     characterDraft.downtimeUpgradeSlot=currentCampaignSlot();
     addShiftRecord('downtime');
