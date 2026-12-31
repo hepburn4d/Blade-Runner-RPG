@@ -7141,3 +7141,6 @@ body.br-dialog-scroll-locked{
   .encounter-count,.encounter-roster-hint{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.encounter-combatant{transition:none}}
+
+/* BUILD 0.5.483 — honor hidden setup forms and combat actions in the encounter dialog. */
+.runner-encounter-dialog [hidden]{display:none!important}
