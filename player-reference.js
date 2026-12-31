@@ -1,4 +1,4 @@
-/* BUILD 0.5.476 — isolated Player and Game Runner rules reference. */
+/* BUILD 0.5.478 — searchable, category-filtered and bookmarkable rules reference. */
 (() => {
   'use strict';
   function showDialogWithoutControlFocus(dialog){
@@ -104,13 +104,42 @@
   const referenceDialog=document.getElementById('playerReferenceDialog');
   const referenceResults=document.getElementById('playerReferenceResults');
   const referenceCategoryPicker=document.getElementById('playerReferenceCategoryPicker');
+  const referenceSearch=document.getElementById('playerReferenceSearch');
+  const referenceResultCount=document.getElementById('playerReferenceResultCount');
+  const bookmarkFilterButton=document.getElementById('toggleReferenceBookmarks');
+  const bookmarkStorageKey='br-player-reference-bookmarks';
   let playerReferenceCategory='Archetypes';
+  let referenceQuery='';
+  let bookmarksOnly=false;
+  let referenceBookmarks=new Set(BRStorage.getJSON(bookmarkStorageKey,[]).filter(item=>typeof item==='string'));
+  const bookmarkId=entry=>entry.category+'::'+entry.topic;
+  function persistBookmarks(){
+    BRStorage.setJSON(bookmarkStorageKey,[...referenceBookmarks].sort());
+  }
+  function searchableText(entry){
+    return [
+      entry.category,entry.topic,entry.page,entry.summary,entry.detail,entry.tags,
+      ...(entry.steps||[]).flatMap(step=>[step.title,step.body]),
+      ...(entry.items||[]).flatMap(item=>[item.label,item.text])
+    ].filter(Boolean).join(' ').toLowerCase();
+  }
   function renderPlayerReference(){
     if(!referenceResults)return;
-    const entries=playerReferenceEntries.filter(entry=>entry.category===playerReferenceCategory).sort((a,b)=>a.topic.localeCompare(b.topic,undefined,{sensitivity:'base'}));
+    const query=referenceQuery.trim().toLowerCase();
+    const entries=playerReferenceEntries.filter(entry=>{
+      const categoryMatches=playerReferenceCategory==='ALL'||entry.category===playerReferenceCategory;
+      const searchMatches=!query||searchableText(entry).includes(query);
+      const bookmarkMatches=!bookmarksOnly||referenceBookmarks.has(bookmarkId(entry));
+      return categoryMatches&&searchMatches&&bookmarkMatches;
+    }).sort((a,b)=>a.category.localeCompare(b.category,undefined,{sensitivity:'base'})||a.topic.localeCompare(b.topic,undefined,{sensitivity:'base'}));
     referenceResults.replaceChildren();
     referenceResults.scrollTop=0;
-    if(!entries.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No reference entries in this category.';referenceResults.append(empty);return;}
+    if(referenceResultCount)referenceResultCount.textContent=entries.length+' REFERENCE '+(entries.length===1?'ENTRY':'ENTRIES')+(bookmarksOnly?' · BOOKMARKED':'');
+    if(!entries.length){
+      const empty=document.createElement('p');empty.className='muted';
+      empty.textContent=bookmarksOnly&&!referenceBookmarks.size?'No rules have been bookmarked yet.':query?'No rules match that search.':'No reference entries in this category.';
+      referenceResults.append(empty);return;
+    }
     entries.forEach(entry=>{
       const article=document.createElement('article');article.className='player-reference-entry';
       if(entry.steps?.length)article.classList.add('player-reference-flow');
@@ -119,8 +148,20 @@
       source.textContent=entry.source || (entry.page ? 'CORE RULEBOOK · '+(/[,–-]/.test(entry.page)?'PP. ':'P. ')+entry.page : 'CORE RULEBOOK');
       if(entry.source)source.classList.add('reference-entry-source-custom');
       article.append(source);
+      const heading=document.createElement('div');heading.className='reference-entry-heading';
       const title=document.createElement('h3');title.textContent=entry.topic;
-      article.append(title);
+      const bookmark=document.createElement('button');bookmark.type='button';bookmark.className='reference-bookmark';
+      const saved=referenceBookmarks.has(bookmarkId(entry));
+      bookmark.textContent=saved?'★':'☆';bookmark.setAttribute('aria-pressed',String(saved));
+      bookmark.setAttribute('aria-label',(saved?'Remove bookmark for ':'Bookmark ')+entry.topic);
+      bookmark.title=saved?'Remove bookmark':'Bookmark this rule';
+      bookmark.addEventListener('click',()=>{
+        const id=bookmarkId(entry);
+        if(referenceBookmarks.has(id))referenceBookmarks.delete(id);else referenceBookmarks.add(id);
+        persistBookmarks();
+        renderPlayerReference();
+      });
+      heading.append(title,bookmark);article.append(heading);
       if(entry.summary){const summary=document.createElement('p');summary.className='reference-entry-summary';summary.textContent=entry.summary;article.append(summary);}
       if(entry.steps?.length){
         const steps=document.createElement('ol');steps.className='reference-flow-steps';
@@ -160,6 +201,13 @@
   document.getElementById('openPlayerReference')?.addEventListener('click',()=>openPlayerReference('Archetypes'));
   document.getElementById('closePlayerReference')?.addEventListener('click',()=>referenceDialog?.close());
   referenceCategoryPicker?.addEventListener('change',()=>{playerReferenceCategory=referenceCategoryPicker.value;renderPlayerReference();});
+  referenceSearch?.addEventListener('input',()=>{referenceQuery=referenceSearch.value;renderPlayerReference();});
+  bookmarkFilterButton?.addEventListener('click',()=>{
+    bookmarksOnly=!bookmarksOnly;
+    bookmarkFilterButton.setAttribute('aria-pressed',String(bookmarksOnly));
+    bookmarkFilterButton.textContent=bookmarksOnly?'ALL RULES':'BOOKMARKS';
+    renderPlayerReference();
+  });
   document.querySelectorAll('[data-reference-open]').forEach(button=>button.addEventListener('click',()=>openPlayerReference(button.dataset.referenceOpen)));
   document.getElementById('openRunnerRulesReference')?.addEventListener('click',()=>openPlayerReference('Game Runner'));
 })();
