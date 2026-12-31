@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090d12">
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILE</title>
-  <link rel="stylesheet" href="./styles.css?build=05446">
+  <link rel="stylesheet" href="./styles.css?build=05447">
   <script src="./core.js?build=05440" defer></script>
   <script src="./chase.js?build=05441" defer></script>
   <script src="./character-identity.js?build=05442" defer></script>
@@ -14,7 +14,7 @@
   <script src="./character-history.js?build=05441" defer></script>
   <script src="./character-attributes.js?build=05443" defer></script>
   <script src="./character-status.js?build=05444" defer></script>
-  <script src="./app.js?build=05446" defer></script>
+  <script src="./app.js?build=05447" defer></script>
   <script src="./player-reference.js?build=05441" defer></script>
   <script src="./cases.js?build=05442" defer></script>
   <script src="./city-map.js?build=05441" defer></script>
@@ -150,11 +150,10 @@
         </div>
         <div class="compact-panel downtime-event-panel">
           <div class="downtime-event-heading"><span class="data-label">DOWNTIME EVENTS</span></div>
-          <div class="downtime-event-mode" role="group" aria-label="Downtime setting">
-            <button type="button" class="downtime-mode-button active" data-downtime-mode="home" aria-pressed="true">HOME</button>
-            <button type="button" class="downtime-mode-button" data-downtime-mode="street" aria-pressed="false">STREET</button>
+          <div class="downtime-event-actions" role="group" aria-label="Roll a downtime event">
+            <button class="outline-button downtime-roll-button" id="rollHomeDowntime" type="button">HOME DOWNTIME</button>
+            <button class="outline-button downtime-roll-button" id="rollStreetDowntime" type="button">STREET DOWNTIME</button>
           </div>
-          <button class="outline-button downtime-roll-button" id="rollDowntimeEvent" type="button">ROLL DOWNTIME EVENT · D20</button>
           <div class="downtime-event-result" id="downtimeEventResult" hidden aria-live="polite">
             <div class="downtime-event-result-top"><span class="data-label" id="downtimeEventModeLabel">HOME EVENT</span><span class="downtime-event-roll" id="downtimeEventRoll"></span></div>
             <p class="downtime-event-primary" id="downtimeEventPrimary"></p>
