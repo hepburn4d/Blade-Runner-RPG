@@ -1,4 +1,4 @@
-/* BUILD 0.5.503 — inner-glow apertures for location and HQ route markers. */
+/* BUILD 0.5.504 — inner-glow apertures for location and HQ route markers. */
 (() => {
   'use strict';
 
@@ -22,9 +22,6 @@
   const locationPanelBack = document.getElementById('cityMapLocationBack');
   const locationPanelClose = document.getElementById('cityMapLocationClose');
   const locationPanelList = document.getElementById('cityMapLocationList');
-  const editorToggle = document.getElementById('cityMapEditorToggle');
-  const editorExport = document.getElementById('cityMapEditorExport');
-  const editorExit = document.getElementById('cityMapEditorExit');
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const MIN_ZOOM = 1.6;
@@ -275,8 +272,6 @@
   let selectedMapLocation = null;
   let routeToHeadquarters = false;
   let pendingMapLocation = null;
-  let locationEditorActive = false;
-  let editorDrag = null;
 
   function svgNode(name, attributes = {}) {
     const node = document.createElementNS(SVG_NS, name);
@@ -375,170 +370,6 @@
     markerLayer.append(marker);
   }
 
-
-  function editorPointFromEvent(event) {
-    if (!markerLayer || typeof markerLayer.createSVGPoint !== 'function') return null;
-    const point = markerLayer.createSVGPoint();
-    point.x = event.clientX;
-    point.y = event.clientY;
-    const matrix = markerLayer.getScreenCTM();
-    if (!matrix) return null;
-    const local = point.matrixTransform(matrix.inverse());
-    return { x: clamp(local.x / cityImage.naturalWidth, 0.005, 0.995), y: clamp(local.y / cityImage.naturalHeight, 0.005, 0.995) };
-  }
-
-  function renderLocationEditor() {
-    if (!markerLayer || !imageReady || !mapLocationData) return;
-    const width = cityImage.naturalWidth;
-    const height = cityImage.naturalHeight;
-    markerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
-    markerLayer.setAttribute('preserveAspectRatio', 'none');
-    markerLayer.replaceChildren();
-    const layer = svgNode('g', { class: 'city-map-location-editor-layer' });
-    const headquarters = mapLocationData.groups.find(group => group.name === 'LAPD Headquarters');
-    if (headquarters) {
-      const hx = Number(headquarters.x) * width + 4;
-      const hy = Number(headquarters.y) * height - 50;
-      const hqFont = Math.max(width * 0.0046, 12);
-      const hqWidth = hqFont * 15.5;
-      const hqHeight = hqFont * 1.65;
-      const hq = svgNode('g', { class: 'city-map-editor-location city-map-editor-fixed', transform: 'translate(' + hx + ' ' + hy + ')', 'aria-label': 'LAPD Headquarters · fixed position' });
-      hq.append(
-        svgNode('circle', { cx: 0, cy: 0, r: width * 0.0023, class: 'city-map-editor-anchor' }),
-        svgNode('line', { x1: 0, y1: 0, x2: width * 0.004, y2: -hqHeight * 0.5, class: 'city-map-editor-leader' }),
-        svgNode('rect', { x: width * 0.004, y: -hqHeight, width: hqWidth, height: hqHeight, rx: 2, class: 'city-map-editor-label-bg' })
-      );
-      const hqText = svgNode('text', { x: width * 0.004 + hqFont * 0.55, y: -hqHeight * 0.31, 'font-size': hqFont, class: 'city-map-editor-label' });
-      hqText.textContent = 'LAPD HEADQUARTERS · FIXED';
-      hq.append(hqText);
-      layer.append(hq);
-    }
-    mapLocationData.locations.forEach(location => {
-      const px = Number(location.x) * width;
-      const py = Number(location.y) * height;
-      const fontSize = Math.max(width * 0.0046, 12);
-      const labelWidth = Math.max(width * 0.045, String(location.name).length * fontSize * 0.58 + fontSize * 1.15);
-      const labelHeight = fontSize * 1.65;
-      const group = svgNode('g', {
-        class: 'city-map-editor-location',
-        'data-location-id': location.id,
-        transform: 'translate(' + px + ' ' + py + ')',
-        tabindex: '0',
-        role: 'group',
-        'aria-label': 'Drag ' + location.name
-      });
-      group.append(
-        svgNode('circle', { cx: 0, cy: 0, r: width * 0.0023, class: 'city-map-editor-anchor' }),
-        svgNode('line', { x1: 0, y1: 0, x2: width * 0.004, y2: -labelHeight * 0.5, class: 'city-map-editor-leader' }),
-        svgNode('rect', { x: width * 0.004, y: -labelHeight, width: labelWidth, height: labelHeight, rx: 2, class: 'city-map-editor-label-bg' })
-      );
-      const textNode = svgNode('text', {
-        x: width * 0.004 + fontSize * 0.55,
-        y: -labelHeight * 0.31,
-        'font-size': fontSize,
-        class: 'city-map-editor-label'
-      });
-      textNode.textContent = location.name.toUpperCase();
-      group.append(textNode);
-      group.addEventListener('pointerdown', event => {
-        if (!locationEditorActive || event.button !== 0) return;
-        event.preventDefault();
-        event.stopPropagation();
-        cancelTransition();
-        const point = editorPointFromEvent(event);
-        if (!point) return;
-        editorDrag = { id: location.id, pointerId: event.pointerId, group };
-        group.classList.add('is-dragging');
-        try { group.setPointerCapture(event.pointerId); } catch (_) {}
-      });
-      group.addEventListener('pointermove', event => {
-        if (!editorDrag || editorDrag.id !== location.id || editorDrag.pointerId !== event.pointerId) return;
-        event.preventDefault();
-        event.stopPropagation();
-        const point = editorPointFromEvent(event);
-        if (!point) return;
-        location.x = point.x;
-        location.y = point.y;
-        group.setAttribute('transform', 'translate(' + point.x * width + ' ' + point.y * height + ')');
-      });
-      const finishDrag = event => {
-        if (!editorDrag || editorDrag.id !== location.id || editorDrag.pointerId !== event.pointerId) return;
-        event.preventDefault();
-        event.stopPropagation();
-        group.classList.remove('is-dragging');
-        editorDrag = null;
-      };
-      group.addEventListener('pointerup', finishDrag);
-      group.addEventListener('pointercancel', finishDrag);
-      group.addEventListener('lostpointercapture', finishDrag);
-      group.addEventListener('keydown', event => {
-        if (!locationEditorActive || !['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)) return;
-        event.preventDefault();
-        const step = event.shiftKey ? 0.002 : 0.0005;
-        location.x = clamp(Number(location.x) + (event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0), 0.005, 0.995);
-        location.y = clamp(Number(location.y) + (event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0), 0.005, 0.995);
-        group.setAttribute('transform', 'translate(' + location.x * width + ' ' + location.y * height + ')');
-      });
-      layer.append(group);
-    });
-    markerLayer.append(layer);
-    if (editorExport) editorExport.textContent = 'EXPORT ' + mapLocationData.locations.length + ' POSITIONS';
-  }
-
-  function setLocationEditor(active) {
-    locationEditorActive = Boolean(active);
-    editorDrag = null;
-    routeToHeadquarters = false;
-    selectedMapLocation = null;
-    if (routeButton) {
-      routeButton.hidden = true;
-      routeButton.setAttribute('aria-pressed', 'false');
-    }
-    if (locationPanel) closeLocationPanel();
-    cityStage.classList.toggle('city-map-editing', locationEditorActive);
-    if (editorToggle) editorToggle.textContent = locationEditorActive ? 'EDITING LOCATIONS' : 'EDIT LOCATIONS';
-    if (editorExport) editorExport.hidden = !locationEditorActive;
-    if (editorExit) editorExit.hidden = !locationEditorActive;
-    if (locationButton) locationButton.hidden = locationEditorActive;
-    if (locationEditorActive) {
-      loadMapLocationData().then(renderLocationEditor).catch(() => setStatus('LOCATION INDEX UNAVAILABLE · TRY AGAIN'));
-    } else if (markerLayer) {
-      markerLayer.replaceChildren();
-      if (selectedMapLocation) drawSelectedLocation(selectedMapLocation);
-    }
-  }
-
-  function exportLocationPositions() {
-    if (!mapLocationData) return;
-    const payload = {
-      schemaVersion: 1,
-      exportType: 'blade-runner-map-location-positions',
-      coordinateSystem: 'Normalised image coordinates; x and y are fractions from 0 to 1.',
-      exportedAt: new Date().toISOString(),
-      locations: mapLocationData.locations.map(location => ({
-        id: location.id,
-        name: location.name,
-        sectorId: location.sectorId,
-        areaId: location.areaId,
-        x: Number(location.x.toFixed(6)),
-        y: Number(location.y.toFixed(6))
-      }))
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'blade-runner-map-location-positions.json';
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setStatus('EXPORTED ' + payload.locations.length + ' LOCATION POSITIONS');
-  }
-
-  editorToggle?.addEventListener('click', () => setLocationEditor(!locationEditorActive));
-  editorExit?.addEventListener('click', () => setLocationEditor(false));
-  editorExport?.addEventListener('click', exportLocationPositions);
 
   function closeLocationPanel() {
     if (locationPanel) locationPanel.hidden = true;
