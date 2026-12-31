@@ -6566,8 +6566,6 @@ body.br-dialog-scroll-locked{
 #view-player-dice .data-label{margin:0}
 #view-player-dice .roll-skill-select select,#view-player-dice .form-pair select{min-height:39px;height:39px;padding:6px 9px;font-size:14px}
 #view-player-dice .form-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
-#view-player-dice #rollSpecialtyField{display:none}
-#view-player-dice #rollSpecialtyField:has(select:not([value=""])) {display:grid}
 #view-player-dice .roll-pool-preview{display:flex;justify-content:center;align-items:center;gap:12px;min-height:66px;padding:3px;border:0}
 .roll-preview-die{display:grid;place-items:center;width:58px;height:54px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:linear-gradient(145deg,rgba(130,190,180,.25),rgba(20,35,37,.92));position:relative}
 .roll-preview-face{width:calc(100% - 3px);height:calc(100% - 3px);clip-path:inherit;background:linear-gradient(145deg,#1a292b,#0b1214);display:grid;place-items:center}
