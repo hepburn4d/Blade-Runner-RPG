@@ -7700,3 +7700,22 @@ body.br-dialog-scroll-locked{
   text-anchor:middle;
   pointer-events:none;
 }
+
+
+/* BUILD 0.5.506 — tighter ETA label, centred type and green two-pixel outline. */
+.city-map-route-eta rect{
+  fill:rgba(3,12,15,.94);
+  stroke:#7dff9b;
+  stroke-width:2;
+  vector-effect:non-scaling-stroke;
+}
+.city-map-route-eta text{
+  fill:#e5fcff;
+  font-family:'Barlow Condensed',Arial,sans-serif;
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  text-anchor:middle;
+  dominant-baseline:central;
+  pointer-events:none;
+}
