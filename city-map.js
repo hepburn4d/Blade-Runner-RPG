@@ -106,6 +106,11 @@
       markerLayer.style.width = (dimensions.width * scale) + 'px';
       markerLayer.style.height = (dimensions.height * scale) + 'px';
       markerLayer.style.transform = cityImage.style.transform;
+      const routeLine = markerLayer.querySelector('.city-map-route-line');
+      if (routeLine) {
+        const dash = Math.max(1.6, scale * 3.2);
+        routeLine.setAttribute('stroke-dasharray', dash + ' ' + (dash * 0.72));
+      }
     }
 
     if (readout) readout.textContent = 'ZOOM ' + scale.toFixed(1) + '×';
