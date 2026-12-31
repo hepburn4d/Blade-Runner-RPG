@@ -7670,3 +7670,19 @@ body.br-dialog-scroll-locked{
 .city-map-marker-dot{
   stroke:none;
 }
+
+
+/* BUILD 0.5.497 — large sector numbers centred on temporary white markers. */
+.city-map-sector-debug-number{
+  fill:#071014;
+  font-family:'Barlow Condensed',Arial,sans-serif;
+  font-size:34px;
+  font-weight:900;
+  text-anchor:middle;
+  dominant-baseline:central;
+  paint-order:stroke;
+  stroke:#fff;
+  stroke-width:1px;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
