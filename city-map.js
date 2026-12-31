@@ -1,4 +1,4 @@
-/* BUILD 0.5.501 — inner-glow apertures for location and HQ route markers. */
+/* BUILD 0.5.502 — inner-glow apertures for location and HQ route markers. */
 (() => {
   'use strict';
 
@@ -295,9 +295,9 @@
       const headquarters = mapLocationData.groups.find(group => group.name === 'LAPD Headquarters');
       if (headquarters) {
         // Keep LAPD Headquarters independent of sector calibration: move its
-        // marker exactly 3px right and 15px up on the source map image.
-        const hqX = clamp(Number(headquarters.x) || 0.5, 0.01, 0.99) * width + 3;
-        const hqY = clamp(Number(headquarters.y) || 0.5, 0.01, 0.99) * height - 15;
+        // marker exactly 4px right and 50px up on the source map image.
+        const hqX = clamp(Number(headquarters.x) || 0.5, 0.01, 0.99) * width + 4;
+        const hqY = clamp(Number(headquarters.y) || 0.5, 0.01, 0.99) * height - 50;
         const hqHoleMask = svgNode('mask', {
           id: 'city-map-hq-hole-mask',
           maskUnits: 'userSpaceOnUse',
@@ -313,7 +313,6 @@
         routeOverlay.append(
           svgNode('path', { d: 'M ' + cx + ' ' + cy + ' L ' + hqX + ' ' + hqY, class: 'city-map-route-line', 'stroke-dasharray': (Math.max(1.6, scale * 3.2)) + ' ' + (Math.max(1.6, scale * 3.2) * 0.72) }),
           svgNode('circle', { cx: hqX, cy: hqY, r: dotRadius, class: 'city-map-route-destination', mask: 'url(#city-map-hq-hole-mask)' }),
-          svgNode('circle', { cx: hqX, cy: hqY, r: 24 / Math.max(scale, 0.01) + 2.5 / Math.max(scale, 0.01), class: 'city-map-marker-inner-glow' })
         );
         markerLayer.append(hqDefs, routeOverlay);
       }
@@ -338,11 +337,6 @@
     marker.append(
       markerDefs,
       svgNode('circle', { cx, cy, r: dotRadius, class: 'city-map-marker-dot', mask: 'url(#city-map-marker-hole-mask)' }),
-      svgNode('circle', {
-        cx, cy,
-        r: holeRadius + 2.5 / Math.max(scale, 0.01),
-        class: 'city-map-marker-inner-glow'
-      })
     );
 
     if (!location.mapLabelPresent) {
