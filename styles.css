@@ -7426,3 +7426,55 @@ body.br-dialog-scroll-locked{
 @media(prefers-reduced-motion:reduce){
   .city-map-marker-halo{animation:none}
 }
+
+
+/* BUILD 0.5.488 — finer map markers and compact, right-aligned finder controls. */
+.city-map-marker-halo{
+  stroke-width:5;
+  vector-effect:non-scaling-stroke;
+}
+.city-map-marker-dot{
+  stroke-width:1.5;
+  vector-effect:non-scaling-stroke;
+}
+.city-map-marker-crosshair{
+  stroke-width:1.25;
+  vector-effect:non-scaling-stroke;
+}
+.city-map-marker-label rect{
+  stroke-width:3;
+}
+.city-map-marker-label text{
+  letter-spacing:5px;
+}
+.city-map-location-panel-header{
+  grid-template-columns:62px minmax(0,1fr) 36px;
+}
+.city-map-location-panel-header button{
+  width:36px;
+  min-width:36px;
+  max-width:36px;
+  justify-self:end;
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  flex:0 0 36px;
+  padding:4px;
+  line-height:1;
+}
+.city-map-location-panel-header .city-map-location-close{
+  width:36px;
+  min-width:36px;
+  max-width:36px;
+  justify-self:end;
+  font-size:19px;
+  line-height:1;
+}
+.city-map-location-panel-header strong{
+  font-size:10px;
+  letter-spacing:1.2px;
+}
+.city-map-location-option{
+  font-size:11px;
+  letter-spacing:1px;
+}
