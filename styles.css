@@ -7554,3 +7554,14 @@ body.br-dialog-scroll-locked{
 @media(max-width:380px){
   .city-map-route-button{right:8px;bottom:62px;min-width:104px;min-height:40px}
 }
+
+
+/* BUILD 0.5.490 — slimmer route line with zoom-responsive dash density. */
+.city-map-route-line{
+  stroke-width:2.2;
+  stroke-dasharray:8 5.8;
+  stroke-linecap:round;
+}
+.city-map-route-destination{
+  stroke-width:2;
+}
