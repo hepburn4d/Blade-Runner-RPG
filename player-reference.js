@@ -111,7 +111,8 @@
   let playerReferenceCategory='Archetypes';
   let referenceQuery='';
   let bookmarksOnly=false;
-  let referenceBookmarks=new Set(BRStorage.getJSON(bookmarkStorageKey,[]).filter(item=>typeof item==='string'));
+  const savedReferenceBookmarks=BRStorage.getJSON(bookmarkStorageKey,[]);
+  let referenceBookmarks=new Set((Array.isArray(savedReferenceBookmarks)?savedReferenceBookmarks:[]).filter(item=>typeof item==='string'));
   const bookmarkId=entry=>entry.category+'::'+entry.topic;
   function persistBookmarks(){
     BRStorage.setJSON(bookmarkStorageKey,[...referenceBookmarks].sort());
