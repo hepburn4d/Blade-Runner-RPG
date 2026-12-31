@@ -6751,3 +6751,29 @@ body.br-dialog-scroll-locked{
 @media(max-width:430px){
   .player-reference-results{max-height:calc(88dvh - 145px);gap:7px;}
 }
+
+
+/* BUILD 0.5.474 — field-manual rule flows and compact lookup rows. */
+.player-reference-results{gap:8px;align-content:start;min-height:0;overscroll-behavior-y:contain;touch-action:pan-y}
+.player-reference-entry{padding:11px 12px}
+.player-reference-entry h3{margin:1px 0 6px;font-size:18px;line-height:1.15}
+.player-reference-entry .reference-entry-summary{margin:0 0 7px;color:#d8fff8;font-weight:600;line-height:1.45}
+.reference-flow-steps{display:grid;gap:6px;list-style:none;margin:9px 0 0;padding:0;counter-reset:reference-flow}
+.reference-flow-step{display:grid;grid-template-columns:27px minmax(0,1fr);gap:9px;align-items:start;padding:8px 9px;border:1px solid var(--line-soft);background:rgba(0,0,0,.28);counter-increment:reference-flow}
+.reference-flow-step-number{display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(var(--accent-rgb),.55);color:var(--accent);font:600 10px 'Barlow Condensed',Arial,sans-serif;letter-spacing:.7px}
+.reference-flow-step-copy{min-width:0}
+.reference-flow-step-copy strong{display:block;color:var(--text);font:600 12px/1.3 'Barlow Condensed',Arial,sans-serif;letter-spacing:.65px;text-transform:uppercase}
+.reference-flow-step-copy p{margin:3px 0 0;color:rgba(225,237,235,.84);font:12px/1.45 var(--serif)}
+.reference-lookup-list{display:grid;margin-top:7px}
+.reference-lookup-row{display:grid;grid-template-columns:minmax(112px,.72fr) minmax(0,1.5fr);gap:9px;padding:7px 0;border-top:1px solid var(--line-soft);align-items:start}
+.reference-lookup-row strong{color:var(--accent);font:600 10px/1.35 'Barlow Condensed',Arial,sans-serif;letter-spacing:.55px;text-transform:uppercase}
+.reference-lookup-row p{margin:0;color:rgba(225,237,235,.84);font:12px/1.45 var(--serif)}
+.player-reference-entry .reference-entry-detail{margin:8px 0 0;padding-top:7px;border-top:1px solid var(--line-soft);color:var(--muted);font:11px/1.5 var(--serif)}
+@media(max-width:430px){
+  .player-reference-entry{padding:10px}
+  .reference-flow-steps{gap:5px}
+  .reference-flow-step{grid-template-columns:25px minmax(0,1fr);gap:8px;padding:7px}
+  .reference-flow-step-number{width:23px;height:23px}
+  .reference-flow-step-copy p,.reference-lookup-row p{font-size:11.5px;line-height:1.42}
+  .reference-lookup-row{grid-template-columns:minmax(96px,.68fr) minmax(0,1.5fr);gap:7px;padding:6px 0}
+}
