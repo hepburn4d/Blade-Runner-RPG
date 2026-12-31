@@ -221,8 +221,12 @@
   function openCityMapFrom(returnView){
     mapReturnView=returnView;
     const image=document.getElementById('cityMapImage');
-    if(image&&!image.hasAttribute('src')&&image.dataset.src){
-      image.src=image.dataset.src;
+    if(image&&image.dataset.src){
+      image.loading='eager';
+      image.decoding='async';
+      const source=image.dataset.src;
+      const failed=image.complete&&image.naturalWidth===0;
+      if(image.getAttribute('src')!==source||failed)image.src=source;
     }
     showView('player-city-map');
   }
