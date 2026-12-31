@@ -7144,3 +7144,68 @@ body.br-dialog-scroll-locked{
 
 /* BUILD 0.5.483 — honor hidden setup forms and combat actions in the encounter dialog. */
 .runner-encounter-dialog [hidden]{display:none!important}
+
+
+/* BUILD 0.5.484 — one shared modal geometry and header system for LAPD More tools. */
+.lapd-standard-dialog{
+  box-sizing:border-box;width:min(760px,calc(100vw - 24px));max-width:760px;
+  height:auto;max-height:min(88dvh,900px);margin:auto;padding:0!important;
+  border:1px solid var(--accent);border-radius:0;color:var(--text);
+  background:#0a1115;overflow:hidden;
+  box-shadow:0 0 35px rgba(0,0,0,.65),0 0 24px rgba(var(--accent-rgb),.10);
+}
+.lapd-standard-dialog::backdrop{background:rgba(0,5,8,.84);backdrop-filter:blur(5px)}
+.lapd-standard-dialog .lapd-standard-shell{
+  box-sizing:border-box;width:100%;height:auto;max-height:min(88dvh,900px);min-height:0;
+  margin:0;padding:clamp(16px,3vw,25px);overflow-x:hidden;overflow-y:auto;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0a1115;
+}
+.lapd-dialog-header{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+  min-height:46px;margin:0 0 13px;padding:0 0 11px;border-bottom:1px solid var(--line);
+}
+.lapd-dialog-header-copy{display:flex;flex:1 1 auto;align-items:center;min-width:0;min-height:46px}
+.lapd-dialog-kicker{display:block;color:var(--secondary);font:400 9px/1.4 Barlow,Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase}
+.lapd-dialog-close{
+  box-sizing:border-box;display:grid!important;flex:0 0 46px;place-items:center;
+  width:46px;min-width:46px;height:46px;min-height:46px;margin:0!important;padding:0!important;
+  border:1px solid var(--line-soft)!important;border-radius:0!important;
+  background:rgba(0,0,0,.20)!important;color:var(--accent)!important;
+  font:400 25px/1 Arial,sans-serif!important;letter-spacing:0!important;box-shadow:none!important;
+}
+.lapd-dialog-close:hover:not(:active){border-color:var(--accent)!important;background:rgba(var(--accent-rgb),.07)!important}
+.lapd-standard-dialog .lapd-dialog-title{
+  display:block;margin:0 0 14px!important;color:var(--accent);
+  font:500 clamp(27px,5vw,35px)/1.05 'Barlow Condensed',Arial,sans-serif!important;
+  letter-spacing:1.7px!important;text-transform:uppercase;
+}
+#runnerNpcDialog .lapd-standard-shell{display:flex;flex-direction:column}
+#runnerNpcDialog .lapd-dialog-title{margin-top:0!important}
+#playerReferenceDialog .player-reference-shell{display:grid;gap:12px}
+#playerReferenceDialog .lapd-dialog-title{margin-bottom:2px!important}
+#playerReferenceDialog .reference-filter-row{margin-top:0}
+#runnerEncounterDialog.lapd-standard-dialog .encounter-frame{
+  display:block;width:100%;height:auto;max-height:min(88dvh,900px);
+  padding:clamp(16px,3vw,25px);overflow-x:hidden;overflow-y:auto;
+  background:radial-gradient(ellipse at 50% 100%,rgba(var(--accent-rgb),.10),transparent 45%),linear-gradient(145deg,#100f0c,#070809 70%);
+}
+#runnerEncounterDialog.lapd-standard-dialog .encounter-title-row{margin:0 0 8px}
+#runnerEncounterDialog.lapd-standard-dialog .encounter-title-row h2{
+  font-size:clamp(27px,5vw,35px);line-height:1.05;letter-spacing:1.7px;
+}
+#runnerEncounterDialog.lapd-standard-dialog .encounter-info-button{flex:0 0 42px;margin:0}
+#appBackupTitle{margin:0 0 14px}
+#runnerNpcDialog .runner-create-npc{margin:12px 0}
+@media(max-width:650px){
+  .lapd-standard-dialog{width:calc(100vw - 20px);max-height:88dvh}
+  .lapd-standard-dialog .lapd-standard-shell{max-height:88dvh;padding:calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
+  .lapd-dialog-header{gap:10px;margin-bottom:12px;padding-bottom:9px}
+  .lapd-dialog-header-copy{min-height:46px}
+  .lapd-standard-dialog .lapd-dialog-title{font-size:29px!important;letter-spacing:1.25px!important}
+  #runnerEncounterDialog.lapd-standard-dialog .encounter-frame{padding:calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
+  #runnerEncounterDialog.lapd-standard-dialog .encounter-title-row h2{font-size:29px;letter-spacing:1.25px}
+}
+@media(max-width:360px){
+  .lapd-standard-dialog{width:calc(100vw - 16px)}
+  .lapd-standard-dialog .lapd-standard-shell{padding:calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))}
+}
