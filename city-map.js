@@ -1,4 +1,4 @@
-/* BUILD 0.5.499 — inner-glow apertures for location and HQ route markers. */
+/* BUILD 0.5.500 — inner-glow apertures for location and HQ route markers. */
 (() => {
   'use strict';
 
@@ -363,12 +363,13 @@
         );
         const hqDefs = svgNode('defs');
         hqDefs.append(hqHoleMask);
-        markerLayer.append(
-          hqDefs,
+        const routeOverlay = svgNode('g', { class: 'city-map-route-overlay' });
+        routeOverlay.append(
           svgNode('path', { d: 'M ' + cx + ' ' + cy + ' L ' + hqX + ' ' + hqY, class: 'city-map-route-line', 'stroke-dasharray': (Math.max(1.6, scale * 3.2)) + ' ' + (Math.max(1.6, scale * 3.2) * 0.72) }),
           svgNode('circle', { cx: hqX, cy: hqY, r: dotRadius, class: 'city-map-route-destination', mask: 'url(#city-map-hq-hole-mask)' }),
           svgNode('circle', { cx: hqX, cy: hqY, r: 24 / Math.max(scale, 0.01) + 2.5 / Math.max(scale, 0.01), class: 'city-map-marker-inner-glow' })
         );
+        markerLayer.append(hqDefs, routeOverlay);
       }
     }
 
@@ -557,6 +558,11 @@
   routeButton?.addEventListener('click', () => {
     if (!selectedMapLocation || !imageReady) return;
     routeToHeadquarters = !routeToHeadquarters;
+    // Explicitly discard all route-only SVG effects before rebuilding the marker
+    // layer. This prevents a destination glow/filter from lingering after CLEAR ROUTE.
+    if (!routeToHeadquarters) {
+      markerLayer?.querySelectorAll('.city-map-route-overlay').forEach(node => node.remove());
+    }
     drawSelectedLocation(selectedMapLocation);
     routeButton.textContent = routeToHeadquarters ? 'CLEAR ROUTE' : 'PLAN ROUTE';
     routeButton.setAttribute('aria-pressed', routeToHeadquarters ? 'true' : 'false');
