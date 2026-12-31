@@ -1,4 +1,4 @@
-/* BUILD 0.5.436 — batched case/NPC/location startup synchronisation. */
+/* BUILD 0.5.441 — compact hidden dossier and reposition Solo lock guidance. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations';
@@ -501,9 +501,10 @@ if(state.mode==='solo'){
 }
 
 // Disposition history remains stored, but the redundant register panel is hidden.
+if(state.mode==='solo'&&!state.active)host.append(el('p','case-locked-guidance','LOCKED files can be released through case progress.'));
 if(state.mode==='solo'){const resetAll=el('button','outline-button case-reset-all-button','RESET ALL CASE PROGRESS');resetAll.type='button';resetAll.addEventListener('click',resetAllCases);host.append(resetAll)}
 
-if(!state.active){if(state.mode==='runner')para(host,'Select a file to open its complete case and hidden truth.');else host.append(el('p','case-locked-guidance','LOCKED files can be released through case progress.'));if(state.mode==='runner'){
+if(!state.active){if(state.mode==='runner')para(host,'Select a file to open its complete case and hidden truth.');if(state.mode==='runner'){
 const actions=el('div','case-library-actions');
 const g=el('button','outline-button','GENERATE CASE PROMPT');g.type='button';g.addEventListener('click',generate);actions.append(g);
 const t=el('button','outline-button','EXPORT BLANK TEMPLATE');t.type='button';t.addEventListener('click',exportTemplate);actions.append(t);
