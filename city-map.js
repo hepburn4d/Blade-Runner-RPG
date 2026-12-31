@@ -145,6 +145,11 @@
       requestAnimationFrame(() => {
         paint();
         if (typeof cityImage.decode === 'function') cityImage.decode().then(paint).catch(paint);
+        if (pendingMapLocation) {
+          const pending = pendingMapLocation;
+          pendingMapLocation = null;
+          focusMapLocation(pending);
+        }
       });
     }
   }
@@ -223,8 +228,16 @@
   function activateMap() {
     clearPointerState();
     cancelTransition();
+    closeLocationPanel();
     requestImage();
-    if (imageReady) requestAnimationFrame(paint);
+    if (imageReady) requestAnimationFrame(() => {
+      paint();
+      if (pendingMapLocation) {
+        const pending = pendingMapLocation;
+        pendingMapLocation = null;
+        focusMapLocation(pending);
+      }
+    });
   }
 
   window.addEventListener('citymap:activate', activateMap);
@@ -248,6 +261,7 @@
   let mapLocationRequest = null;
   let activeLocationSector = null;
   let selectedMapLocation = null;
+  let pendingMapLocation = null;
 
   function svgNode(name, attributes = {}) {
     const node = document.createElementNS(SVG_NS, name);
@@ -400,10 +414,13 @@
 
   function focusMapLocation(location) {
     if (!imageReady) {
+      pendingMapLocation = location;
       closeLocationPanel();
-      setStatus('MAP DATA IS STILL LOADING');
+      setStatus('LOADING CITY MAP DATA…');
+      requestImage();
       return;
     }
+    pendingMapLocation = null;
     selectedMapLocation = location;
     drawSelectedLocation(location);
     closeLocationPanel();
@@ -427,6 +444,9 @@
   });
   locationPanelBack?.addEventListener('click', renderMapSectors);
   locationPanelClose?.addEventListener('click', closeLocationPanel);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && locationPanel && !locationPanel.hidden) closeLocationPanel();
+  });
 
   if (markerLayer) {
     markerLayer.style.width = '0px';
