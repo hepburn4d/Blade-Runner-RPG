@@ -1658,7 +1658,7 @@ textarea:focus-visible, [tabindex="-1"]:focus-visible {
 .field-with-info select{flex:1 1 auto;width:0;min-width:0;margin:0}
 .reference-heading-row{display:flex;align-items:center;gap:9px;margin-bottom:10px}
 .reference-heading-row .data-label{margin:0;min-width:0}
-.reference-heading-row .info-link{flex:0 0 28px;width:28px;height:28px;min-width:28px;margin:0}
+.reference-heading-row .info-link{flex:0 0 34px;width:34px;height:34px;min-width:34px;margin:0}
 
 
 /* BUILD 0.5.67 — compact reference dialog with a category dropdown. */
@@ -2287,9 +2287,6 @@ main{padding-top:8px}
 
 
 /* BUILD 0.5.124 — square info controls, compact upgrade badge and currency editor. */
-.info-link {
-  border-radius: 0 !important;
-}
 .character-subnav button > span:not(.upgrade-notification) {
   width: 100%;
   text-align: justify;
@@ -6174,4 +6171,11 @@ html[data-mode="runner"] body.case-file-open{overflow:hidden;overscroll-behavior
 .service-item,
 .service-shop-table-wrap{
   border-color:var(--line-soft);
+}
+
+/* BUILD 0.5.422 — align standalone close controls without inherited action spacing. */
+.reference-close,
+.city-map-close,
+.portrait-picker-close{
+  margin:0!important;
 }
