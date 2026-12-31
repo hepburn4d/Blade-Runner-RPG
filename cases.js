@@ -109,11 +109,9 @@ function attachCasePhotoEvidence(){
 }
 function renderScenePhotoEvidence(panel,c,scene){
  const photo=scene.photoEvidence;if(!photo)return;
- const box=el('section','case-photo-evidence');
- const head=el('div','case-photo-evidence-heading');head.append(el('span','data-label','CASE FILE PHOTOGRAPH'),el('strong','',photo.ref+' · '+(photo.category||'EVIDENCE HANDOUT')));box.append(head);
- const image=el('img','case-photo-evidence-image');image.src=photo.asset;image.alt=photo.title||'Case file evidence photograph '+photo.ref;image.loading='lazy';image.decoding='async';image.draggable=false;box.append(image);
- const caption=el('p','case-photo-evidence-caption',photo.title||'Photographic evidence');box.append(caption);
- const prompt=el('div','case-photo-player-prompt');prompt.append(el('span','data-label','EXAMINE THE IMAGE'),el('p','',photo.playerPrompt||'Study the photograph carefully and describe what you notice.'));box.append(prompt);
+ const box=el('section','case-photo-evidence case-photo-physical-handout');
+ const head=el('div','case-photo-evidence-heading');head.append(el('span','data-label','PHYSICAL CASE FILE HANDOUT'),el('strong','',photo.ref+' · '+(photo.category||'EVIDENCE PHOTOGRAPH')));box.append(head);
+ const prompt=el('div','case-photo-player-prompt');prompt.append(el('span','data-label','RETRIEVE THE ORIGINAL FILE'),el('p','',photo.playerPrompt||'Locate the physical case file photograph and examine it.'));box.append(prompt);
  panel.append(box);
 }
 
