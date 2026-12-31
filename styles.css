@@ -7645,3 +7645,19 @@ body.br-dialog-scroll-locked{
   stroke-width:7px;
   stroke-linejoin:round;
 }
+
+
+/* BUILD 0.5.495 — restore the map's pale cyan marker colour and enlarge its centre dot. */
+.city-map-marker-dot{
+  fill:rgba(135,233,243,.90);
+  stroke:none;
+  filter:drop-shadow(0 0 4px rgba(135,233,243,.95)) drop-shadow(0 0 9px rgba(135,233,243,.62));
+}
+.city-map-marker-core{
+  fill:#050708;
+  stroke:none;
+}
+.city-map-route-line{
+  stroke:#87e9f3;
+  filter:drop-shadow(0 0 5px rgba(135,233,243,.8));
+}
