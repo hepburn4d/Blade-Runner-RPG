@@ -2210,7 +2210,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     const field=document.querySelector('[data-character="resolveCurrent"]');if(field)field.value=characterDraft.resolveCurrent;
     recordCampaignEvent('SIGNATURE ITEM','Interacted with signature item; recovered 1 Resolve. Last used '+new Date(characterDraft.signatureItemLastUsedAt).toLocaleString()+'.',activeCharacterFileId);
     persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
-    const note=document.getElementById('recoverySummary');if(note)note.textContent='+1 Resolve - Signature item.';
+    showConditionFeedback('+1 Resolve - Signature item.');
   });
   function refreshSpecialtyOptions(){
     if(!specialtySelect)return;
