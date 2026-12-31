@@ -6632,3 +6632,10 @@ body.br-dialog-scroll-locked{
 .runner-event-heat-panel .runner-event-heat-segments{margin:4px 1px 9px}
 .runner-event-heat-panel .runner-event-heat-assessment{padding-top:8px;padding-bottom:9px}
 .runner-event-heat-panel .runner-event-heat-stepper{margin-top:8px}
+
+
+/* BUILD 0.5.458 — top-align Countdown Event Timer title with progress dots. */
+.countdown-event-heading{align-items:flex-start;min-height:0}
+.countdown-event-heading>div:first-child{align-self:flex-start;margin:0;padding:0;line-height:1}
+.countdown-event-heading>div:first-child .data-label{display:block;margin:0;padding:0;line-height:1}
+.countdown-event-heading .countdown-progress{align-self:flex-start;margin:0;padding:0}
