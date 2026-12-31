@@ -661,10 +661,10 @@
         {
           "sceneId": "records-transfer",
           "type": "FOOT CHASE",
-          "trigger": "The contractor sees the investigators arrive and bolts through the service corridor toward the street.",
+          "trigger": "The contractor sees the archive case being challenged and bolts through the transfer doors towards a waiting vehicle on the rain-slick street.",
           "cards": "CHASE SETUP · Use the foot-chase obstacle cards and manoeuvre cards. The Game Runner reveals an obstacle, then resolves the chosen manoeuvres and updates the range.",
-          "objective": "Catch the contractor before the archive case reaches the waiting vehicle. Use the Office / records-transfer map for the opening positions.",
-          "after": "If the contractor escapes, the partial manifest still survives; the case remains solvable.",
+          "objective": "Catch the contractor before the case reaches the vehicle. Use the Large Street map for the kerb, service exit, parked cars and market stalls; establish starting positions and civilian sightlines before the chase.",
+          "after": "If the contractor escapes, the partial manifest and remaining archive fragment still give the RDU a route to the transfer network.",
           "chaseType": "foot",
           "id": "records-transfer-foot-chase",
           "heatDelta": 1,
@@ -2221,10 +2221,10 @@
         {
           "sceneId": "warehouse",
           "type": "GROUND VEHICLE CHASE",
-          "trigger": "The transporter attempts to leave as soon as the manifest is challenged.",
+          "trigger": "Mikhail's transporter moves as soon as the duplicated passenger entry is challenged. It cuts through the scrap lanes, using the wrecks to break line of sight.",
           "cards": "CHASE SETUP · Use the ground-vehicle obstacle cards and manoeuvre cards. The Game Runner reveals an obstacle, then resolves the chosen manoeuvres and updates the range.",
-          "objective": "Stop the transport or stay close enough to identify its destination. Use the warehouse / loading-yard map to establish the start.",
-          "after": "A lost chase still leaves a vehicle plate, payment receipt or witness route.",
+          "objective": "Stop the transport or stay close enough to identify its destination. Use the Large Trash Mesa map to place the transporter, guards, scrap mounds and blocked lanes before starting the chase.",
+          "after": "A lost chase still leaves a plate fragment, payment reference or witness route. The Replicant's safety remains the priority.",
           "chaseType": "ground",
           "id": "warehouse-ground-chase",
           "heatDelta": 1,
@@ -2233,10 +2233,10 @@
         {
           "sceneId": "warehouse",
           "type": "COMBAT / EXTRACTION",
-          "trigger": "Armed protection blocks the loading bay while the missing Replicant is being moved.",
+          "trigger": "Armed protection seals the freight shed while the missing Replicant is being moved between containers.",
           "cards": "ENCOUNTER SETUP · Establish the participants, starting positions, cover and immediate objective before the confrontation begins.",
-          "objective": "Reach the person being transferred without treating them as an enemy.",
-          "after": "The guards are paid to protect cargo, not die for it; they may surrender or flee.",
+          "objective": "Reach the person being transferred without treating them as an enemy. Use the Trash Mesa layout for cover, loading lanes and exits; decide who protects the witness and who secures the manifest.",
+          "after": "The guards are paid to protect cargo, not die for it. They may surrender, flee or bargain once the person is safe.",
           "tacticId": "price-warehouse-protection",
           "combatants": [
             "LOADING BAY GUARD 1",
@@ -3970,10 +3970,10 @@
         {
           "sceneId": "executive-residence-annex",
           "type": "AERIAL VEHICLE CHASE",
-          "trigger": "The adviser escapes in a private Spinner with the asset ledger as soon as the investigators identify the transfer.",
+          "trigger": "The adviser leaves the auction house loading bay in a private Spinner with the original asset ledger as the sale is halted.",
           "cards": "CHASE SETUP · Use the aerial obstacle cards and manoeuvre cards. The Game Runner reveals an obstacle, then resolves the chosen manoeuvres and updates the range.",
-          "objective": "Keep the Spinner in sight through the corporate towers and prevent the ledger being jettisoned.",
-          "after": "If the target escapes, the route and passenger manifest still identify the shell company.",
+          "objective": "Keep the Spinner in sight through the corporate towers and prevent the ledger being jettisoned. Use the Auction House map to establish the launch point and the Large Aerial Chase system for the pursuit.",
+          "after": "If the target escapes, the court copy and passenger manifest still identify the shell company. The executive's medical history remains private unless the investigators choose to disclose it.",
           "chaseType": "aerial",
           "id": "executive-residence-annex-aerial-chase",
           "heatDelta": 1,
@@ -10903,10 +10903,10 @@
         {
           "sceneId": "warehouse",
           "type": "AERIAL VEHICLE CHASE",
-          "trigger": "A transfer Spinner launches from the staging site carrying the portable emitter.",
+          "trigger": "The staging doors open in the rain. A Spinner lifts from the transfer pad with the portable emitter aboard and a live data line still trailing behind it. The transfer is already underway.",
           "cards": "CHASE SETUP · Use the aerial obstacle cards and manoeuvre cards. The Game Runner reveals an obstacle, then resolves the chosen manoeuvres and updates the range.",
-          "objective": "Keep the emitter in range and force the Spinner to the Sea Wall without destroying the archive.",
-          "after": "If the Spinner escapes, a live signal still reveals the destination.",
+          "objective": "Pursue the Spinner across the floodlit approaches to the Sea Wall. Keep it in sight, identify a safe way to stop it and avoid destroying the emitter or archive. Use the aerial chase system; the investigators may prioritise pursuit, rescue or securing the cargo.",
+          "after": "If the Spinner escapes, the live signal and damaged emitter still identify its route. If it is forced down intact, the final stand-off moves to the landing platform.",
           "chaseType": "aerial",
           "id": "warehouse-aerial-chase",
           "heatDelta": 1,
@@ -10915,10 +10915,10 @@
         {
           "sceneId": "sea-wall",
           "type": "FINAL COMBAT / CONTROLLED INTERVENTION",
-          "trigger": "Security closes the Sea Wall control section while Vale tries to complete the transfer.",
+          "trigger": "The landing-platform floodlights snap on. Vale's security team seals the gangway while the transfer continues beneath the Sea Wall; the archive is already connected to the emitter.",
           "cards": "ENCOUNTER SETUP · Establish the participants, starting positions, cover and immediate objective before the confrontation begins.",
-          "objective": "Protect witnesses, stop or negotiate the transfer, and decide the fate of the archive.",
-          "after": "The finale is not a required victory condition: arrest, bargain, exposure, escape or a costly partial success are all valid endings.",
+          "objective": "Give the team three immediate priorities: protect the people on the platform, interrupt the transfer and secure the archive. Players can cut power, reach the operator, hold the gangway or negotiate. Combat is one possible approach, not the required answer.",
+          "after": "Arrest, negotiation, exposure, escape and costly partial success are all valid endings. Do not decide the archive's fate until the players choose what to preserve and what they are willing to sacrifice.",
           "tacticId": "last-light-seawall-security",
           "combatants": [
             "SEA WALL SECURITY 1",
@@ -11227,12 +11227,12 @@
           "heatReason": "The pursuit is visible to bystanders, cameras or dispatch and draws attention to the investigation."
         },
         {
-          "sceneId": "property-office",
+          "sceneId": "property-office-final",
           "type": "COMBAT / CONFRONTATION",
-          "trigger": "Kessler's hired guard blocks access to the original building-services terminal.",
+          "trigger": "Kessler's hired guard blocks the garage office while the runner prepares to drive the copied tenant ledger out of the yard.",
           "cards": "ENCOUNTER SETUP · Establish the participants, starting positions, cover and immediate objective before the confrontation begins.",
-          "objective": "Secure the terminal and protect the tenant records.",
-          "after": "The guard is a paid contractor and may stand down if shown the falsified ledger.",
+          "objective": "Secure the original records and access cards, protect Nia's identity and decide whether to arrest Kessler or follow the runner. Use the Auto Repair map for bays, lifts, office and exits.",
+          "after": "The guard is a paid contractor and may stand down when shown the falsified ledger. A surrender can preserve more evidence than a fight.",
           "tacticId": "familiar-signature-guard",
           "combatants": [
             "HIRED GUARD"
@@ -11868,5 +11868,5 @@
     },
     "playerFacingGuidance": "Treat the files as separate investigations until a specific piece of evidence links them. Recurring names, suppliers and ordinary access tokens are not proof of a shared operator. When a new location opens, its file states which evidence led there and what the investigators can establish next."
   },
-  "contentRevision": "0.5.416"
+  "contentRevision": "0.5.417"
 }
