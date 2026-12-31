@@ -717,6 +717,13 @@ function renderInvestigation(p,c,pr){
  row.append(cue);
 }else{const controls=el('div','case-challenge-controls');[['strong','STRONG SUCCESS'],['success','SUCCESS'],['failure','FAILURE']].forEach(([result,caption])=>{const btn=el('button','text-button case-result-choice case-result-'+result,caption);btn.type='button';btn.addEventListener('click',()=>resolveChallenge(c,pr,scene,action,result));controls.append(btn)});row.append(controls)}panel.append(row)});
  p.append(panel);renderSceneAssets(panel,c,scene,pr);renderLastChance(p,c,pr,scenes,unlocked);if(conclusionReady(c,pr,scenes,unlocked))renderConclusion(p,c,pr);
+ const backToLocations=el('button','case-back-to-locations','↑ BACK TO LOCATIONS');
+ backToLocations.type='button';
+ backToLocations.addEventListener('click',()=>{
+  const targetTop=locationHeading.getBoundingClientRect().top-p.getBoundingClientRect().top+p.scrollTop-8;
+  p.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'});
+ });
+ p.append(backToLocations);
 }
 const LAST_CHANCE={
 'silent-witness':['LAPD INTERVIEW SUITE','A retired witness interviewer','A former interviewer remembers that the witness changed one small detail between two statements.',['REVIEW THE ORIGINAL TRANSCRIPT · No resource cost · TECH or INSIGHT check','CALL IN A FAVOUR · 1 Promotion Point · CONNECTIONS check']],
