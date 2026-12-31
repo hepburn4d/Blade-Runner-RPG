@@ -1201,7 +1201,7 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
   const rollKey='br-player-roll-history';
   let rollHistory=[];try{rollHistory=JSON.parse(BRStorage.getItem(rollKey)||'[]')}catch(_){rollHistory=[]}
   let activeRoll=null;
-  const rollSkill=document.getElementById('rollSkill'),rollModifier=document.getElementById('rollModifier'),rollPreview=document.getElementById('rollPoolPreview'),rollResult=document.getElementById('rollResult'),pushButton=document.getElementById('pushDice'),pushInfoButton=document.getElementById('pushInfo');
+  const rollSkill=document.getElementById('rollSkill'),rollModifier=document.getElementById('rollModifier'),rollPreview=document.getElementById('rollPoolPreview'),rollResult=document.getElementById('rollResult'),pushButton=document.getElementById('pushDice');
   const rollName=s=>s.replace(/\b\w/g,c=>c.toUpperCase());
   function poolRatings(){
     const skill=rollSkill?.value||'close combat',skillRating=characterDraft[skill]||'D';
@@ -1242,11 +1242,7 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
     if(!rollPreview)return;
     const p=poolRatings(),vehicle=p.skill==='driving';
     const wrap=document.getElementById('vehicleDieWrap');if(wrap)wrap.hidden=!vehicle;
-    rollPreview.replaceChildren();
-    [{sides:p.attributeDie,kind:vehicle?'VEHICLE':'ATTRIBUTE'},{sides:p.skillDie,kind:'SKILL'}].forEach(d=>{
-      const die=document.createElement('span');die.className='roll-preview-die die-d'+d.sides;die.setAttribute('aria-label',d.kind+' die, '+d.sides+' sides');
-      const face=document.createElement('span');face.className='roll-preview-face';die.append(face);rollPreview.append(die);
-    });
+    if(rollPreview)rollPreview.replaceChildren();
     refreshRollWeapon();
   }
   function dieRoll(sides){return Math.floor(Math.random()*sides)+1}
@@ -1299,12 +1295,10 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
       dice.append(chip);
     });
     const cost=document.createElement('p');cost.className='roll-cost';cost.textContent=activeRoll.pushes?(activeRoll.costType==='manual'?'Driving push: resolve vehicle consequences with the Game Runner.':'Push cost applied: '+activeRoll.cost+' '+activeRoll.costType+'.'):'';
-    const pushControls=document.createElement('div');pushControls.className='roll-push-controls';pushControls.append(pushButton,pushInfoButton);pushControls.hidden=false;
-    const resultRow=document.createElement('div');resultRow.className='roll-result-row';resultRow.append(dice,pushControls);
-    rollResult.append(title,resultRow,cost);
+    rollResult.append(title,dice,cost);
     const session=Number(BRStorage.getItem('br-campaign-session')||1);
     const memoryButton=document.createElement('button');memoryButton.type='button';memoryButton.className='outline-button key-memory-use-button';
-    memoryButton.textContent='USE KEY MEMORY · ADD D'+Math.min(activeRoll.attributeDie,activeRoll.skillDie);
+    memoryButton.textContent='USE KEY MEMORY';
     memoryButton.disabled=!!activeRoll.finalized;
     memoryButton.title='Use your Key Memory to add a die to this skill roll.';
     memoryButton.addEventListener('click',()=>{
@@ -1317,7 +1311,7 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
       persistCharacterDraft();refreshKeyMemoryControl();renderRollResult();
     });
     const memoryControlRow=document.createElement('div');memoryControlRow.className='key-memory-control-row';
-    memoryControlRow.append(memoryButton);
+    memoryControlRow.append(pushButton,memoryButton);
     const memoryStamp=document.createElement('small');memoryStamp.className='key-memory-last-used';
     const lastMemoryUse=characterDraft.keyMemoryLastUsedAt?new Date(characterDraft.keyMemoryLastUsedAt):null;
     memoryStamp.textContent=lastMemoryUse&&!Number.isNaN(lastMemoryUse.getTime())?'LAST USED '+lastMemoryUse.toLocaleString(undefined,{weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'NOT USED YET';
