@@ -6278,3 +6278,10 @@ html[data-mode="runner"] body.case-file-open{overflow:hidden;overscroll-behavior
   min-height:54px;
   margin:16px 0 12px;
 }
+
+
+/* Solo assignment overview: case-file identifiers and restrained red reset control. */
+.case-chief-assignment-number{display:block;color:var(--accent,#e84b4b);font-size:.72rem;font-weight:700;letter-spacing:.13em;margin-bottom:.35rem}
+.case-chief-assignment-title{display:block;letter-spacing:.07em}
+.case-reset-all-button{border:1px solid #c84b50!important;color:#e56b70!important;background:transparent!important}
+.case-reset-all-button:hover,.case-reset-all-button:focus-visible{border-color:#f0787d!important;background:rgba(200,75,80,.09)!important}
