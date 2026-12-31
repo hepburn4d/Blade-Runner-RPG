@@ -157,9 +157,17 @@
     BRStorage.setJSON(STORAGE_KEY, state);
   }
 
+  function initiativeGroupKey(item) {
+    if (item.role !== 'NPC' || !item.initiativeAssigned) return 'individual:' + item.id;
+    if (item.npcProfile) return 'npc:' + item.npcProfile;
+    if (item.attributes && item.skills) return 'npc:' + item.attributes + '|' + item.skills + '|' + item.healthMax;
+    return 'individual:' + item.id;
+  }
+
   function orderedCombatants() {
     return [...state.combatants].sort((a,b) =>
       sortedInitiative(a.initiative) - sortedInitiative(b.initiative) ||
+      initiativeGroupKey(a).localeCompare(initiativeGroupKey(b)) ||
       state.combatants.indexOf(a) - state.combatants.indexOf(b)
     );
   }
