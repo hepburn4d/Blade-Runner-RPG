@@ -1,4 +1,4 @@
-/* BUILD 0.5.505 — angled route geometry and proportional ETA display. */
+/* BUILD 0.5.506 — compact, vertically centred green ETA label. */
 (() => {
   'use strict';
 
@@ -338,16 +338,21 @@
         }, routeLength);
         const etaMinutes = clamp(Math.ceil((routeLength / Math.max(maximumRouteLength, 1)) * 10), 1, 10);
         const labelPoint = routePoints[Math.floor(routePoints.length / 2)];
-        const labelWidth = width * 0.055;
-        const labelHeight = width * 0.018;
+        const etaTextValue = 'ETA ' + etaMinutes + ' MIN';
+        const etaFontSize = width * 0.0125;
+        const labelHeight = etaFontSize * 1.42;
+        const labelWidth = etaTextValue.length * etaFontSize * 0.66 + etaFontSize * 0.7;
         const labelX = clamp(labelPoint.x - labelWidth / 2, width * 0.01, width - labelWidth - width * 0.01);
         const labelY = clamp(labelPoint.y - labelHeight * 1.1, labelHeight, height - labelHeight);
         const etaLabel = svgNode('g', { class: 'city-map-route-eta' });
         const etaText = svgNode('text', {
           x: labelX + labelWidth / 2,
-          y: labelY + labelHeight * 0.69
+          y: labelY + labelHeight / 2,
+          'font-size': etaFontSize,
+          'dominant-baseline': 'central',
+          'text-anchor': 'middle'
         });
-        etaText.textContent = 'ETA ' + etaMinutes + ' MIN';
+        etaText.textContent = etaTextValue;
         etaLabel.append(
           svgNode('rect', { x: labelX, y: labelY, width: labelWidth, height: labelHeight, rx: 0 }),
           etaText
