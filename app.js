@@ -1497,8 +1497,14 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
   document.getElementById('clearRollHistory')?.addEventListener('click',()=>{rollHistory=[];BRStorage.removeItem(rollKey);renderRollHistory()});
   refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();refreshKeyMemoryControl();refreshSignatureItemUseControl();
   // Compact, character-specific Heat selector.
+  // BUILD 0.5.442 — render the Events Heat Meter as a clear six-stage field indicator.
   const reportHeatKey='br-runner-event-heat';
   const heatValue=document.getElementById('reportHeatValue');
+  const heatLevelName=document.getElementById('currentHeatName');
+  const heatReadout=document.getElementById('currentHeatReadout');
+  const heatSegments=document.getElementById('reportHeatSegments');
+  const heatPanel=document.querySelector('.runner-event-heat-panel');
+  const heatAdjust=document.getElementById('reportHeatAdjust');
   const heatDialog=document.getElementById('reportHeatDialog');
   let reportHeat=Number(BRStorage.getItem(reportHeatKey)||1);
   if(!Number.isInteger(reportHeat)||reportHeat<1||reportHeat>6)reportHeat=1;
@@ -1512,15 +1518,21 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
   ];
   function renderReportHeat(){
     const heatColours=['#b8d99b','#b8cf79','#d1c45e','#d6a34f','#d47b45','#c94b43'];
+    const [level,detail]=heatDescriptions[reportHeat-1];
     const description=document.getElementById('currentHeatDescription');
-    if(description){
-      const [level,detail]=heatDescriptions[reportHeat-1];
-      description.textContent=level+' — '+detail;
-    }
-    if(heatValue){
-      heatValue.textContent=String(reportHeat);
-      heatValue.style.setProperty('--heat-colour',heatColours[reportHeat-1]);
-      heatValue.setAttribute('aria-label','Change Heat level, currently '+reportHeat+' of 6');
+    if(description)description.textContent=detail;
+    if(heatLevelName)heatLevelName.textContent=level;
+    if(heatValue)heatValue.textContent=String(reportHeat).padStart(2,'0');
+    if(heatPanel)heatPanel.style.setProperty('--heat-colour',heatColours[reportHeat-1]);
+    const accessibleLevel='Heat level '+reportHeat+' of 6: '+level;
+    if(heatReadout)heatReadout.setAttribute('aria-label','Current threat level '+reportHeat+' of 6: '+level);
+    if(heatSegments){
+      heatSegments.setAttribute('aria-label',accessibleLevel);
+      heatSegments.querySelectorAll('[data-heat-segment]').forEach(segment=>{
+        const stage=Number(segment.dataset.heatSegment);
+        segment.classList.toggle('is-filled',stage<=reportHeat);
+        segment.classList.toggle('is-current',stage===reportHeat);
+      });
     }
     heatDialog?.querySelectorAll('[data-report-heat]').forEach(button=>{
       const active=Number(button.dataset.reportHeat)===reportHeat;
@@ -1528,7 +1540,7 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
       button.setAttribute('aria-pressed',String(active));
     });
   }
-  heatValue?.addEventListener('click',()=>showDialogWithoutControlFocus(heatDialog));
+  heatAdjust?.addEventListener('click',()=>showDialogWithoutControlFocus(heatDialog));
   document.getElementById('closeReportHeat')?.addEventListener('click',()=>heatDialog?.close());
   heatDialog?.addEventListener('click',event=>{
     if(event.target===heatDialog){heatDialog.close();return;}
