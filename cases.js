@@ -203,7 +203,12 @@ function applyRelationshipChoice(c,pr){
 }
 function renderConclusion(p,c,pr){
  const qs=CASE_CONCLUSIONS[c.id]||c.soloConclusionQuestions;if(!Array.isArray(qs)||!qs.length)return;
- const decisions=c.relationshipChoices||[],box=el('section','case-conclusion');box.append(el('span','data-label','LAPD · FINAL CASE ASSESSMENT'),el('h3','','CASE CONCLUSION'));
+ const allDecisions=c.relationshipChoices||[];
+ const priorQuellEvidence=(state.progress['beautiful-little-lies']?.found||[]).includes(2);
+ const decisions=state.mode==='solo'
+  ?allDecisions.filter(choice=>(choice.requiredClues||[]).every(index=>(pr.found||[]).includes(index))&&(c.id!=='the-last-light'||priorQuellEvidence))
+  :allDecisions;
+ const box=el('section','case-conclusion');box.append(el('span','data-label','LAPD · FINAL CASE ASSESSMENT'),el('h3','','CASE CONCLUSION'));
  para(box,'Review the evidence, choose how the case ends and consider what the investigation meant for the people involved.');
  const br=c.bladeRunnerBrief;
  if(br){
@@ -312,11 +317,11 @@ lossButton.addEventListener('click',()=>{const selected=reasons.find(x=>x[0]===l
   box.append(report);p.append(box);return;
  }
  const form=el('div','case-conclusion-form'),submit=el('button','outline-button case-conclusion-submit','SUBMIT CASE CONCLUSION');submit.type='button';
- const canSubmit=()=>qs.every((_,i)=>!!pr.conclusionAnswers?.[i])&&(!decisions.length||!!pr.relationshipChoice);
+ const canSubmit=()=>qs.every((_,i)=>!!pr.conclusionAnswers?.[i])&&(!decisions.length||decisions.some(x=>x.id===pr.relationshipChoice));
  if(decisions.length){
   const row=el('label','case-conclusion-question');row.append(el('strong','','YOUR DECISION · CONSEQUENCES'));
   const select=el('select','case-conclusion-select');select.setAttribute('aria-label','Case decision');const empty=el('option','','SELECT HOW YOU CLOSE THIS CASE');empty.value='';select.append(empty);
-  decisions.forEach(x=>{const option=el('option','',x.title);option.value=x.id;select.append(option)});select.value=pr.relationshipChoice||'';row.append(select);form.append(row);
+  decisions.forEach(x=>{const option=el('option','',x.title);option.value=x.id;select.append(option)});select.value=decisions.some(x=>x.id===pr.relationshipChoice)?pr.relationshipChoice:'';row.append(select);form.append(row);
   const summary=el('div','case-decision-summary');
   const update=()=>{const choice=decisions.find(x=>x.id===select.value);summary.replaceChildren();if(choice){para(summary,choice.summary||'This decision changes how the people involved regard you.');(choice.effects||[]).forEach(x=>para(summary,x.npc+' · '+(x.delta>0?'IMPROVE':x.delta<0?'WORSEN':'UNCHANGED')+' · '+(x.note||'')))}else para(summary,'Your decision changes the people involved. Favourable contacts may help on appropriate cooperative checks; hostile contacts may resist or open a rival route.');submit.disabled=!canSubmit()};
   select.addEventListener('change',()=>{pr.relationshipChoice=select.value;state.progress[c.id]=pr;save();update()});form.append(summary);update();
@@ -325,7 +330,7 @@ lossButton.addEventListener('click',()=>{const selected=reasons.find(x=>x[0]===l
   const choices=q.slice(1),known=choices.map((v,j)=>isConclusionOptionKnown(v,c,pr,i,j)),fallback=['An unidentified contact','A records clerk','A security guard','An unknown location'];const entries=choices.map((v,j)=>({label:known[j]?v:fallback[(i+j)%fallback.length],value:v}));const offset=(c.id.split('').reduce((n,ch)=>n+ch.charCodeAt(0),0)+i*7)%entries.length,ordered=[...entries.slice(offset),...entries.slice(0,offset)];
   ordered.forEach(entry=>{const op=el('option','',entry.label);op.value=entry.value;sel.append(op)});sel.value=pr.conclusionAnswers?.[i]||'';sel.addEventListener('change',()=>{pr.conclusionAnswers=pr.conclusionAnswers||{};pr.conclusionAnswers[i]=sel.value;state.progress[c.id]=pr;save();submit.disabled=!canSubmit()});row.append(sel);form.append(row);
  });
- submit.disabled=!canSubmit();submit.addEventListener('click',()=>{if(!canSubmit())return;const score=qs.reduce((n,q,i)=>n+(pr.conclusionAnswers[i]===q[1]?1:0),0),tier=score===4?'critical-success':score>=2?'success':'critical-failure';applyRelationshipChoice(c,pr);pr.conclusionResult={score,tier,submittedAt:new Date().toISOString(),rewardApplied:false};pr.caseOutcome=tier==='critical-failure'?'failed':'success';pr.closedAt=new Date().toISOString();state.progress[c.id]=pr;if(!state.completed.includes(c.id))state.completed.push(c.id);if(c.next)unlock(c.next);(c.discoveries||[]).forEach(d=>{if((pr.found||[]).includes(d.clueIndex))unlock(d.caseId)});if(state.chiefBriefingCaseId===c.id){state.chiefBriefingCaseId=null;state.chiefBriefing=false}state.lastVisit=null;rebuildSoloUnlocks();save();render()});
+ submit.disabled=!canSubmit();submit.addEventListener('click',()=>{if(!canSubmit())return;const score=qs.reduce((n,q,i)=>n+(pr.conclusionAnswers[i]===q[1]?1:0),0),tier=score===4?'critical-success':score>=2?'success':'critical-failure';if(decisions.some(x=>x.id===pr.relationshipChoice))applyRelationshipChoice(c,pr);pr.conclusionResult={score,tier,submittedAt:new Date().toISOString(),rewardApplied:false};pr.caseOutcome=tier==='critical-failure'?'failed':'success';pr.closedAt=new Date().toISOString();state.progress[c.id]=pr;if(!state.completed.includes(c.id))state.completed.push(c.id);if(c.next)unlock(c.next);(c.discoveries||[]).forEach(d=>{if((pr.found||[]).includes(d.clueIndex))unlock(d.caseId)});if(state.chiefBriefingCaseId===c.id){state.chiefBriefingCaseId=null;state.chiefBriefing=false}state.lastVisit=null;rebuildSoloUnlocks();save();render()});
  form.append(submit);box.append(form);p.append(box);
 }
 function closeSoloCase(p,c,pr){
