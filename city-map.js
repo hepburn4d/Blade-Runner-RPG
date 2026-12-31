@@ -343,11 +343,14 @@
         const labelX = clamp(labelPoint.x - labelWidth / 2, width * 0.01, width - labelWidth - width * 0.01);
         const labelY = clamp(labelPoint.y - labelHeight * 1.1, labelHeight, height - labelHeight);
         const etaLabel = svgNode('g', { class: 'city-map-route-eta' });
+        const etaText = svgNode('text', {
+          x: labelX + labelWidth / 2,
+          y: labelY + labelHeight * 0.69
+        });
+        etaText.textContent = 'ETA ' + etaMinutes + ' MIN';
         etaLabel.append(
           svgNode('rect', { x: labelX, y: labelY, width: labelWidth, height: labelHeight, rx: 0 }),
-          svgNode('text', { x: labelX + labelWidth / 2, y: labelY + labelHeight * 0.69 }).appendChild(
-            document.createTextNode('ETA ' + etaMinutes + ' MIN')
-          )
+          etaText
         );
         routeOverlay.append(
           svgNode('path', {
