@@ -1,4 +1,4 @@
-/* BUILD 0.5.491 — route framing, calibrated LAPD HQ marker and refined route dashes. */
+/* BUILD 0.5.493 — simplified blue map marker and matching route styling. */
 (() => {
   'use strict';
 
@@ -304,14 +304,8 @@
 
     const marker = svgNode('g', { class: 'city-map-selected-marker' });
     marker.append(
-      svgNode('circle', { cx, cy, r: haloRadius, class: 'city-map-marker-halo' }),
       svgNode('circle', { cx, cy, r: dotRadius, class: 'city-map-marker-dot' }),
-      svgNode('circle', { cx, cy, r: 2, class: 'city-map-marker-core' }),
-      svgNode('path', {
-        d: 'M ' + (cx - haloRadius * 1.5) + ' ' + cy + ' H ' + (cx + haloRadius * 1.5) +
-          ' M ' + cx + ' ' + (cy - haloRadius * 1.5) + ' V ' + (cy + haloRadius * 1.5),
-        class: 'city-map-marker-crosshair'
-      })
+      svgNode('circle', { cx, cy, r: 2 / Math.max(scale, 0.01), class: 'city-map-marker-core' })
     );
 
     if (!location.mapLabelPresent) {
