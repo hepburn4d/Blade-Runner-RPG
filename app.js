@@ -1309,7 +1309,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
       state.classList.toggle('is-broken',brokenHealth||brokenResolve);
       state.classList.remove('is-recovery','is-recovery-loss');
       const conditionLabel=characterDraft.permanentStress?'RETIRED · PERMANENT LOSS OF RESOLVE':brokenHealth&&brokenResolve?'BROKEN · DAMAGE & STRESS':brokenHealth?'BROKEN BY DAMAGE':brokenResolve?'BROKEN BY STRESS':'WITHIN OPERATIONAL LIMITS';
-      state.textContent=conditionLabel+'\nHEALTH '+health+' / '+healthMax+' · RESOLVE '+resolve+' / '+resolveMax;
+      state.textContent=conditionLabel;
     }
     const h=document.getElementById('healthReadout'),r=document.getElementById('resolveReadout');
     if(h)h.textContent=health+' / '+healthMax;
@@ -1404,7 +1404,12 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     if(key==='resolveCurrent')checkStressBreak(previous,Number(characterDraft[key]));
     const field=document.querySelector('[data-character="'+key+'"]');if(field)field.value=characterDraft[key];
     if(key==='resolveCurrent'&&Number(characterDraft[key])>0){const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';}
-    persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
+    persistCharacterDraft();refreshPlayerDashboard();
+    if(key==='resolveCurrent'&&delta>0){
+      const feedback=Number(characterDraft.resolveMax)<max?'-1 Max Resolve (D'+(dieByRating[characterDraft.empathy||'C']||8)+'[1])':(Number(characterDraft[key])>current?'+1 Resolve':'Resolve unchanged');
+      showConditionFeedback(feedback,feedback.startsWith('-1'));
+    }
+    refreshSignatureItemUseControl();
     recordCampaignEvent('CONDITION CHANGE',(key==='healthCurrent'?'Health':'Resolve')+' adjusted to '+characterDraft[key]+'.',activeCharacterFileId);
   }));
   document.getElementById('downtimeInfoToggle')?.addEventListener('click',()=>{
@@ -1440,7 +1445,7 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     const stressField=document.querySelector('[data-character="stressEffects"]');if(stressField)stressField.value=characterDraft.stressEffects||'';
     const recoveryNote=document.getElementById('recoverySummary');if(recoveryNote)recoveryNote.textContent='';
     persistCharacterDraft();refreshPlayerDashboard();
-    showConditionFeedback('DOWNTIME RECOVERY · +'+healthGain+' HEALTH · '+resolveRecovery.replace(/<[^>]*>/g,''),resolveRecovery.includes('-1 Max Resolve'));
+    showConditionFeedback(resolveRecovery.replace(/<[^>]*>/g,'')+' · +'+healthGain+' HEALTH',resolveRecovery.includes('-1 Max Resolve'));
     refreshSignatureItemUseControl();
     recordCampaignEvent('DOWNTIME','Recovery completed: '+healthGain+' Health; '+resolveRecovery,activeCharacterFileId);if(reportHeat>1)changeReportHeat(-1,'A full Downtime shift gives the team time to break surveillance, move contacts and lower its profile.','downtime');
     characterDraft.downtimeUpgradeSlot=currentCampaignSlot();
