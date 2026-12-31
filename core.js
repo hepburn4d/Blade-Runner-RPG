@@ -1,4 +1,4 @@
-/* BUILD 0.5.437 — shared browser storage and cross-feature event contracts. */
+/* BUILD 0.5.440 — shared browser storage, events and mobile dialog scroll containment. */
 (() => {
   'use strict';
 
@@ -70,6 +70,52 @@
       return event;
     }
   };
+
+
+  // Native dialogs are top-layer elements, but mobile Safari can still allow
+  // the document behind them to move. Lock the document while any dialog is open.
+  const dialogScrollLock = (() => {
+    let locked=false;
+    let scrollY=0;
+    const sync=() => {
+      const hasOpenDialog=!!document.querySelector('dialog[open]');
+      if(hasOpenDialog&&!locked){
+        scrollY=window.scrollY||window.pageYOffset||0;
+        document.body.style.setProperty('--br-dialog-scroll-top',(-scrollY)+'px');
+        document.body.classList.add('br-dialog-scroll-locked');
+        locked=true;
+      }else if(!hasOpenDialog&&locked){
+        document.body.classList.remove('br-dialog-scroll-locked');
+        document.body.style.removeProperty('--br-dialog-scroll-top');
+        locked=false;
+        window.scrollTo(0,scrollY);
+      }
+    };
+    const proto=window.HTMLDialogElement&&window.HTMLDialogElement.prototype;
+    if(proto){
+      const nativeShow=proto.showModal;
+      const nativeClose=proto.close;
+      if(typeof nativeShow==='function'){
+        proto.showModal=function(...args){
+          const result=nativeShow.apply(this,args);
+          sync();
+          return result;
+        };
+      }
+      if(typeof nativeClose==='function'){
+        proto.close=function(...args){
+          const result=nativeClose.apply(this,args);
+          sync();
+          return result;
+        };
+      }
+    }
+    const observer=new MutationObserver(sync);
+    observer.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['open']});
+    document.addEventListener('close',sync,true);
+    document.addEventListener('DOMContentLoaded',sync,{once:true});
+    return Object.freeze({sync});
+  })();
 
   window.BRStorage=Object.freeze(BRStorage);
   window.BREvents=Object.freeze(BREvents);
