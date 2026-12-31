@@ -6599,3 +6599,9 @@ body.br-dialog-scroll-locked{
 #view-player-story .journal-section-divider{height:1px;margin:12px 0 9px;background:linear-gradient(90deg,transparent,rgba(125,220,210,.34) 12%,rgba(125,220,210,.34) 88%,transparent)}
 #view-player-story .journal-section-heading{margin:0 0 5px;font-size:10px;line-height:1.2}
 #view-player-story .journal-new-entry-button{margin:0 0 4px;min-height:42px}
+
+
+/* BUILD 0.5.450 — visual-only Heat meter; remove numeric readout spacing. */
+.runner-event-heat-readout{align-items:flex-start;justify-content:flex-start;padding:0 1px 4px;border-bottom:0}
+.runner-event-heat-level{gap:0}
+.runner-event-heat-segments{margin:5px 1px 10px}
