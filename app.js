@@ -1504,7 +1504,6 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
   const heatReadout=document.getElementById('currentHeatReadout');
   const heatSegments=document.getElementById('reportHeatSegments');
   const heatPanel=document.querySelector('.runner-event-heat-panel');
-  const heatAdjust=document.getElementById('reportHeatAdjust');
   const heatDialog=document.getElementById('reportHeatDialog');
   let reportHeat=Number(BRStorage.getItem(reportHeatKey)||1);
   if(!Number.isInteger(reportHeat)||reportHeat<1||reportHeat>6)reportHeat=1;
@@ -1540,7 +1539,6 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
       button.setAttribute('aria-pressed',String(active));
     });
   }
-  heatAdjust?.addEventListener('click',()=>showDialogWithoutControlFocus(heatDialog));
   document.getElementById('closeReportHeat')?.addEventListener('click',()=>heatDialog?.close());
   heatDialog?.addEventListener('click',event=>{
     if(event.target===heatDialog){heatDialog.close();return;}
@@ -1559,6 +1557,12 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
     recordCampaignEvent(next>previous?'HEAT INCREASED':'HEAT REDUCED',previous+' → '+next+' · '+(reason||source||'Investigation attention changed.'),activeCharacterFileId);
     return true;
   }
+  document.getElementById('reportHeatDecrease')?.addEventListener('click',()=>{
+    changeReportHeat(-1,'The Game Runner manually reduced investigation Heat.','manual-control');
+  });
+  document.getElementById('reportHeatIncrease')?.addEventListener('click',()=>{
+    changeReportHeat(1,'The Game Runner manually increased investigation Heat.','manual-control');
+  });
   BREvents.on(BREvents.types.RUNNER_HEAT_CHANGE,event=>{
     const detail=event.detail||{};changeReportHeat(detail.delta,detail.reason,detail.source||'case-event');
   });
