@@ -369,11 +369,13 @@
       combatant[key] = field === 'initiative' ? Math.max(1, Math.min(10, value || 10)) : value;
       if (field === 'health' || field === 'maxhealth') {
         combatant.health = Math.min(combatant.health, combatant.healthMax);
-        if (field === 'health') target.value = String(combatant.health);
+        const currentField = [...dialog.querySelectorAll('[data-combatant-id]')].find(node => node.dataset.combatantId === combatant.id && node.dataset.field === 'health');
+        if (currentField) currentField.value = String(combatant.health);
       }
       if (field === 'resolve' || field === 'maxresolve') {
         combatant.resolve = Math.min(combatant.resolve, combatant.resolveMax);
-        if (field === 'resolve') target.value = String(combatant.resolve);
+        const currentField = [...dialog.querySelectorAll('[data-combatant-id]')].find(node => node.dataset.combatantId === combatant.id && node.dataset.field === 'resolve');
+        if (currentField) currentField.value = String(combatant.resolve);
       }
     }
     save();
