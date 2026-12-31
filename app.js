@@ -845,6 +845,13 @@ persistCharacterDraft();renderShiftTimeline();window.dispatchEvent(new CustomEve
     const migrated=normaliseBirthDate(characterDraft.birthDate||'');
     if(migrated){birthDateField.value=migrated;characterDraft.birthDate=migrated;}
     birthDateField.addEventListener('change',()=>{characterDraft.birthDate=birthDateField.value;persistCharacterDraft();refreshBirthDateDisplay();});
+    // Keep the entire visible date field reliably clickable, including browsers with a small native picker indicator.
+    birthDateLabel?.parentElement?.addEventListener('click',event=>{
+      if(event.target===birthDateField)return;
+      if(typeof birthDateField.showPicker==='function'){
+        try{birthDateField.showPicker();}catch(_){birthDateField.focus();}
+      }else birthDateField.focus();
+    });
   }
   document.querySelector('[data-character="type"]')?.addEventListener('change',refreshBirthDateType);
   refreshBirthDateType();
