@@ -395,6 +395,24 @@
     markerLayer.setAttribute('preserveAspectRatio', 'none');
     markerLayer.replaceChildren();
     const layer = svgNode('g', { class: 'city-map-location-editor-layer' });
+    const headquarters = mapLocationData.groups.find(group => group.name === 'LAPD Headquarters');
+    if (headquarters) {
+      const hx = Number(headquarters.x) * width + 4;
+      const hy = Number(headquarters.y) * height - 50;
+      const hqFont = Math.max(width * 0.0046, 12);
+      const hqWidth = hqFont * 15.5;
+      const hqHeight = hqFont * 1.65;
+      const hq = svgNode('g', { class: 'city-map-editor-location city-map-editor-fixed', transform: 'translate(' + hx + ' ' + hy + ')', 'aria-label': 'LAPD Headquarters · fixed position' });
+      hq.append(
+        svgNode('circle', { cx: 0, cy: 0, r: width * 0.0023, class: 'city-map-editor-anchor' }),
+        svgNode('line', { x1: 0, y1: 0, x2: width * 0.004, y2: -hqHeight * 0.5, class: 'city-map-editor-leader' }),
+        svgNode('rect', { x: width * 0.004, y: -hqHeight, width: hqWidth, height: hqHeight, rx: 2, class: 'city-map-editor-label-bg' })
+      );
+      const hqText = svgNode('text', { x: width * 0.004 + hqFont * 0.55, y: -hqHeight * 0.31, 'font-size': hqFont, class: 'city-map-editor-label' });
+      hqText.textContent = 'LAPD HEADQUARTERS · FIXED';
+      hq.append(hqText);
+      layer.append(hq);
+    }
     mapLocationData.locations.forEach(location => {
       const px = Number(location.x) * width;
       const py = Number(location.y) * height;
