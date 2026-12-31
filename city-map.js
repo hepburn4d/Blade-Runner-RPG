@@ -1,4 +1,4 @@
-/* BUILD 0.5.504 — inner-glow apertures for location and HQ route markers. */
+/* BUILD 0.5.505 — angled route geometry and proportional ETA display. */
 (() => {
   'use strict';
 
@@ -310,9 +310,55 @@
         const hqDefs = svgNode('defs');
         hqDefs.append(hqHoleMask);
         const routeOverlay = svgNode('g', { class: 'city-map-route-overlay' });
+        const routeDx = hqX - cx;
+        const routeDy = hqY - cy;
+        const routeLength = Math.hypot(routeDx, routeDy);
+        const normalX = routeLength ? -routeDy / routeLength : 0;
+        const normalY = routeLength ? routeDx / routeLength : 0;
+        // One or two shallow, deliberate bends keep the route from looking like
+        // a ruler-straight connector. SVG miter joins keep each corner crisp.
+        const bendCount = routeLength > width * 0.24 ? 2 : 1;
+        const bendOffset = Math.min(routeLength * 0.035, width * 0.012);
+        const routePoints = [{ x: cx, y: cy }];
+        for (let i = 1; i <= bendCount; i += 1) {
+          const fraction = i / (bendCount + 1);
+          routePoints.push({
+            x: cx + routeDx * fraction + normalX * bendOffset,
+            y: cy + routeDy * fraction + normalY * bendOffset
+          });
+        }
+        routePoints.push({ x: hqX, y: hqY });
+        const routePath = routePoints.map((point, index) =>
+          (index ? 'L ' : 'M ') + point.x.toFixed(1) + ' ' + point.y.toFixed(1)
+        ).join(' ');
+        const maximumRouteLength = (mapLocationData.locations || []).reduce((maximum, candidate) => {
+          const candidateX = (Number(candidate.x) || 0.5) * width;
+          const candidateY = (Number(candidate.y) || 0.5) * height;
+          return Math.max(maximum, Math.hypot(hqX - candidateX, hqY - candidateY));
+        }, routeLength);
+        const etaMinutes = clamp(Math.ceil((routeLength / Math.max(maximumRouteLength, 1)) * 10), 1, 10);
+        const labelPoint = routePoints[Math.floor(routePoints.length / 2)];
+        const labelWidth = width * 0.055;
+        const labelHeight = width * 0.018;
+        const labelX = clamp(labelPoint.x - labelWidth / 2, width * 0.01, width - labelWidth - width * 0.01);
+        const labelY = clamp(labelPoint.y - labelHeight * 1.1, labelHeight, height - labelHeight);
+        const etaLabel = svgNode('g', { class: 'city-map-route-eta' });
+        etaLabel.append(
+          svgNode('rect', { x: labelX, y: labelY, width: labelWidth, height: labelHeight, rx: 0 }),
+          svgNode('text', { x: labelX + labelWidth / 2, y: labelY + labelHeight * 0.69 }).appendChild(
+            document.createTextNode('ETA ' + etaMinutes + ' MIN')
+          )
+        );
         routeOverlay.append(
-          svgNode('path', { d: 'M ' + cx + ' ' + cy + ' L ' + hqX + ' ' + hqY, class: 'city-map-route-line', 'stroke-dasharray': (Math.max(1.6, scale * 3.2)) + ' ' + (Math.max(1.6, scale * 3.2) * 0.72) }),
-          svgNode('circle', { cx: hqX, cy: hqY, r: dotRadius, class: 'city-map-route-destination', mask: 'url(#city-map-hq-hole-mask)' }),
+          svgNode('path', {
+            d: routePath,
+            class: 'city-map-route-line',
+            'stroke-dasharray': (Math.max(1.6, scale * 3.2)) + ' ' + (Math.max(1.6, scale * 3.2) * 0.72),
+            'stroke-linejoin': 'miter',
+            'stroke-linecap': 'butt'
+          }),
+          etaLabel,
+          svgNode('circle', { cx: hqX, cy: hqY, r: dotRadius, class: 'city-map-route-destination', mask: 'url(#city-map-hq-hole-mask)' })
         );
         markerLayer.append(hqDefs, routeOverlay);
       }
@@ -389,7 +435,7 @@
   function loadMapLocationData() {
     if (mapLocationData) return Promise.resolve(mapLocationData);
     if (mapLocationRequest) return mapLocationRequest;
-    mapLocationRequest = fetch('./data/map-locations.json?build=05504')
+    mapLocationRequest = fetch('./data/map-locations.json?build=05505')
       .then(response => {
         if (!response.ok) throw new Error('Location index unavailable');
         return response.json();
