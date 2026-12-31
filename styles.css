@@ -6865,3 +6865,76 @@ body.br-dialog-scroll-locked{
   .reference-search-row{grid-template-columns:minmax(0,1fr) auto}
   .reference-bookmark-filter{padding:7px;font-size:8px}
 }
+
+
+/* BUILD 0.5.479 — improve small narrative and record text across mobile views. */
+@media(max-width:650px){
+  /* Case contact reputation: make the NPC identity/state as readable as its explanation. */
+  .case-contact-reputation>.data-label,.case-active-check-modifiers>.data-label{
+    font-size:11px!important;letter-spacing:1.1px;
+  }
+  .case-contact-reputation p,.case-active-check-modifiers p{
+    font-size:15px!important;line-height:1.55!important;
+  }
+  .case-contact-reputation strong,.case-active-check-modifiers strong{
+    font:600 14px/1.35 'Barlow Condensed',Arial,sans-serif!important;
+    letter-spacing:.4px!important;
+  }
+
+  /* Case-file guidance, choices, clues, rewards and status explanations. */
+  .case-chief-pacing{font-size:14px!important;line-height:1.5!important}
+  .case-locked-guidance{font-size:13px!important;line-height:1.5!important}
+  .case-chief-assignment strong,.case-campaign-finding strong,.case-points-applied strong{
+    font-size:14px!important;
+  }
+  .case-clue-row strong,.case-scene-choice strong,.case-approach-option strong,
+  .case-complication-option strong,.case-countdown-event>strong,
+  .case-hidden-preview-item strong,.case-promotion-loss-entry>strong{
+    font-size:14px!important;line-height:1.35!important;
+  }
+  .case-scene-choice small,.case-approach-option small,.case-complication-option small,
+  .case-task-card small,.case-milestone-awarded small{
+    font-size:13px!important;line-height:1.45!important;
+  }
+  .case-reward-line,.case-reward-check,.case-reward-line strong{
+    font-size:13px!important;line-height:1.5!important;
+  }
+  .case-outcome-status{font-size:12px!important}
+  .case-outcome-where span,.case-last-chance-contact{font-size:11px!important}
+  .case-hidden-preview-shell>p,.case-hidden-preview-item p,
+  .case-hidden-preview-restriction p,.case-unlock-card p,
+  .case-cross-case-leads p,.case-hypotheses>p,.case-hypothesis-card>p,
+  .hypothesis-result p,.case-campaign-status>p,.case-decision-summary p,
+  .case-countdown-events>p,.case-countdown-event p,.case-last-chance-result p{
+    font-size:14px!important;line-height:1.55!important;
+  }
+
+  /* Player journal, reference detail and equipment descriptions. */
+  .story-entry p,.equipment-details p,.rule-card p,.briefing-copy,
+  .preview-readout p,.empty-state p,.compact-panel>p{
+    font-size:14px!important;line-height:1.6!important;
+  }
+  .story-entry-meta{font-size:10px!important;line-height:1.4!important;letter-spacing:.8px}
+  .reference-flow-step-copy p,.reference-lookup-row p{
+    font-size:14px!important;line-height:1.5!important;
+  }
+  .reference-flow-step-copy strong,.reference-lookup-row strong{font-size:12px!important}
+
+  /* NPC files and operational/event descriptions. */
+  .runner-npc-detail p,.runner-location-card p,.campaign-event-row p,
+  .countdown-event-result p,.downtime-event-detail p,
+  .downtime-recovery-panel .downtime-info p,.shift-entry-details p,
+  .heat-info-levels p,.service-item-info p,.service-shop p,
+  .shop-stock-info p{
+    font-size:14px!important;line-height:1.55!important;
+  }
+  .shift-entry-details p:last-child{font-size:12px!important}
+  .shop-stock-info small{font-size:12px!important}
+
+  /* Keep compact shop tables readable without enlarging their column labels. */
+  .service-shop-table tbody th{font-size:13px!important;line-height:1.3!important}
+  .service-shop-table tbody td:nth-of-type(1),
+  .service-shop-table .service-shop-stats{font-size:12px!important;line-height:1.4!important}
+  .service-shop-table tbody td:nth-of-type(2),
+  .service-shop-table .service-shop-cost{font-size:12px!important;line-height:1.35!important}
+}
