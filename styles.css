@@ -6677,3 +6677,9 @@ body.br-dialog-scroll-locked{
 #view-player-dice .roll-result-panel{margin-top:5px;padding:8px 10px 6px;gap:6px}
 #view-player-dice .dice-roll-history-heading{margin:9px 0 8px!important}
 #view-player-dice .roll-history{margin-top:0}
+
+
+/* BUILD 0.5.469 — show shared Core Rulebook page references once per category. */
+.player-reference-section-source{position:sticky;top:0;z-index:2;margin:0 0 7px;padding:7px 10px;border-left:2px solid var(--accent);background:rgba(8,16,18,.96);color:var(--muted);font-size:9px;line-height:1.35;letter-spacing:1.15px}
+.player-reference-entry{padding:9px 11px}
+.player-reference-entry h3{margin-top:0}
