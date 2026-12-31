@@ -6665,3 +6665,15 @@ body.br-dialog-scroll-locked{
 
 
 /* BUILD 0.5.465 — remove divider and excess gap above selected specialty description. */
+
+
+/* BUILD 0.5.467 — align Dice selectors, centre results and tighten vertical rhythm. */
+#view-player-dice .player-form{row-gap:5px}
+#view-player-dice .roll-primary-controls{align-items:start;column-gap:7px;row-gap:0}
+#view-player-dice .roll-primary-controls label{display:grid;grid-template-rows:22px 39px;align-content:start;align-items:start;gap:4px;min-width:0;line-height:1.15}
+#view-player-dice .roll-primary-controls label select{align-self:start;height:39px;min-height:39px;margin:0;box-sizing:border-box}
+#view-player-dice .roll-total{display:block;width:100%;margin:0;text-align:center}
+#view-player-dice .roll-dice{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;width:100%;gap:7px}
+#view-player-dice .roll-result-panel{margin-top:5px;padding:8px 10px 6px;gap:6px}
+#view-player-dice .dice-roll-history-heading{margin:9px 0 8px!important}
+#view-player-dice .roll-history{margin-top:0}
