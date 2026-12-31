@@ -1743,19 +1743,16 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
       'An NPC from the current or a previous Case File seeks out the character in the street. They have information to offer but want something in return.'
     ]
   };
-  let downtimeMode='home';
   const downtimeResult=document.getElementById('downtimeEventResult');
-  document.querySelectorAll('[data-downtime-mode]').forEach(button=>button.addEventListener('click',()=>{
-    downtimeMode=button.dataset.downtimeMode;
-    document.querySelectorAll('[data-downtime-mode]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
-  }));
-  document.getElementById('rollDowntimeEvent')?.addEventListener('click',()=>{
+  function rollDowntimeEvent(downtimeMode){
     const d20=Math.floor(Math.random()*20)+1;
     document.getElementById('downtimeEventModeLabel').textContent=downtimeMode.toUpperCase()+' EVENT';
     document.getElementById('downtimeEventRoll').textContent='D20 · '+d20;
     document.getElementById('downtimeEventPrimary').textContent=downtimeTables[downtimeMode][d20-1];
     downtimeResult.hidden=false;
-  });
+  }
+  document.getElementById('rollHomeDowntime')?.addEventListener('click',()=>rollDowntimeEvent('home'));
+  document.getElementById('rollStreetDowntime')?.addEventListener('click',()=>rollDowntimeEvent('street'));
 
   const heatInfoDialog=document.getElementById('heatInfoDialog');
   document.getElementById('heatInfoToggle')?.addEventListener('click',()=>{
