@@ -1,4 +1,4 @@
-/* BUILD 0.5.489 — map finder alignment and LAPD HQ route planning. */
+/* BUILD 0.5.490 — route framing, calibrated LAPD HQ marker and refined route dashes. */
 (() => {
   'use strict';
 
@@ -291,7 +291,7 @@
         const hqX = clamp(Number(headquarters.x) || 0.5, 0.01, 0.99) * width;
         const hqY = clamp(Number(headquarters.y) || 0.5, 0.01, 0.99) * height;
         markerLayer.append(
-          svgNode('path', { d: 'M ' + cx + ' ' + cy + ' L ' + hqX + ' ' + hqY, class: 'city-map-route-line' }),
+          svgNode('path', { d: 'M ' + cx + ' ' + cy + ' L ' + hqX + ' ' + hqY, class: 'city-map-route-line', 'stroke-dasharray': (Math.max(1.6, scale * 3.2)) + ' ' + (Math.max(1.6, scale * 3.2) * 0.72) }),
           svgNode('circle', { cx: hqX, cy: hqY, r: width * 0.0032, class: 'city-map-route-destination' })
         );
       }
@@ -357,7 +357,7 @@
   function loadMapLocationData() {
     if (mapLocationData) return Promise.resolve(mapLocationData);
     if (mapLocationRequest) return mapLocationRequest;
-    mapLocationRequest = fetch('./data/map-locations.json?build=05486')
+    mapLocationRequest = fetch('./data/map-locations.json?build=05490')
       .then(response => {
         if (!response.ok) throw new Error('Location index unavailable');
         return response.json();
@@ -470,6 +470,23 @@
     drawSelectedLocation(selectedMapLocation);
     routeButton.textContent = routeToHeadquarters ? 'CLEAR ROUTE' : 'PLAN ROUTE';
     routeButton.setAttribute('aria-pressed', routeToHeadquarters ? 'true' : 'false');
+    if (routeToHeadquarters && mapLocationData && Array.isArray(mapLocationData.groups)) {
+      const headquarters = mapLocationData.groups.find(group => group.name === 'LAPD Headquarters');
+      const dimensions = geometry();
+      if (headquarters && dimensions) {
+        const dx = Math.abs(Number(headquarters.x) - Number(selectedMapLocation.x)) * dimensions.width;
+        const dy = Math.abs(Number(headquarters.y) - Number(selectedMapLocation.y)) * dimensions.height;
+        const targetScale = clamp(Math.min(
+          (dimensions.rect.width * 0.72) / Math.max(dx, 1),
+          (dimensions.rect.height * 0.72) / Math.max(dy, 1)
+        ), MIN_ZOOM, MAX_ZOOM);
+        const midpointX = (Number(headquarters.x) + Number(selectedMapLocation.x)) / 2;
+        const midpointY = (Number(headquarters.y) + Number(selectedMapLocation.y)) / 2;
+        const nextX = -(midpointX - 0.5) * dimensions.width * targetScale;
+        const nextY = -(midpointY - 0.5) * dimensions.height * targetScale;
+        transition(targetScale, nextX, nextY, dimensions.rect.width / 2, dimensions.rect.height / 2);
+      }
+    }
   });
   locationPanelBack?.addEventListener('click', renderMapSectors);
   locationPanelClose?.addEventListener('click', closeLocationPanel);
@@ -505,12 +522,14 @@
     let stage = 0;
     transitionBusy = true;
 
-    if (targetScale > startScale + 0.001 && target) {
+    const hasZoomChange = Math.abs(targetScale - startScale) > 0.001;
+    const zoomingIn = targetScale > startScale;
+    if (hasZoomChange && target) {
       target.style.left = clamp(focusX, 0, cityStage.clientWidth) + 'px';
       target.style.top = clamp(focusY, 0, cityStage.clientHeight) + 'px';
       target.style.width = '78%';
       target.style.height = '68%';
-      target.style.transform = 'translate(-50%,-50%) scale(1)';
+      target.style.transform = 'translate(-50%,-50%) scale(' + (zoomingIn ? 1 : 0.28) + ')';
       target.classList.add('active');
     }
 
@@ -526,8 +545,8 @@
       scale = startScale + (targetScale - startScale) * progress;
       x = startX + (nextX - startX) * progress;
       y = startY + (nextY - startY) * progress;
-      if (target && targetScale > startScale + 0.001) {
-        const targetScaleFactor = 1 - 0.72 * progress;
+      if (target && hasZoomChange) {
+        const targetScaleFactor = zoomingIn ? 1 - 0.72 * progress : 0.28 + 0.72 * progress;
         target.style.transform = 'translate(-50%,-50%) scale(' + targetScaleFactor + ')';
       }
       paint();
