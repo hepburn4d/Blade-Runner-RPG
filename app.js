@@ -1,5 +1,22 @@
+/* BUILD 0.5.477 — restore visible images without forcing startup downloads. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
+  let imageDecodeFrame=0;
+  function queueVisibleImageDecode(view=views.find(item=>item.classList.contains('active'))){
+    if(!view)return;
+    if(imageDecodeFrame)cancelAnimationFrame(imageDecodeFrame);
+    imageDecodeFrame=requestAnimationFrame(()=>{
+      imageDecodeFrame=0;
+      view.querySelectorAll('img[src]').forEach(image=>{
+        if(image.id==='cityMapImage'||!image.complete||!image.naturalWidth||typeof image.decode!=='function')return;
+        image.decode().catch(()=>{});
+      });
+    });
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden)queueVisibleImageDecode();
+  });
+  window.addEventListener('pageshow',()=>queueVisibleImageDecode());
   const navItems = [...document.querySelectorAll('.nav-item')];
   const playerNav = document.getElementById('playerNav');
   const modeSwitch = document.getElementById('modeSwitch');
@@ -70,6 +87,7 @@
     });
     document.getElementById('mainContent')?.focus({preventScroll:true});
     if(!(name==='cases'&&activeMode==='runner'))window.scrollTo({top:0,left:0,behavior:'auto'});
+    queueVisibleImageDecode(target);
   }
   modeSwitch.addEventListener('click', () => setMode(mode === 'runner' ? 'player' : 'runner'));
   navItems.forEach(item => item.addEventListener('click', () => showView(item.dataset.view)));
@@ -237,6 +255,7 @@
     if(image&&image.dataset.src){
       image.loading='eager';
       image.decoding='async';
+      image.fetchPriority='high';
       const source=image.dataset.src;
       const failed=image.complete&&image.naturalWidth===0;
       if(image.getAttribute('src')!==source||failed)image.src=source;
