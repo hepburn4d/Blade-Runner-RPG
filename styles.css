@@ -7597,3 +7597,27 @@ body.br-dialog-scroll-locked{
   height:38px;
   min-height:38px;
 }
+
+
+/* BUILD 0.5.493 — blue location marker and matching route, without the red outer ring. */
+.city-map-marker-dot{
+  fill:rgba(0,153,255,.90);
+  stroke:none;
+  filter:drop-shadow(0 0 4px rgba(0,153,255,.95)) drop-shadow(0 0 9px rgba(0,153,255,.62));
+}
+.city-map-marker-core{
+  fill:#050708;
+  stroke:none;
+}
+.city-map-marker-halo,
+.city-map-marker-crosshair{
+  display:none;
+}
+.city-map-route-line{
+  stroke:#0099ff;
+  filter:drop-shadow(0 0 5px rgba(0,153,255,.8));
+}
+.city-map-route-destination{
+  fill:rgba(0,153,255,.18);
+  stroke:#87e9f3;
+}
