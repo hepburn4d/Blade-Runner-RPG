@@ -1,4 +1,4 @@
-/* BUILD 0.5.485 — delegate city-map loading to its active-view lifecycle. */
+/* BUILD 0.5.486 — map location finder release. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
