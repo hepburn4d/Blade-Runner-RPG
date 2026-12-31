@@ -7621,3 +7621,27 @@ body.br-dialog-scroll-locked{
   fill:rgba(0,153,255,.18);
   stroke:#87e9f3;
 }
+
+
+/* BUILD 0.5.494 — temporary white sector calibration markers. */
+.city-map-sector-debug-layer{
+  pointer-events:none;
+}
+.city-map-sector-debug-dot{
+  fill:#fff;
+  stroke:#071014;
+  stroke-width:3;
+  vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 5px rgba(255,255,255,.85));
+}
+.city-map-sector-debug-label{
+  fill:#fff;
+  font-family:'Barlow Condensed',Arial,sans-serif;
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:2px;
+  paint-order:stroke;
+  stroke:rgba(0,0,0,.95);
+  stroke-width:7px;
+  stroke-linejoin:round;
+}
