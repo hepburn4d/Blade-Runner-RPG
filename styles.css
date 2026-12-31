@@ -6580,3 +6580,16 @@ body.br-dialog-scroll-locked{
 #view-player-dice .roll-total{font-size:23px}
 #view-player-dice .key-memory-control-row{gap:5px}
 @media(max-width:380px){#view-player-dice .form-pair{grid-template-columns:1fr 1fr}#view-player-dice .roll-preview-die,#view-player-dice .roll-die{width:52px;height:49px}}
+
+
+/* BUILD 0.5.448 — compact dice controls and paired roll actions. */
+#view-player-dice .roll-primary-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+#view-player-dice .roll-primary-controls label{min-width:0}
+#view-player-dice .roll-primary-controls select{width:100%;min-width:0}
+#view-player-dice .roll-secondary-controls{gap:7px}
+#view-player-dice .roll-result-panel{gap:7px}
+#view-player-dice .roll-dice{justify-content:center}
+#view-player-dice .key-memory-control-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:7px;margin-top:2px}
+#view-player-dice .key-memory-control-row #pushDice,
+#view-player-dice .key-memory-control-row .key-memory-use-button{width:100%;min-width:0;min-height:40px;margin:0;padding:7px 5px;font-size:clamp(9px,2.7vw,11px);letter-spacing:.7px;white-space:normal;line-height:1.2}
+#view-player-dice .key-memory-last-used{grid-column:1/-1;text-align:right;margin:0}
