@@ -1,4 +1,4 @@
-/* BUILD 0.5.487 — high-resolution map sizing, reliable image lifecycle and resilient pointer gestures. */
+/* BUILD 0.5.488 — high-resolution map sizing, reliable image lifecycle and resilient pointer gestures. */
 (() => {
   'use strict';
 
@@ -277,8 +277,8 @@
     const height = cityImage.naturalHeight;
     const cx = clamp(Number(location.x) || 0.5, 0.01, 0.99) * width;
     const cy = clamp(Number(location.y) || 0.5, 0.01, 0.99) * height;
-    const dotRadius = width * 0.0044;
-    const haloRadius = width * 0.0092;
+    const dotRadius = width * 0.0022;
+    const haloRadius = width * 0.0046;
     markerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     markerLayer.setAttribute('preserveAspectRatio', 'none');
     markerLayer.replaceChildren();
@@ -295,7 +295,7 @@
     );
 
     if (!location.mapLabelPresent) {
-      const labelFont = width * 0.0115;
+      const labelFont = width * 0.0092;
       const labelHeight = labelFont * 1.7;
       const labelWidth = Math.max(width * 0.105, String(location.name).length * labelFont * 0.68 + labelFont * 1.6);
       const putRight = cx < width * 0.66;
