@@ -1,4 +1,4 @@
-/* BUILD 0.5.417 — concealed case-file discovery and staged authorisation. */
+/* BUILD 0.5.436 — batched case/NPC/location startup synchronisation. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations';
@@ -12,7 +12,47 @@ let cases=[],generator={},cards={},papers=[],campaign={},photoEvidence=[];
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(state))}catch(_){}};
 const el=(t,c,s)=>{const n=document.createElement(t);if(c)n.className=c;if(s!==undefined)n.textContent=s;return n},get=id=>cases.find(x=>x.id===id);
 const read=k=>{try{const x=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(x)?x:[]}catch(_){return[]}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
-function syncCharacterCards(){let ns=read(NK),changed=false;(cards.descriptions||[]).forEach(card=>{let n=ns.find(x=>(x.name||'').trim().toLowerCase()===card.name.toLowerCase());if(!n){n={id:'card-'+card.sourceImage.replace(/[^a-z0-9]/gi,'-').toLowerCase(),name:card.name};ns.push(n)}if(!n.sourceCard){n.sourceCard=card.sourceImage;n.role=card.role||n.role||'PERSONNEL FILE';n.appearance=card.appearance||n.appearance||'';n.description=card.description||'';n.goal=card.description||n.goal||'';n.classification=card.classification||'CONTACT';n.attitude=n.attitude||card.startingAttitude||'INDIFFERENT';n.characterCard=card.sourceImage;n.tags=[...new Set([...(n.tags||[]),'CHARACTER CARDS'])];changed=true}});(cards.descriptions||[]).forEach(card=>{const n=ns.find(x=>(x.name||'').trim().toLowerCase()===card.name.toLowerCase());if(n&&!n.attitude){n.attitude=card.startingAttitude||'INDIFFERENT';changed=true}});if(changed)write(NK,ns)}
+function setIfChanged(target,key,value){
+ if(target[key]===value)return false;
+ target[key]=value;
+ return true;
+}
+function addUniqueValue(target,key,value){
+ let values=target[key],changed=false;
+ if(!Array.isArray(values)){values=[];target[key]=values;changed=true;}
+ if(!values.includes(value)){values.push(value);changed=true;}
+ return changed;
+}
+function syncCharacterCards(ns=read(NK),persist=true){
+ let changed=false;
+ (cards.descriptions||[]).forEach(card=>{
+  const name=String(card.name||'');
+  if(!name)return;
+  let n=ns.find(x=>(x.name||'').trim().toLowerCase()===name.toLowerCase());
+  if(!n){n={id:'card-'+String(card.sourceImage||name).replace(/[^a-z0-9]/gi,'-').toLowerCase(),name};ns.push(n);changed=true;}
+  if(!n.sourceCard){
+   const updates=[
+    ['sourceCard',card.sourceImage],
+    ['role',card.role||n.role||'PERSONNEL FILE'],
+    ['appearance',card.appearance||n.appearance||''],
+    ['description',card.description||''],
+    ['goal',card.description||n.goal||''],
+    ['classification',card.classification||'CONTACT'],
+    ['attitude',n.attitude||card.startingAttitude||'INDIFFERENT'],
+    ['characterCard',card.sourceImage]
+   ];
+   updates.forEach(([key,value])=>{if(value!==undefined)changed=setIfChanged(n,key,value)||changed;});
+   changed=addUniqueValue(n,'tags','CHARACTER CARDS')||changed;
+  }
+ });
+ (cards.descriptions||[]).forEach(card=>{
+  const name=String(card.name||'');
+  const n=ns.find(x=>(x.name||'').trim().toLowerCase()===name.toLowerCase());
+  if(n&&!n.attitude)changed=setIfChanged(n,'attitude',card.startingAttitude||'INDIFFERENT')||changed;
+ });
+ if(changed&&persist)write(NK,ns);
+ return changed;
+}
 function normalizeLocationName(value){return String(value||'').trim().toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9]+/g,' ').trim()}
 function caseDistrict(c,name){
  const n=normalizeLocationName(name),id=c.id;
@@ -34,8 +74,52 @@ function caseDistrict(c,name){
  };
  return byCase[id]||'Beyond Downtown';
 }
-function sync(c){let ns=read(NK),ls=read(LK),nc=false,lc=false;(c.npcs||[]).forEach(name=>{if(!name||/^Create /i.test(name))return;let n=ns.find(x=>(x.name||'').trim().toLowerCase()===name.toLowerCase());if(!n){n={id:'solo-'+c.id+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,role:'SOLO CASE CONTACT',appearance:'',goal:'',connection:'',source:'solo-case'};ns.push(n)}const cardRef=(c.cardRefs||[]).find(r=>r.name.toLowerCase()===name.toLowerCase());if(cardRef){n.characterCard=cardRef.sourceImage||'';if(cardRef.profileFields)n.profileFields=cardRef.profileFields}n.tags=[...new Set([...(n.tags||[]),'SOLO CASES'])];n.caseIds=[...new Set([...(n.caseIds||[]),c.id])];nc=true});
- const eligibleLocations=state.mode==='solo'?(c.scenes||[]).filter(scene=>(state.progress[c.id]?.unlockedScenes||c.initialSceneIds||[]).includes(scene.id)).map(scene=>scene.name):(c.locations||[]);eligibleLocations.forEach(name=>{const key=normalizeLocationName(name);let l=ls.find(x=>normalizeLocationName(x.name||x.place)===key);if(!l){l={id:'solo-location-'+key.replace(/ /g,'-'),name,place:'',environment:'CASE LOCATION',sector:caseDistrict(c,name),description:'',caseGenerated:true};ls.push(l)}if(!l.sector||l.sector==='')l.sector=caseDistrict(c,name);l.tags=[...new Set([...(l.tags||[]),'SOLO CASES'])];l.caseIds=[...new Set([...(l.caseIds||[]),c.id])];l.caseEntries=Array.isArray(l.caseEntries)?l.caseEntries:[];const entry={caseId:c.id,caseTitle:c.title,whyVisited:'Location listed in case file',description:'Case location associated with '+c.title+'.',key:c.id+'|listed|'+key};if(!l.caseEntries.some(x=>x.key===entry.key))l.caseEntries.push(entry);l.description=l.caseEntries.map(x=>'['+x.caseTitle+'] '+x.whyVisited+' — '+x.description).join('\n\n');lc=true});if(nc)write(NK,ns);if(lc)write(LK,ls)}
+function sync(c,collections=null){
+ const ns=collections?collections.npcs:read(NK),ls=collections?collections.locations:read(LK);
+ let nc=false,lc=false;
+ (c.npcs||[]).forEach(name=>{
+  if(!name||/^Create /i.test(name))return;
+  let n=ns.find(x=>(x.name||'').trim().toLowerCase()===name.toLowerCase());
+  if(!n){n={id:'solo-'+c.id+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,role:'SOLO CASE CONTACT',appearance:'',goal:'',connection:'',source:'solo-case'};ns.push(n);nc=true;}
+  const cardRef=(c.cardRefs||[]).find(r=>r.name.toLowerCase()===name.toLowerCase());
+  if(cardRef){
+   nc=setIfChanged(n,'characterCard',cardRef.sourceImage||'')||nc;
+   if(cardRef.profileFields&&JSON.stringify(n.profileFields)!==JSON.stringify(cardRef.profileFields)){n.profileFields=cardRef.profileFields;nc=true;}
+  }
+  nc=addUniqueValue(n,'tags','SOLO CASES')||nc;
+  nc=addUniqueValue(n,'caseIds',c.id)||nc;
+ });
+ const eligibleLocations=state.mode==='solo'?(c.scenes||[]).filter(scene=>(state.progress[c.id]?.unlockedScenes||c.initialSceneIds||[]).includes(scene.id)).map(scene=>scene.name):(c.locations||[]);
+ eligibleLocations.forEach(name=>{
+  const key=normalizeLocationName(name);
+  let l=ls.find(x=>normalizeLocationName(x.name||x.place)===key);
+  if(!l){l={id:'solo-location-'+key.replace(/ /g,'-'),name,place:'',environment:'CASE LOCATION',sector:caseDistrict(c,name),description:'',caseGenerated:true};ls.push(l);lc=true;}
+  if(!l.sector)lc=setIfChanged(l,'sector',caseDistrict(c,name))||lc;
+  lc=addUniqueValue(l,'tags','SOLO CASES')||lc;
+  lc=addUniqueValue(l,'caseIds',c.id)||lc;
+  if(!Array.isArray(l.caseEntries)){l.caseEntries=[];lc=true;}
+  const entry={caseId:c.id,caseTitle:c.title,whyVisited:'Location listed in case file',description:'Case location associated with '+c.title+'.',key:c.id+'|listed|'+key};
+  if(!l.caseEntries.some(x=>x.key===entry.key)){l.caseEntries.push(entry);lc=true;}
+  const description=l.caseEntries.map(x=>'['+x.caseTitle+'] '+x.whyVisited+' — '+x.description).join('\\n\\n');
+  lc=setIfChanged(l,'description',description)||lc;
+ });
+ if(!collections){
+  if(nc)write(NK,ns);
+  if(lc)write(LK,ls);
+ }
+ return {npcsChanged:nc,locationsChanged:lc};
+}
+function syncStartupRecords(initialCases){
+ const collections={npcs:read(NK),locations:read(LK)};
+ let npcsChanged=syncCharacterCards(collections.npcs,false),locationsChanged=false;
+ initialCases.forEach(c=>{
+  const changed=sync(c,collections);
+  npcsChanged=changed.npcsChanged||npcsChanged;
+  locationsChanged=changed.locationsChanged||locationsChanged;
+ });
+ if(npcsChanged)write(NK,collections.npcs);
+ if(locationsChanged)write(LK,collections.locations);
+}
 function syncCaseLocation(c,scene,foundText=''){const ls=read(LK),name=scene.name||scene.location||'Unknown location',key=normalizeLocationName(name);let l=ls.find(x=>normalizeLocationName(x.name||x.place)===key);if(!l){l={id:'solo-location-'+key.replace(/ /g,'-'),name,place:'',environment:'CASE LOCATION',sector:caseDistrict(c,name),description:'',caseGenerated:true};ls.push(l)}if(!l.sector||l.sector==='')l.sector=caseDistrict(c,name);l.caseGenerated=true;l.caseIds=[...new Set([...(l.caseIds||[]),c.id])];l.caseEntries=Array.isArray(l.caseEntries)?l.caseEntries:[];const entry={caseId:c.id,caseTitle:c.title,whyVisited:scene.purpose||scene.short||'Investigation location',description:foundText||scene.overview||'Location visited during the investigation.',visitedAt:new Date().toISOString()};const entryKey=entry.caseId+'|'+normalizeLocationName(entry.whyVisited)+'|'+normalizeLocationName(entry.description);if(!l.caseEntries.some(x=>x.key===entryKey)){entry.key=entryKey;l.caseEntries.push(entry)}l.description=l.caseEntries.map(x=>'['+x.caseTitle+'] '+x.whyVisited+' — '+x.description).join('\n\n');write(LK,ls)}
 
 function label(p,s){p.append(el('span','data-label',s))}function para(p,s){p.append(el('p','',s))}function block(p,k,v){label(p,k);(Array.isArray(v)?v:[v]).forEach(x=>para(p,x))}
@@ -43,7 +127,6 @@ function unlock(id){if(id&&get(id)&&!state.unlocked.includes(id)){state.unlocked
 function availableIds(){return state.unlocked.filter(id=>get(id))}
 function isUnlocked(c){return state.mode==='runner'||state.unlocked.includes(c.id)}
 function assets(p,c){const ns=(c.newspaperRefs||[]).map(id=>papers.find(x=>x.id===id)).filter(Boolean);if(ns.length){label(p,'INDEPENDENT SENTINEL / HANDOUTS');ns.forEach(n=>{para(p,n.title+' · '+n.smog+' SMOG · '+n.temperature);para(p,n.topics.join(' / '))})}}
-function syncCaseLocation(c,scene,foundText=''){const ls=read(LK),name=scene.name||scene.location||'Unknown location';let l=ls.find(x=>(x.name||x.place||'').trim().toLowerCase()===name.toLowerCase());if(!l){l={id:'solo-location-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,place:'',environment:'CASE LOCATION',sector:'',description:scene.overview||'Location recorded during a case investigation.',caseGenerated:true};ls.push(l)}l.caseGenerated=true;l.caseIds=[...new Set([...(l.caseIds||[]),c.id])];l.caseEntries=Array.isArray(l.caseEntries)?l.caseEntries:[];const entry={caseId:c.id,caseTitle:c.title,whyVisited:scene.purpose||scene.short||'Investigation location',description:foundText||scene.overview||'Location visited during the investigation.',visitedAt:new Date().toISOString()};const key=entry.caseId+'|'+entry.whyVisited+'|'+entry.description;if(!l.caseEntries.some(x=>x.key===key)){entry.key=key;l.caseEntries.push(entry)}l.description=l.caseEntries.map(x=>'['+x.caseTitle+'] '+x.whyVisited+' — '+x.description).join('\\n');write(LK,ls)}
 function recordVisit(progress,name,renderAfter=true){
  const c=get(state.active),scene=c?.scenes?.find(x=>normalizeLocationName(x.name)===normalizeLocationName(name)||normalizeLocationName(x.mapLocation)===normalizeLocationName(name));
  if(!c||!scene){save();if(renderAfter)render();return}
@@ -866,5 +949,5 @@ window.addEventListener('br-shift-removed',event=>{
  });
  if(changed)save();if(state.active)render();
 });
-Promise.all([fetch('./data/solo-cases.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05417').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncCharacterCards();cases.filter(x=>!x.id.startsWith('generated-')).forEach(sync);rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
+Promise.all([fetch('./data/solo-cases.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05417').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncStartupRecords(cases.filter(x=>!x.id.startsWith('generated-')));rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
 })();

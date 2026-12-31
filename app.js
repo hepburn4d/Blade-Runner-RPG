@@ -221,6 +221,10 @@
   let mapReturnView='player-more';
   function openCityMapFrom(returnView){
     mapReturnView=returnView;
+    const image=document.getElementById('cityMapImage');
+    if(image&&!image.hasAttribute('src')&&image.dataset.src){
+      image.src=image.dataset.src;
+    }
     showView('player-city-map');
   }
   document.getElementById('openRunnerCityMap')?.addEventListener('click',()=>{
