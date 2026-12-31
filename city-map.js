@@ -24,10 +24,14 @@
       busy=false;target.classList.remove('active');target.style.transform='translate(-50%,-50%)';
       flash.classList.remove('flicker');clearPointerState();
     }
+    let resumeDecodePending=false;
     function refreshAfterResume(){
       clearPointerState();
+      if(!document.getElementById('view-player-city-map')?.classList.contains('active'))return;
+      if(resumeDecodePending)return;
       if(cityImage.complete&&cityImage.naturalWidth>0&&typeof cityImage.decode==='function'){
-        cityImage.decode().then(paint).catch(paint);
+        resumeDecodePending=true;
+        cityImage.decode().then(paint).catch(paint).finally(()=>{resumeDecodePending=false;});
       }else paint();
     }
     document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelForBackground();else refreshAfterResume();});
