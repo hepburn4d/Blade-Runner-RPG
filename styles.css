@@ -11338,3 +11338,50 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   border-radius:0;
   background:transparent;
 }
+
+
+/* BUILD 0.5.619 — collapse the hidden folder spine completely and animate the full-width sheet. */
+.case-detail-overlay-solo .case-folder-shell{
+  display:grid!important;
+  grid-template-columns:42px minmax(0,1fr)!important;
+  transition:grid-template-columns .34s cubic-bezier(.2,.75,.25,1)!important;
+}
+.case-detail-overlay-solo .case-folder-shell>.case-folder-tabs{
+  grid-column:1!important;
+  grid-row:2!important;
+  width:42px!important;
+  min-width:0!important;
+  max-width:42px!important;
+  overflow:visible!important;
+  transition:width .34s cubic-bezier(.2,.75,.25,1),min-width .34s cubic-bezier(.2,.75,.25,1),max-width .34s cubic-bezier(.2,.75,.25,1),opacity .2s ease,transform .34s ease!important;
+}
+.case-detail-overlay-solo .case-folder-shell>.case-folder-sheet{
+  grid-column:2!important;
+  grid-row:2!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  transition:width .34s cubic-bezier(.2,.75,.25,1),max-width .34s cubic-bezier(.2,.75,.25,1),border-radius .2s ease!important;
+}
+.case-detail-overlay-solo .case-folder-shell.case-folder-tabs-away{
+  grid-template-columns:0 minmax(0,1fr)!important;
+}
+.case-detail-overlay-solo .case-folder-shell.case-folder-tabs-away>.case-folder-tabs{
+  width:0!important;
+  min-width:0!important;
+  max-width:0!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  opacity:0!important;
+  overflow:hidden!important;
+  visibility:hidden!important;
+  transform:translateX(-10px)!important;
+  pointer-events:none!important;
+}
+.case-detail-overlay-solo .case-folder-shell.case-folder-tabs-away>.case-folder-sheet{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  border-left:1px solid var(--folder-sheet-outline,rgba(135,233,243,.35))!important;
+}
