@@ -9800,3 +9800,14 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   #view-player-dice .roll-crt-value{min-height:38px;gap:3px}
   #view-player-dice .roll-crt-value-number{font-size:29px}
 }
+
+
+.roll-crt-notice{
+  grid-column:1/-1;
+  align-self:center;
+  margin:0;
+  color:#d99a83;
+  font:500 12px/1.4 'Barlow Condensed',sans-serif;
+  letter-spacing:.45px;
+  text-shadow:0 0 8px rgba(217,154,131,.16);
+}
