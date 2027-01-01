@@ -559,6 +559,99 @@ function renderSoloCitizens(parent,c,pr){
   parent.append(card);
  });
 }
+
+function renderCaseEvidenceNetwork(parent,c,pr,scenes,unlocked){
+ const ns='http://www.w3.org/2000/svg';
+ const discoveredIds=new Set([...(unlocked||[]),...(pr.unlockedScenes||[])]);
+ const visitedNames=new Set(pr.visited||[]);
+ const locations=(scenes||[]).filter(scene=>discoveredIds.has(scene.id)||visitedNames.has(scene.name));
+ const found=new Set((pr.found||[]).map(Number));
+ const knownPeople=soloKnownCitizens(c,pr),sourceForClue=new Map();
+ const locateSource=value=>{
+  if(!value)return null;const key=normalizeLocationName(String(value));
+  return locations.find(scene=>[scene.name,scene.displayName,scene.mapLocation].some(name=>name&&normalizeLocationName(name)===key))||null;
+ };
+ (scenes||[]).forEach(scene=>(scene.actions||[]).forEach(action=>{
+  ['success','strong','failure'].forEach(result=>{
+   const outcome=action[result]||{},indices=[...(Array.isArray(outcome.clueIndices)?outcome.clueIndices:[]),...(outcome.clueIndex!==undefined?[outcome.clueIndex]:[]),...(outcome.clue!==undefined?[outcome.clue]:[])];
+   indices.forEach(index=>{const n=Number(index);if(Number.isInteger(n)&&found.has(n)&&!sourceForClue.has(n))sourceForClue.set(n,scene)});
+  });
+ }));
+ const evidence=(c.clues||[]).map((clue,index)=>{
+  if(!found.has(index))return null;
+  const title=Array.isArray(clue)?clue[0]:(clue?.title||clue?.name||'Recovered evidence');
+  const declaredSource=Array.isArray(clue)?clue[2]:(clue?.location||clue?.source||'');
+  return {id:'evidence-'+index,type:'evidence',title:String(title),scene:locateSource(declaredSource)||sourceForClue.get(index)||null,index};
+ }).filter(Boolean);
+ const people=knownPeople.map((person,index)=>{
+  const matched=(person.locations||[]).map(name=>locations.find(scene=>normalizeLocationName(scene.displayName||scene.name)===normalizeLocationName(name))).filter(Boolean);
+  return {id:'litigant-'+index,type:'litigant',title:person.name,scenes:[...new Map(matched.map(scene=>[scene.id,scene])).values()]};
+ });
+ const groups=locations.map(scene=>({
+  scene,
+  evidence:evidence.filter(item=>item.scene?.id===scene.id),
+  people:people.filter(person=>person.scenes[0]?.id===scene.id)
+ }));
+ const orphanEvidence=evidence.filter(item=>!item.scene);
+ if(!locations.length&&!evidence.length&&!people.length){
+  const empty=el('div','case-network-empty');empty.append(el('span','case-network-empty-mark','◇'),el('strong','','NO CONNECTIONS RECORDED'));parent.append(empty);return;
+ }
+ const box=el('section','case-network-frame'),toolbar=el('div','case-network-toolbar');
+ const heading=el('div','case-network-toolbar-title');
+ heading.append(el('span','','CASE EVIDENCE NETWORK'),el('small','',String(locations.length+evidence.length+people.length)+' NODES'));
+ const controls=el('div','case-network-zoom-controls');
+ const zoomOut=el('button','case-network-zoom-button','−'),zoomIn=el('button','case-network-zoom-button','+'),reset=el('button','case-network-reset-view','RESET');
+ [zoomOut,zoomIn,reset].forEach(button=>button.type='button');
+ zoomOut.setAttribute('aria-label','Zoom out');zoomIn.setAttribute('aria-label','Zoom in');reset.setAttribute('aria-label','Reset diagram view');
+ const zoomReadout=el('span','case-network-zoom-readout','88%');controls.append(zoomOut,zoomReadout,zoomIn,reset);toolbar.append(heading,controls);
+ const viewport=el('div','case-network-viewport');viewport.setAttribute('role','region');viewport.setAttribute('aria-label','Scrollable and zoomable case evidence network');viewport.tabIndex=0;
+ const canvas=el('div','case-network-canvas'),svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('class','case-network-svg');svg.setAttribute('role','img');svg.setAttribute('aria-label','Diagram linking discovered locations, recovered evidence and encountered litigants');
+ const title=document.createElementNS(ns,'title');title.textContent=c.title+' · Case Evidence Network';svg.append(title);
+ const defs=document.createElementNS(ns,'defs'),pattern=document.createElementNS(ns,'pattern');
+ pattern.setAttribute('id','case-network-grid');pattern.setAttribute('width','24');pattern.setAttribute('height','24');pattern.setAttribute('patternUnits','userSpaceOnUse');
+ const gridPath=document.createElementNS(ns,'path');gridPath.setAttribute('d','M 24 0 L 0 0 0 24');gridPath.setAttribute('fill','none');gridPath.setAttribute('stroke','rgba(142,183,190,.09)');gridPath.setAttribute('stroke-width','1');pattern.append(gridPath);defs.append(pattern);
+ const palettes={location:{fill:'#123c42',stroke:'#48b9c4',text:'#e2f5f6',tag:'#83d7df'},evidence:{fill:'#4d3b20',stroke:'#c99b4d',text:'#f7edda',tag:'#e0b96e'},litigant:{fill:'#3d3150',stroke:'#9c80c8',text:'#f1eafa',tag:'#c8b3e8'}};
+ const wrap=(value,max=20)=>{const words=String(value||'').trim().split(/\s+/),out=[];let line='';words.forEach(word=>{const candidate=line?line+' '+word:word;if(candidate.length>max&&line){out.push(line);line=word}else line=candidate});if(line)out.push(line);return out.slice(0,3)};
+ const nodeHeight=node=>Math.max(62,38+wrap(node.title,19).length*16);
+ let cursorY=34;const positioned=[],edges=[],locNodes=new Map(),personNodes=new Map();
+ const nodeWidth=178,leftX=24,middleX=270,rightX=516;
+ groups.forEach(group=>{
+  const eh=group.evidence.map(nodeHeight),ph=group.people.map(nodeHeight);
+  const stackHeight=items=>items.reduce((sum,h)=>sum+h,0)+Math.max(0,items.length-1)*12;
+  const leftHeight=stackHeight(eh),rightHeight=stackHeight(ph),groupHeight=Math.max(110,leftHeight+24,rightHeight+24);
+  const locationTitle=group.scene.displayName||group.scene.name;
+  const loc={id:'location-'+group.scene.id,type:'location',title:locationTitle,x:middleX,y:cursorY+(groupHeight-64)/2,width:nodeWidth,height:nodeHeight({title:locationTitle})};
+  positioned.push(loc);locNodes.set(group.scene.id,loc);
+  let y=cursorY+(groupHeight-leftHeight)/2;
+  group.evidence.forEach((item,index)=>{const node={...item,x:leftX,y,width:nodeWidth,height:eh[index]};positioned.push(node);edges.push({from:node,to:loc,type:'evidence'});y+=node.height+12});
+  y=cursorY+(groupHeight-rightHeight)/2;
+  group.people.forEach((person,index)=>{const node={...person,x:rightX,y,width:nodeWidth,height:ph[index]};personNodes.set(person.id,node);positioned.push(node);y+=node.height+12});
+  cursorY+=groupHeight+34;
+ });
+ // A litigant encountered at several locations remains one node, linked to every known location.
+ people.forEach(person=>{const node=personNodes.get(person.id);if(!node)return;(person.scenes||[]).forEach(scene=>{const loc=locNodes.get(scene.id);if(loc)edges.push({from:loc,to:node,type:'litigant'})})});
+ if(orphanEvidence.length){const heights=orphanEvidence.map(nodeHeight);let y=cursorY+10;orphanEvidence.forEach((item,index)=>{const node={...item,x:leftX,y,width:nodeWidth,height:heights[index]};positioned.push(node);y+=node.height+12});cursorY=y+10}
+ const svgWidth=718,svgHeight=Math.max(220,cursorY+20);svg.setAttribute('viewBox','0 0 '+svgWidth+' '+svgHeight);svg.setAttribute('preserveAspectRatio','xMinYMin meet');
+ const background=document.createElementNS(ns,'rect');background.setAttribute('width',svgWidth);background.setAttribute('height',svgHeight);background.setAttribute('fill','url(#case-network-grid)');svg.append(defs,background);
+ const edgeLayer=document.createElementNS(ns,'g');edgeLayer.setAttribute('class','case-network-edges');
+ edges.forEach(edge=>{const sx=edge.from.x+edge.from.width,sy=edge.from.y+edge.from.height/2,tx=edge.to.x,ty=edge.to.y+edge.to.height/2,curve=Math.max(36,Math.abs(tx-sx)*.48),path=document.createElementNS(ns,'path');path.setAttribute('d','M '+sx+' '+sy+' C '+(sx+curve)+' '+sy+', '+(tx-curve)+' '+ty+', '+tx+' '+ty);path.setAttribute('fill','none');path.setAttribute('stroke',edge.type==='evidence'?palettes.evidence.stroke:palettes.litigant.stroke);path.setAttribute('stroke-width','2');path.setAttribute('stroke-opacity','.76');path.setAttribute('stroke-linecap','round');edgeLayer.append(path);const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',tx);dot.setAttribute('cy',ty);dot.setAttribute('r','3');dot.setAttribute('fill',edge.type==='evidence'?palettes.evidence.stroke:palettes.litigant.stroke);edgeLayer.append(dot)});
+ svg.append(edgeLayer);
+ positioned.forEach(node=>{const palette=palettes[node.type],g=document.createElementNS(ns,'g');g.setAttribute('class','case-network-node case-network-node-'+node.type);const rect=document.createElementNS(ns,'rect');rect.setAttribute('x',node.x);rect.setAttribute('y',node.y);rect.setAttribute('width',node.width);rect.setAttribute('height',node.height);rect.setAttribute('rx','4');rect.setAttribute('fill',palette.fill);rect.setAttribute('fill-opacity','.95');rect.setAttribute('stroke',palette.stroke);rect.setAttribute('stroke-width','1.5');g.append(rect);const top=document.createElementNS(ns,'path');top.setAttribute('d','M '+(node.x+8)+' '+(node.y+1)+' H '+(node.x+node.width-8));top.setAttribute('stroke',palette.stroke);top.setAttribute('stroke-opacity','.48');top.setAttribute('stroke-width','2');g.append(top);const tag=document.createElementNS(ns,'text');tag.setAttribute('x',node.x+10);tag.setAttribute('y',node.y+16);tag.setAttribute('fill',palette.tag);tag.setAttribute('font-size','9');tag.setAttribute('font-family','Barlow Condensed, sans-serif');tag.setAttribute('letter-spacing','1.2');tag.textContent=node.type.toUpperCase();g.append(tag);wrap(node.title,19).forEach((line,index)=>{const t=document.createElementNS(ns,'text');t.setAttribute('x',node.x+10);t.setAttribute('y',node.y+35+index*16);t.setAttribute('fill',palette.text);t.setAttribute('font-size','12');t.setAttribute('font-family','Barlow Condensed, sans-serif');t.setAttribute('font-weight','600');t.textContent=line;g.append(t)});svg.append(g)});
+ canvas.append(svg);viewport.append(canvas);
+ const legend=el('div','case-network-legend');
+ [['location','LOCATIONS'],['evidence','EVIDENCE'],['litigant','LITIGANTS']].forEach(([type,labelText])=>{const item=el('span','case-network-legend-item case-network-legend-'+type);item.append(el('i',''),document.createTextNode(labelText));legend.append(item)});
+ box.append(toolbar,viewport,legend);parent.append(box);
+ const baseWidth=svgWidth,baseHeight=svgHeight,minZoom=.62,maxZoom=1.5;let zoom=.88,pointers=new Map(),drag=null,pinch=null;
+ const applyZoom=(next,anchorX,anchorY)=>{const old=zoom,newZoom=Math.max(minZoom,Math.min(maxZoom,next)),x=anchorX===undefined?viewport.clientWidth/2:anchorX,y=anchorY===undefined?viewport.clientHeight/2:anchorY,contentX=(viewport.scrollLeft+x)/old,contentY=(viewport.scrollTop+y)/old;zoom=newZoom;canvas.style.width=(baseWidth*zoom)+'px';canvas.style.height=(baseHeight*zoom)+'px';zoomReadout.textContent=Math.round(zoom*100)+'%';viewport.scrollLeft=Math.max(0,contentX*zoom-x);viewport.scrollTop=Math.max(0,contentY*zoom-y)};
+ canvas.style.width=(baseWidth*zoom)+'px';canvas.style.height=(baseHeight*zoom)+'px';zoomReadout.textContent='88%';
+ zoomIn.addEventListener('click',()=>applyZoom(zoom+.12));zoomOut.addEventListener('click',()=>applyZoom(zoom-.12));reset.addEventListener('click',()=>{applyZoom(.88,0,0);viewport.scrollTo({left:0,top:0,behavior:'smooth'})});
+ viewport.addEventListener('wheel',event=>{if(event.ctrlKey||event.metaKey){event.preventDefault();const rect=viewport.getBoundingClientRect();applyZoom(zoom*(event.deltaY<0?1.08:.92),event.clientX-rect.left,event.clientY-rect.top)}},{passive:false});
+ viewport.addEventListener('pointerdown',event=>{if(event.target.closest('button'))return;viewport.setPointerCapture?.(event.pointerId);pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});if(pointers.size===1)drag={x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};if(pointers.size===2){const pts=[...pointers.values()],dx=pts[0].x-pts[1].x,dy=pts[0].y-pts[1].y;pinch={distance:Math.hypot(dx,dy),zoom,centerX:(pts[0].x+pts[1].x)/2,centerY:(pts[0].y+pts[1].y)/2}}});
+ viewport.addEventListener('pointermove',event=>{if(!pointers.has(event.pointerId))return;pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});if(pointers.size===2&&pinch){const pts=[...pointers.values()],dx=pts[0].x-pts[1].x,dy=pts[0].y-pts[1].y,distance=Math.hypot(dx,dy),rect=viewport.getBoundingClientRect();applyZoom(pinch.zoom*(distance/Math.max(1,pinch.distance)),pinch.centerX-rect.left,pinch.centerY-rect.top)}else if(pointers.size===1&&drag){viewport.scrollLeft=drag.left-(event.clientX-drag.x);viewport.scrollTop=drag.top-(event.clientY-drag.y)}});
+ const release=event=>{pointers.delete(event.pointerId);if(!pointers.size){drag=null;pinch=null}else if(pointers.size===1){const pt=[...pointers.values()][0];drag={x:pt.x,y:pt.y,left:viewport.scrollLeft,top:viewport.scrollTop};pinch=null}};
+ viewport.addEventListener('pointerup',release);viewport.addEventListener('pointercancel',release);viewport.addEventListener('lostpointercapture',release);
+}
 function renderSoloFolder(p,c,pr,scenes,unlocked){
  const known=soloKnownCitizens(c,pr),requests=Array.isArray(pr.resourceRequests)?pr.resourceRequests:[];
  const foundCount=(pr.found||[]).length,ready=!!(pr.conclusionResult||conclusionReady(c,pr,scenes,unlocked));
@@ -601,7 +694,7 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  }else if(selected.id==='department'){
   renderCaseResources(body,c,pr);
  }else if(selected.id==='connections'){
-  // Reserved for a future visual relationship and evidence graph.
+  renderCaseEvidenceNetwork(body,c,pr,scenes,unlocked);
  }else if(selected.id==='finding'){
   body.append(el('span','data-label','RDU · FORMAL CASE DISPOSITION'));
   body.append(el('h3','case-folder-section-title','Submit finding'));
