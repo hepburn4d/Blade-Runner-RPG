@@ -1,4 +1,4 @@
-/* BUILD 0.5.560 — stabilise Solo Case Files navigation and Player footer. */
+/* BUILD 0.5.561 — stabilise Solo Case Files navigation and Player footer. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
