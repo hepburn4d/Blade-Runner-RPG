@@ -11306,3 +11306,35 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 .case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-folder-top-tabs{scroll-snap-type:none!important;}
 .case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-folder-top-tab,
 .case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-folder-top-tab{scroll-snap-align:none!important;}
+
+
+/* BUILD 0.5.617 — use the case-folder sheet as the single Connections frame. */
+.case-detail-overlay-solo .case-network-frame{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:visible;
+}
+.case-detail-overlay-solo .case-network-toolbar{
+  border:0;
+  border-bottom:1px solid rgba(85,168,140,.32);
+  background:transparent;
+}
+.case-detail-overlay-solo .case-network-viewport{
+  border:0;
+  border-radius:0;
+  background-color:rgba(5,13,15,.18);
+}
+.case-detail-overlay-solo .case-network-legend{
+  border:0;
+  border-top:1px solid rgba(85,168,140,.22);
+  background:transparent;
+}
+.case-detail-overlay-solo .case-network-empty{
+  min-height:270px;
+  padding:24px 8px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
