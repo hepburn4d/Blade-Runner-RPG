@@ -18,6 +18,7 @@
   const loadingFill = document.getElementById('cityMapLoadingFill');
   const retryButton = document.getElementById('cityMapRetry');
   const markerLayer = document.getElementById('cityMapMarkerLayer');
+  const vectorUnderlay = document.getElementById('cityMapVectorUnderlay');
   const locationButton = document.getElementById('cityMapLocationButton');
   const routeButton = document.getElementById('cityMapRouteButton');
   const locationPanel = document.getElementById('cityMapLocationPanel');
@@ -120,6 +121,12 @@
     cityImage.style.height = (dimensions.height * scale) + 'px';
     cityImage.style.transform =
       'translate3d(calc(-50% + ' + x + 'px),calc(-50% + ' + y + 'px),0)';
+
+    if (vectorUnderlay) {
+      vectorUnderlay.style.width = (dimensions.width * scale) + 'px';
+      vectorUnderlay.style.height = (dimensions.height * scale) + 'px';
+      vectorUnderlay.style.transform = cityImage.style.transform;
+    }
 
     if (markerLayer) {
       markerLayer.style.width = (dimensions.width * scale) + 'px';
