@@ -9256,3 +9256,7 @@ body.br-dialog-scroll-locked{
   .more-reference-shell .reference-filter-toggle{min-height:46px!important;height:46px!important;padding:0 11px!important}
   .more-reference-shell .reference-filter-toggle-label{gap:9px!important}
 }
+
+
+/* BUILD 0.5.556 — remove redundant Game Runner case database kicker and divider. */
+#caseWorkspace>.case-mode-switch:has(>span.data-label:empty){display:none!important}
