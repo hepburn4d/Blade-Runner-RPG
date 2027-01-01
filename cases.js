@@ -580,7 +580,7 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  });
  const selected=SOLO_FOLDER_TABS.find(tab=>tab.id===pr.activeFolderTab)||SOLO_FOLDER_TABS[0];
  const sheet=el('div','case-folder-sheet case-folder-sheet-'+selected.colour);sheet.id='case-folder-sheet';sheet.setAttribute('role','tabpanel');
- sheet.append(el('div','case-folder-sheet-header',selected.label+' / '+selected.description.toUpperCase()));
+ if(!['locations','department'].includes(selected.id))sheet.append(el('div','case-folder-sheet-header',selected.label+' / '+selected.description.toUpperCase()));
  const body=el('div','case-folder-sheet-body');
  if(selected.id==='brief'){
   body.append(el('span','data-label',c.briefingSource||'INITIAL BRIEFING'));
@@ -614,7 +614,7 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  }
  sheet.append(body);
  shell.append(tabs,sheet);p.append(shell);
- if('IntersectionObserver' in window){const tabObserver=new IntersectionObserver(entries=>{const visible=!!entries[0]?.isIntersecting;shell.classList.toggle('case-folder-tabs-away',!visible)},{threshold:0.08});tabObserver.observe(tabs)}
+ if('IntersectionObserver' in window){const overlay=p.closest('.case-detail-overlay');const tabObserver=new IntersectionObserver(entries=>{const visible=!!entries[0]?.isIntersecting;shell.classList.toggle('case-folder-tabs-away',!visible)},{root:overlay||null,threshold:0.01,rootMargin:'-1px 0px 0px 0px'});tabObserver.observe(tabs)}
 }
 function render(){const playerExperience=document.documentElement.dataset.mode==='player';state.mode=playerExperience?'solo':'runner';host.hidden=!playerExperience;const runnerHost=document.getElementById('runnerCaseWorkspace');if(runnerHost)runnerHost.hidden=playerExperience;if(!playerExperience){document.body.classList.remove('case-file-open');host.replaceChildren();return;}document.body.classList.remove('case-file-open');if(state.mode==='solo'&&state.active)state.mapCaseId=state.active;refreshCaseMapContext();if(state.mode==='solo'&&!state.active)maybeIssueChiefBriefing();const preservedScrollY=window.scrollY,preservedOverlayScroll=host.querySelector('.case-detail-overlay')?.scrollTop||0;host.replaceChildren();
 const caseCountTotal=state.mode==='solo'&&campaign.finalCaseId&&campaignProgress().stage===0?Math.max(0,cases.length-1):cases.length;
@@ -1356,6 +1356,8 @@ function renderInvestigation(p,c,pr){
   if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));
   else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));
   b.addEventListener('click',()=>{
+   pr.locationTabsScrollLeft=nav.scrollLeft;
+   pr.locationTabsFocusScene=scene.id;
    pr.activePanel='location';
    if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){
     pr.pendingEntry=scene.id;pr.pendingComplication=null;pr.selectedApproach=null;
@@ -1371,8 +1373,14 @@ function renderInvestigation(p,c,pr){
  const scrollHint=el('span','case-location-scroll-hint','SWIPE FOR MORE →');
  navWrap.append(nav,scrollHint);locationHeading.classList.add('case-location-scroll-anchor');p.append(locationHeading,navWrap);
  const updateLocationHint=()=>{const hasRight=nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4,hasLeft=nav.scrollLeft>4;scrollHint.hidden=!(hasRight||hasLeft);scrollHint.textContent=hasLeft&&hasRight?'← SWIPE FOR MORE →':hasLeft?'← MORE LOCATIONS':'MORE LOCATIONS →';nav.classList.toggle('has-more-left',hasLeft);nav.classList.toggle('has-more-right',hasRight)};
- nav.addEventListener('scroll',updateLocationHint,{passive:true});requestAnimationFrame(updateLocationHint);
- const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'runner',mapMode:'player'}}))});p.append(mapButton);
+ nav.addEventListener('scroll',updateLocationHint,{passive:true});
+ requestAnimationFrame(()=>{
+  if(Number.isFinite(Number(pr.locationTabsScrollLeft)))nav.scrollLeft=Number(pr.locationTabsScrollLeft);
+  const focusId=pr.locationTabsFocusScene;
+  if(focusId){const focused=[...nav.querySelectorAll('.case-scene-choice')].find(button=>button.classList.contains('active')&&button.textContent.trim()===(scenes.find(item=>item.id===focusId)?.displayName||scenes.find(item=>item.id===focusId)?.name));focused?.scrollIntoView({block:'nearest',inline:'nearest'});pr.locationTabsFocusScene=null;state.progress[c.id]=pr;save()}
+  updateLocationHint();
+ });
+ const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'player',mapMode:'player'}}))});p.append(mapButton);
  if(pr.pendingEntry){const target=scenes.find(x=>x.id===pr.pendingEntry);if(target){
   const gate=el('section','case-entry-gate');gate.append(el('span','data-label','LOCATION APPROACH'),el('h3','',target.displayName||target.name));
   para(gate,target.riskReason||'Choose how the team will reach and enter this location.');
@@ -1420,7 +1428,10 @@ function renderInvestigation(p,c,pr){
  else{cue.append(el('span','','CURRENT LOCATION'),el('strong','',scene.displayName||scene.name));}
  row.append(cue);
 }else{const controls=el('div','case-challenge-controls');[['strong','STRONG SUCCESS'],['success','SUCCESS'],['failure','FAILURE']].forEach(([result,caption])=>{const btn=el('button','text-button case-result-choice case-result-'+result,caption);btn.type='button';btn.addEventListener('click',()=>resolveChallenge(c,pr,scene,action,result));controls.append(btn)});row.append(controls)}panel.append(row)});
- p.append(panel);renderSceneAssets(panel,c,scene,pr);renderLastChance(p,c,pr,scenes,unlocked);
+ renderSceneAssets(panel,c,scene,pr);
+ const fieldChecklist=panel.querySelector('.case-field-tasks');
+ if(fieldChecklist)mapButton.after(fieldChecklist);
+ p.append(panel);renderLastChance(p,c,pr,scenes,unlocked);
  const backToLocations=el('button','case-back-to-locations','↑ BACK TO LOCATIONS');
  backToLocations.type='button';
  backToLocations.addEventListener('click',()=>{
