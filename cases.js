@@ -807,6 +807,18 @@ function renderCaseResources(parent,c,pr){
    para(terms,mode.benefit||resource.casework||'');
   };
   modeSelect.addEventListener('change',renderTerms);ppInput?.addEventListener('input',renderTerms);renderTerms();detail.append(terms);
+  let locate=null;
+  if(resource.mapAnchor){
+   locate=el('button','text-button case-resource-map-link','VIEW FACILITY ON CITY MAP');locate.type='button';
+   locate.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('br:locate-resource-anchor',{detail:{anchorId:resource.mapAnchor,title:resource.title,returnView:'cases',returnMode:'runner'}})));
+   detail.append(locate);
+  }
+  const updateLocateVisibility=()=>{
+   if(!locate)return;
+   const currentMode=(resource.modes||[]).find(x=>x.id===modeSelect.value)||resource;
+   locate.hidden=resource.id==='mainframe-nonclassified'&&currentMode.id==='remote';
+  };
+  modeSelect.addEventListener('change',updateLocateVisibility);updateLocateVisibility();
   if(resource.existingFeature==='armory'){
    const armory=el('button','outline-button case-resource-start','OPEN RDU ARMORY');armory.type='button';armory.addEventListener('click',()=>document.getElementById('openRequisition')?.click());detail.append(armory);
   }else{
