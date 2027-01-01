@@ -1,4 +1,4 @@
-/* BUILD 0.5.552 — standardise More navigation as full views across Player and Game Runner. */
+/* BUILD 0.5.553 — standardise every More destination as a full app view. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
