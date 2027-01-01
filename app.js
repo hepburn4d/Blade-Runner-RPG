@@ -1,4 +1,4 @@
-/* BUILD 0.5.551 — finish case route alternatives and resolution-scene audit. */
+/* BUILD 0.5.552 — standardise More navigation as full views across Player and Game Runner. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -60,9 +60,11 @@
     const target = document.getElementById('view-' + name);
     if (!target) return;
     const activeMode = document.documentElement.dataset.mode === 'player' ? 'player' : 'runner';
-    const belongsToMode = name === 'player-city-map' || (activeMode === 'player'
+    const sharedMoreViews = ['reference','data-backup','about'];
+    const belongsToMode = name === 'player-city-map' || sharedMoreViews.includes(name) || (activeMode === 'player'
       ? (target.classList.contains('player-view') || name.startsWith('player-') || name === 'cases' || name === 'campaign')
       : (!target.classList.contains('player-view') && !name.startsWith('player-')));
+    if(!belongsToMode)return;
     if (belongsToMode && name !== 'player-city-map') {
       try { BRStorage.setItem(lastViewKeys[activeMode], name); } catch (_) {}
     }
@@ -80,10 +82,10 @@
     });
     navItems.forEach(item => {
       const mapHomeView=activeMode==='player'?'player-more':'runner-more';
-      const isHomeTool=name==='player-city-map'||(activeMode==='player'&&['cases','campaign'].includes(name))||(activeMode==='runner'&&name==='campaign');
+      const moreDestination=['player-city-map','cases','campaign','reference','data-backup','about','runner-encounter','player-requisition','player-shops'].includes(name);
       const active = item.dataset.view === name
         || (item.dataset.view === 'player-profile' && ['player-profile','player-stats','player-gear','player-status'].includes(name))
-        || (item.dataset.view === mapHomeView && isHomeTool);
+        || (item.dataset.view === mapHomeView && moreDestination);
       item.classList.toggle('active', active);
       if (active) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
@@ -96,7 +98,13 @@
       'runner-more':'MORE',
       'player-story':'TIME REPORT',
       'player-dice':'IMPACT ASSESSMENT',
-      'player-more':'MORE'
+      'player-more':'MORE',
+      'reference':'RULES REFERENCE',
+      'data-backup':'DATA BACKUP',
+      'about':'ABOUT',
+      'runner-encounter':'ENCOUNTER TRACKER',
+      'player-requisition':'RDU ARMORY',
+      'player-shops':'SHOPS'
     };
     if(name==='cases')brandTitles.cases=activeMode==='player'?'SOLO CASE FILES':'CASE FILE';
     if(name==='campaign')brandTitles.campaign='EVENTS';
@@ -113,6 +121,7 @@
     if(name==='cases'){
       window.dispatchEvent(new CustomEvent('br:case-workspace-mode',{detail:{mode:activeMode==='player'?'solo':'runner'}}));
     }
+    window.dispatchEvent(new CustomEvent('br:view-shown',{detail:{view:name,mode:activeMode}}));
     // Every route into the map (including a remembered Player view) activates
     // its loader only after the hidden section has become measurable.
     if(name==='player-city-map'){
@@ -438,7 +447,7 @@
     saveRunnerNpcFiles();createRunnerNpcDialog?.close();renderRunnerNpcFiles();
   });
   renderRunnerNpcFiles();
-  const requisitionDialog=document.getElementById('requisitionDialog'),shopsDialog=document.getElementById('shopsDialog');
+  const requisitionItemsHost=document.getElementById('requisitionItems'),shopsDirectoryHost=document.getElementById('shopsDirectory');
   const requisitionItems=[
     {name:'PK-D 5223 Blaster',tier:'STANDARD',location:'LAPD RDU Armory',turnaround:'Instant',cost:1,skill:'Connections'},
     {name:'Police Truncheon',tier:'STANDARD',location:'LAPD RDU Armory',turnaround:'Instant',cost:1,skill:'Connections'},
@@ -499,10 +508,8 @@
       section.append(heading,location,description,tableWrap);host.append(section);
     });
   }
-  document.getElementById('openRequisition')?.addEventListener('click',()=>{renderRequisition();showDialogWithoutControlFocus(requisitionDialog);});
-  document.getElementById('closeRequisition')?.addEventListener('click',()=>requisitionDialog?.close());
-  document.getElementById('openShops')?.addEventListener('click',()=>{renderShopsDirectory();showDialogWithoutControlFocus(shopsDialog);});
-  document.getElementById('closeShops')?.addEventListener('click',()=>shopsDialog?.close());
+  document.getElementById('openRequisition')?.addEventListener('click',()=>{renderRequisition();showView('player-requisition');});
+  document.getElementById('openShops')?.addEventListener('click',()=>{renderShopsDirectory();showView('player-shops');});
 
 
   // Persistent four-Shift clock.
