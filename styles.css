@@ -10630,3 +10630,101 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
  background:rgba(88,35,33,.14)!important;
  text-align:center!important;
 }
+
+
+/* BUILD 0.5.598 — edge-to-edge section tabs and animated folder rail collapse. */
+.case-detail-overlay-solo .case-folder-tabs-away{
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-areas:"head" "sheet"!important;
+ transition:grid-template-columns .26s ease, gap .26s ease;
+}
+.case-detail-overlay-solo .case-folder-shell{
+ transition:grid-template-columns .26s ease;
+}
+.case-detail-overlay-solo .case-folder-tabs-away>.case-folder-tabs{
+ display:none!important;
+}
+.case-detail-overlay-solo .case-folder-tabs-away>.case-folder-sheet{
+ grid-column:1!important;
+ width:100%!important;
+ max-width:100%!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs),
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs){
+ border-top:1px solid var(--folder-sheet-outline,rgba(135,233,243,.3))!important;
+ border-left:1px solid var(--folder-sheet-outline,rgba(135,233,243,.3))!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs)>.case-folder-sheet-body,
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs)>.case-folder-sheet-body{
+ padding:0!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs) .case-location-tabs-wrap{
+ margin:0!important;
+ padding:0 8px 8px!important;
+ border-bottom:1px solid rgba(135,233,243,.24);
+ background:linear-gradient(145deg,rgba(31,46,53,.99),rgba(17,28,34,.99));
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs) .case-location-tabs{
+ padding:0 22px 2px 0!important;
+ margin:0!important;
+ border:0!important;
+ background:transparent!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs) .case-location-tabs .case-scene-choice{
+ min-height:42px!important;
+ border-radius:0!important;
+ border:0!important;
+ border-bottom:2px solid rgba(135,233,243,.3)!important;
+ background:rgba(5,13,17,.48)!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs) .case-location-tabs .case-scene-choice.active{
+ background:rgba(25,83,91,.58)!important;
+ border-bottom-color:#59d0d8!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs) .case-view-map-button{
+ margin:9px 10px 12px!important;
+ width:calc(100% - 20px)!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs) .case-field-tasks{
+ margin:0 10px 12px!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs) .case-active-scene{
+ margin:10px!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs) .case-last-chance,
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs) .case-back-to-locations{
+ margin-left:10px!important;
+ margin-right:10px!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs) .case-resource-panel{
+ margin:0!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs) .case-resource-tabs{
+ margin:0!important;
+ padding:0 8px 8px!important;
+ border-bottom:1px solid rgba(110,159,195,.3);
+ background:linear-gradient(145deg,rgba(31,46,53,.99),rgba(17,28,34,.99));
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs) .case-resource-tab{
+ border-radius:0!important;
+ border:0!important;
+ border-bottom:2px solid rgba(110,159,195,.34)!important;
+ background:rgba(5,13,17,.48)!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs) .case-resource-tab.is-active{
+ border-bottom-color:#79b1d5!important;
+ background:rgba(48,83,108,.58)!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs) .case-resource-detail,
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs) .case-resource-request-log{
+ margin:10px!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .case-detail-overlay-solo .case-folder-shell,
+ .case-detail-overlay-solo .case-folder-tabs-away{transition:none!important}
+}
