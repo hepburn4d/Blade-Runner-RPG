@@ -1226,7 +1226,44 @@ function renderInvestigation(p,c,pr){
  const locationHeading=el('div','case-location-heading');locationHeading.append(el('span','data-label','WHERE WOULD YOU LIKE TO GO?'),el('span','case-location-count',discoveredScenes.length+'/'+scenes.length+' LOCATIONS DISCOVERED'));
  const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'runner',mapMode:'player'}}))});locationHeading.append(mapButton);p.append(locationHeading);
  const nav=el('div','case-scene-choices');
- discoveredScenes.forEach(scene=>{const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i))),riskClass=aware?' risk-known-high':'',b=el('button','case-scene-choice'+(scene.id===pr.activeScene?' active':'')+riskClass);b.type='button';b.append(el('strong','',scene.displayName||scene.name),el('small','',scene.short||scene.overview||'Investigation location'));if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));b.addEventListener('click',()=>{if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){pr.pendingEntry=scene.id;pr.pendingComplication=null;pr.selectedApproach=null;state.progress[c.id]=pr;save();render();return}pr.pendingEntry=null;pr.pendingComplication=null;if(pr.selectedApproach?.sceneId!==scene.id)pr.selectedApproach=null;state.progress[c.id]=pr;recordVisit(pr,scene.name)});nav.append(b)});p.append(nav);renderCaseResources(p,c,pr);renderInvestigationGraph(p,c,pr,false);
+ discoveredScenes.forEach(scene=>{
+  const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i)));
+  const riskClass=aware?' risk-known-high':'';
+  const isActive=pr.activePanel!=='support'&&scene.id===pr.activeScene;
+  const b=el('button','case-scene-choice'+(isActive?' active':'')+riskClass);
+  b.type='button';
+  b.append(el('strong','',scene.displayName||scene.name),el('small','',scene.short||scene.overview||'Investigation location'));
+  if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));
+  else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));
+  b.addEventListener('click',()=>{
+   pr.activePanel='location';
+   if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){
+    pr.pendingEntry=scene.id;pr.pendingComplication=null;pr.selectedApproach=null;
+    state.progress[c.id]=pr;save();render();return;
+   }
+   pr.pendingEntry=null;pr.pendingComplication=null;
+   if(pr.selectedApproach?.sceneId!==scene.id)pr.selectedApproach=null;
+   state.progress[c.id]=pr;recordVisit(pr,scene.name);
+  });
+  nav.append(b);
+ });
+ const supportChoice=el('button','case-scene-choice case-scene-support-choice'+(pr.activePanel==='support'?' active':''));
+ supportChoice.type='button';
+ supportChoice.append(el('strong','','REQUEST INVESTIGATION SUPPORT'),el('small','','LAPD resources · specialist teams · external records'));
+ supportChoice.addEventListener('click',()=>{
+  pr.activePanel='support';state.progress[c.id]=pr;save();render();
+ });
+ nav.append(supportChoice);
+ p.append(nav);
+ if(pr.activePanel==='support'){
+  renderCaseResources(p,c,pr);
+  const back=el('button','outline-button case-resource-back','BACK TO LOCATIONS');
+  back.type='button';
+  back.addEventListener('click',()=>{pr.activePanel='location';state.progress[c.id]=pr;save();render()});
+  p.append(back);
+  return;
+ }
+ renderInvestigationGraph(p,c,pr,false);
  if(pr.pendingEntry){const target=scenes.find(x=>x.id===pr.pendingEntry);if(target){
   const gate=el('section','case-entry-gate');gate.append(el('span','data-label','LOCATION APPROACH'),el('h3','',target.displayName||target.name));
   para(gate,target.riskReason||'Choose how the team will reach and enter this location.');
@@ -1518,7 +1555,7 @@ window.addEventListener('br:case-map-open-scene',event=>{
  const pr=state.progress[c.id]||(state.progress[c.id]={found:[],visited:[],sceneResults:{}});
  const unlocked=pr.unlockedScenes||(pr.unlockedScenes=(c.initialSceneIds||[]));
  if(!unlocked.includes(scene.id))return;
- pr.activeScene=scene.id;
+ pr.activeScene=scene.id;pr.activePanel='location';
  if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){
   pr.pendingEntry=scene.id;pr.pendingComplication=null;pr.selectedApproach=null;
   state.progress[c.id]=pr;save();render();return;
