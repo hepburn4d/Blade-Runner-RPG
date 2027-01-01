@@ -1,4 +1,4 @@
-/* BUILD 0.5.571 — route contextual info buttons to the matching reference entry. */
+/* BUILD 0.5.572 — keep contextual reference scrolling inside the results panel. */
 (() => {
   'use strict';
   // Player-facing Core Rulebook reference data and presentation.
@@ -220,7 +220,10 @@
       requestAnimationFrame(()=>{
         const target=[...referenceResults.querySelectorAll('.player-reference-entry')]
           .find(article=>article.dataset.referenceCategory===selectedEntry.category&&article.dataset.referenceTopic===selectedEntry.topic);
-        target?.scrollIntoView({behavior:'smooth',block:'start'});
+        if(target){
+          const targetTop=target.getBoundingClientRect().top-referenceResults.getBoundingClientRect().top+referenceResults.scrollTop;
+          referenceResults.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'});
+        }
       });
     }
   }
