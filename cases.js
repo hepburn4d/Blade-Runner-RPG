@@ -1,4 +1,4 @@
-/* BUILD 0.5.448 — render GM full graph and Player discovered graph. */
+/* BUILD 0.5.449 — connect resource findings to case locations. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1',RUNNER_MAP_INDEX_KEY='br-runner-case-map-index-v1';
@@ -783,7 +783,20 @@ function renderCaseResources(parent,c,pr){
    }else if(req.status==='complete'){
     para(item,'The requested support or records are now available. Record what the investigators learn below; findings are not automatically treated as clues.');
     const notes=el('textarea','case-resource-findings');notes.rows=3;notes.placeholder='Record the report, result or information received…';notes.value=req.findings||'';
-    const saveNotes=el('button','text-button','SAVE RESOURCE FINDINGS');saveNotes.type='button';saveNotes.addEventListener('click',()=>{req.findings=notes.value.trim();req.findingsUpdatedAt=new Date().toISOString();state.progress[c.id]=pr;save();saveNotes.textContent='FINDINGS SAVED'});item.append(notes,saveNotes);
+    const relatedLabel=el('label','case-resource-field-label','LINK FINDING TO A CASE LOCATION');
+    const related=el('select','case-resource-related-scene');
+    const none=el('option','','NO LOCATION LINK');none.value='';related.append(none);
+    const unlockedIds=new Set(pr.unlockedScenes||c.initialSceneIds||[]);
+    (c.scenes||[]).filter(scene=>unlockedIds.has(scene.id)||runnerMode).forEach(scene=>{
+      const option=el('option','',scene.displayName||scene.name);option.value=scene.id;related.append(option);
+    });
+    related.value=req.relatedSceneId||'';
+    relatedLabel.append(related);
+    const saveNotes=el('button','text-button','SAVE RESOURCE FINDINGS');saveNotes.type='button';saveNotes.addEventListener('click',()=>{
+      req.findings=notes.value.trim();req.relatedSceneId=related.value||'';req.findingsUpdatedAt=new Date().toISOString();
+      state.progress[c.id]=pr;save();saveNotes.textContent='FINDINGS SAVED';renderInvestigationGraph(p,c,pr,state.mode==='runner');
+    });
+    item.append(notes,relatedLabel,saveNotes);
    }else if(req.status==='failed'&&req.failureNote)para(item,req.failureNote);
    requests.append(item);
   });
