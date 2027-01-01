@@ -7721,22 +7721,49 @@ body.br-dialog-scroll-locked{
 }
 
 
-/* BUILD 0.5.507 — tighten the More-tool headers and standardise their close controls. */
-#playerReferenceDialog.lapd-standard-dialog .lapd-standard-shell,
-.app-backup-dialog.lapd-standard-dialog .app-backup-frame,
+/* BUILD 0.5.508 — remove the empty More-dialog header row and align close controls to one inset. */
+.lapd-standard-dialog .lapd-standard-shell,
 #runnerEncounterDialog.lapd-standard-dialog .encounter-frame{
-  padding-top:8px!important;
+  position:relative;
+  padding-top:12px!important;
+}
+.lapd-standard-dialog .lapd-dialog-header-compact{
+  position:absolute!important;
+  top:12px!important;
+  right:12px!important;
+  z-index:30;
+  box-sizing:border-box;
+  display:flex;
+  width:38px;
+  height:38px;
+  min-height:38px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  align-items:center;
+  justify-content:center;
 }
 .lapd-standard-dialog .lapd-dialog-header-compact .lapd-dialog-close{
   box-sizing:border-box!important;
-  flex:0 0 30px!important;
-  width:30px!important;
-  min-width:30px!important;
-  height:30px!important;
-  min-height:30px!important;
+  flex:0 0 38px!important;
+  width:38px!important;
+  min-width:38px!important;
+  height:38px!important;
+  min-height:38px!important;
+  margin:0!important;
   padding:0!important;
-  font:400 19px/1 Arial,sans-serif!important;
+  transform:none!important;
+  font:400 22px/1 Arial,sans-serif!important;
 }
-#runnerNpcDialog .lapd-dialog-header-compact .lapd-dialog-close{
-  transform:translateY(5px);
+.lapd-standard-dialog .lapd-dialog-title{
+  margin-top:0!important;
+  padding-right:52px!important;
+}
+#runnerEncounterDialog.lapd-standard-dialog .encounter-title-row{
+  padding-right:52px;
+}
+@media(max-width:650px){
+  #runnerEncounterDialog.lapd-standard-dialog .encounter-frame{
+    padding-top:12px!important;
+  }
 }
