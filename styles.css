@@ -5973,7 +5973,12 @@ body.case-file-open{overflow:hidden;overscroll-behavior:none}
 /* BUILD 0.5.420 — keep the case overlay below the mode switch and preserve it across player view. */
 .case-detail-overlay{top:calc(env(safe-area-inset-top) + 76px)!important;}
 html[data-mode="player"] body.case-file-open{overflow:auto;overscroll-behavior:auto;}
-html[data-mode="player"] .case-detail-overlay{display:none!important;}
+html[data-mode="player"] .case-detail-overlay{
+  display:block!important;
+  top:calc(env(safe-area-inset-top) + 76px)!important;
+  bottom:calc(82px + env(safe-area-inset-bottom))!important;
+  max-height:none!important;
+}
 html[data-mode="runner"] body.case-file-open{overflow:hidden;overscroll-behavior:none;}
 
 
@@ -9280,3 +9285,19 @@ body.br-dialog-scroll-locked{
 }
 .city-map-case-context-toggle[hidden]{display:none!important}
 .city-map-case-context-toggle:focus-visible{outline:1px solid #ffc078;outline-offset:2px}
+
+
+/* BUILD 0.5.561 — render Player Solo Case detail panels above the persistent footer. */
+html[data-mode="player"] #view-cases .case-detail-overlay{
+  display:block!important;
+  position:fixed!important;
+  top:calc(env(safe-area-inset-top) + 76px)!important;
+  right:0!important;
+  bottom:calc(82px + env(safe-area-inset-bottom))!important;
+  left:0!important;
+  width:100%!important;
+  max-height:none!important;
+  height:auto!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;
+}
