@@ -9460,3 +9460,37 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
  .gm-location-card{padding:10px}
 }
 @media(prefers-reduced-motion:reduce){.gm-case-library-card{transition:none}}
+
+
+/* BUILD 0.5.567 — allow Game Runner location headers to grow with their content. */
+#view-runner-locations .runner-location-card-top{
+  height:auto!important;
+  min-height:58px!important;
+  align-items:center;
+  padding:5px 0!important;
+}
+#view-runner-locations .runner-location-card-details{
+  align-content:start;
+  gap:4px;
+}
+#view-runner-locations .runner-location-card h2{
+  line-height:1.08;
+  overflow-wrap:anywhere;
+}
+#view-runner-locations .runner-location-card .data-label{
+  display:block;
+  line-height:1.25;
+  white-space:normal;
+}
+#view-runner-locations .runner-location-card-subline,
+#view-runner-locations .runner-location-card-subline>span{
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.3;
+}
+#view-runner-locations .runner-location-card-top[aria-expanded="true"]{
+  height:auto!important;
+  min-height:58px!important;
+  padding:5px 0!important;
+}
