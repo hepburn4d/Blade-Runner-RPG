@@ -1,10 +1,10 @@
-/* BUILD 0.5.484 — whole-app backup and validated restore. */
+/* BUILD 0.5.507 — whole-app backup and validated restore. */
 (() => {
   'use strict';
 
   const FORMAT = 'blade-runner-rpg-backup';
   const SCHEMA_VERSION = 1;
-  const APP_VERSION = '0.5.484';
+  const APP_VERSION = '0.5.507';
   const PREFIX = 'br-';
   const MAX_FILE_BYTES = 25 * 1024 * 1024;
   const MAX_ENTRIES = 2000;
