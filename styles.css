@@ -8798,3 +8798,189 @@ body.br-dialog-scroll-locked{
 .case-resource-map-link[hidden]{display:none!important}
 
 /* BUILD 0.5.536 — final Stage 3 resource and location finder styling. */
+
+
+/* BUILD 0.5.540 — investigation graph, route audit and case evidence annotations. */
+.case-investigation-graph{
+  margin:16px 0;
+  border:1px solid var(--line-soft);
+  border-left:2px solid rgba(242,138,53,.72);
+  background:linear-gradient(145deg,rgba(54,37,24,.20),rgba(6,10,12,.88) 58%);
+}
+.case-graph-heading{
+  padding:13px 13px 11px;
+  border-bottom:1px solid var(--line-soft);
+}
+.case-graph-heading h3{
+  margin:5px 0 5px;
+  color:var(--text);
+  font:500 20px/1.05 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.5px;
+}
+.case-graph-heading p{
+  margin:0;
+  color:var(--muted);
+  font:300 11px/1.45 Barlow,Arial,sans-serif;
+}
+.case-graph-details{width:100%}
+.case-graph-summary{
+  min-height:43px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:9px 12px;
+  color:#e9d0b5;
+  list-style:none;
+  cursor:pointer;
+  font:600 10px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.15px;
+}
+.case-graph-summary::-webkit-details-marker{display:none}
+.case-graph-summary:after{content:"+";font:400 19px/1 'Barlow Condensed',Arial,sans-serif;color:#f0a45e}
+.case-graph-details[open]>.case-graph-summary:after{content:"−"}
+.case-graph-summary span{
+  margin-left:auto;
+  color:var(--muted);
+  font:500 8px/1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.75px;
+  text-align:right;
+}
+.case-graph-body{
+  display:grid;
+  gap:11px;
+  padding:10px;
+  border-top:1px solid var(--line-soft);
+}
+.case-graph-lane{
+  min-width:0;
+  padding:9px;
+  border:1px solid rgba(135,233,243,.13);
+  background:rgba(3,7,9,.34);
+}
+.case-graph-lane-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:0 0 7px;
+  padding-bottom:6px;
+  border-bottom:1px solid var(--line-soft);
+  color:#cbd9d6;
+  font:600 9px/1.1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.05px;
+  text-transform:uppercase;
+}
+.case-graph-lane-heading span{color:var(--secondary);font-variant-numeric:tabular-nums}
+.case-graph-node-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+}
+.case-graph-node{
+  min-width:0;
+  padding:8px;
+  border:1px solid rgba(135,233,243,.12);
+  background:rgba(9,16,18,.84);
+  overflow-wrap:anywhere;
+}
+.case-graph-node>strong{
+  display:block;
+  color:#e6e7df;
+  font:600 11px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.45px;
+}
+.case-graph-node>small{
+  display:block;
+  margin-top:5px;
+  color:#95b0ad;
+  font:500 8px/1.35 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.65px;
+}
+.case-graph-route-status{color:#e8a66c!important}
+.case-graph-node-location{border-left:2px solid rgba(242,138,53,.65)}
+.case-graph-node-clue{border-left:2px solid rgba(135,233,243,.48)}
+.case-graph-node-person{border-left:2px solid rgba(169,183,174,.48)}
+.case-graph-node-resource{border-left:2px solid rgba(152,181,201,.48)}
+.case-graph-node-event{border-left:2px solid rgba(207,119,105,.55)}
+.case-graph-node-case{border-left:2px solid rgba(212,190,138,.55)}
+.case-graph-node>p{
+  margin:6px 0 0;
+  color:#aab5b1;
+  font:300 10px/1.4 Barlow,Arial,sans-serif;
+}
+.case-graph-node .text-button{
+  display:block;
+  min-height:26px;
+  margin:6px 0 0;
+  padding:5px 0 0;
+  color:#f0ad70;
+  font:600 8px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.75px;
+  text-align:left;
+}
+.case-graph-red-herring,
+.case-graph-misdirection{
+  display:block;
+  margin-top:6px;
+  color:#dc958b;
+  font:600 8px/1.3 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.55px;
+}
+.case-graph-misdirection{color:#e5b678}
+.case-graph-connections{
+  padding:9px;
+  border:1px solid rgba(242,138,53,.23);
+  background:rgba(42,26,16,.20);
+}
+.case-graph-edge{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  gap:6px;
+  padding:7px 0;
+  border-bottom:1px solid rgba(135,233,243,.10);
+}
+.case-graph-edge:last-child{border-bottom:0}
+.case-graph-edge-from,
+.case-graph-edge-to{
+  min-width:0;
+  color:#d4dfd9;
+  font:600 9px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.35px;
+  overflow-wrap:anywhere;
+}
+.case-graph-edge-to{text-align:right}
+.case-graph-edge-relation{
+  max-width:112px;
+  padding:3px 5px;
+  border:1px solid rgba(242,138,53,.24);
+  color:#e3a46d;
+  font:600 7px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.45px;
+  text-align:center;
+}
+.case-graph-edge-detail{
+  grid-column:1/-1;
+  color:#8f9f9c;
+  font:300 9px/1.35 Barlow,Arial,sans-serif;
+}
+.case-graph-review{
+  padding:9px;
+  border:1px solid rgba(208,145,104,.26);
+  background:rgba(79,47,24,.15);
+}
+.case-graph-review>p{
+  margin:5px 0;
+  color:#b8b6ab;
+  font:300 10px/1.4 Barlow,Arial,sans-serif;
+}
+.case-graph-route-review{border-color:rgba(242,138,53,.35)}
+.case-graph-route-review .case-graph-lane-heading{color:#edae73}
+@media(max-width:390px){
+  .case-graph-body{padding:7px;gap:8px}
+  .case-graph-node-list{grid-template-columns:1fr}
+  .case-graph-edge{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px}
+  .case-graph-edge-relation{max-width:88px;font-size:6.5px}
+  .case-graph-edge-from,.case-graph-edge-to{font-size:8px}
+}
