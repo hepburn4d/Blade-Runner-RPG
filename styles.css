@@ -9144,3 +9144,115 @@ body.br-dialog-scroll-locked{
 /* BUILD 0.5.554 — keep More destination views hidden until they are active. */
 .view.more-content-page{display:none}
 .view.more-content-page.active{display:grid}
+
+
+/* BUILD 0.5.555 — restore the full-page Rules Reference disclosure control. */
+.more-reference-shell .reference-filter-toggle{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:44px!important;
+  height:44px!important;
+  margin:0!important;
+  padding:0 13px!important;
+  border:1px solid var(--line-soft)!important;
+  border-radius:0!important;
+  background:linear-gradient(90deg,rgba(135,233,243,.075),rgba(0,0,0,.22))!important;
+  color:var(--secondary)!important;
+  box-shadow:none!important;
+  text-align:left!important;
+  font:600 11px/1 'Barlow Condensed',Arial,sans-serif!important;
+  letter-spacing:1.35px!important;
+  text-transform:uppercase;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .18s ease,background .18s ease,color .18s ease!important;
+}
+.more-reference-shell .reference-filter-toggle-label{
+  display:inline-flex!important;
+  flex:1 1 auto!important;
+  align-items:center!important;
+  min-width:0!important;
+  gap:10px!important;
+  margin:0!important;
+  color:inherit!important;
+  font:inherit!important;
+  letter-spacing:inherit!important;
+  line-height:1!important;
+  text-transform:inherit!important;
+}
+.more-reference-shell .reference-filter-toggle-label>span{
+  min-width:0;
+  display:block;
+  white-space:nowrap;
+}
+.more-reference-shell .reference-filter-toggle-icon{
+  display:block!important;
+  flex:0 0 18px!important;
+  width:18px!important;
+  height:18px!important;
+  margin:0!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.35!important;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.more-reference-shell .reference-filter-toggle-icon circle{
+  fill:#0a1115!important;
+}
+.more-reference-shell .reference-filter-toggle-chevron{
+  box-sizing:border-box!important;
+  display:block!important;
+  flex:0 0 9px!important;
+  width:9px!important;
+  height:9px!important;
+  margin:0 2px 4px 0!important;
+  padding:0!important;
+  border:0!important;
+  border-right:1.5px solid currentColor!important;
+  border-bottom:1.5px solid currentColor!important;
+  border-radius:0!important;
+  background:transparent!important;
+  transform:rotate(45deg);
+  transition:transform .18s ease!important;
+}
+.more-reference-shell .reference-filter-toggle[aria-expanded="true"]{
+  border-color:var(--accent)!important;
+  background:linear-gradient(90deg,rgba(135,233,243,.13),rgba(0,0,0,.28))!important;
+  color:var(--accent)!important;
+}
+.more-reference-shell .reference-filter-toggle[aria-expanded="true"] .reference-filter-toggle-chevron{
+  margin:4px 2px 0 0!important;
+  transform:rotate(225deg);
+}
+.more-reference-shell .reference-filter-toggle:focus-visible{
+  outline:1px solid var(--accent)!important;
+  outline-offset:2px;
+}
+.more-reference-shell .reference-controls-panel{
+  display:grid;
+  gap:10px;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:12px;
+  border:1px solid var(--line-soft);
+  border-top:0;
+  background:rgba(4,8,10,.62);
+}
+.more-reference-shell .reference-controls-panel[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  .more-reference-shell .reference-filter-toggle,
+  .more-reference-shell .reference-filter-toggle-chevron{transition:none!important}
+}
+@media(max-width:430px){
+  .more-reference-shell .reference-filter-toggle{min-height:46px!important;height:46px!important;padding:0 11px!important}
+  .more-reference-shell .reference-filter-toggle-label{gap:9px!important}
+}
