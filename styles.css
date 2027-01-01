@@ -8406,3 +8406,149 @@ body.br-dialog-scroll-locked{
   -webkit-mask-composite:source-in;
   mask-composite:intersect;
 }
+
+
+/* BUILD 0.5.532 — amber case overlays on the Player city map. */
+#view-player-city-map .city-map-case-layer{
+  position:absolute;
+  z-index:4;
+  left:50%;
+  top:50%;
+  display:block;
+  max-width:none;
+  overflow:visible;
+  pointer-events:none;
+  user-select:none;
+}
+.city-map-case-marker{pointer-events:all;cursor:pointer;outline:none;touch-action:manipulation}
+.city-map-case-marker-halo{
+  fill:rgba(242,138,53,.18);
+  stroke:rgba(255,169,83,.92);
+  stroke-width:2.4;
+  vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 5px rgba(245,139,49,.85));
+}
+.city-map-case-marker-dot{
+  fill:#f28a35;
+  stroke:#321a0b;
+  stroke-width:1.5;
+  vector-effect:non-scaling-stroke;
+}
+.city-map-case-marker.is-visited .city-map-case-marker-dot{fill:#b96a32}
+.city-map-case-marker.is-active .city-map-case-marker-halo{
+  stroke:#ffe0a8;
+  stroke-width:3.2;
+  fill:rgba(255,181,91,.28);
+}
+.city-map-case-marker-count{
+  fill:#fff0d5;
+  stroke:#28180c;
+  stroke-width:2.5;
+  paint-order:stroke;
+  font:700 11px 'Barlow Condensed',Arial,sans-serif;
+  text-anchor:middle;
+  dominant-baseline:middle;
+  pointer-events:none;
+}
+.city-map-case-context{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px 8px;
+  margin:5px 0 0;
+  color:#f3ad68;
+  font:500 9px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1px;
+}
+.city-map-case-context[hidden]{display:none!important}
+.city-map-case-context>span{color:#c6a27d}
+.city-map-case-context>strong{
+  min-width:0;
+  color:#ffca8e;
+  font-size:10px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.city-map-case-context>small{color:#d7b28a;font-size:8px;letter-spacing:.8px}
+.city-map-case-context>button{
+  min-height:24px;
+  padding:3px 7px;
+  border:1px solid rgba(242,138,53,.5);
+  background:rgba(12,10,8,.88);
+  color:#ffc17f;
+  font:600 8px 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1px;
+}
+.city-map-case-location{
+  padding:10px 10px 11px;
+  border-bottom:1px solid rgba(242,138,53,.2);
+  background:linear-gradient(110deg,rgba(80,43,19,.12),transparent 70%);
+}
+.city-map-case-location:last-child{border-bottom:0}
+.city-map-case-location-heading{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+}
+.city-map-case-location-heading strong{
+  color:#f3e8da;
+  font:600 12px/1.25 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.7px;
+}
+.city-map-case-location-status{
+  flex:0 0 auto;
+  padding:3px 5px;
+  border:1px solid rgba(242,138,53,.48);
+  color:#ffbf7d;
+  font:600 8px/1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.8px;
+}
+.city-map-case-location-status.is-visited{
+  border-color:rgba(135,233,243,.38);
+  color:#a7e2e6;
+}
+.city-map-case-location-sector{
+  margin:4px 0 6px;
+  color:#d49b65;
+  font:500 8px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.city-map-case-location-short{
+  margin:0 0 5px;
+  color:#e6d6c7;
+  font:400 11px/1.35 Georgia,serif;
+}
+.city-map-case-location-overview{
+  margin:0 0 7px;
+  color:#aab3b2;
+  font:300 10px/1.4 Barlow,Arial,sans-serif;
+}
+.city-map-case-location-precision{
+  display:block;
+  margin:0 0 7px;
+  color:#b7a08b;
+  font:500 8px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.8px;
+}
+.city-map-case-open{
+  width:100%;
+  min-height:36px;
+  margin-top:3px;
+  border-color:rgba(242,138,53,.58)!important;
+  color:#ffc17f!important;
+  background:rgba(47,28,14,.62)!important;
+  font:600 9px 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.15px;
+}
+.city-map-case-open:active{background:rgba(82,46,21,.8)!important}
+.case-location-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.case-view-map-button{min-height:34px;padding:6px 9px;white-space:nowrap;font-size:9px}
+@media(max-width:420px){
+  .city-map-case-context{gap:4px 6px}
+  .city-map-case-context>strong{max-width:190px}
+  .city-map-case-location{padding:9px 8px}
+  .city-map-case-location-overview{font-size:9px}
+}
