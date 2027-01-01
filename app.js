@@ -1,4 +1,4 @@
-/* BUILD 0.5.561 — stabilise Solo Case Files navigation and Player footer. */
+/* BUILD 0.5.562 — clear More navigation highlight on destination and simplify case header. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -81,11 +81,8 @@
       view.setAttribute('aria-hidden', active ? 'false' : 'true');
     });
     navItems.forEach(item => {
-      const mapHomeView=activeMode==='player'?'player-more':'runner-more';
-      const moreDestination=['player-city-map','cases','campaign','reference','data-backup','about','runner-encounter','player-requisition','player-shops'].includes(name);
       const active = item.dataset.view === name
-        || (item.dataset.view === 'player-profile' && ['player-profile','player-stats','player-gear','player-status'].includes(name))
-        || (activeMode === 'player' && item.dataset.view === mapHomeView && moreDestination);
+        || (item.dataset.view === 'player-profile' && ['player-profile','player-stats','player-gear','player-status'].includes(name));
       item.classList.toggle('active', active);
       if (active) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
