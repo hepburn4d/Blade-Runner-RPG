@@ -8117,3 +8117,50 @@ body.br-dialog-scroll-locked{
 @media(prefers-reduced-motion:reduce){
   .injury-record .death-save-button{animation:none!important}
 }
+
+
+/* BUILD 0.5.520 — slow directional route movement and a restrained CRT raster sweep. */
+.city-map-route-line{
+  stroke-dasharray:8 5.8;
+  stroke-dashoffset:0;
+  animation:city-map-route-flow 4s linear infinite;
+}
+@keyframes city-map-route-flow{
+  to{stroke-dashoffset:-13.8px}
+}
+.city-map-scanline{
+  overflow:hidden;
+}
+.city-map-scanline::after{
+  content:"";
+  position:absolute;
+  top:-20%;
+  left:0;
+  right:0;
+  height:20%;
+  display:block;
+  pointer-events:none;
+  opacity:.58;
+  background:linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(135,233,243,.012) 39%,
+    rgba(135,233,243,.045) 47%,
+    rgba(194,250,255,.17) 50%,
+    rgba(135,233,243,.045) 53%,
+    rgba(135,233,243,.012) 61%,
+    transparent 100%
+  );
+  mix-blend-mode:screen;
+  animation:city-map-raster-sweep 9.5s linear infinite;
+}
+@keyframes city-map-raster-sweep{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(0,600%,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .city-map-route-line,
+  .city-map-scanline::after{
+    animation:none!important;
+  }
+}
