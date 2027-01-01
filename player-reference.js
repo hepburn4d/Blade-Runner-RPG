@@ -195,7 +195,7 @@
     referenceControlsToggle.setAttribute('aria-label',expanded?'Collapse filters and search':'Expand filters and search');
   }
   function normalizeReferenceTopic(value){
-    return String(value||'').trim().toLowerCase().replace(/[–—]/g,'-').replace(/\\s+/g,' ');
+    return String(value||'').trim().toLowerCase().replace(/[–—]/g,'-').replace(/\s+/g,' ');
   }
   function openPlayerReference(category,topic=null){
     if(!referenceView)return;
