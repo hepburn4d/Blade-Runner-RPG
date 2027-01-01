@@ -1,4 +1,4 @@
-/* BUILD 0.5.532 — Player map routing from Solo case files. */
+/* BUILD 0.5.533 — finalise Player map and case workspace handoff. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
