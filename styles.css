@@ -8782,3 +8782,17 @@ body.br-dialog-scroll-locked{
   .case-resource-request{padding:8px}
   .city-map-location-filter{font-size:8px;letter-spacing:.45px}
 }
+
+.case-resource-map-link{
+  display:block;
+  width:100%;
+  min-height:33px;
+  margin:5px 0 2px;
+  padding:7px 8px;
+  border:1px solid rgba(135,233,243,.35);
+  color:#a9e3e6;
+  font:600 9px 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1px;
+  text-align:center;
+}
+.case-resource-map-link[hidden]{display:none!important}
