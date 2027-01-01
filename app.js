@@ -1327,6 +1327,12 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
   const rollKey='br-player-roll-history';
   let rollHistory=[];try{rollHistory=JSON.parse(BRStorage.getItem(rollKey)||'[]')}catch(_){rollHistory=[]}
   let activeRoll=null;
+  let rollTerminalInterval=null,rollTerminalTimeout=null;
+  function clearRollTerminalAnimation(){
+    if(rollTerminalInterval!==null)window.clearInterval(rollTerminalInterval);
+    if(rollTerminalTimeout!==null)window.clearTimeout(rollTerminalTimeout);
+    rollTerminalInterval=null;rollTerminalTimeout=null;
+  }
   const rollSkill=document.getElementById('rollSkill'),rollModifier=document.getElementById('rollModifier'),rollPreview=document.getElementById('rollPoolPreview'),rollResult=document.getElementById('rollResult'),pushButton=document.getElementById('pushDice');
   const rollName=s=>s.replace(/\b\w/g,c=>c.toUpperCase());
   function poolRatings(){
@@ -1384,17 +1390,25 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
     {name:"LUCKY",effect:"A fortunate break removes one minor obstacle or complication from this scene, as agreed with the Game Runner."},
   ];
   function isGeneralCriticalRewardEligible(){return !!activeRoll&&!['close combat','firearms'].includes(activeRoll.skill)}
-  function renderRollResult(){
+  function renderRollResult(animate=false){
     if(!activeRoll||!rollResult)return;
+    clearRollTerminalAnimation();
     rollResult.hidden=false;
     rollResult.replaceChildren();
-    const totalSuccesses=successes(activeRoll.dice),generalCritical=isGeneralCriticalRewardEligible()&&totalSuccesses>=2;const title=document.createElement('strong');title.className='roll-total'+(generalCritical?' roll-total-critical':'');title.textContent=totalSuccesses+' SUCCESS'+(totalSuccesses===1?'':'ES')+(generalCritical?' · CRITICAL SUCCESS':'');
-    const dice=document.createElement('div');dice.className='roll-dice';
+    const totalSuccesses=successes(activeRoll.dice),generalCritical=isGeneralCriticalRewardEligible()&&totalSuccesses>=2;
+    const title=document.createElement('strong');title.className='roll-total roll-crt-summary'+(generalCritical?' roll-total-critical':'');
+    title.setAttribute('aria-label',totalSuccesses+' success'+(totalSuccesses===1?'':'es')+(generalCritical?', critical success':''));
+    const summaryCount=document.createElement('span');summaryCount.className='roll-crt-count';summaryCount.textContent=String(totalSuccesses);
+    const summaryLabel=document.createElement('span');summaryLabel.className='roll-crt-summary-label';summaryLabel.textContent=totalSuccesses===1?'SUCCESS':'SUCCESSES';
+    title.append(summaryCount,summaryLabel);
+    if(generalCritical){const critical=document.createElement('span');critical.className='roll-crt-critical';critical.textContent='CRITICAL';title.append(critical);}
+    const dice=document.createElement('div');dice.className='roll-dice roll-crt-dice';
+    const canSelectRollDice=activeRoll.canPush&&activeRoll.pushes<activeRoll.maxPushes;
     activeRoll.dice.forEach((d,index)=>{
       const chip=document.createElement('button');
       chip.type='button';
-      chip.className='roll-die die-d'+d.sides+(d.value===1?' is-one':d.value>=6?' is-success':'')+(d.selected?' is-selected':'');
-      chip.disabled=d.value===1||!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes;
+      chip.className='roll-die roll-crt-die die-d'+d.sides+(d.value===1?' is-one':d.value>=6?' is-success':'')+(d.selected?' is-selected':'');
+      chip.disabled=animate||d.value===1||!canSelectRollDice;
       chip.setAttribute('aria-pressed',String(!!d.selected));
       chip.setAttribute('aria-label','D'+d.sides+' showing '+d.value+(d.value===1?', locked and cannot be pushed':d.selected?', selected to push':', select to push'));
       chip.title=d.value===1?'A 1 cannot be rerolled when pushing.':d.selected?'Selected for the next push.':'Select this die to reroll when pushing.';
@@ -1403,8 +1417,9 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
         d.selected=!d.selected;
         renderRollResult();
       });
-      const value=document.createElement('strong');value.textContent=String(d.value);
-      chip.append(value);
+      const dieType=document.createElement('span');dieType.className='roll-crt-die-type';dieType.textContent='D'+d.sides;
+      const value=document.createElement('strong');value.className='roll-crt-die-value';value.textContent=String(d.value);
+      chip.append(dieType,value);
       if(d.value===1||d.value>=6){
         const symbol=document.createElement('span');
         symbol.className='roll-symbol '+(d.value===1?'roll-symbol-unicorn':d.value>=10?'roll-symbol-eye roll-symbol-double':'roll-symbol-eye');
@@ -1420,8 +1435,44 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
       }
       dice.append(chip);
     });
+    const terminal=document.createElement('section');terminal.className='roll-crt-terminal';terminal.setAttribute('aria-label','LAPD skill roll terminal');
+    const terminalHeader=document.createElement('div');terminalHeader.className='roll-crt-header';
+    const terminalBrand=document.createElement('strong');terminalBrand.className='roll-crt-brand';terminalBrand.textContent='LAPD';
+    const terminalName=document.createElement('span');terminalName.className='roll-crt-name';terminalName.textContent='SKILL ROLL TERMINAL';
+    const terminalUnit=document.createElement('span');terminalUnit.className='roll-crt-unit';terminalUnit.textContent='FIELD SYSTEM / 01';
+    terminalHeader.append(terminalBrand,terminalName,terminalUnit);
+    const screen=document.createElement('div');screen.className='roll-crt-screen';
+    const status=document.createElement('span');status.className='roll-crt-status';status.textContent=animate?'> DECODING FIELD DATA':'> RESULT VERIFIED';
+    const readout=document.createElement('div');readout.className='roll-crt-readout';readout.append(dice,title);
+    const scramble=document.createElement('div');scramble.className='roll-crt-scramble';scramble.hidden=true;scramble.setAttribute('aria-hidden','true');
+    const scrambleText=document.createElement('span');scrambleText.textContent='7F 0A 3C 9D 2B 6E';scramble.append(scrambleText);
+    const terminalFooter=document.createElement('div');terminalFooter.className='roll-crt-footer';
+    const footerHint=document.createElement('span');footerHint.textContent=canSelectRollDice?'SELECT A RESULT TO PUSH':'READOUT LOCKED';
+    const footerSignal=document.createElement('span');footerSignal.className='roll-crt-signal';footerSignal.textContent='SIGNAL STABLE';
+    terminalFooter.append(footerHint,footerSignal);
+    screen.append(status,readout,scramble,terminalFooter);terminal.append(terminalHeader,screen);rollResult.append(terminal);
+    const reduceMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if(animate&&!reduceMotion){
+      const animationRoll=activeRoll;
+      screen.classList.add('is-processing');scramble.hidden=false;readout.setAttribute('aria-hidden','true');footerSignal.textContent='SIGNAL LOCKING';
+      const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789·+×/=';
+      const scrambleLength=Math.min(38,Math.max(22,animationRoll.dice.length*8));
+      const updateScramble=()=>{scrambleText.textContent=Array.from({length:scrambleLength},()=>alphabet[Math.floor(Math.random()*alphabet.length)]).join(' ');};
+      updateScramble();rollTerminalInterval=window.setInterval(updateScramble,48);
+      rollTerminalTimeout=window.setTimeout(()=>{
+        if(rollTerminalInterval!==null)window.clearInterval(rollTerminalInterval);
+        rollTerminalInterval=null;rollTerminalTimeout=null;
+        if(activeRoll!==animationRoll)return;
+        screen.classList.remove('is-processing');scramble.hidden=true;readout.removeAttribute('aria-hidden');
+        status.textContent='> RESULT VERIFIED';footerSignal.textContent='SIGNAL STABLE';
+        dice.querySelectorAll('.roll-crt-die').forEach((button,index)=>{
+          const die=animationRoll.dice[index];
+          button.disabled=!die||die.value===1||!animationRoll.canPush||animationRoll.pushes>=animationRoll.maxPushes;
+        });
+      },680);
+    }
     const cost=document.createElement('p');cost.className='roll-cost';cost.textContent=activeRoll.pushes?(activeRoll.costType==='manual'?'Driving push: resolve vehicle consequences with the Game Runner.':'Push cost applied: '+activeRoll.cost+' '+activeRoll.costType+'.'):'';
-    rollResult.append(title,dice,cost);
+    rollResult.append(cost);
     const session=Number(BRStorage.getItem('br-campaign-session')||1);
     const memoryButton=document.createElement('button');memoryButton.type='button';memoryButton.className='outline-button key-memory-use-button';
     memoryButton.textContent='USE KEY MEMORY';
@@ -1434,7 +1485,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
       activeRoll.dice.push({sides,kind:'key-memory',value:dieRoll(sides)});
       activeRoll.keyMemoryUsed=true;activeRoll.criticalReward=null;activeRoll.finalized=false;characterDraft.keyMemoryUsedSession=session;characterDraft.keyMemoryLastUsedAt=usedAt.toISOString();
       recordCampaignEvent('KEY MEMORY','Key Memory invoked after the initial roll; added D'+sides+'. Last used '+usedAt.toLocaleString()+'.',activeCharacterFileId);
-      persistCharacterDraft();refreshKeyMemoryControl();renderRollResult();
+      persistCharacterDraft();refreshKeyMemoryControl();renderRollResult(true);
     });
     const memoryControlRow=document.createElement('div');memoryControlRow.className='key-memory-control-row';
     memoryControlRow.append(pushButton,memoryButton);
@@ -1504,7 +1555,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
     dice=dice.map(d=>({...d,value:dieRoll(d.sides)}));
     const type=p.skill==='driving'?'manual':characterDraft.type==='Replicant'?'stress':(p.attribute==='strength'||p.attribute==='agility'?'damage':'stress');
     activeRoll={skill:p.skill,dice,pushes:0,maxPushes:conditions.shakes?0:(characterDraft.type==='Replicant'?2:1),costType:type,cost:0,attribute:p.attribute,attributeDie:p.attributeDie,skillDie:p.skillDie,canPush:!conditions.shakes,keyMemoryUsed:false,weapon:selectedWeapon?{name:selectedWeaponName,...selectedWeapon,range:selectedRange,outOfRange}:null};
-    renderRollResult();saveRollHistory();refreshKeyMemoryControl();
+    renderRollResult(true);saveRollHistory();refreshKeyMemoryControl();
   }
   function pushActiveRoll(){
     if(!activeRoll||activeRoll.pushes>=activeRoll.maxPushes)return;
@@ -1532,7 +1583,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
       checkStressBreak(before,Number(characterDraft.resolveCurrent));const field=document.querySelector('[data-character="resolveCurrent"]');if(field)field.value=characterDraft.resolveCurrent;
       recordCampaignEvent('KEY MEMORY CONSEQUENCE','Key Memory roll failed after pushing; 1 Resolve lost.',activeCharacterFileId);persistCharacterDraft();refreshPlayerDashboard();refreshSignatureItemUseControl();
     }
-    renderRollResult();saveRollHistory();
+    renderRollResult(true);saveRollHistory();
   }
   const specialtyAdvantages={
     'Martial Arts':{skills:['close combat'],description:'Unarmed close combat'},
