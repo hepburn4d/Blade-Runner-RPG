@@ -6314,37 +6314,44 @@
         [
           "A borrowed maintenance credential",
           "A legacy credential issued to the Replicant supervisor appears beside the pump dispatch. The entry proves that the credential was used, not who operated the terminal.",
-          "Warehouse"
+          "Warehouse",
+          "document"
         ],
         [
           "An accelerated pressure-test record",
           "The sequence was advanced through a contractor maintenance channel without the required inspection sign-off. The routing code can be traced to the service vessel.",
-          "Pump Control Station"
+          "Pump Control Station",
+          "digital"
         ],
         [
           "A contractor movement chit",
           "A crew movement entry sends the missing workers to a maintenance barge, although no authorised receiving crew is listed.",
-          "Protein Farm Shift Office"
+          "Protein Farm Shift Office",
+          "document"
         ],
         [
           "A barge actuator tag",
           "A sealed actuator tag matches the lower works floodgate hardware. The barge carried equipment for a route that was supposed to be closed.",
-          "Maintenance Barge"
+          "Maintenance Barge",
+          "physical"
         ],
         [
           "A floodgate access trace",
           "Fresh cuts and a replaced seal show that the hatch was opened from the service side during the disputed transfer window.",
-          "Floodgate Access"
+          "Floodgate Access",
+          "forensic"
         ],
         [
           "A worker's response pulse",
           "The weak signal repeats beyond a junction in the submerged service tunnel, consistent with someone trapped in the pressure chamber.",
-          "Submerged Service Tunnel"
+          "Submerged Service Tunnel",
+          "recording"
         ],
         [
           "A service repeater code",
           "The survivor's signal is routed through a maintenance repeater whose service code belongs to the lower works. It offers an alternate route to the floodgate without relying on the barge manifest.",
-          "Sea Wall"
+          "Sea Wall",
+          "digital"
         ]
       ],
       "leads": [
