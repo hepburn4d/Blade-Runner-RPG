@@ -562,7 +562,6 @@ function renderSoloCitizens(parent,c,pr){
   card.append(heading);
   if(record?.role)card.append(el('small','case-folder-record-source',String(record.role).toUpperCase()));
   card.append(el('p','case-folder-record-source','ENCOUNTERED · '+person.locations.join(' / ')));
-  if(record?.connection)para(card,record.connection);
   if(record?.relationshipHistory?.length){const latest=record.relationshipHistory[record.relationshipHistory.length-1];if(latest?.note)para(card,'LAST RECORDED · '+latest.note)}
   parent.append(card);
  });
@@ -1387,13 +1386,6 @@ function renderInvestigation(p,c,pr){
   });
   nav.append(b);
  });
- const supportChoice=el('button','case-scene-choice case-scene-support-choice');
- supportChoice.type='button';
- supportChoice.append(el('strong','','OPEN DEPARTMENT FILE'),el('small','','LAPD resources · specialist teams · external records'));
- supportChoice.addEventListener('click',()=>{
-  pr.activeFolderTab='department';pr.activePanel='location';state.progress[c.id]=pr;save();render();
- });
- nav.append(supportChoice);
  p.append(nav);
  if(pr.pendingEntry){const target=scenes.find(x=>x.id===pr.pendingEntry);if(target){
   const gate=el('section','case-entry-gate');gate.append(el('span','data-label','LOCATION APPROACH'),el('h3','',target.displayName||target.name));
