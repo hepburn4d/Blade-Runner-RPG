@@ -1,5 +1,5 @@
 {
-  "version": "1.3.3",
+  "version": "1.3.4",
   "source": "Original campaign content arranged around investigation, evidence handling and case-file play. Optional procedures are presented in the app as practical prompts, not as additional official rules. Campaign-specific solo framing, Heat changes and disposition choices are original adaptations.",
   "cases": [
     {
@@ -554,7 +554,15 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
         }
       ],
       "caseAudit": {
@@ -806,7 +814,10 @@
           "4": "Unrelated archive outage; background noise, not proof of a city-wide operation."
         },
         "misdirectionClueIndices": [],
-        "misdirectionNotes": {}
+        "misdirectionNotes": {},
+        "routeNotes": {
+          "records-transfer": "Either the supply ledger at Sander Pim's counter or the archive access trace at LAPD Tower independently points to the records-transfer depot."
+        }
       }
     },
     {
@@ -2248,7 +2259,15 @@
             "precision": "named-site",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              1
+            ],
+            [
+              3
+            ]
+          ]
         }
       ],
       "initialSceneIds": [
@@ -2527,6 +2546,9 @@
         ],
         "misdirectionNotes": {
           "0": "The occupant left under their own power. That does not establish consent, safety or a free choice."
+        },
+        "routeNotes": {
+          "warehouse": "Either the coded payment or the frightened intermediary's account can lead the investigators to the Trash Mesa transfer yard."
         }
       }
     },
@@ -6942,7 +6964,16 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ]
         },
         {
           "id": "maintenance-barge",
@@ -7840,6 +7871,9 @@
         ],
         "misdirectionNotes": {
           "2": "The pump delivery was authorised and misclassified. That does not prove the supplier planned the incident."
+        },
+        "routeNotes": {
+          "pump-control-station": "The original combined route remains available through the cut safety line and delivery record. The revised shift sheet is an independent route to the pump-control station."
         }
       }
     },
@@ -8497,7 +8531,16 @@
             "precision": "named-site",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ]
+          ]
         },
         {
           "id": "forensic-lab",
@@ -9011,6 +9054,9 @@
         "misdirectionNotes": {
           "1": "The implant diagnostic proves unauthorised core-memory access, not physical presence or copying of lived memories.",
           "2": "The clinic appointment alias belongs to a receptionist, not the real killer."
+        },
+        "routeNotes": {
+          "memory-archive": "The forensic mismatch and memory-tool trace form one route. The clinic appointment is a separate, potentially misleading lead that can also take the investigators to the archive."
         }
       }
     },
@@ -9639,6 +9685,9 @@
           "requiresClueSets": [
             [
               0
+            ],
+            [
+              2
             ]
           ],
           "nextStep": "Have Crowley retrieve the duplicate register and compare it with the disputed order before the archive is purged.",
@@ -11101,7 +11150,10 @@
         "redHerringClueIndices": [],
         "redHerringNotes": {},
         "misdirectionClueIndices": [],
-        "misdirectionNotes": {}
+        "misdirectionNotes": {},
+        "routeNotes": {
+          "records-annex": "The signature anomaly points to the Records Annex; the records witness's recognised sealed-archive reference provides a second route."
+        }
       }
     },
     {
@@ -12699,7 +12751,15 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              0
+            ],
+            [
+              2
+            ]
+          ]
         },
         {
           "id": "bar",
@@ -12885,6 +12945,9 @@
         ],
         "misdirectionNotes": {
           "0": "The contractor token is generic and shared. It is not proof of a common operator."
+        },
+        "routeNotes": {
+          "property-office": "The generic maintenance-support signature points to the property office. Nia's message from the bar independently points back to the same records."
         }
       }
     }
@@ -13231,7 +13294,7 @@
     },
     "redHerrings": "Use each case's graph.redHerringClueIndices to mark deliberate false leads only. Empty arrays mean no clue has been explicitly designated.",
     "misdirection": "Use misdirectionClueIndices for true evidence that supports a plausible but unsound inference. Use redHerringClueIndices only for irrelevant or deliberately misleading leads.",
-    "routeAudit": "For non-initial locations, count distinct action-unlock routes or alternative requiresClueSets. A location with one route is a review prompt, not an automatic defect; no single clue should block progress.",
+    "routeAudit": "Distinct route counts include alternative requiresClueSets and independent action-unlock paths. If an action explicitly offers a lead but its clue is not an accepted prerequisite, treat that as a data mismatch and correct the requirements where the case fiction supports it. Single-route warnings remain for deliberate or unresolved linear scenes.",
     "redHerringRule": "Red herrings are evidence or claims that are intentionally irrelevant or misleading. Misdirection marks real evidence that can support an unsound inference. Keep these tags visible to the Game Runner only."
   }
 }
