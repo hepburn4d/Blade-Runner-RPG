@@ -1,4 +1,4 @@
-/* BUILD 0.5.566 — load GM dossier map index only in Game Runner mode. */
+/* BUILD 0.5.567 — load GM dossier map index only in Game Runner mode. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -103,7 +103,7 @@
       'player-requisition':'RDU ARMORY',
       'player-shops':'SHOPS'
     };
-    if(name==='cases')brandTitles.cases=activeMode==='player'?'SOLO CASE FILES':'CASE FILE';
+    if(name==='cases')brandTitles.cases=activeMode==='player'?'SOLO CASE FILES':'CASE FILES';
     if(name==='campaign')brandTitles.campaign='EVENTS';
     if(brandSubtitle)brandSubtitle.textContent=brandTitles[name]||(activeMode==='runner'?'CASE FILE':'PROFILE DATABASE');
     document.querySelectorAll('[data-character-tab]').forEach(item => {
