@@ -10617,3 +10617,16 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 .case-detail-overlay-solo .case-resource-detail{margin-top:0!important}
 .case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs{scroll-margin-top:14px}
 @media(max-width:390px){.case-detail-overlay-solo>.case-overlay-close{top:16px!important;right:9px!important}.case-detail-overlay-solo .case-folder-heading{padding-right:50px!important}}
+
+/* BUILD 0.5.597 — ensure location return target is in the scroll flow and reset is a full-width red control. */
+.case-detail-overlay-solo .case-location-scroll-anchor{display:block!important;height:1px!important;min-height:1px!important;margin:0!important;padding:0!important;scroll-margin-top:14px}
+.case-detail-overlay-solo .case-folder-reset{
+ width:100%!important;
+ max-width:none!important;
+ min-height:42px;
+ margin:10px 0 0!important;
+ border:1px solid rgba(199,118,100,.82)!important;
+ color:#e58c7e!important;
+ background:rgba(88,35,33,.14)!important;
+ text-align:center!important;
+}
