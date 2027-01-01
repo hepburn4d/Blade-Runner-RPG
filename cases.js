@@ -841,6 +841,243 @@ function renderCaseResources(parent,c,pr){
  box.append(el('small','case-resource-source','CORE RULEBOOK · LAPD RESOURCE REQUESTS · P. 163 · KIA REMOTE ACCESS P. 216'));
  parent.append(box);renderDetail();refreshRequests();
 }
+function graphClueIndices(outcome){
+ if(!outcome)return [];
+ return [...new Set([
+  ...(Array.isArray(outcome.clueIndices)?outcome.clueIndices:[]),
+  ...(outcome.clueIndex!==undefined?[outcome.clueIndex]:[]),
+  ...(outcome.clue!==undefined?[outcome.clue]:[])
+ ].map(Number).filter(index=>Number.isInteger(index)&&index>=0))];
+}
+function graphNodeText(value){return String(value||'').replace(/\s+/g,' ').trim()}
+function buildInvestigationGraph(c,pr={},runnerMode=false){
+ const scenes=Array.isArray(c.scenes)?c.scenes:[],clues=Array.isArray(c.clues)?c.clues:[];
+ const unlocked=new Set(runnerMode?scenes.map(x=>x.id):(pr.unlockedScenes||c.initialSceneIds||[]));
+ const visited=new Set(pr.visited||[]),found=new Set(pr.found||[]);
+ const nodes={locations:[],clues:[],people:[],resources:[],events:[],cases:[],redHerrings:[],unmappedActions:[]};
+ const edges=[],edgeKeys=new Set(),clueNodeIds=new Set(),personScenes=new Map();
+ const addEdge=(from,to,relation,detail='')=>{
+  if(!from||!to)return;
+  const key=[from,to,relation].join('|');
+  if(edgeKeys.has(key))return;
+  edgeKeys.add(key);edges.push({from,to,relation,detail});
+ };
+ const sceneById=new Map(scenes.map(scene=>[scene.id,scene]));
+ const caseRoot='case:'+c.id;
+ const locations=scenes.filter(scene=>runnerMode||unlocked.has(scene.id));
+ locations.forEach(scene=>{
+  const wasVisited=visited.has(scene.name);
+  nodes.locations.push({id:scene.id,title:scene.displayName||scene.name||'CASE LOCATION',status:wasVisited?'VISITED':unlocked.has(scene.id)?'AVAILABLE':'LOCKED',scene});
+  addEdge(caseRoot,scene.id,'CASE LOCATION');
+ });
+ const requests=Array.isArray(pr.resourceRequests)?pr.resourceRequests:[];
+ const requestByResource=new Map();
+ requests.forEach(req=>{if(!requestByResource.has(req.resourceId))requestByResource.set(req.resourceId,[]);requestByResource.get(req.resourceId).push(req)});
+ const clueLocations=new Map();
+ scenes.forEach(scene=>{
+  const wasVisited=visited.has(scene.name);
+  (scene.npcs||[]).forEach(name=>{
+   const key=String(name).trim().toLowerCase();
+   if(!key||(!runnerMode&&!wasVisited))return;
+   if(!personScenes.has(key))personScenes.set(key,{name,sceneIds:[]});
+   personScenes.get(key).sceneIds.push(scene.id);
+  });
+  (scene.actions||[]).forEach(action=>{
+   const result=pr.sceneResults?.[action.id];
+   const outcomes=runnerMode
+    ? ['success','strong','failure'].map(outcome=>({outcome,data:action[outcome]})).filter(x=>x.data)
+    : result?([{outcome:result.result||'success',data:action[result.result]||action.success,result}]):[];
+   outcomes.forEach(entry=>{
+    graphClueIndices(entry.data).forEach(index=>{
+     if(index>=clues.length||(!runnerMode&&!found.has(index)))return;
+     const id='clue:'+index;
+     clueNodeIds.add(id);
+     const clue=clues[index];
+     if(!clueLocations.has(index))clueLocations.set(index,new Set());
+     clueLocations.get(index).add(scene.id);
+     addEdge(scene.id,id,'EVIDENCE · '+entry.outcome.toUpperCase(),action.title||'');
+    });
+    const targets=Array.isArray(entry.data?.unlocks)?entry.data.unlocks:entry.data?.unlocks?[entry.data.unlocks]:[];
+    targets.forEach(targetId=>{
+     if(!sceneById.has(targetId)||(!runnerMode&&!unlocked.has(targetId)))return;
+     if(!runnerMode&&!(result?.unlocked||[]).includes(targetId)&&!(result?.requestedUnlocks||[]).includes(targetId))return;
+     addEdge(scene.id,targetId,'LEAD · '+entry.outcome.toUpperCase(),action.title||'');
+    });
+   });
+   if(runnerMode){
+    const anyConnection=['success','strong','failure'].some(outcome=>{
+     const data=action[outcome]||{};
+     return graphClueIndices(data).length||((data.unlocks||data.unlock)?1:0)||((data.crossCaseLeads||[]).length);
+    });
+    if(!anyConnection)nodes.unmappedActions.push({id:scene.id+'|'+action.id,title:action.title||action.id,sceneTitle:scene.displayName||scene.name,reason:'No explicit clue or location connection is recorded.'});
+   }
+  });
+ });
+ clues.forEach((clue,index)=>{
+  if(!runnerMode&&!found.has(index))return;
+  const id='clue:'+index,linked=[...(clueLocations.get(index)||[])];
+  nodes.clues.push({id,index,title:Array.isArray(clue)?clue[0]:(clue.title||'UNTITLED CLUE'),description:Array.isArray(clue)?clue[1]:(clue.description||''),kind:Array.isArray(clue)?clue[3]:(clue.type||'evidence'),source:Array.isArray(clue)?clue[2]:(clue.location||''),linkedSceneIds:linked,redHerring:(c.graph?.redHerringClueIndices||[]).includes(index)});
+  if(!linked.length&&runnerMode)addEdge(caseRoot,id,'UNPLACED EVIDENCE',Array.isArray(clue)?clue[2]:'');
+ });
+ nodes.locations.forEach(node=>{
+  (node.scene.npcs||[]).forEach(name=>{
+   const id='person:'+String(name).trim().toLowerCase();
+   if(personScenes.has(String(name).trim().toLowerCase()))addEdge(node.id,id,'NPC AT LOCATION');
+  });
+ });
+ personScenes.forEach((record,key)=>{
+  nodes.people.push({id:'person:'+key,title:record.name,sceneIds:[...new Set(record.sceneIds)]});
+ });
+ const catalogue=Array.isArray(resourceCatalog)?resourceCatalog:[];
+ const resourceIds=[...new Set(c.resourceOptions||[])];
+ resourceIds.forEach(id=>{
+  const resource=catalogue.find(item=>item.id===id);
+  if(!resource)return;
+  const resourceRequests=requestByResource.get(id)||[];
+  const latest=resourceRequests[resourceRequests.length-1];
+  nodes.resources.push({id:'resource:'+id,title:resource.title,location:resource.location,status:latest?.status||'AVAILABLE',requestCount:resourceRequests.length,resource});
+  addEdge(caseRoot,'resource:'+id,'AVAILABLE SUPPORT');
+  const relatedSceneIds=new Set(resourceRequests.map(req=>req.relatedSceneId).filter(Boolean));
+  scenes.forEach(scene=>{
+   if(resource.mapAnchor&&scene.mapPoint?.anchorId===resource.mapAnchor)relatedSceneIds.add(scene.id);
+  });
+  relatedSceneIds.forEach(sceneId=>{
+   if(sceneById.has(sceneId)&&(runnerMode||unlocked.has(sceneId)))addEdge('resource:'+id,sceneId,'RESOURCE FINDING / FACILITY');
+  });
+  resourceRequests.filter(req=>req.findings).forEach(req=>{
+   const findingId='resource-finding:'+req.id;
+   nodes.clues.push({id:findingId,title:resource.title+' · REQUEST FINDING',description:req.findings,kind:'resource finding',source:req.accessMethod||resource.location,linkedSceneIds:req.relatedSceneId?[req.relatedSceneId]:[],redHerring:false});
+   addEdge('resource:'+id,findingId,'RESULT / REPORT');
+   if(req.relatedSceneId&&(runnerMode||unlocked.has(req.relatedSceneId)))addEdge(findingId,req.relatedSceneId,'INFORMS LOCATION');
+  });
+ });
+ const eventStates=pr.countdownEventStatus||{};
+ (c.countdownEvents||[]).forEach((event,index)=>{
+  const status=eventStates[index]||'';
+  if(!runnerMode&&!status)return;
+  const id='event:'+index;
+  nodes.events.push({id,title:event.event,shift:Number(event.shift)||0,status:status||'FUTURE',consequence:event.ifIgnored||'',event});
+  addEdge(caseRoot,id,'COUNTDOWN · SHIFT '+(Number(event.shift)||'?'));
+ });
+ const crossLinks=[...(c.caseLinks||[]),...(c.discoveries||[])];
+ crossLinks.forEach(link=>{
+  const clueIndex=Number(link.clueIndex);
+  if(!Number.isInteger(clueIndex)||clueIndex<0||(!runnerMode&&!found.has(clueIndex)))return;
+  const target=state.unlocked.includes(link.caseId)||runnerMode?get(link.caseId):null;
+  if(!target)return;
+  const id='case:'+target.id;
+  if(!nodes.cases.some(node=>node.id===id))nodes.cases.push({id,title:target.title,status:state.completed.includes(target.id)?'CLOSED':'LINKED'});
+  addEdge('clue:'+clueIndex,id,'CROSS-CASE LEAD',link.text||link.reason||'');
+ });
+ nodes.redHerrings=(c.graph?.redHerringClueIndices||[]).filter(index=>index>=0&&index<clues.length&&(runnerMode||found.has(index))).map(index=>({index,title:Array.isArray(clues[index])?clues[index][0]:clues[index].title}));
+ return {nodes,edges,runnerMode,visibleSceneIds:new Set(locations.map(x=>x.id)),found,unlocked,visited};
+}
+function renderInvestigationGraph(parent,c,pr={},runnerMode=false){
+ const graph=buildInvestigationGraph(c,pr,runnerMode),nodes=graph.nodes,edges=graph.edges;
+ const visibleCount=Object.values(nodes).reduce((sum,items)=>sum+items.length,0);
+ const panel=el('section','case-investigation-graph');
+ const heading=el('div','case-graph-heading');
+ heading.append(el('span','data-label',runnerMode?'GAME RUNNER · FULL CASE NETWORK':'DISCOVERED EVIDENCE NETWORK'));
+ heading.append(el('h3','','INVESTIGATION GRAPH'));
+ para(heading,runnerMode
+  ?'Every location, evidence thread, contact, resource and countdown event in this case. Use the connections to audit the investigation before play.'
+  :'Only locations, evidence, contacts and events revealed through this investigation are shown.');
+ const details=el('details','case-graph-details');
+ const summary=el('summary','case-graph-summary');
+ summary.append(el('strong','',runnerMode?'OPEN FULL CASE GRAPH':'OPEN KNOWN CONNECTIONS'),el('span','',visibleCount+' NODES · '+edges.length+' CONNECTIONS'));
+ details.append(summary);
+ const body=el('div','case-graph-body');
+ const lanes=[
+  ['LOCATIONS',nodes.locations,'location'],
+  ['CLUES / EVIDENCE',nodes.clues,'clue'],
+  ['PEOPLE / NPCs',nodes.people,'person'],
+  ['RESOURCE ACCESS',nodes.resources,'resource'],
+  ['COUNTDOWN EVENTS',nodes.events,'event'],
+  ['RELATED CASES',nodes.cases,'case']
+ ];
+ lanes.forEach(([title,items,kind])=>{
+  if(!items.length)return;
+  const lane=el('section','case-graph-lane case-graph-lane-'+kind);
+  const laneHeading=el('div','case-graph-lane-heading');
+  laneHeading.append(el('strong','',title),el('span','',String(items.length).padStart(2,'0')));
+  lane.append(laneHeading);
+  const list=el('div','case-graph-node-list');
+  items.forEach(node=>{
+   const card=el('article','case-graph-node case-graph-node-'+kind);
+   card.append(el('strong','',node.title));
+   if(kind==='location'){
+    card.append(el('small','',node.status+' · '+(node.scene.mapPoint?.sectorName||'LOS ANGELES')));
+    const locate=el('button','text-button','LOCATE ON CITY MAP');locate.type='button';
+    locate.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('br:locate-case-scene',{detail:{caseId:c.id,sceneId:node.id,returnView:'cases',returnMode:'runner',mapMode:runnerMode?'runner':'player'}})));
+    card.append(locate);
+   }else if(kind==='clue'){
+    card.append(el('small','',(node.kind||'EVIDENCE').toUpperCase()+' · '+(node.source||'SOURCE UNASSIGNED')));
+    if(node.description)para(card,node.description);
+    if(node.redHerring)card.append(el('em','case-graph-red-herring','RED HERRING · GAME RUNNER TAG'));
+   }else if(kind==='person'){
+    const sceneNames=node.sceneIds.map(id=>sceneByIdPlaceholder(id,c)).filter(Boolean);
+    card.append(el('small','',sceneNames.join(' · ')));
+   }else if(kind==='resource'){
+    card.append(el('small','',node.location+' · '+node.status.replace(/-/g,' ').toUpperCase()));
+    if(node.requestCount)card.append(el('small','',node.requestCount+' REQUEST(S) RECORDED'));
+   }else if(kind==='event'){
+    card.append(el('small','',node.status.toUpperCase()+' · SHIFT '+node.shift));
+    if(runnerMode&&node.consequence)para(card,node.consequence);
+   }else if(kind==='case'){
+    card.append(el('small','',node.status));
+   }
+   list.append(card);
+  });
+  lane.append(list);body.append(lane);
+ });
+ if(edges.length){
+  const connections=el('section','case-graph-connections');
+  connections.append(el('div','case-graph-lane-heading', 'CONNECTIONS / LEAD PATHS'));
+  edges.forEach(edge=>{
+   const from=graphNodeLabel(edge.from,c,nodes),to=graphNodeLabel(edge.to,c,nodes);
+   if(!from||!to)return;
+   const row=el('div','case-graph-edge');
+   row.append(el('strong','case-graph-edge-from',from),el('span','case-graph-edge-relation',edge.relation),el('strong','case-graph-edge-to',to));
+   if(edge.detail)row.append(el('small','case-graph-edge-detail',edge.detail));
+   connections.append(row);
+  });
+  body.append(connections);
+ }
+ if(runnerMode&&nodes.unmappedActions.length){
+  const review=el('section','case-graph-review');
+  review.append(el('div','case-graph-lane-heading','INTERACTIONS TO REVIEW'));
+  para(review,'These actions do not currently point to an explicit clue or another location. They may be deliberate diversions, character moments or red herrings; decide whether each should have a defined story connection.');
+  nodes.unmappedActions.forEach(item=>review.append(el('p','',item.sceneTitle+' · '+item.title)));
+  body.append(review);
+ }
+ if(runnerMode&&nodes.redHerrings.length){
+  const decoys=el('section','case-graph-review');
+  decoys.append(el('div','case-graph-lane-heading','DESIGNATED RED HERRINGS'));
+  nodes.redHerrings.forEach(item=>decoys.append(el('p','',item.title)));
+  body.append(decoys);
+ }
+ if(runnerMode&&(c.caseAudit?.deliberateDeadEnds||[]).length){
+  const audit=el('section','case-graph-review');
+  audit.append(el('div','case-graph-lane-heading','INDEPENDENT THREADS / MISDIRECTION'));
+  (c.caseAudit.deliberateDeadEnds||[]).forEach(item=>para(audit,item));
+  body.append(audit);
+ }
+ details.append(body);panel.append(heading,details);parent.append(panel);
+}
+function graphNodeLabel(id,c,nodes){
+ if(id===('case:'+c.id))return c.title;
+ for(const collection of Object.values(nodes)) {
+  const node=collection.find(item=>item.id===id);
+  if(node)return node.title;
+ }
+ if(id.startsWith('clue:')){const index=Number(id.slice(5)),clue=c.clues?.[index];return Array.isArray(clue)?clue[0]:clue?.title||'';}
+ const scene=c.scenes?.find(item=>item.id===id);
+ return scene?(scene.displayName||scene.name):'';
+}
+function sceneByIdPlaceholder(id,c){
+ const scene=(c.scenes||[]).find(item=>item.id===id);
+ return scene?(scene.displayName||scene.name):'';
+}
 function renderInvestigation(p,c,pr){
  if(pr.coldReopenMessage&&!pr.coldReopenShown){const notice=el('section','case-campaign-status');notice.append(el('span','data-label','COLD CASE REOPENED'));para(notice,pr.coldReopenMessage);p.append(notice);pr.coldReopenShown=true;state.progress[c.id]=pr;save()}
  const scenes=Array.isArray(c.scenes)&&c.scenes.length?c.scenes:c.locations.map((name,i)=>({id:'scene-'+i,name,overview:'Investigate this location and follow the leads available here.',actions:c.clues.map((cl,j)=>({id:'clue-'+j,title:cl[0],prompt:'Choose an approach that fits the evidence and the investigator’s method.',success:{text:cl[1],clueIndex:j},failure:{text:'The primary evidence remains out of reach. Another person or record may provide a different route.',alternateText:'A secondary detail points to another lead.'}})).filter(x=>c.clues[x.success.clueIndex]?.[2]===name)}));
