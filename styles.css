@@ -10728,3 +10728,30 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
  .case-detail-overlay-solo .case-folder-shell,
  .case-detail-overlay-solo .case-folder-tabs-away{transition:none!important}
 }
+
+
+/* BUILD 0.5.600 — finish the mobile case-folder header and horizontal tab rails. */
+.case-detail-overlay-solo .case-folder-heading{position:relative!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;min-height:54px!important;padding:7px 54px!important}
+.case-detail-overlay-solo .case-folder-heading-copy{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;text-align:center!important}
+.case-detail-overlay-solo .case-folder-number{display:block!important;color:rgba(165,190,195,.72)!important;font:500 8px/1.2 'Barlow Condensed',sans-serif!important;letter-spacing:1.2px!important}
+.case-detail-overlay-solo .case-folder-close{position:absolute!important;top:50%!important;right:5px!important;left:auto!important;float:none!important;margin:0!important;transform:translateY(-50%)!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
+.case-detail-overlay-solo .case-folder-shell{transition:grid-template-columns .28s ease,padding .28s ease}
+.case-detail-overlay-solo .case-folder-shell.case-folder-tabs-away{grid-template-columns:0 minmax(0,1fr)!important}
+.case-detail-overlay-solo .case-folder-shell.case-folder-tabs-away>.case-folder-tabs{width:0!important;min-width:0!important;max-width:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+.case-detail-overlay-solo .case-folder-shell.case-folder-tabs-away>.case-folder-sheet{width:100%!important;max-width:100%!important}
+.case-detail-overlay-solo .case-folder-tabs,.case-detail-overlay-solo .case-folder-sheet{transition:width .28s ease,max-width .28s ease,opacity .2s ease}
+.case-detail-overlay-solo .case-folder-sheet-body .case-location-heading{display:none!important}
+.case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs-wrap,.case-detail-overlay-solo .case-folder-sheet-body .case-resource-tabs-wrap{position:relative;width:calc(100% + 26px);margin:-13px -13px 12px;padding:0;display:flex;align-items:stretch;background:rgba(8,15,19,.9);border-bottom:1px solid rgba(135,233,243,.24)}
+.case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs,.case-detail-overlay-solo .case-folder-sheet-body .case-resource-tabs{flex:1 1 auto!important;min-width:0!important;width:auto!important;margin:0!important;padding:0 3px!important;border:0!important;border-radius:0!important;background:transparent!important}
+.case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs .case-scene-choice,.case-detail-overlay-solo .case-folder-sheet-body .case-resource-tabs .case-resource-tab{flex:1 0 120px!important;min-width:120px!important;max-width:190px!important;min-height:58px!important;margin:0!important;padding:8px 9px!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs .case-scene-choice.active,.case-detail-overlay-solo .case-folder-sheet-body .case-resource-tabs .case-resource-tab.is-active{color:#e5f6f7!important;background:rgba(62,143,151,.18)!important;border-bottom-color:#55c3cc!important}
+.case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs .case-scene-choice strong{font-size:10px!important;line-height:1.25!important;text-align:center!important}
+.case-detail-overlay-solo .case-location-arrow,.case-detail-overlay-solo .case-resource-arrow{align-self:stretch;flex:0 0 27px;width:27px;min-width:27px;border:0;border-radius:0;background:rgba(18,31,37,.96);color:#9bd6da;font:400 25px/1 'Barlow Condensed',sans-serif;cursor:pointer;z-index:2}
+.case-detail-overlay-solo .case-location-arrow[hidden],.case-detail-overlay-solo .case-resource-arrow[hidden]{display:none!important}
+.case-detail-overlay-solo .case-location-arrow-left,.case-detail-overlay-solo .case-resource-arrow-left{border-right:1px solid rgba(135,233,243,.18)}
+.case-detail-overlay-solo .case-location-arrow-right,.case-detail-overlay-solo .case-resource-arrow-right{border-left:1px solid rgba(135,233,243,.18)}
+.case-detail-overlay-solo .case-location-tabs.has-more-left,.case-detail-overlay-solo .case-resource-tabs.has-more-left{scroll-padding-left:8px}
+.case-detail-overlay-solo .case-location-tabs.has-more-right,.case-detail-overlay-solo .case-resource-tabs.has-more-right{scroll-padding-right:8px}
+.case-detail-overlay-solo .case-folder-sheet-body .case-resource-panel{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+@media(max-width:390px){.case-detail-overlay-solo .case-folder-heading{padding-left:42px!important;padding-right:48px!important}.case-detail-overlay-solo .case-folder-close{right:3px!important}}
+@media(prefers-reduced-motion:reduce){.case-detail-overlay-solo .case-folder-shell,.case-detail-overlay-solo .case-folder-tabs,.case-detail-overlay-solo .case-folder-sheet{transition:none!important}}
