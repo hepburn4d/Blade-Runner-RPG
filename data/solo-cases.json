@@ -1,5 +1,5 @@
 {
-  "version": "1.3.4",
+  "version": "1.3.5",
   "source": "Original campaign content arranged around investigation, evidence handling and case-file play. Optional procedures are presented in the app as practical prompts, not as additional official rules. Campaign-specific solo framing, Heat changes and disposition choices are original adaptations.",
   "cases": [
     {
@@ -6310,6 +6310,41 @@
           "A short transmission comes from below the waterline. Its header fragment includes a journalist's source code.",
           "Sea Wall Access Road",
           "recording"
+        ],
+        [
+          "A borrowed maintenance credential",
+          "A legacy credential issued to the Replicant supervisor appears beside the pump dispatch. The entry proves that the credential was used, not who operated the terminal.",
+          "Warehouse"
+        ],
+        [
+          "An accelerated pressure-test record",
+          "The sequence was advanced through a contractor maintenance channel without the required inspection sign-off. The routing code can be traced to the service vessel.",
+          "Pump Control Station"
+        ],
+        [
+          "A contractor movement chit",
+          "A crew movement entry sends the missing workers to a maintenance barge, although no authorised receiving crew is listed.",
+          "Protein Farm Shift Office"
+        ],
+        [
+          "A barge actuator tag",
+          "A sealed actuator tag matches the lower works floodgate hardware. The barge carried equipment for a route that was supposed to be closed.",
+          "Maintenance Barge"
+        ],
+        [
+          "A floodgate access trace",
+          "Fresh cuts and a replaced seal show that the hatch was opened from the service side during the disputed transfer window.",
+          "Floodgate Access"
+        ],
+        [
+          "A worker's response pulse",
+          "The weak signal repeats beyond a junction in the submerged service tunnel, consistent with someone trapped in the pressure chamber.",
+          "Submerged Service Tunnel"
+        ],
+        [
+          "A service repeater code",
+          "The survivor's signal is routed through a maintenance repeater whose service code belongs to the lower works. It offers an alternate route to the floodgate without relying on the barge manifest.",
+          "Sea Wall"
         ]
       ],
       "leads": [
@@ -6552,32 +6587,35 @@
               "title": "RECONSTRUCT THE LAST SAFE ACCESS",
               "prompt": "Reconstruct the last safe access to the lower works. Ask the survivor's contact about the warning signal and compare it with the work roster.",
               "success": {
-                "text": "The sea wall enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
+                "text": "The survivor's transmission includes a maintenance repeater code. It routes to the floodgate access channel and provides an alternative to the barge paperwork.",
                 "unlocks": [
-                  "warehouse"
+                  "floodgate-access"
                 ],
                 "unlockReasons": {
-                  "warehouse": "The evidence points to Sander Pim; locate or interview them here."
-                }
+                  "floodgate-access": "The survivor's service repeater code identifies the lower-works floodgate access channel."
+                },
+                "clueIndex": 10
               },
               "strong": {
-                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
+                "text": "You isolate the repeater code and confirm the signal entered through the Sea Wall lower-works access system. The floodgate can be located without identifying the barge crew.",
                 "unlocks": [
-                  "warehouse"
+                  "floodgate-access"
                 ],
                 "unlockReasons": {
-                  "warehouse": "The evidence points to Sander Pim; locate or interview them here."
-                }
+                  "floodgate-access": "The survivor's service repeater code identifies the lower-works floodgate access channel."
+                },
+                "clueIndex": 10
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has A cut safety line and A survivor's signal to work from; the next step is to check the account against an independent person, record or physical detail at SEA WALL Try a different source or approach before drawing a conclusion.",
+                "text": "The signal fades before its source can be triangulated, but the repeater code survives and points to the floodgate access channel.",
                 "alternateText": "The lead is not lost. check the account against an independent person, record or physical detail at SEA WALL",
                 "unlocks": [
-                  "warehouse"
+                  "floodgate-access"
                 ],
                 "unlockReasons": {
-                  "warehouse": "The evidence points to Sander Pim; locate or interview them here."
-                }
+                  "floodgate-access": "The survivor's service repeater code identifies the lower-works floodgate access channel."
+                },
+                "clueIndex": 10
               },
               "checkProfile": {
                 "tier": "routine",
@@ -6669,32 +6707,35 @@
               "title": "TRACE THE MISSING CREW'S MANIFEST",
               "prompt": "Trace the crate's route and the driver who signed it out. Keep the manifest, the delivery and the workers' location as three separate questions.",
               "success": {
-                "text": "The warehouse enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
+                "text": "The dispatch audit shows the Replicant supervisor's legacy credential beside the pump shipment. It is a useful lead, but it does not establish who used the credential.",
                 "unlocks": [
                   "office"
                 ],
                 "unlockReasons": {
                   "office": "The evidence points to Janka Tabor; locate or interview them here."
-                }
+                },
+                "clueIndex": 4
               },
               "strong": {
-                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
+                "text": "You recover a dispatch copy and a terminal reference. The named credential belongs to the Replicant supervisor, but the originating terminal is not assigned to them.",
                 "unlocks": [
                   "office"
                 ],
                 "unlockReasons": {
                   "office": "The evidence points to Janka Tabor; locate or interview them here."
-                }
+                },
+                "clueIndex": 4
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has A delivery record to work from; the next step is to ask Sander Pim to trace the pump shipment, including the person who authorised delivery outside the maintenance window. Try a different source or approach before drawing a conclusion.",
+                "text": "The original dispatch has been altered. A retained entry still shows the supervisor's legacy credential beside the pump shipment; it identifies a lead, not the operator.",
                 "alternateText": "The lead is not lost. Ask Sander Pim to trace the pump shipment, including the person who authorised delivery outside the maintenance window.",
                 "unlocks": [
                   "office"
                 ],
                 "unlockReasons": {
                   "office": "The evidence points to Janka Tabor; locate or interview them here."
-                }
+                },
+                "clueIndex": 4
               },
               "checkProfile": {
                 "tier": "routine",
@@ -6788,32 +6829,35 @@
               "title": "VERIFY THE FARM SHIFT ROSTER",
               "prompt": "Ask the foreman to check the names against feeding-line, accommodation and transport records. A missing entry is a lead; it is not proof that the workers were never there.",
               "success": {
-                "text": "The office enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
+                "text": "The farm's transport ledger carries a crew movement chit to the maintenance barge, entered under an unapproved shift transfer.",
                 "unlocks": [
-                  "pump-control-station"
+                  "maintenance-barge"
                 ],
                 "unlockReasons": {
-                  "pump-control-station": "The control station's pressure readings do not match the maintenance log."
-                }
+                  "maintenance-barge": "The contractor movement chit identifies the maintenance barge as the receiving vessel."
+                },
+                "clueIndex": 6
               },
               "strong": {
-                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
+                "text": "You recover the duplicate transfer chit, including the barge's berth and loading window. The paper movement contradicts the official shift record.",
                 "unlocks": [
-                  "pump-control-station"
+                  "maintenance-barge"
                 ],
                 "unlockReasons": {
-                  "pump-control-station": "The control station's pressure readings do not match the maintenance log."
-                }
+                  "maintenance-barge": "The contractor movement chit identifies the maintenance barge as the receiving vessel."
+                },
+                "clueIndex": 6
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has A revised shift sheet to work from; the next step is to compare the original shift sheet with the revised copy and establish who reclassified the missing workers. Try a different source or approach before drawing a conclusion.",
+                "text": "The office copy is damaged, but a duplicate transport chit still records the barge as the receiver. It is a lead, not proof the workers boarded.",
                 "alternateText": "The lead is not lost. Compare the original shift sheet with the revised copy and establish who reclassified the missing workers.",
                 "unlocks": [
-                  "pump-control-station"
+                  "maintenance-barge"
                 ],
                 "unlockReasons": {
-                  "pump-control-station": "The control station's pressure readings do not match the maintenance log."
-                }
+                  "maintenance-barge": "The contractor movement chit identifies the maintenance barge as the receiving vessel."
+                },
+                "clueIndex": 6
               },
               "checkProfile": {
                 "tier": "routine",
@@ -6861,32 +6905,35 @@
               "title": "CHECK THE PRESSURE SEQUENCE",
               "prompt": "Check the live sequence against the inspection schedule and identify which pressure test was brought forward. Do not touch the override until the hazard is understood.",
               "success": {
-                "text": "The pump control station enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
+                "text": "The pressure log shows that the test was advanced through a contractor maintenance channel without the required inspection sign-off. Its routing code belongs to the service vessel.",
                 "unlocks": [
                   "maintenance-barge"
                 ],
                 "unlockReasons": {
                   "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
-                }
+                },
+                "clueIndex": 5
               },
               "strong": {
-                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
+                "text": "You recover the original audit and trace the contractor routing code to the maintenance barge. The supervisor's credential was not the control source.",
                 "unlocks": [
                   "maintenance-barge"
                 ],
                 "unlockReasons": {
                   "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
-                }
+                },
+                "clueIndex": 5
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has the evidence already gathered to work from; the next step is to read the pressure cycle against the manual override log and establish when the lower access route was sealed. Try a different source or approach before drawing a conclusion.",
+                "text": "The live log has been overwritten, but a cached audit shows the test was advanced through a contractor maintenance channel. The vessel's service code remains traceable.",
                 "alternateText": "The lead is not lost. Read the pressure cycle against the manual override log and establish when the lower access route was sealed.",
                 "unlocks": [
                   "maintenance-barge"
                 ],
                 "unlockReasons": {
                   "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
-                }
+                },
+                "clueIndex": 5
               },
               "checkProfile": {
                 "tier": "routine",
@@ -6904,32 +6951,35 @@
               "title": "FIND THE OVERRIDE KEY",
               "prompt": "Find the missing override key and establish whether the remote system can be paused. A TECH check may help interpret the controls; use the official hazard rules for any physical risk.",
               "success": {
-                "text": "The pump control station enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
+                "text": "The missing override record carries the same contractor service code as the maintenance barge.",
                 "unlocks": [
                   "maintenance-barge"
                 ],
                 "unlockReasons": {
                   "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
-                }
+                },
+                "clueIndex": 5
               },
               "strong": {
-                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
+                "text": "The key checkout and remote pressure log agree: the override was handled through the barge's contractor channel.",
                 "unlocks": [
                   "maintenance-barge"
                 ],
                 "unlockReasons": {
                   "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
-                }
+                },
+                "clueIndex": 5
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has the evidence already gathered to work from; the next step is to read the pressure cycle against the manual override log and establish when the lower access route was sealed. Try a different source or approach before drawing a conclusion.",
+                "text": "The original checkout record is missing, but a retained service entry links the override to the contractor channel used by the barge.",
                 "alternateText": "The lead is not lost. Read the pressure cycle against the manual override log and establish when the lower access route was sealed.",
                 "unlocks": [
                   "maintenance-barge"
                 ],
                 "unlockReasons": {
                   "maintenance-barge": "The evidence points to Sander Pim; locate or interview them here."
-                }
+                },
+                "clueIndex": 5
               },
               "checkProfile": {
                 "tier": "routine",
@@ -6972,6 +7022,9 @@
             ],
             [
               1
+            ],
+            [
+              4
             ]
           ]
         },
@@ -6989,32 +7042,35 @@
               "title": "BOARD THE MAINTENANCE BARGE",
               "prompt": "Board or survey the maintenance barge. Establish who is aboard, what is being moved and why the manifest lists an empty container as machinery.",
               "success": {
-                "text": "The maintenance barge enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
+                "text": "The crate contains an actuator tag issued for the Sea Wall floodgate. Its serial matches the lower-works hardware.",
                 "unlocks": [
                   "floodgate-access"
                 ],
                 "unlockReasons": {
                   "floodgate-access": "The evidence points to Merrily; locate or interview them here."
-                }
+                },
+                "clueIndex": 7
               },
               "strong": {
-                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
+                "text": "You trace the actuator serial to the floodgate access hatch and preserve the tag's chain of custody.",
                 "unlocks": [
                   "floodgate-access"
                 ],
                 "unlockReasons": {
                   "floodgate-access": "The evidence points to Merrily; locate or interview them here."
-                }
+                },
+                "clueIndex": 7
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has the evidence already gathered to work from; the next step is to inspect the barge's tools and delivery paperwork, then question the crew about the unregistered pump movement. Try a different source or approach before drawing a conclusion.",
+                "text": "The cargo has been disturbed, but the actuator tag survives. Its serial still matches the floodgate hardware.",
                 "alternateText": "The lead is not lost. Inspect the barge's tools and delivery paperwork, then question the crew about the unregistered pump movement.",
                 "unlocks": [
                   "floodgate-access"
                 ],
                 "unlockReasons": {
                   "floodgate-access": "The evidence points to Merrily; locate or interview them here."
-                }
+                },
+                "clueIndex": 7
               },
               "checkProfile": {
                 "tier": "routine",
@@ -7032,32 +7088,35 @@
               "title": "VERIFY THE CREW LIST",
               "prompt": "Compare the crew list with the cabin and deck spaces. If security blocks the gangway, decide whether to negotiate, enter unseen or secure another route.",
               "success": {
-                "text": "The maintenance barge enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
+                "text": "The crew list and cargo record place the tagged actuator on the lower-works route.",
                 "unlocks": [
                   "floodgate-access"
                 ],
                 "unlockReasons": {
                   "floodgate-access": "The evidence points to Merrily; locate or interview them here."
-                }
+                },
+                "clueIndex": 7
               },
               "strong": {
-                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
+                "text": "A duplicate crew sheet confirms that the actuator was transferred to the floodgate access point during the unlogged shift.",
                 "unlocks": [
                   "floodgate-access"
                 ],
                 "unlockReasons": {
                   "floodgate-access": "The evidence points to Merrily; locate or interview them here."
-                }
+                },
+                "clueIndex": 7
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has the evidence already gathered to work from; the next step is to inspect the barge's tools and delivery paperwork, then question the crew about the unregistered pump movement. Try a different source or approach before drawing a conclusion.",
+                "text": "The original list is altered, but the retained cargo tag still places the actuator at the lower-works floodgate.",
                 "alternateText": "The lead is not lost. Inspect the barge's tools and delivery paperwork, then question the crew about the unregistered pump movement.",
                 "unlocks": [
                   "floodgate-access"
                 ],
                 "unlockReasons": {
                   "floodgate-access": "The evidence points to Merrily; locate or interview them here."
-                }
+                },
+                "clueIndex": 7
               },
               "checkProfile": {
                 "tier": "routine",
@@ -7072,9 +7131,7 @@
             }
           ],
           "requiresClues": [
-            0,
-            1,
-            2
+            5
           ],
           "unlockLead": "The cut line, revised shift record and unapproved pump shipment converge on equipment brought in by the maintenance barge. Inspect its tools, crew statement and missing delivery paperwork.",
           "nextStep": "Inspect the barge's tools and delivery paperwork, then question the crew about the unregistered pump movement.",
@@ -7094,7 +7151,15 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              5
+            ],
+            [
+              6
+            ]
+          ]
         },
         {
           "id": "floodgate-access",
@@ -7110,32 +7175,35 @@
               "title": "INSPECT THE FLOODGATE HATCH",
               "prompt": "Examine the hatch lock and the pressure gauge. The fresh tool marks suggest the route was used recently, but the mechanism may still be under load.",
               "success": {
-                "text": "The floodgate access enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
+                "text": "Fresh tool marks and a replaced seal show that the hatch was opened from the service side during the missing crew's transfer window.",
                 "unlocks": [
                   "submerged-service-tunnel"
                 ],
                 "unlockReasons": {
                   "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
-                }
+                },
+                "clueIndex": 8
               },
               "strong": {
-                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
+                "text": "You recover the seal fragment and pressure-gauge timestamp. Together they confirm the hatch was opened from below.",
                 "unlocks": [
                   "submerged-service-tunnel"
                 ],
                 "unlockReasons": {
                   "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
-                }
+                },
+                "clueIndex": 8
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has the evidence already gathered to work from; the next step is to examine the gate mechanism for signs of manual operation and establish which side was used to seal it. Try a different source or approach before drawing a conclusion.",
+                "text": "The seal has been replaced, but the cut pattern and the gauge's cached timestamp preserve the access trace.",
                 "alternateText": "The lead is not lost. Examine the gate mechanism for signs of manual operation and establish which side was used to seal it.",
                 "unlocks": [
                   "submerged-service-tunnel"
                 ],
                 "unlockReasons": {
                   "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
-                }
+                },
+                "clueIndex": 8
               },
               "checkProfile": {
                 "tier": "routine",
@@ -7153,32 +7221,35 @@
               "title": "FIND THE SAFE OPENING SEQUENCE",
               "prompt": "Find the safe sequence for opening the hatch. Use TECH for the mechanism and the Core Rulebook hazard procedures for any dangerous environment.",
               "success": {
-                "text": "The floodgate access enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
+                "text": "The safe opening sequence exposes a fresh service-side cut beneath the hatch seal.",
                 "unlocks": [
                   "submerged-service-tunnel"
                 ],
                 "unlockReasons": {
                   "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
-                }
+                },
+                "clueIndex": 8
               },
               "strong": {
-                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
+                "text": "The gauge history and latch marks confirm that the hatch was opened from the lower works during the transfer window.",
                 "unlocks": [
                   "submerged-service-tunnel"
                 ],
                 "unlockReasons": {
                   "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
-                }
+                },
+                "clueIndex": 8
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has the evidence already gathered to work from; the next step is to examine the gate mechanism for signs of manual operation and establish which side was used to seal it. Try a different source or approach before drawing a conclusion.",
+                "text": "The original sequence has been partly reset, but the retained gauge trace still establishes recent access.",
                 "alternateText": "The lead is not lost. Examine the gate mechanism for signs of manual operation and establish which side was used to seal it.",
                 "unlocks": [
                   "submerged-service-tunnel"
                 ],
                 "unlockReasons": {
                   "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
-                }
+                },
+                "clueIndex": 8
               },
               "checkProfile": {
                 "tier": "routine",
@@ -7193,10 +7264,7 @@
             }
           ],
           "requiresClues": [
-            0,
-            1,
-            2,
-            3
+            7
           ],
           "unlockLead": "The survivor's signal, tampered shift sheet and unapproved pump delivery point to the floodgate route. The mechanism can show whether someone sealed the lower access from this side.",
           "nextStep": "Examine the gate mechanism for signs of manual operation and establish which side was used to seal it.",
@@ -7215,7 +7283,15 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              7
+            ],
+            [
+              10
+            ]
+          ]
         },
         {
           "id": "submerged-service-tunnel",
@@ -7231,32 +7307,35 @@
               "title": "MAP THE FLOODED ROUTE",
               "prompt": "Map the waterline, ladder and cable bundle before entering. Identify where an air pocket remains and where the current is strongest.",
               "success": {
-                "text": "The submerged service tunnel enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
+                "text": "A short pulse answers from beyond the cable junction. Someone is alive in the pressure chamber.",
                 "unlocks": [
                   "pressure-chamber"
                 ],
                 "unlockReasons": {
                   "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
-                }
+                },
+                "clueIndex": 9
               },
               "strong": {
-                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
+                "text": "You isolate a repeated response pattern and confirm that it comes from a person, not a sensor echo.",
                 "unlocks": [
                   "pressure-chamber"
                 ],
                 "unlockReasons": {
                   "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
-                }
+                },
+                "clueIndex": 9
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has the evidence already gathered to work from; the next step is to follow the intermittent transmission and establish whether the missing workers reached the lower chamber. Try a different source or approach before drawing a conclusion.",
+                "text": "The signal breaks up, but a repeated pulse remains beyond the junction. The pressure chamber is still the strongest source.",
                 "alternateText": "The lead is not lost. Follow the intermittent transmission and establish whether the missing workers reached the lower chamber.",
                 "unlocks": [
                   "pressure-chamber"
                 ],
                 "unlockReasons": {
                   "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
-                }
+                },
+                "clueIndex": 9
               },
               "checkProfile": {
                 "tier": "challenging",
@@ -7274,32 +7353,35 @@
               "title": "FOLLOW THE SERVICE CABLE",
               "prompt": "Follow the cable towards the chamber while monitoring the pump sequence. The route is dangerous, but it should not become a blind die roll with no choices.",
               "success": {
-                "text": "The submerged service tunnel enquiry produces a corroborating lead. Workers have disappeared from a Sea Wall construction site. The official report describes an accident; a survivor claims the site was deliberately cleared.",
+                "text": "The service cable carries a second response pulse from the pressure chamber.",
                 "unlocks": [
                   "pressure-chamber"
                 ],
                 "unlockReasons": {
                   "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
-                }
+                },
+                "clueIndex": 9
               },
               "strong": {
-                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A cut safety line, A revised shift sheet, A delivery record, A survivor's signal. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
+                "text": "You trace the cable spur and confirm a live response beyond the pressure door.",
                 "unlocks": [
                   "pressure-chamber"
                 ],
                 "unlockReasons": {
                   "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
-                }
+                },
+                "clueIndex": 9
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has the evidence already gathered to work from; the next step is to follow the intermittent transmission and establish whether the missing workers reached the lower chamber. Try a different source or approach before drawing a conclusion.",
+                "text": "The cable is damaged, but a short return pulse confirms a live source beyond the tunnel.",
                 "alternateText": "The lead is not lost. Follow the intermittent transmission and establish whether the missing workers reached the lower chamber.",
                 "unlocks": [
                   "pressure-chamber"
                 ],
                 "unlockReasons": {
                   "pressure-chamber": "The evidence points to Janka Tabor; locate or interview them here."
-                }
+                },
+                "clueIndex": 9
               },
               "checkProfile": {
                 "tier": "challenging",
@@ -7314,10 +7396,7 @@
             }
           ],
           "requiresClues": [
-            0,
-            1,
-            2,
-            3
+            8
           ],
           "unlockLead": "A transmission from below the waterline is now supported by the pump, gate and staffing records. Follow the intermittent signal through the submerged service tunnel.",
           "riskLevel": "high",
@@ -7353,7 +7432,12 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              8
+            ]
+          ]
         },
         {
           "id": "pressure-chamber",
@@ -7410,10 +7494,7 @@
             }
           ],
           "requiresClues": [
-            0,
-            1,
-            2,
-            3
+            9
           ],
           "unlockLead": "The service tunnel leads to a pressure chamber with a manually secured door and an abnormal pressure cycle. The chamber can establish how the workers were isolated.",
           "riskLevel": "high",
@@ -7449,7 +7530,12 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              9
+            ]
+          ]
         },
         {
           "id": "sea-wall-floodgate-return",
@@ -7863,17 +7949,27 @@
         "specops-assault-team"
       ],
       "graph": {
-        "version": 1,
-        "redHerringClueIndices": [],
-        "redHerringNotes": {},
+        "version": 2,
+        "redHerringClueIndices": [
+          4
+        ],
+        "redHerringNotes": {
+          "4": "The Replicant supervisor's old credential appears in the dispatch record, but this is not proof that they operated the terminal. It is a planted or borrowed trail; the contractor routing details at the control station can expose the distinction."
+        },
         "misdirectionClueIndices": [
-          2
+          2,
+          4
         ],
         "misdirectionNotes": {
-          "2": "The pump delivery was authorised and misclassified. That does not prove the supplier planned the incident."
+          "2": "The pump delivery was authorised and misclassified. That does not prove the supplier planned the incident.",
+          "4": "The credential belongs to the Replicant supervisor, but the entry shows only that the credential was invoked. Do not treat ownership as proof of the operator."
         },
         "routeNotes": {
-          "pump-control-station": "The original combined route remains available through the cut safety line and delivery record. The revised shift sheet is an independent route to the pump-control station."
+          "pump-control-station": "Three leads can justify a pressure-control inspection: the cut line and pump delivery together, the revised roster, or the borrowed maintenance credential. The credential is deliberately misleading; it identifies whose access token was used, not who operated it.",
+          "maintenance-barge": "The contractor pressure-test audit from the control station or the movement chit from the Protein Farm office independently identifies the maintenance barge.",
+          "floodgate-access": "The barge actuator tag identifies the floodgate hardware. The survivor's signal repeater provides a separate route to the same hatch, allowing the investigators to reach it without relying on the barge paperwork.",
+          "submerged-service-tunnel": "The floodgate inspection establishes that the hatch was opened and the route below is accessible. The scene remains hidden until this evidence is recovered.",
+          "pressure-chamber": "The response pulse from the submerged service tunnel confirms that someone is alive beyond the cable junction. The pressure chamber becomes available only when that signal is traced."
         }
       }
     },
@@ -9559,8 +9655,7 @@
             }
           ],
           "requiresClues": [
-            0,
-            1
+            0
           ],
           "unlockLead": "The signature anomaly and sealed complaint both point to a dormant credential and missing evidence. The records clerk at the Office can confirm who used the credential and when.",
           "nextStep": "Speak with the records clerk through Gaff and establish who used the dormant credential.",
@@ -9580,7 +9675,15 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
         },
         {
           "id": "records-annex",
@@ -9816,6 +9919,10 @@
             ],
             [
               1,
+              2
+            ],
+            [
+              0,
               2
             ]
           ],
@@ -10200,6 +10307,10 @@
             [
               0,
               2
+            ],
+            [
+              1,
+              2
             ]
           ],
           "nextStep": "Have Crowley identify the legacy credential series and establish who still had authority to use it.",
@@ -10453,6 +10564,10 @@
           "requiresClueSets": [
             [
               1,
+              2
+            ],
+            [
+              0,
               2
             ]
           ],
@@ -11146,13 +11261,21 @@
         "arrest-warrant"
       ],
       "graph": {
-        "version": 1,
+        "version": 2,
         "redHerringClueIndices": [],
         "redHerringNotes": {},
-        "misdirectionClueIndices": [],
-        "misdirectionNotes": {},
+        "misdirectionClueIndices": [
+          0
+        ],
+        "misdirectionNotes": {
+          "0": "The signature anomaly proves that the officer's credential was used. It does not prove the officer personally issued the order; the identity of the operator remains to be established."
+        },
         "routeNotes": {
-          "records-annex": "The signature anomaly points to the Records Annex; the records witness's recognised sealed-archive reference provides a second route."
+          "records-annex": "The signature anomaly points to the Records Annex; the records witness's recognised sealed-archive reference provides a second route.",
+          "office": "Either the signature anomaly or the sealed complaint gives a lawful reason to seek the records witness. Neither clue alone proves who filed the order.",
+          "evidence-intake": "Any two independent sources—the signature anomaly, the sealed complaint or the records witness—justify a chain-of-custody comparison. The third source strengthens the case but is not the only route forward.",
+          "archive-sublevel": "The restricted archive can be reached using the signature anomaly and witness, or the sealed complaint and witness. This keeps both protected-witness routes viable.",
+          "parking-structure": "The courier trail can be established from the sealed complaint and witness, or from the signature anomaly and witness. A credential match still does not prove the officer physically moved the file."
         }
       }
     },
@@ -13294,7 +13417,7 @@
     },
     "redHerrings": "Use each case's graph.redHerringClueIndices to mark deliberate false leads only. Empty arrays mean no clue has been explicitly designated.",
     "misdirection": "Use misdirectionClueIndices for true evidence that supports a plausible but unsound inference. Use redHerringClueIndices only for irrelevant or deliberately misleading leads.",
-    "routeAudit": "Distinct route counts include alternative requiresClueSets and independent action-unlock paths. If an action explicitly offers a lead but its clue is not an accepted prerequisite, treat that as a data mismatch and correct the requirements where the case fiction supports it. Single-route warnings remain for deliberate or unresolved linear scenes.",
+    "routeAudit": "An alternative clue set is a distinct route; all clues within a set are required together. A scene with no clue requirements must have at least one explicit incoming unlock. Route notes are for Game Runner graph review and must not be exposed in Player case files.",
     "redHerringRule": "Red herrings are evidence or claims that are intentionally irrelevant or misleading. Misdirection marks real evidence that can support an unsound inference. Keep these tags visible to the Game Runner only."
   }
 }
