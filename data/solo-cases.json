@@ -7578,7 +7578,8 @@
                   "OBSERVATION"
                 ],
                 "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
-              }
+              },
+              "terminal": true
             },
             {
               "id": "sea-wall-return-tech",
@@ -7604,7 +7605,8 @@
                   "STAMINA"
                 ],
                 "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
-              }
+              },
+              "terminal": true
             },
             {
               "id": "floodgate-rescue-and-expose",
@@ -7650,7 +7652,8 @@
                   "OBSERVATION"
                 ],
                 "failForward": "A setback changes the cost, timing, witness safety or strength of the evidence. It does not erase a clue already established."
-              }
+              },
+              "terminal": true
             }
           ],
           "riskLevel": "high",
@@ -10881,7 +10884,8 @@
                   "MANIPULATION"
                 ],
                 "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
-              }
+              },
+              "terminal": true
             },
             {
               "id": "tower-return-evidence",
@@ -10906,7 +10910,8 @@
                   "OBSERVATION"
                 ],
                 "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
-              }
+              },
+              "terminal": true
             },
             {
               "id": "archive-return-internal-review",
@@ -10952,7 +10957,8 @@
                   "INSIGHT"
                 ],
                 "failForward": "A setback changes the cost, timing, witness safety or strength of the evidence. It does not erase a clue already established."
-              }
+              },
+              "terminal": true
             }
           ],
           "requiresClues": [
