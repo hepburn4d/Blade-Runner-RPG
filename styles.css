@@ -5245,6 +5245,8 @@ dialog[tabindex="-1"]:focus,dialog[tabindex="-1"]:focus-visible{outline:none!imp
 .runner-location-card .location-source-tag{display:inline-block;margin-top:5px;color:var(--muted);font-size:8px;letter-spacing:1.1px}
 .runner-location-card .location-entry-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px}
 .runner-location-card .location-entry-list li{color:var(--secondary);font-size:11px;line-height:1.45}
+.case-location-entry-list{margin:0;gap:3px}
+.case-location-entry-list li{margin:0;padding:0;white-space:normal;line-height:1.35}
 
 
 /* BUILD 0.5.317 — location type filtering and expandable location cards. */
