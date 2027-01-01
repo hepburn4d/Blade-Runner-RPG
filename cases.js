@@ -1369,7 +1369,7 @@ function renderInvestigation(p,c,pr){
  });
  const navWrap=el('div','case-location-tabs-wrap');
  const scrollHint=el('span','case-location-scroll-hint','SWIPE FOR MORE →');
- navWrap.append(nav,scrollHint);p.append(navWrap);
+ navWrap.append(nav,scrollHint);locationHeading.classList.add('case-location-scroll-anchor');p.append(locationHeading,navWrap);
  const updateLocationHint=()=>{const hasRight=nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4,hasLeft=nav.scrollLeft>4;scrollHint.hidden=!(hasRight||hasLeft);scrollHint.textContent=hasLeft&&hasRight?'← SWIPE FOR MORE →':hasLeft?'← MORE LOCATIONS':'MORE LOCATIONS →';nav.classList.toggle('has-more-left',hasLeft);nav.classList.toggle('has-more-right',hasRight)};
  nav.addEventListener('scroll',updateLocationHint,{passive:true});requestAnimationFrame(updateLocationHint);
  const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'runner',mapMode:'player'}}))});p.append(mapButton);
