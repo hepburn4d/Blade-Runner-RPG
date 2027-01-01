@@ -10003,3 +10003,12 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   .case-scene-support-choice{align-items:flex-start;flex-direction:column;gap:3px}
   .case-scene-support-choice small{text-align:left}
 }
+
+
+/* BUILD 0.5.584 — show only the support workspace when that option is selected. */
+.case-resource-back{
+  display:block;
+  width:100%;
+  min-height:38px;
+  margin:12px 0 9px;
+}
