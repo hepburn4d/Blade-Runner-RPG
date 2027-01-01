@@ -965,6 +965,7 @@ function recordResourceRequestRoll(c,pr,req,outcome){
  if(outcome==='failure'){req.status='failed';req.failureNote='The request was not approved. No Promotion Points were deducted.';state.progress[c.id]=pr;save();render();return;}
  approveResourceRequest(req,c,pr);render();
 }
+/* BUILD 0.5.617 — preserve department tab position across case-file rerenders. */
 function renderCaseResources(parent,c,pr){
  const catalogue=Array.isArray(resourceCatalog)?resourceCatalog:[];
  const allowed=Array.isArray(c.resourceOptions)&&c.resourceOptions.length?c.resourceOptions:catalogue.filter(x=>x.category!=='equipment').slice(0,7).map(x=>x.id);
@@ -976,11 +977,12 @@ function renderCaseResources(parent,c,pr){
  picker.value=choices.some(x=>x.id===pr.selectedResourceId)?pr.selectedResourceId:choices[0].id;
  pr.selectedResourceId=picker.value;
  const resourceTabs=el('nav','case-resource-tabs case-folder-top-tabs');resourceTabs.setAttribute('aria-label','Department resources');
+ const savedResourceTabsScrollLeft=Math.max(0,Number(pr.resourceTabsScrollLeft)||0);
  choices.forEach(resource=>{const tab=el('button','case-resource-tab case-folder-top-tab'+(resource.id===picker.value?' is-active':''));tab.type='button';tab.dataset.resourceId=resource.id;tab.append(el('span','case-folder-top-tab-label',resource.title));tab.setAttribute('aria-pressed',String(resource.id===picker.value));tab.addEventListener('click',()=>{picker.value=resource.id;renderDetail();requestAnimationFrame(()=>{const selected=resourceTabs.querySelector('[data-resource-id="'+resource.id+'"]');if(selected)(()=>{const railRect=resourceTabs.getBoundingClientRect(),tabRect=selected.getBoundingClientRect();resourceTabs.scrollTo({left:Math.max(0,resourceTabs.scrollLeft+tabRect.left-railRect.left-6),behavior:'smooth'})})();updateResourceArrows()})});resourceTabs.append(tab)});
  const resourceWrap=el('div','case-resource-tabs-wrap case-folder-top-tabs-wrap');const resourceLeft=el('button','case-resource-arrow case-resource-arrow-left case-folder-top-arrow',''),resourceRight=el('button','case-resource-arrow case-resource-arrow-right case-folder-top-arrow','');resourceLeft.type='button';resourceRight.type='button';resourceLeft.setAttribute('aria-label','Earlier department resources');resourceRight.setAttribute('aria-label','Later department resources');resourceWrap.append(resourceLeft,resourceTabs,resourceRight);
  const countHiddenTabs=(rail,direction)=>{const railRect=rail.getBoundingClientRect();return [...rail.children].filter(tab=>{const rect=tab.getBoundingClientRect();return direction==='left'?rect.right<=railRect.left+2:rect.left>=railRect.right-2}).length};
  const updateResourceArrows=()=>{const left=countHiddenTabs(resourceTabs,'left'),right=countHiddenTabs(resourceTabs,'right');resourceLeft.textContent=left?String(left):'';resourceRight.textContent=right?String(right):'';resourceLeft.hidden=!left;resourceRight.hidden=!right;resourceLeft.setAttribute('aria-label',left+' earlier department resources');resourceRight.setAttribute('aria-label',right+' more department resources')};
- resourceLeft.addEventListener('click',()=>resourceTabs.scrollBy({left:-Math.max(150,resourceTabs.clientWidth*.7),behavior:'smooth'}));resourceRight.addEventListener('click',()=>resourceTabs.scrollBy({left:Math.max(150,resourceTabs.clientWidth*.7),behavior:'smooth'}));resourceTabs.addEventListener('scroll',updateResourceArrows,{passive:true});
+ resourceLeft.addEventListener('click',()=>resourceTabs.scrollBy({left:-Math.max(150,resourceTabs.clientWidth*.7),behavior:'smooth'}));resourceRight.addEventListener('click',()=>resourceTabs.scrollBy({left:Math.max(150,resourceTabs.clientWidth*.7),behavior:'smooth'}));resourceTabs.addEventListener('scroll',()=>{pr.resourceTabsScrollLeft=resourceTabs.scrollLeft;updateResourceArrows()},{passive:true});
  const detail=el('article','case-resource-detail');
  const requests=el('div','case-resource-request-log');
  const refreshRequests=()=>{
@@ -1075,7 +1077,7 @@ function renderCaseResources(parent,c,pr){
  box.append(picker,resourceWrap,detail);
  const log=el('div','case-resource-log');log.append(el('span','data-label','REQUEST HISTORY'),requests);box.append(log);
  box.append(el('small','case-resource-source','CORE RULEBOOK · LAPD RESOURCE REQUESTS · P. 163 · KIA REMOTE ACCESS P. 216'));
- parent.append(box);renderDetail();refreshRequests();requestAnimationFrame(updateResourceArrows);
+ parent.append(box);renderDetail();refreshRequests();requestAnimationFrame(()=>{const maxScroll=Math.max(0,resourceTabs.scrollWidth-resourceTabs.clientWidth);resourceTabs.scrollLeft=Math.min(savedResourceTabsScrollLeft,maxScroll);pr.resourceTabsScrollLeft=resourceTabs.scrollLeft;updateResourceArrows()});
 }
 function graphClueIndices(outcome){
  if(!outcome)return [];
