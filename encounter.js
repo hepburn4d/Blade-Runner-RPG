@@ -1,4 +1,4 @@
-/* BUILD 0.5.512 — render the encounter tracker as a standard Game Runner More view. */
+/* BUILD 0.5.553 — render the encounter tracker as a standard More view. */
 (() => {
   'use strict';
 
