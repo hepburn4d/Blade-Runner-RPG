@@ -1,4 +1,4 @@
-/* BUILD 0.5.516 — isolate case detail panels when the active case changes. */
+/* BUILD 0.5.517 — Game Runner reference and Player known-location finders. */
 (() => {
   'use strict';
 
@@ -31,7 +31,9 @@
   const locationPanelBack = document.getElementById('cityMapLocationBack');
   const locationPanelClose = document.getElementById('cityMapLocationClose');
   const locationPanelList = document.getElementById('cityMapLocationList');
+  const locationPanelFilters = document.getElementById('cityMapLocationFilters');
   const CASE_CONTEXT_KEY = 'br-player-case-map-context-v1';
+  const RUNNER_MAP_INDEX_KEY = 'br-runner-case-map-index-v1';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const MIN_ZOOM = 1.6;
@@ -322,6 +324,8 @@
 
   window.addEventListener('citymap:activate', activateMap);
   window.addEventListener('citymap:case-context-changed', refreshCaseMapOverlay);
+  window.addEventListener('citymap:case-index-changed', refreshCaseMapOverlay);
+  window.addEventListener('citymap:open-known-locations',()=>{caseOverlayDismissed=false;refreshCaseMapOverlay();openLocationPanel(true)});
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       cancelTransition();
@@ -348,6 +352,7 @@
   let pendingMapLocation = null;
   let caseMapContext = null;
   let caseMapGroups = [];
+  let finderFilter = 'all';
   let selectedCaseMapGroupKey = null;
   let caseOverlayDismissed = false;
 
@@ -526,9 +531,14 @@
       const value = BRStorage.getJSON(CASE_CONTEXT_KEY, null);
       if (!value || value.version !== 1 || !Array.isArray(value.locations)) return null;
       return value;
-    } catch (_) {
-      return null;
-    }
+    } catch (_) { return null; }
+  }
+  function readRunnerCaseMapIndex() {
+    try {
+      const value = BRStorage.getJSON(RUNNER_MAP_INDEX_KEY, null);
+      if (!value || value.version !== 1 || !Array.isArray(value.locations)) return null;
+      return {...value,scope:'runner'};
+    } catch (_) { return null; }
   }
 
   function groupCaseMapLocations(context) {
@@ -548,17 +558,21 @@
   }
 
   function refreshCaseMapOverlay() {
-    const previousCaseId = caseMapContext?.caseId || null;
-    caseMapContext = readCaseMapContext();
+    const runnerMode = document.documentElement.dataset.mode !== 'player';
+    const previousScope = caseMapContext?.scope || caseMapContext?.caseId || null;
+    caseMapContext = runnerMode ? readRunnerCaseMapIndex() : readCaseMapContext();
     caseMapGroups = groupCaseMapLocations(caseMapContext);
-    if (previousCaseId && previousCaseId !== (caseMapContext?.caseId || null)) {
+    const nextScope = caseMapContext?.scope || caseMapContext?.caseId || null;
+    if (previousScope && previousScope !== nextScope) {
       selectedCaseMapGroupKey = null;
       if (locationPanel && locationPanelMode === 'case') closeLocationPanel();
     }
     if (caseContextLabel) {
       const visible = !!(caseMapContext && caseMapGroups.length && !caseOverlayDismissed);
       caseContextLabel.hidden = !visible;
-      if (caseContextTitle) caseContextTitle.textContent = caseMapContext?.title || 'NO ACTIVE CASE';
+      const contextKind = caseContextLabel.querySelector('span');
+      if (contextKind) contextKind.textContent = runnerMode ? 'GAME RUNNER REFERENCE' : 'ACTIVE CASE';
+      if (caseContextTitle) caseContextTitle.textContent = runnerMode ? 'ALL CASE FILE LOCATIONS' : (caseMapContext?.title || 'NO ACTIVE CASE');
       if (caseContextCount) caseContextCount.textContent = caseMapGroups.length + ' MAP ' + (caseMapGroups.length === 1 ? 'POINT' : 'POINTS');
     }
     if (caseMarkerLayer && imageReady && !caseOverlayDismissed) drawCaseMapPoints();
@@ -638,6 +652,12 @@
       status.textContent = scene.visited ? 'VISITED' : 'AVAILABLE';
       heading.append(name, status);
       card.append(heading);
+      if (scene.caseTitle) {
+        const caseName = document.createElement('p');
+        caseName.className = 'city-map-case-location-case';
+        caseName.textContent = scene.caseTitle;
+        card.append(caseName);
+      }
       const sector = document.createElement('p');
       sector.className = 'city-map-case-location-sector';
       sector.textContent = scene.sectorName || 'LOS ANGELES';
@@ -665,13 +685,15 @@
       const open = document.createElement('button');
       open.type = 'button';
       open.className = 'outline-button city-map-case-open';
-      open.textContent = 'OPEN IN CASE FILE';
-      open.addEventListener('click', () => {
-        window.dispatchEvent(new CustomEvent('br:open-case-scene', {
-          detail: { caseId: caseMapContext.caseId, sceneId: scene.id }
-        }));
-      });
-      card.append(open);
+      if (document.documentElement.dataset.mode === 'player') {
+        open.textContent = 'OPEN IN CASE FILE';
+        open.addEventListener('click', () => {
+          window.dispatchEvent(new CustomEvent('br:open-case-scene', {
+            detail: { caseId: caseMapContext.caseId, sceneId: scene.id }
+          }));
+        });
+        card.append(open);
+      }
       locationPanelList.append(card);
     });
   }
@@ -724,10 +746,86 @@
     return mapLocationRequest;
   }
 
+  function renderFinderTabs(active) {
+    if (!locationPanelFilters) return;
+    locationPanelFilters.replaceChildren();
+    locationPanelFilters.hidden = document.documentElement.dataset.mode === 'player';
+    if (locationPanelFilters.hidden) return;
+    [['all','ALL'],['core','CORE LOCATIONS'],['case','CASE LOCATIONS']].forEach(([id,title])=>{
+      const button=document.createElement('button');button.type='button';
+      button.className='city-map-location-filter'+(active===id?' active':'');
+      button.textContent=title;button.setAttribute('aria-pressed',String(active===id));
+      button.addEventListener('click',()=>renderRunnerLocationFinder(id));
+      locationPanelFilters.append(button);
+    });
+  }
+
+  function renderRunnerLocationFinder(filter='all') {
+    if(!locationPanelList||!mapLocationData)return;
+    finderFilter=filter;locationPanelMode='runner-finder';activeLocationSector=null;
+    renderFinderTabs(filter);locationPanelBack.hidden=true;locationPanelList.replaceChildren();
+    if(filter==='all'){
+      locationPanelTitle.textContent='LOCATION DATABASE';
+      const core=document.createElement('button');core.type='button';core.className='city-map-location-option city-map-sector-option';
+      core.textContent='CORE CITY LOCATIONS · '+mapLocationData.locations.length;
+      core.addEventListener('click',()=>renderRunnerLocationFinder('core'));locationPanelList.append(core);
+      const count=caseMapContext?.locations?.length||0;
+      const cases=document.createElement('button');cases.type='button';cases.className='city-map-location-option city-map-sector-option';
+      cases.textContent='CASE FILE LOCATIONS · '+count;
+      cases.addEventListener('click',()=>renderRunnerLocationFinder('case'));locationPanelList.append(cases);
+      const note=document.createElement('p');note.className='city-map-location-message';note.textContent='REFERENCE INDEX · ALL CASE FILES AND STANDARD CITY LOCATIONS';locationPanelList.append(note);
+    }else if(filter==='core'){
+      renderMapSectors();
+    }else{
+      renderCaseMapIndexList();
+    }
+  }
+
+  function renderCaseMapIndexList() {
+    if(!locationPanelList)return;
+    locationPanelMode='case-index';activeLocationSector=null;
+    renderFinderTabs('case');
+    locationPanelTitle.textContent='ALL CASE FILE LOCATIONS';
+    locationPanelBack.hidden=true;locationPanelList.replaceChildren();
+    const locations=[...(caseMapContext?.locations||[])].sort((a,b)=>(a.caseTitle||'').localeCompare(b.caseTitle||'')||(a.displayName||'').localeCompare(b.displayName||''));
+    if(!locations.length){showLocationPanelMessage('CASE LOCATION INDEX NOT AVAILABLE');return;}
+    let lastCase='';
+    locations.forEach(scene=>{
+      const group=caseMapGroups.find(item=>item.key===String(scene.mapPoint?.anchorId||''));
+      if(scene.caseTitle!==lastCase){const heading=document.createElement('div');heading.className='city-map-location-group-heading';heading.textContent=scene.caseTitle||'UNFILED CASE';locationPanelList.append(heading);lastCase=scene.caseTitle;}
+      const option=document.createElement('button');option.type='button';option.className='city-map-location-option city-map-case-finder-option';
+      const title=document.createElement('strong');title.textContent=scene.displayName||scene.mapLabel||'CASE LOCATION';
+      const sub=document.createElement('small');sub.textContent=scene.sectorName||'LOS ANGELES';
+      option.append(title,sub);
+      option.addEventListener('click',()=>{if(group)focusCaseMapGroup(group)});
+      locationPanelList.append(option);
+    });
+  }
+
+  function renderKnownCaseLocations() {
+    if(!locationPanelList)return;
+    locationPanelMode='known';activeLocationSector=null;
+    if(locationPanelFilters){locationPanelFilters.hidden=true;locationPanelFilters.replaceChildren();}
+    locationPanelTitle.textContent='KNOWN CASE LOCATIONS';
+    locationPanelBack.hidden=true;locationPanelList.replaceChildren();
+    const locations=[...(caseMapContext?.locations||[])].sort((a,b)=>(a.displayName||'').localeCompare(b.displayName||''));
+    if(!locations.length){showLocationPanelMessage('NO KNOWN CASE LOCATIONS · OPEN AN INVESTIGATION AND DISCOVER A LEAD');return;}
+    const note=document.createElement('p');note.className='city-map-location-message';note.textContent='ONLY LOCATIONS REVEALED IN THE ACTIVE CASE ARE SHOWN';locationPanelList.append(note);
+    locations.forEach(scene=>{
+      const group=caseMapGroups.find(item=>item.key===String(scene.mapPoint?.anchorId||''));
+      const option=document.createElement('button');option.type='button';option.className='city-map-location-option city-map-known-location-option';
+      const title=document.createElement('strong');title.textContent=scene.displayName||scene.mapLabel||'CASE LOCATION';
+      const sub=document.createElement('small');sub.textContent=(scene.visited?'VISITED · ':'AVAILABLE · ')+(scene.sectorName||'LOS ANGELES');
+      option.append(title,sub);option.addEventListener('click',()=>{if(group)focusCaseMapGroup(group)});
+      locationPanelList.append(option);
+    });
+  }
+
   function renderMapSectors() {
     if (!locationPanelList || !mapLocationData) return;
     activeLocationSector = null;
     locationPanelMode = 'sectors';
+    renderFinderTabs('core');
     locationPanelTitle.textContent = 'SELECT SECTOR';
     locationPanelBack.hidden = true;
     locationPanelList.replaceChildren();
@@ -746,6 +844,7 @@
     const sector = mapLocationData.sectors.find(item => item.id === sectorId);
     if (!sector) return;
     activeLocationSector = sectorId;
+    renderFinderTabs('core');
     locationPanelTitle.textContent = sector.name.toUpperCase();
     locationPanelBack.hidden = false;
     locationPanelList.replaceChildren();
@@ -763,7 +862,7 @@
     if (!locationPanelList.childElementCount) showLocationPanelMessage('NO LOCATIONS RECORDED');
   }
 
-  async function openLocationPanel() {
+  async function openLocationPanel(forceKnown=false) {
     if (!locationPanel) return;
     locationPanel.hidden = false;
     locationButton?.setAttribute('aria-expanded', 'true');
@@ -771,11 +870,13 @@
     try {
       await loadMapLocationData();
       if (locationPanel.hidden) return;
-      renderMapSectors();
+      if(forceKnown||document.documentElement.dataset.mode==='player')renderKnownCaseLocations();
+      else renderRunnerLocationFinder('all');
     } catch (_) {
       showLocationPanelMessage('LOCATION INDEX UNAVAILABLE · TRY AGAIN');
     }
   }
+
 
   function focusMapLocation(location) {
     if (!imageReady) {
@@ -842,7 +943,7 @@
       }
     }
   });
-  locationPanelBack?.addEventListener('click', renderMapSectors);
+  locationPanelBack?.addEventListener('click',()=>{if(locationPanelMode==='sectors')renderRunnerLocationFinder('core');else renderMapSectors()});
   locationPanelClose?.addEventListener('click', closeLocationPanel);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && locationPanel && !locationPanel.hidden) closeLocationPanel();
