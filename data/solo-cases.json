@@ -13230,6 +13230,8 @@
       "solo": "Unlocked locations, recovered clues, contacts at visited locations, available resources, recorded resource findings and triggered countdown events only."
     },
     "redHerrings": "Use each case's graph.redHerringClueIndices to mark deliberate false leads only. Empty arrays mean no clue has been explicitly designated.",
-    "misdirection": "Use misdirectionClueIndices for true evidence that supports a plausible but unsound inference. Use redHerringClueIndices only for irrelevant or deliberately misleading leads."
+    "misdirection": "Use misdirectionClueIndices for true evidence that supports a plausible but unsound inference. Use redHerringClueIndices only for irrelevant or deliberately misleading leads.",
+    "routeAudit": "For non-initial locations, count distinct action-unlock routes or alternative requiresClueSets. A location with one route is a review prompt, not an automatic defect; no single clue should block progress.",
+    "redHerringRule": "Red herrings are evidence or claims that are intentionally irrelevant or misleading. Misdirection marks real evidence that can support an unsound inference. Keep these tags visible to the Game Runner only."
   }
 }
