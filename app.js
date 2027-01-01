@@ -1,4 +1,4 @@
-/* BUILD 0.5.558 — restore hidden case-location overlays on the City Map. */
+/* BUILD 0.5.559 — simplify Player Solo Case Files header. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
