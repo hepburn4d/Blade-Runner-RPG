@@ -7784,3 +7784,55 @@ body.br-dialog-scroll-locked{
 .app-backup-section p{
   line-height:1.4;
 }
+
+
+/* BUILD 0.5.510 — keep Citizen Database and Combat Encounter titles and close controls visible while scrolling. */
+.runner-npc-dialog .runner-npc-sticky-header,
+.runner-encounter-dialog .encounter-sticky-header{
+  position:sticky!important;
+  top:0!important;
+  right:auto!important;
+  left:auto!important;
+  z-index:50!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:38px!important;
+  margin:0 0 12px!important;
+  padding:0 0 10px!important;
+  border:0!important;
+  border-bottom:1px solid var(--line)!important;
+}
+.runner-npc-dialog .runner-npc-sticky-header{
+  background:#0a1115!important;
+}
+.runner-encounter-dialog .encounter-sticky-header{
+  background:linear-gradient(145deg,#100f0c,#070809 70%)!important;
+}
+.runner-npc-dialog .runner-npc-sticky-header .lapd-dialog-title,
+.runner-encounter-dialog .encounter-sticky-header h2{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1.05!important;
+}
+.runner-encounter-dialog .encounter-sticky-header h2{
+  color:var(--accent);
+  font:500 clamp(27px,5vw,36px)/1.05 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.7px;
+}
+@media(max-width:650px){
+  .runner-encounter-dialog .encounter-sticky-header h2{
+    font-size:29px;
+    letter-spacing:1.2px;
+  }
+  .runner-npc-dialog .runner-npc-sticky-header .lapd-dialog-title{
+    font-size:29px!important;
+    letter-spacing:1.25px!important;
+  }
+}
