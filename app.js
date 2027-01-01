@@ -1,4 +1,4 @@
-/* BUILD 0.5.538 — preserve Game Runner/Player map modes and safe return targets. */
+/* BUILD 0.5.539 — separate map display mode from the saved return destination. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -276,13 +276,13 @@
       event.stopImmediatePropagation();
     }
   },true);
-  function openCityMapFrom(returnView,returnMode=mode){
+  function openCityMapFrom(returnView,returnMode=mode,mapMode=returnMode){
     mapReturnView=returnView;
     mapReturnMode=returnMode;
     // The City Map is shared by both experiences. Keep the originating mode so
     // its finder shows the right data: the Runner's full index or the Player's
     // core/known filters. The view itself is common to both modes.
-    if(mode!==returnMode)setMode(returnMode,'player-city-map');
+    if(mode!==mapMode)setMode(mapMode,'player-city-map');
     else showView('player-city-map');
   }
   document.getElementById('openRunnerCityMap')?.addEventListener('click',event=>{
@@ -302,20 +302,20 @@
     const activeView=views.find(view=>view.classList.contains('active'));
     const returnMode=detail.returnMode||mode;
     const returnView=detail.returnView||activeView?.id.replace(/^view-/,'')||(returnMode==='runner'?'cases':'player-more');
-    openCityMapFrom(returnView,returnMode);
+    openCityMapFrom(returnView,returnMode,detail.mapMode||'player');
   });
   window.addEventListener('br:locate-resource-anchor',event=>{
     const detail=event.detail||{};
     if(!detail.anchorId)return;
     const returnMode=detail.returnMode||mode;
     const returnView=detail.returnView||'cases';
-    openCityMapFrom(returnView,returnMode);
+    openCityMapFrom(returnView,returnMode,detail.mapMode||'player');
     requestAnimationFrame(()=>window.dispatchEvent(new CustomEvent('citymap:locate-anchor',{detail})));
   });
   window.addEventListener('br:locate-case-scene',event=>{
     const detail=event.detail||{};
     if(!detail.caseId||!detail.sceneId)return;
-    openCityMapFrom(detail.returnView||'cases',detail.returnMode||'runner');
+    openCityMapFrom(detail.returnView||'cases',detail.returnMode||'runner',detail.mapMode||detail.returnMode||'runner');
     requestAnimationFrame(()=>window.dispatchEvent(new CustomEvent('citymap:locate-case-scene',{detail})));
   });
   window.addEventListener('br:open-case-scene',event=>{
