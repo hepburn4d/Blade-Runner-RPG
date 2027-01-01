@@ -8552,3 +8552,233 @@ body.br-dialog-scroll-locked{
   .city-map-case-location{padding:9px 8px}
   .city-map-case-location-overview{font-size:9px}
 }
+
+
+/* BUILD 0.5.534 — case-resource request panel and split location-finder modes. */
+.city-map-location-filters{
+  display:flex;
+  flex:0 0 auto;
+  gap:4px;
+  padding:6px;
+  border-bottom:1px solid rgba(135,233,243,.2);
+  background:rgba(7,15,18,.98);
+}
+.city-map-location-filters[hidden]{display:none!important}
+.city-map-location-filter{
+  min-width:0;
+  flex:1 1 0;
+  min-height:32px;
+  padding:6px 5px;
+  border:1px solid rgba(135,233,243,.24);
+  border-radius:0;
+  background:rgba(8,17,20,.86);
+  color:#93b6b9;
+  font:600 9px/1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.8px;
+  touch-action:manipulation;
+}
+.city-map-location-filter.active{
+  border-color:rgba(242,138,53,.72);
+  background:rgba(91,49,22,.34);
+  color:#ffc080;
+}
+.city-map-location-group-heading{
+  padding:9px 12px 5px;
+  border-bottom:1px solid rgba(242,138,53,.25);
+  background:rgba(68,38,18,.22);
+  color:#eaa76a;
+  font:700 9px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.15px;
+  text-transform:uppercase;
+}
+.city-map-case-finder-option,
+.city-map-known-location-option{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:3px;
+  min-height:49px;
+}
+.city-map-case-finder-option strong,
+.city-map-known-location-option strong{
+  color:#e9e5dd;
+  font:600 11px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.65px;
+}
+.city-map-case-finder-option small,
+.city-map-known-location-option small{
+  color:#c58d60;
+  font:500 8px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.7px;
+}
+.city-map-case-location-case{
+  margin:0 0 3px;
+  color:#ffbf7f;
+  font:600 9px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+}
+
+.case-resource-panel{
+  margin:13px 0 15px;
+  padding:13px;
+  border:1px solid var(--line-soft);
+  border-left:2px solid rgba(242,138,53,.65);
+  background:linear-gradient(135deg,rgba(72,45,26,.15),rgba(8,13,15,.72) 52%);
+}
+.case-resource-panel>h3{
+  margin:5px 0 7px;
+  color:var(--text);
+  font:500 19px/1.05 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.45px;
+}
+.case-resource-panel>p{
+  margin:0 0 10px;
+  color:var(--muted);
+  font:300 11px/1.45 Barlow,Arial,sans-serif;
+}
+.case-resource-picker,
+.case-resource-mode,
+.case-resource-pp-input{
+  width:100%;
+  min-height:40px;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:0;
+  background:rgba(4,9,11,.94);
+  color:var(--text);
+  font:500 11px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.8px;
+}
+.case-resource-detail{
+  margin-top:8px;
+  padding:11px;
+  border:1px solid var(--line-soft);
+  background:rgba(4,9,11,.48);
+}
+.case-resource-detail h4{
+  margin:0 0 4px;
+  color:#f0d6bd;
+  font:600 15px/1.1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1px;
+}
+.case-resource-detail>p{
+  margin:4px 0 7px;
+  color:#aab4b2;
+  font:300 10px/1.4 Barlow,Arial,sans-serif;
+}
+.case-resource-location{
+  color:#d99b61!important;
+  font:600 8px/1.2 'Barlow Condensed',Arial,sans-serif!important;
+  letter-spacing:1.05px!important;
+  text-transform:uppercase;
+}
+.case-resource-field-label{
+  display:block;
+  margin:8px 0 4px;
+  color:var(--secondary);
+  font:600 8px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.15px;
+}
+.case-resource-terms{
+  margin:8px 0;
+  padding:8px;
+  border-left:1px solid rgba(242,138,53,.54);
+  background:rgba(70,43,23,.17);
+}
+.case-resource-terms p{
+  margin:0 0 5px;
+  color:#c0c7c3;
+  font:300 10px/1.35 Barlow,Arial,sans-serif;
+}
+.case-resource-terms p:last-child{margin-bottom:0}
+.case-resource-terms strong{
+  color:#dca36e;
+  font:600 9px 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.75px;
+}
+.case-resource-start{
+  width:100%;
+  min-height:39px;
+  margin-top:6px;
+  border-color:rgba(242,138,53,.62)!important;
+  color:#ffc184!important;
+  font:600 10px 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.1px;
+}
+.case-resource-log{
+  margin-top:11px;
+  padding-top:9px;
+  border-top:1px solid var(--line-soft);
+}
+.case-resource-log>.data-label{display:block;margin-bottom:6px}
+.case-resource-request{
+  margin-top:6px;
+  padding:9px;
+  border:1px solid var(--line-soft);
+  background:rgba(3,7,9,.46);
+}
+.case-resource-request-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:8px;
+}
+.case-resource-request-heading strong{
+  color:#e6ddd1;
+  font:600 11px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.55px;
+}
+.case-resource-status{
+  flex:0 0 auto;
+  max-width:48%;
+  padding:3px 5px;
+  border:1px solid rgba(242,138,53,.45);
+  color:#eeb27b;
+  font:600 7px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.65px;
+  text-align:center;
+}
+.case-resource-status-complete{border-color:rgba(107,190,161,.55);color:#8ed5b5}
+.case-resource-status-failed{border-color:rgba(191,89,78,.55);color:#dc8b7f}
+.case-resource-status-pending{border-color:rgba(135,233,243,.45);color:#a6dfe3}
+.case-resource-request>p{
+  margin:5px 0 7px;
+  color:var(--muted);
+  font:300 9px/1.35 Barlow,Arial,sans-serif;
+}
+.case-resource-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.case-resource-actions button{
+  min-height:34px;
+  padding:6px;
+  border:1px solid var(--line-soft);
+  color:var(--text);
+  font:600 8px 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.55px;
+}
+.case-resource-actions button:first-child{border-color:rgba(107,190,161,.5);color:#9ed8b8}
+.case-resource-findings{
+  width:100%;
+  min-height:68px;
+  margin:3px 0 4px;
+  padding:8px;
+  resize:vertical;
+  border:1px solid var(--line-soft);
+  background:rgba(3,7,9,.72);
+  color:var(--text);
+  font:300 11px/1.4 Barlow,Arial,sans-serif;
+}
+.case-resource-source{
+  display:block;
+  margin-top:9px;
+  color:var(--muted);
+  font:500 7px/1.25 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.9px;
+}
+@media(max-width:420px){
+  .case-resource-panel{padding:10px;margin:10px 0}
+  .case-resource-detail{padding:9px}
+  .case-resource-request{padding:8px}
+  .city-map-location-filter{font-size:8px;letter-spacing:.45px}
+}
