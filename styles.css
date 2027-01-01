@@ -11302,5 +11302,7 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 
 
 /* BUILD 0.5.617 — manual case-file tab scrolling stays free; selection handlers perform the only alignment. */
-.case-detail-overlay-solo .case-folder-top-tabs{scroll-snap-type:none!important;}
-.case-detail-overlay-solo .case-folder-top-tab{scroll-snap-align:none!important;}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-folder-top-tabs,
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-folder-top-tabs{scroll-snap-type:none!important;}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-folder-top-tab,
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-folder-top-tab{scroll-snap-align:none!important;}
