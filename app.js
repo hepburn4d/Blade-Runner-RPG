@@ -1,4 +1,4 @@
-/* BUILD 0.5.537 — make City Map navigation return-safe and block iOS click-through. */
+/* BUILD 0.5.538 — preserve Game Runner/Player map modes and safe return targets. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -51,9 +51,9 @@
     const target = document.getElementById('view-' + name);
     if (!target) return;
     const activeMode = document.documentElement.dataset.mode === 'player' ? 'player' : 'runner';
-    const belongsToMode = activeMode === 'player'
+    const belongsToMode = name === 'player-city-map' || (activeMode === 'player'
       ? (target.classList.contains('player-view') || name.startsWith('player-'))
-      : (!target.classList.contains('player-view') && !name.startsWith('player-'));
+      : (!target.classList.contains('player-view') && !name.startsWith('player-')));
     if (belongsToMode && name !== 'player-city-map') {
       try { BRStorage.setItem(lastViewKeys[activeMode], name); } catch (_) {}
     }
@@ -70,13 +70,15 @@
       view.setAttribute('aria-hidden', active ? 'false' : 'true');
     });
     navItems.forEach(item => {
-      const active = item.dataset.view === name || (item.dataset.view === 'player-profile' && ['player-profile','player-stats','player-gear','player-status'].includes(name)) || (item.dataset.view === 'player-more' && name === 'player-city-map');
+      const mapHomeView=activeMode==='player'?'player-more':'runner-more';
+      const active = item.dataset.view === name || (item.dataset.view === 'player-profile' && ['player-profile','player-stats','player-gear','player-status'].includes(name)) || (item.dataset.view === mapHomeView && name === 'player-city-map');
       item.classList.toggle('active', active);
       if (active) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
     });
     const brandSubtitle=document.getElementById('brandSubtitle');
     if(brandSubtitle)brandSubtitle.textContent=({
+      'player-city-map':'CITY MAP',
       'cases':'CASE FILE',
       'runner-locations':'LOCATION DATABASE',
       'campaign':'INCIDENT DATABASE',
@@ -277,9 +279,10 @@
   function openCityMapFrom(returnView,returnMode=mode){
     mapReturnView=returnView;
     mapReturnMode=returnMode;
-    // Switch directly into the map view. Do not briefly restore the Player's
-    // remembered page, which may itself have been the map in older builds.
-    if(mode!=='player')setMode('player','player-city-map');
+    // The City Map is shared by both experiences. Keep the originating mode so
+    // its finder shows the right data: the Runner's full index or the Player's
+    // core/known filters. The view itself is common to both modes.
+    if(mode!==returnMode)setMode(returnMode,'player-city-map');
     else showView('player-city-map');
   }
   document.getElementById('openRunnerCityMap')?.addEventListener('click',event=>{
