@@ -11134,3 +11134,83 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 .case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-folder-top-tab.is-active{
   transform:translateY(2px)!important;
 }
+
+
+/* BUILD 0.5.612 — align the collapsed field checklist and contain Department request history. */
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-field-tasks{
+  margin:12px 12px 14px!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-field-tasks:not([open]){
+  min-height:68px!important;
+  height:68px!important;
+  display:flex!important;
+  align-items:stretch!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-field-tasks:not([open])>summary{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex:1 1 auto!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-height:68px!important;
+  height:68px!important;
+  margin:0!important;
+  padding:0 13px!important;
+  line-height:1.2!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-view-map-button{
+  box-sizing:border-box!important;
+  min-height:68px!important;
+  height:68px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0 12px!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-resource-log{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:calc(100% - 24px)!important;
+  max-width:calc(100% - 24px)!important;
+  min-width:0!important;
+  margin:12px 12px 14px!important;
+  padding:10px 0 0!important;
+  overflow:hidden!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-resource-log>.data-label{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 0 7px!important;
+  padding:0 2px!important;
+  overflow-wrap:anywhere!important;
+  white-space:normal!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-resource-request-log{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-resource-request{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:6px 0 0!important;
+  overflow-wrap:anywhere!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-resource-request-heading{
+  min-width:0!important;
+  flex-wrap:wrap!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-resource-request-heading strong{
+  min-width:0!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+}
