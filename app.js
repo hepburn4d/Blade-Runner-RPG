@@ -1,4 +1,4 @@
-/* BUILD 0.5.545 — complete remembered navigation migration and shared Player/Game Runner events. */
+/* BUILD 0.5.546 — persist shared Events Heat per character across Player and Game Runner modes. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -1654,6 +1654,8 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
     if(!button)return;
     reportHeat=Number(button.dataset.reportHeat);
     BRStorage.setItem(reportHeatKey,String(reportHeat));
+    characterDraft.reportHeat=reportHeat;
+    persistCharacterDraft();
     renderReportHeat();
     heatDialog.close();
   });
@@ -1661,7 +1663,7 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
   function changeReportHeat(delta,reason,source='case-event'){
     const previous=reportHeat,next=Math.max(1,Math.min(6,previous+Number(delta||0)));
     if(next===previous)return false;
-    reportHeat=next;BRStorage.setItem(reportHeatKey,String(reportHeat));renderReportHeat();
+    reportHeat=next;BRStorage.setItem(reportHeatKey,String(reportHeat));characterDraft.reportHeat=reportHeat;persistCharacterDraft();renderReportHeat();
     recordCampaignEvent(next>previous?'HEAT INCREASED':'HEAT REDUCED',previous+' → '+next+' · '+(reason||source||'Investigation attention changed.'),activeCharacterFileId);
     return true;
   }
