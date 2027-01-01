@@ -1,4 +1,4 @@
-/* BUILD 0.5.548 — complete navigation correction and case graph progression audit. */
+/* BUILD 0.5.549 — finalise case route audit and terminal-scene reporting. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
