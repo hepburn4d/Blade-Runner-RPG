@@ -1,4 +1,4 @@
-/* BUILD 0.5.450 — add prerequisite clue paths and No Dead Ends route audit. */
+/* BUILD 0.5.451 — conceal future route topology in the Player evidence graph. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1',RUNNER_MAP_INDEX_KEY='br-runner-case-map-index-v1';
@@ -902,9 +902,9 @@ function buildInvestigationGraph(c,pr={},runnerMode=false){
  const locations=scenes.filter(scene=>runnerMode||unlocked.has(scene.id));
  locations.forEach(scene=>{
   const wasVisited=visited.has(scene.name),routeCount=routePaths.get(scene.id)?.size||0;
-  const routeLabel=initial.has(scene.id)?'STARTING LOCATION':routeCount>=2?'MULTIPLE ROUTES':routeCount===1?'SINGLE ROUTE · REVIEW':'NO EXPLICIT ROUTE · REVIEW';
+  const routeLabel=runnerMode?(initial.has(scene.id)?'STARTING LOCATION':routeCount>=2?'MULTIPLE ROUTES':routeCount===1?'SINGLE ROUTE · REVIEW':'NO EXPLICIT ROUTE · REVIEW'):(wasVisited?'VISITED':'AVAILABLE');
   const status=wasVisited?'VISITED':runnerMode&&!initial.has(scene.id)?'FUTURE / GATED':'AVAILABLE';
-  nodes.locations.push({id:scene.id,title:scene.displayName||scene.name||'CASE LOCATION',status,routeCount,routeLabel,scene});
+  nodes.locations.push({id:scene.id,title:scene.displayName||scene.name||'CASE LOCATION',status,routeCount:runnerMode?routeCount:null,routeLabel,scene});
   addEdge(caseRoot,scene.id,'CASE LOCATION');
   if(runnerMode&&!initial.has(scene.id)&&routeCount===0)nodes.unmappedLocations.push({id:scene.id,title:scene.displayName||scene.name||'CASE LOCATION'});
   if(runnerMode&&!initial.has(scene.id)&&routeCount===1)nodes.singleRouteLocations.push({id:scene.id,title:scene.displayName||scene.name||'CASE LOCATION'});
@@ -1061,7 +1061,7 @@ function renderInvestigationGraph(parent,c,pr={},runnerMode=false){
    card.append(el('strong','',node.title));
    if(kind==='location'){
     card.append(el('small','',node.status+' · '+(node.scene.mapPoint?.sectorName||'LOS ANGELES')));
-    card.append(el('small','case-graph-route-status',node.routeLabel+' · '+node.routeCount+' ROUTE(S)'));
+    if(runnerMode)card.append(el('small','case-graph-route-status',node.routeLabel+' · '+node.routeCount+' ROUTE(S)'));
     const locate=el('button','text-button','LOCATE ON CITY MAP');locate.type='button';
     locate.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('br:locate-case-scene',{detail:{caseId:c.id,sceneId:node.id,returnView:'cases',returnMode:'runner',mapMode:runnerMode?'runner':'player'}})));
     card.append(locate);
