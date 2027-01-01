@@ -789,7 +789,14 @@
             []
           ]
         ]
-      }
+      },
+      "resourceOptions": [
+        "mainframe-nonclassified",
+        "esper-wall",
+        "victim-autopsy",
+        "arrest-warrant",
+        "wallace-records"
+      ]
     },
     {
       "id": "ghosts-machine",
@@ -1628,7 +1635,14 @@
             ]
           ]
         ]
-      }
+      },
+      "resourceOptions": [
+        "mainframe-nonclassified",
+        "mainframe-classified",
+        "esper-wall",
+        "wallace-records",
+        "drone-surveillance"
+      ]
     },
     {
       "id": "price-of-freedom",
@@ -2474,7 +2488,14 @@
             ]
           ]
         ]
-      }
+      },
+      "resourceOptions": [
+        "apb",
+        "mainframe-nonclassified",
+        "interrogation-room",
+        "animoid-support",
+        "wiretap-search-warrant"
+      ]
     },
     {
       "id": "dead-air",
@@ -3238,7 +3259,14 @@
             []
           ]
         ]
-      }
+      },
+      "resourceOptions": [
+        "mainframe-nonclassified",
+        "esper-wall",
+        "victim-autopsy",
+        "drone-surveillance",
+        "wiretap-search-warrant"
+      ]
     },
     {
       "id": "perfect-replacement",
@@ -4386,7 +4414,14 @@
             ]
           ]
         ]
-      }
+      },
+      "resourceOptions": [
+        "mainframe-nonclassified",
+        "mainframe-classified",
+        "wallace-records",
+        "esper-wall",
+        "arrest-warrant"
+      ]
     },
     {
       "id": "last-edition",
@@ -5221,7 +5256,13 @@
             []
           ]
         ]
-      }
+      },
+      "resourceOptions": [
+        "apb",
+        "mainframe-nonclassified",
+        "esper-wall",
+        "departmental-help"
+      ]
     },
     {
       "id": "beautiful-little-lies",
@@ -6112,7 +6153,13 @@
             ]
           ]
         ]
-      }
+      },
+      "resourceOptions": [
+        "mainframe-nonclassified",
+        "esper-wall",
+        "drone-surveillance",
+        "wiretap-search-warrant"
+      ]
     },
     {
       "id": "below-waterline",
@@ -7703,7 +7750,14 @@
             []
           ]
         ]
-      }
+      },
+      "resourceOptions": [
+        "apb",
+        "mainframe-nonclassified",
+        "drone-surveillance",
+        "backup",
+        "specops-assault-team"
+      ]
     },
     {
       "id": "memory-of-someone-else",
@@ -8855,7 +8909,13 @@
             ]
           ]
         ]
-      }
+      },
+      "resourceOptions": [
+        "mainframe-nonclassified",
+        "wallace-records",
+        "esper-wall",
+        "victim-autopsy"
+      ]
     },
     {
       "id": "internal-affairs",
@@ -10931,7 +10991,14 @@
             ]
           ]
         ]
-      }
+      },
+      "resourceOptions": [
+        "mainframe-classified",
+        "interrogation-room",
+        "formal-complaint",
+        "departmental-help",
+        "arrest-warrant"
+      ]
     },
     {
       "id": "the-last-light",
@@ -12014,7 +12081,14 @@
             ]
           ]
         ]
-      }
+      },
+      "resourceOptions": [
+        "mainframe-classified",
+        "esper-wall",
+        "wallace-records",
+        "wiretap-search-warrant",
+        "specops-assault-team"
+      ]
     },
     {
       "id": "familiar-signature",
@@ -12680,7 +12754,13 @@
             ]
           ]
         ]
-      }
+      },
+      "resourceOptions": [
+        "mainframe-nonclassified",
+        "esper-wall",
+        "apb",
+        "drone-surveillance"
+      ]
     }
   ],
   "generator": {
@@ -13005,5 +13085,6 @@
     "visibilityRule": "Player map markers are scoped to the active case and only its unlocked scenes. Game Runner case authoring may inspect all scenes.",
     "markerIntent": "Case locations use the amber/orange case overlay; standard city locations remain in the existing city-map layer.",
     "precisionRule": "named-site points reuse mapped named places; area and parent-building points are approximate anchors, not invented building-level coordinates."
-  }
+  },
+  "resourceCatalogueVersion": "1.0.0"
 }
