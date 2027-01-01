@@ -9921,3 +9921,12 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   #view-player-dice .roll-crt-value .roll-symbol{width:28px;height:28px}
   #view-player-dice .roll-crt-value-number{font-size:25px}
 }
+
+
+/* BUILD 0.5.579 — remove the outer black housing around the skill-roll terminal. */
+#view-player-dice .roll-crt-terminal{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
