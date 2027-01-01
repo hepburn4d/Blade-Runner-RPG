@@ -1,4 +1,4 @@
-/* BUILD 0.5.564 — separate Game Runner dossiers and publish their own map index. */
+/* BUILD 0.5.565 — lazy-load Game Runner spoilers only in Game Runner mode. */
 (() => {
   'use strict';
   const host=document.getElementById('runnerCaseWorkspace');
@@ -6,7 +6,8 @@
   if(!host)return;
   let dossierCases=[];
   let selectedCaseId=null;
-  let loading=true;
+  let loaded=false;
+  let loading=false;
   let loadError='';
 
   const make=(tag,className='',text='')=>{
@@ -383,13 +384,31 @@
     window.dispatchEvent(new Event('citymap:case-index-changed'));
   }
 
+  function loadDossiers(){
+    if(loaded||loading)return;
+    loading=true;
+    host.replaceChildren(make('p','muted','Loading Game Runner case dossiers…'));
+    fetch('./data/game-runner-cases.json?build=05565')
+      .then(response=>{if(!response.ok)throw new Error('Unable to load the independent Game Runner case library.');return response.json();})
+      .then(data=>{
+        dossierCases=data.cases||[];
+        loaded=true;loading=false;
+        publishRunnerMapIndex();
+        render();
+      })
+      .catch(error=>{
+        loading=false;loadError='GAME RUNNER CASE DOSSIERS UNAVAILABLE. '+error.message;
+        render();
+      });
+  }
+
   function render(){
     const runnerMode=document.documentElement.dataset.mode!=='player';
     host.hidden=!runnerMode;
     if(soloHost)soloHost.hidden=runnerMode;
     if(!runnerMode||!document.getElementById('view-cases')?.classList.contains('active'))return;
-    if(loading){host.replaceChildren(make('p','muted','Loading Game Runner case dossiers…'));return;}
     if(loadError){host.replaceChildren(make('p','gm-load-error',loadError));return;}
+    if(!loaded){loadDossiers();return;}
     const selected=getCase(selectedCaseId);
     if(selected)renderDossier(selected);else renderIndex();
   }
@@ -417,11 +436,6 @@
       if(target){target.classList.add('gm-location-highlight');setTimeout(()=>target.classList.remove('gm-location-highlight'),1700);}
     });
   });
-
-  fetch('./data/game-runner-cases.json?build=05564')
-    .then(response=>{if(!response.ok)throw new Error('Unable to load the independent Game Runner case library.');return response.json();})
-    .then(data=>{dossierCases=data.cases||[];loading=false;publishRunnerMapIndex();if(document.documentElement.dataset.mode!=='player')render();})
-    .catch(error=>{loading=false;loadError='GAME RUNNER CASE DOSSIERS UNAVAILABLE. '+error.message;render();});
 
   if(document.documentElement.dataset.mode!=='player')render();
 })();
