@@ -9305,7 +9305,7 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 }
 
 
-/* BUILD 0.5.565 — Game Runner case dossier layout and distinctive content cards. */
+/* BUILD 0.5.566 — Game Runner case dossier layout and distinctive content cards. */
 #runnerCaseWorkspace[hidden],#caseWorkspace[hidden]{display:none!important}
 .gm-case-workspace{width:100%;max-width:980px;margin:0 auto;padding:0 0 28px}
 .gm-library-heading,.gm-dossier-header{margin:0 0 16px;padding:2px 0 14px;border-bottom:1px solid var(--line)}
