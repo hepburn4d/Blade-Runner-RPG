@@ -949,7 +949,7 @@ function buildInvestigationGraph(c,pr={},runnerMode=false){
     ? ['success','strong','failure'].map(outcome=>({outcome,data:action[outcome]})).filter(x=>x.data)
     : result?([{outcome:result.result||'success',data:action[result.result]||action.success,result}]):[];
    outcomes.forEach(entry=>{
-    const linkedCases=Array.isArray(entry.data?.crossCaseLeads)?entry.data.crossCaseLeads:[];
+    const linkedCases=[...(Array.isArray(entry.data?.crossCaseLeads)?entry.data.crossCaseLeads:[]),...(Array.isArray(entry.result?.crossCaseLeads)?entry.result.crossCaseLeads:[])];
     linkedCases.forEach(link=>{
      const linkedCaseId=typeof link==='string'?link:link.caseId;
      const target=(runnerMode||state.unlocked.includes(linkedCaseId))?get(linkedCaseId):null;
