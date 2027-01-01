@@ -796,7 +796,11 @@
         "victim-autopsy",
         "arrest-warrant",
         "wallace-records"
-      ]
+      ],
+      "graph": {
+        "version": 1,
+        "redHerringClueIndices": []
+      }
     },
     {
       "id": "ghosts-machine",
@@ -1642,7 +1646,11 @@
         "esper-wall",
         "wallace-records",
         "drone-surveillance"
-      ]
+      ],
+      "graph": {
+        "version": 1,
+        "redHerringClueIndices": []
+      }
     },
     {
       "id": "price-of-freedom",
@@ -2495,7 +2503,11 @@
         "interrogation-room",
         "animoid-support",
         "wiretap-search-warrant"
-      ]
+      ],
+      "graph": {
+        "version": 1,
+        "redHerringClueIndices": []
+      }
     },
     {
       "id": "dead-air",
@@ -3266,7 +3278,11 @@
         "victim-autopsy",
         "drone-surveillance",
         "wiretap-search-warrant"
-      ]
+      ],
+      "graph": {
+        "version": 1,
+        "redHerringClueIndices": []
+      }
     },
     {
       "id": "perfect-replacement",
@@ -4421,7 +4437,11 @@
         "wallace-records",
         "esper-wall",
         "arrest-warrant"
-      ]
+      ],
+      "graph": {
+        "version": 1,
+        "redHerringClueIndices": []
+      }
     },
     {
       "id": "last-edition",
@@ -5262,7 +5282,11 @@
         "mainframe-nonclassified",
         "esper-wall",
         "departmental-help"
-      ]
+      ],
+      "graph": {
+        "version": 1,
+        "redHerringClueIndices": []
+      }
     },
     {
       "id": "beautiful-little-lies",
@@ -6159,7 +6183,11 @@
         "esper-wall",
         "drone-surveillance",
         "wiretap-search-warrant"
-      ]
+      ],
+      "graph": {
+        "version": 1,
+        "redHerringClueIndices": []
+      }
     },
     {
       "id": "below-waterline",
@@ -7757,7 +7785,11 @@
         "drone-surveillance",
         "backup",
         "specops-assault-team"
-      ]
+      ],
+      "graph": {
+        "version": 1,
+        "redHerringClueIndices": []
+      }
     },
     {
       "id": "memory-of-someone-else",
@@ -8915,7 +8947,11 @@
         "wallace-records",
         "esper-wall",
         "victim-autopsy"
-      ]
+      ],
+      "graph": {
+        "version": 1,
+        "redHerringClueIndices": []
+      }
     },
     {
       "id": "internal-affairs",
@@ -10998,7 +11034,11 @@
         "formal-complaint",
         "departmental-help",
         "arrest-warrant"
-      ]
+      ],
+      "graph": {
+        "version": 1,
+        "redHerringClueIndices": []
+      }
     },
     {
       "id": "the-last-light",
@@ -12088,7 +12128,11 @@
         "wallace-records",
         "wiretap-search-warrant",
         "specops-assault-team"
-      ]
+      ],
+      "graph": {
+        "version": 1,
+        "redHerringClueIndices": []
+      }
     },
     {
       "id": "familiar-signature",
@@ -12760,7 +12804,11 @@
         "esper-wall",
         "apb",
         "drone-surveillance"
-      ]
+      ],
+      "graph": {
+        "version": 1,
+        "redHerringClueIndices": []
+      }
     }
   ],
   "generator": {
@@ -13086,5 +13134,23 @@
     "markerIntent": "Case locations use the amber/orange case overlay; standard city locations remain in the existing city-map layer.",
     "precisionRule": "named-site points reuse mapped named places; area and parent-building points are approximate anchors, not invented building-level coordinates."
   },
-  "resourceCatalogueVersion": "1.0.0"
+  "resourceCatalogueVersion": "1.0.0",
+  "graphSchema": {
+    "version": 1,
+    "description": "Investigation relationships are derived from the existing scene actions and clue references. This schema records annotations without duplicating story text.",
+    "relationships": {
+      "locationToClue": "scene.actions[].success|strong|failure.clueIndex|clueIndices",
+      "locationToLocation": "scene.actions[].success|strong|failure.unlocks",
+      "locationToNpc": "scene.npcs",
+      "caseToResource": "resourceOptions",
+      "resourceToLocation": "resource request relatedSceneId or resource map anchor",
+      "caseToCountdown": "countdownEvents",
+      "clueToCase": "caseLinks|discoveries"
+    },
+    "visibility": {
+      "gameRunner": "All locations, clues, NPCs, resource options, countdown events and possible leads.",
+      "solo": "Unlocked locations, recovered clues, contacts at visited locations, available resources, recorded resource findings and triggered countdown events only."
+    },
+    "redHerrings": "Use each case's graph.redHerringClueIndices to mark deliberate false leads only. Empty arrays mean no clue has been explicitly designated."
+  }
 }
