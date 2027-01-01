@@ -410,9 +410,23 @@
   renderSpecialtyRecovery();
 
   // Replicant Post-Traumatic Baseline Test, Core Rulebook p. 177.
+  // The CRT sequence is presentation only: responses never alter the roll.
   const baselinePanel=document.getElementById('baselinePanel');
   const baselineButton=document.getElementById('runBaselineTest');
   const baselineResult=document.getElementById('baselineResult');
+  const baselineDialog=document.getElementById('baselineTestDialog');
+  const baselineQuestion=document.getElementById('baselineTestQuestion');
+  const baselineQuestionLabel=document.getElementById('baselineTestQuestionLabel');
+  const baselineStatus=document.getElementById('baselineTestStatus');
+  const baselineAnswerPanel=document.getElementById('baselineTestAnswers');
+  const baselineOutcome=document.getElementById('baselineTestOutcome');
+  const baselineOutcomeTitle=document.getElementById('baselineTestOutcomeTitle');
+  const baselineOutcomeDetail=document.getElementById('baselineTestOutcomeDetail');
+  const baselineCloseButton=document.getElementById('closeBaselineTest');
+  const baselineReturnButton=document.getElementById('returnFromBaselineTest');
+  let baselineRollInProgress=false;
+  let baselineScanTimer=null;
+
   function refreshBaselineControl(){
     const isReplicant=characterDraft.type==='Replicant';
     const triggered=characterDraft.lifecycle==='active'&&(Number(characterDraft['promotion points']||0)<=0||Number(characterDraft.resolveCurrent||0)<=0);
@@ -429,8 +443,10 @@
     if(retirementAlert)retirementAlert.hidden=failures<3;
     if(baselinePanel)baselinePanel.classList.toggle('baseline-retired',failures>=3);
   }
-  baselineButton?.addEventListener('click',()=>{
-    if(characterDraft.type!=='Replicant'||characterDraft.lifecycle!=='active'||(Number(characterDraft['promotion points']||0)>0&&Number(characterDraft.resolveCurrent||0)>0))return;
+
+  // Keep the existing character roll, modifiers, rewards and failure consequences intact.
+  function resolveBaselineTest(){
+    if(characterDraft.type!=='Replicant'||characterDraft.lifecycle!=='active'||(Number(characterDraft['promotion points']||0)>0&&Number(characterDraft.resolveCurrent||0)>0))return null;
     const insightDie=getDieByRating()[characterDraft.insight||'D']||6,empathyDie=getDieByRating()[characterDraft.empathy||'C']||8,resolve=Number(characterDraft.resolveCurrent||0),maximum=Number(characterDraft.resolveMax||0);
     const modifier=resolve>=maximum?'advantage':resolve<maximum/2?'disadvantage':'normal';
     let dice=[{sides:empathyDie,value:rollDie(empathyDie)},{sides:insightDie,value:rollDie(insightDie)}];
@@ -463,7 +479,58 @@
     recordCampaignEvent('BASELINE TEST',baselineResult.textContent,getActiveCharacterFileId());
     addShiftRecord('baseline');
     persist();refreshSignatureItemUseControl();refreshCurrencyValues();refreshConditionUI();refreshPlayerDashboard();refreshLifecycleUI();renderStressEffect();refreshBaselineControl();
-  });
+    return {passed:success,text:baselineResult.textContent};
+  }
+
+  function resetBaselineDialog(){
+    if(baselineScanTimer){clearTimeout(baselineScanTimer);baselineScanTimer=null;}
+    baselineRollInProgress=false;
+    if(!baselineDialog)return;
+    baselineDialog.dataset.phase='question';
+    if(baselineQuestion)baselineQuestion.textContent='A memory brings you to tears. An examiner tells you that the event never happened. What do you do?';
+    if(baselineQuestionLabel)baselineQuestionLabel.textContent='PROMPT 01 · EMOTIONAL RESPONSE';
+    if(baselineStatus)baselineStatus.textContent='BIOMETRIC SYSTEM READY';
+    if(baselineAnswerPanel)baselineAnswerPanel.hidden=false;
+    if(baselineOutcome)baselineOutcome.hidden=true;
+    if(baselineCloseButton)baselineCloseButton.hidden=false;
+  }
+
+  function openBaselineDialog(){
+    if(characterDraft.type!=='Replicant'||characterDraft.lifecycle!=='active'||(Number(characterDraft['promotion points']||0)>0&&Number(characterDraft.resolveCurrent||0)>0))return;
+    if(!baselineDialog){resolveBaselineTest();return;}
+    resetBaselineDialog();
+    if(typeof baselineDialog.showModal==='function')baselineDialog.showModal();
+    else baselineDialog.setAttribute('open','');
+  }
+
+  function selectBaselineResponse(){
+    if(baselineRollInProgress)return;
+    baselineRollInProgress=true;
+    baselineDialog.dataset.phase='scanning';
+    if(baselineAnswerPanel)baselineAnswerPanel.hidden=true;
+    if(baselineQuestionLabel)baselineQuestionLabel.textContent='RESPONSE RECORDED · BIOMETRIC CAPTURE';
+    if(baselineQuestion)baselineQuestion.textContent='Hold position. Do not attempt to influence the reading.';
+    if(baselineStatus)baselineStatus.textContent='RETINAL SCAN IN PROGRESS';
+    if(baselineCloseButton)baselineCloseButton.hidden=true;
+    baselineScanTimer=setTimeout(()=>{
+      const result=resolveBaselineTest();
+      if(baselineScanTimer){clearTimeout(baselineScanTimer);baselineScanTimer=null;}
+      if(baselineOutcomeTitle)baselineOutcomeTitle.textContent=result?.passed?'BASELINE ACCEPTED':'BASELINE FAILED';
+      if(baselineOutcomeDetail)baselineOutcomeDetail.textContent=result?.text||'The test could not be completed. Return to the profile and try again.';
+      if(baselineStatus)baselineStatus.textContent=result?.passed?'STABILITY WITHIN PARAMETERS':'DEVIATION DETECTED';
+      if(baselineDialog)baselineDialog.dataset.phase=result?.passed?'passed':'failed';
+      if(baselineOutcome)baselineOutcome.hidden=false;
+      baselineRollInProgress=false;
+      baselineReturnButton?.focus();
+    },1450);
+  }
+
+  baselineButton?.addEventListener('click',openBaselineDialog);
+  baselineAnswerPanel?.querySelectorAll('[data-baseline-answer]').forEach(button=>button.addEventListener('click',selectBaselineResponse));
+  baselineCloseButton?.addEventListener('click',()=>{if(!baselineRollInProgress)baselineDialog?.close();});
+  baselineReturnButton?.addEventListener('click',()=>baselineDialog?.close());
+  baselineDialog?.addEventListener('cancel',event=>{if(baselineRollInProgress)event.preventDefault();});
+  baselineDialog?.addEventListener('close',resetBaselineDialog);
   document.getElementById('resetBaselineTest')?.addEventListener('click',()=>{
     characterDraft.baselineTestFailures=0;
     characterDraft.lifecycle='active';
