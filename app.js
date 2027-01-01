@@ -1,4 +1,4 @@
-/* BUILD 0.5.554 — hide inactive More destination views. */
+/* BUILD 0.5.555 — restore Rules Reference filter disclosure styling. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
