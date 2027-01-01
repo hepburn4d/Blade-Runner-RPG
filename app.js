@@ -1,4 +1,4 @@
-/* BUILD 0.5.533 — finalise Player map and case workspace handoff. */
+/* BUILD 0.5.534 — add Player known-location finder entry point. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -268,6 +268,10 @@
   }
   document.getElementById('openRunnerCityMap')?.addEventListener('click',()=>{
     openCityMapFrom('runner-more','runner');
+  });
+  document.getElementById('openPlayerLocations')?.addEventListener('click',()=>{
+    openCityMapFrom('player-more','player');
+    requestAnimationFrame(()=>window.dispatchEvent(new Event('citymap:open-known-locations')));
   });
   document.getElementById('closeCityMap')?.addEventListener('click',()=>{
     if(mapReturnMode!==mode)setMode(mapReturnMode);
