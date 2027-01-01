@@ -1,8 +1,8 @@
-/* BUILD 0.5.441 — compact hidden dossier and reposition Solo lock guidance. */
+/* BUILD 0.5.442 — case-scoped location identities and Player map context. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
-const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations';
-let state={active:null,mode:'runner',progress:{},generated:[],unlocked:['silent-witness','ghosts-machine','price-of-freedom'],completed:[],chiefBriefing:false,chiefCaseIntroAcknowledged:false,lastVisit:null};
+const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1';
+let state={active:null,mapCaseId:null,mode:'runner',progress:{},generated:[],unlocked:['silent-witness','ghosts-machine','price-of-freedom'],completed:[],chiefBriefing:false,chiefCaseIntroAcknowledged:false,lastVisit:null};
 try{state={...state,...JSON.parse(BRStorage.getItem(K)||'{}')}}catch(_){}
 if(!Array.isArray(state.unlocked))state.unlocked=['silent-witness','ghosts-machine','price-of-freedom'];
 if(!Array.isArray(state.completed))state.completed=[];
@@ -22,6 +22,41 @@ function addUniqueValue(target,key,value){
  if(!Array.isArray(values)){values=[];target[key]=values;changed=true;}
  if(!values.includes(value)){values.push(value);changed=true;}
  return changed;
+}
+function clearCaseMapContext(){
+ BRStorage.removeItem(MAP_CONTEXT_KEY);
+ window.dispatchEvent(new Event('citymap:case-context-changed'));
+}
+function writeCaseMapContext(c,pr,scenes,unlocked){
+ if(!c||state.mode!=='solo'){clearCaseMapContext();return;}
+ const available=(scenes||[]).filter(scene=>
+  unlocked.includes(scene.id)&&scene.mapPoint&&
+  Number.isFinite(Number(scene.mapPoint.x))&&Number.isFinite(Number(scene.mapPoint.y))
+ ).map(scene=>({
+  id:scene.id,
+  displayName:scene.displayName||scene.name||'CASE LOCATION',
+  mapLabel:scene.mapLabel||scene.displayName||scene.name||'CASE LOCATION',
+  short:scene.short||'Investigation location',
+  overview:scene.overview||scene.short||'Investigation location.',
+  sectorName:scene.mapPoint.sectorName||'Los Angeles',
+  mapPoint:scene.mapPoint,
+  visited:(pr.visited||[]).includes(scene.name),
+  active:pr.activeScene===scene.id
+ }));
+ const context={version:1,caseId:c.id,title:c.title,updatedAt:new Date().toISOString(),activeSceneId:pr.activeScene||null,locations:available};
+ BRStorage.setJSON(MAP_CONTEXT_KEY,context);
+ window.dispatchEvent(new Event('citymap:case-context-changed'));
+}
+function refreshCaseMapContext(){
+ if(state.mode!=='solo'){clearCaseMapContext();return;}
+ const c=get(state.mapCaseId||state.active);
+ if(!c){clearCaseMapContext();return;}
+ const pr=state.progress[c.id]||(state.progress[c.id]={found:[],visited:[],sceneResults:{}});
+ const scenes=Array.isArray(c.scenes)?c.scenes:[];
+ const unlocked=pr.unlockedScenes||(pr.unlockedScenes=(c.initialSceneIds||scenes.slice(0,Math.min(2,scenes.length)).map(x=>x.id)));
+ evaluateSceneUnlocks(c,pr);
+ state.progress[c.id]=pr;
+ writeCaseMapContext(c,pr,scenes,unlocked);
 }
 function syncCharacterCards(ns=read(NK),persist=true){
  let changed=false;
@@ -89,16 +124,23 @@ function sync(c,collections=null){
   nc=addUniqueValue(n,'tags','SOLO CASES')||nc;
   nc=addUniqueValue(n,'caseIds',c.id)||nc;
  });
- const eligibleLocations=state.mode==='solo'?(c.scenes||[]).filter(scene=>(state.progress[c.id]?.unlockedScenes||c.initialSceneIds||[]).includes(scene.id)).map(scene=>scene.name):(c.locations||[]);
- eligibleLocations.forEach(name=>{
-  const key=normalizeLocationName(name);
-  let l=ls.find(x=>normalizeLocationName(x.name||x.place)===key);
-  if(!l){l={id:'solo-location-'+key.replace(/ /g,'-'),name,place:'',environment:'CASE LOCATION',sector:caseDistrict(c,name),description:'',caseGenerated:true};ls.push(l);lc=true;}
-  if(!l.sector)lc=setIfChanged(l,'sector',caseDistrict(c,name))||lc;
+ (c.scenes||[]).forEach(scene=>{
+  const sceneKey=String(scene.id||normalizeLocationName(scene.name)).replace(/[^a-z0-9_-]+/gi,'-').toLowerCase();
+  const id='case-location-'+c.id+'-'+sceneKey;
+  const name=scene.displayName||scene.name||'CASE LOCATION';
+  let l=ls.find(x=>x.id===id);
+  if(!l){l={id,name,place:scene.mapLabel||scene.mapPoint?.anchorName||'',environment:'CASE LOCATION',sector:scene.mapPoint?.sectorName||caseDistrict(c,name),description:'',caseGenerated:true,caseId:c.id,sceneId:scene.id};ls.push(l);lc=true;}
+  lc=setIfChanged(l,'name',name)||lc;
+  lc=setIfChanged(l,'place',scene.mapLabel||scene.mapPoint?.anchorName||l.place||'')||lc;
+  lc=setIfChanged(l,'sector',scene.mapPoint?.sectorName||l.sector||caseDistrict(c,name))||lc;
+  lc=setIfChanged(l,'caseGenerated',true)||lc;
+  lc=setIfChanged(l,'caseId',c.id)||lc;
+  lc=setIfChanged(l,'sceneId',scene.id||'')||lc;
+  if(scene.mapPoint&&JSON.stringify(l.mapPoint)!==JSON.stringify(scene.mapPoint)){l.mapPoint=scene.mapPoint;lc=true;}
   lc=addUniqueValue(l,'tags','SOLO CASES')||lc;
   lc=addUniqueValue(l,'caseIds',c.id)||lc;
   if(!Array.isArray(l.caseEntries)){l.caseEntries=[];lc=true;}
-  const entry={caseId:c.id,caseTitle:c.title,whyVisited:'Location listed in case file',description:'Case location associated with '+c.title+'.',key:c.id+'|listed|'+key};
+  const entry={caseId:c.id,caseTitle:c.title,sceneId:scene.id,whyVisited:'Location listed in case file',description:scene.short||scene.overview||'Case location associated with '+c.title+'.',key:c.id+'|'+sceneKey};
   if(!l.caseEntries.some(x=>x.key===entry.key)){l.caseEntries.push(entry);lc=true;}
   const description=l.caseEntries.map(x=>'['+x.caseTitle+'] '+x.whyVisited+' — '+x.description).join('\\n\\n');
   lc=setIfChanged(l,'description',description)||lc;
@@ -120,7 +162,18 @@ function syncStartupRecords(initialCases){
  if(npcsChanged)write(NK,collections.npcs);
  if(locationsChanged)write(LK,collections.locations);
 }
-function syncCaseLocation(c,scene,foundText=''){const ls=read(LK),name=scene.name||scene.location||'Unknown location',key=normalizeLocationName(name);let l=ls.find(x=>normalizeLocationName(x.name||x.place)===key);if(!l){l={id:'solo-location-'+key.replace(/ /g,'-'),name,place:'',environment:'CASE LOCATION',sector:caseDistrict(c,name),description:'',caseGenerated:true};ls.push(l)}if(!l.sector||l.sector==='')l.sector=caseDistrict(c,name);l.caseGenerated=true;l.caseIds=[...new Set([...(l.caseIds||[]),c.id])];l.caseEntries=Array.isArray(l.caseEntries)?l.caseEntries:[];const entry={caseId:c.id,caseTitle:c.title,whyVisited:scene.purpose||scene.short||'Investigation location',description:foundText||scene.overview||'Location visited during the investigation.',visitedAt:new Date().toISOString()};const entryKey=entry.caseId+'|'+normalizeLocationName(entry.whyVisited)+'|'+normalizeLocationName(entry.description);if(!l.caseEntries.some(x=>x.key===entryKey)){entry.key=entryKey;l.caseEntries.push(entry)}l.description=l.caseEntries.map(x=>'['+x.caseTitle+'] '+x.whyVisited+' — '+x.description).join('\n\n');write(LK,ls)}
+function syncCaseLocation(c,scene,foundText=''){
+ const ls=read(LK),sceneKey=String(scene.id||normalizeLocationName(scene.name||scene.location||'unknown')).replace(/[^a-z0-9_-]+/gi,'-').toLowerCase(),id='case-location-'+c.id+'-'+sceneKey,name=scene.displayName||scene.name||scene.location||'Unknown location';
+ let l=ls.find(x=>x.id===id);
+ if(!l){l={id,name,place:scene.mapLabel||scene.mapPoint?.anchorName||'',environment:'CASE LOCATION',sector:scene.mapPoint?.sectorName||caseDistrict(c,name),description:'',caseGenerated:true,caseId:c.id,sceneId:scene.id};ls.push(l)}
+ l.name=name;l.place=scene.mapLabel||scene.mapPoint?.anchorName||l.place||'';l.sector=scene.mapPoint?.sectorName||l.sector||caseDistrict(c,name);l.caseGenerated=true;l.caseId=c.id;l.sceneId=scene.id||'';
+ if(scene.mapPoint)l.mapPoint=scene.mapPoint;
+ l.caseIds=[c.id];l.caseEntries=Array.isArray(l.caseEntries)?l.caseEntries:[];
+ const entry={caseId:c.id,caseTitle:c.title,sceneId:scene.id,whyVisited:scene.purpose||scene.short||'Investigation location',description:foundText||scene.overview||'Location visited during the investigation.',visitedAt:new Date().toISOString()};
+ const entryKey=entry.caseId+'|'+sceneKey+'|'+normalizeLocationName(entry.whyVisited)+'|'+normalizeLocationName(entry.description);
+ if(!l.caseEntries.some(x=>x.key===entryKey)){entry.key=entryKey;l.caseEntries.push(entry)}
+ l.description=l.caseEntries.map(x=>'['+x.caseTitle+'] '+x.whyVisited+' — '+x.description).join('\\n\\n');write(LK,ls);
+}
 
 function label(p,s){p.append(el('span','data-label',s))}function para(p,s){p.append(el('p','',s))}function block(p,k,v){label(p,k);(Array.isArray(v)?v:[v]).forEach(x=>para(p,x))}
 function unlock(id){if(id&&get(id)&&!state.unlocked.includes(id)){state.unlocked.push(id);save()}}
@@ -423,7 +476,7 @@ function closeSoloCase(p,c,pr){
  }
 }
 function closeCase(p,c,pr){if(state.mode==='solo'){closeSoloCase(p,c,pr);return}if(state.coldCases.includes(c.id)){const cold=el('div','case-assessment-result assessment-failed');cold.append(el('strong','','COLD CASE · UNRESOLVED'),el('p','','This investigation was suspended without establishing the case. Evidence and progress have been retained.'));p.append(cold);const reopen=el('button','outline-button','REOPEN INVESTIGATION');reopen.type='button';reopen.addEventListener('click',()=>{state.coldCases=state.coldCases.filter(id=>id!==c.id);save();render()});p.append(reopen);return}const criteria=[['means','MEANS','Did the suspect have the ability and resources to commit the crime?'],['opportunity','OPPORTUNITY','Did the suspect have the chance to commit the crime?'],['motive','MOTIVE','Did the suspect have a reason to commit the crime?'],['intent','INTENT','Was the suspect in a sound state of mind?']];if(state.completed.includes(c.id)){const success=pr.caseOutcome==='success';const result=el('div','case-assessment-result '+(success?'assessment-success':'assessment-failed'));result.append(el('strong','',success?'CASE CLOSED · SUCCESS':'CASE CLOSED · FAILED'),el('p','',success?'All four burden-of-proof elements were supported by the investigation.':'One or more burden-of-proof elements were not established.'));p.append(result);return}label(p,'CASE ASSESSMENT');para(p,'Assess the evidence against each element. A case is successful only when all four are supported.');pr.assessment=pr.assessment||{};const panel=el('div','case-assessment-panel');criteria.forEach(([key,title,desc])=>{const row=el('div','case-assessment-row');row.append(el('strong','',title),el('p','',desc));const choice=el('select','case-assessment-select');choice.setAttribute('aria-label',title+' assessment');[['','NOT ASSESSED'],['supported','SUPPORTED BY EVIDENCE'],['unestablished','NOT ESTABLISHED']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;choice.append(o)});choice.value=pr.assessment[key]||'';choice.addEventListener('change',()=>{pr.assessment[key]=choice.value||null;state.progress[c.id]=pr;save();const ready=criteria.every(([k])=>!!pr.assessment[k]);done.disabled=!ready});row.append(choice);panel.append(row)});p.append(panel);const done=el('button','outline-button case-close-assessment','CLOSE CASE · RECORD ASSESSMENT');done.type='button';done.disabled=!criteria.every(([k])=>!!pr.assessment[k]);done.addEventListener('click',()=>{const success=criteria.every(([k])=>pr.assessment[k]==='supported');pr.caseOutcome=success?'success':'failed';pr.closedAt=new Date().toISOString();state.progress[c.id]=pr;state.completed.push(c.id);if(c.next)unlock(c.next);(c.discoveries||[]).forEach(d=>{if(pr.found.includes(d.clueIndex))unlock(d.caseId)});save();render()});p.append(done);const coldBtn=el('button','outline-button case-cold-button','LEAVE CASE UNRESOLVED · COLD CASE');coldBtn.type='button';coldBtn.addEventListener('click',()=>{if(!confirm('Suspend this investigation as a COLD CASE? Your progress and evidence will be preserved.'))return;state.coldCases=[...new Set([...state.coldCases,c.id])];state.progress[c.id]=pr;save();render()});p.append(coldBtn);}
-function render(){document.body.classList.toggle('case-file-open',!!state.active);if(state.mode==='solo'&&!state.active)maybeIssueChiefBriefing();const preservedScrollY=window.scrollY,preservedOverlayScroll=host.querySelector('.case-detail-overlay')?.scrollTop||0;host.replaceChildren();const mode=el('div','case-mode-switch');[['runner','GAME RUNNER'],['solo','SOLO MODE']].forEach(([v,t])=>{const b=el('button',state.mode===v?'active':'',t);b.type='button';b.setAttribute('aria-pressed',String(state.mode===v));b.addEventListener('click',()=>{if(state.mode!==v)state.lastVisit=null;state.mode=v;if(state.active&&!isUnlocked(get(state.active)||{}))state.active=null;save();render()});mode.append(b)});host.append(mode);
+function render(){document.body.classList.toggle('case-file-open',!!state.active);if(state.mode==='solo'&&state.active)state.mapCaseId=state.active;refreshCaseMapContext();if(state.mode==='solo'&&!state.active)maybeIssueChiefBriefing();const preservedScrollY=window.scrollY,preservedOverlayScroll=host.querySelector('.case-detail-overlay')?.scrollTop||0;host.replaceChildren();const mode=el('div','case-mode-switch');[['runner','GAME RUNNER'],['solo','SOLO MODE']].forEach(([v,t])=>{const b=el('button',state.mode===v?'active':'',t);b.type='button';b.setAttribute('aria-pressed',String(state.mode===v));b.addEventListener('click',()=>{if(state.mode!==v)state.lastVisit=null;state.mode=v;if(v!=='solo'){state.mapCaseId=null;clearCaseMapContext()}else if(state.active)state.mapCaseId=state.active;if(state.active&&!isUnlocked(get(state.active)||{}))state.active=null;save();render()});mode.append(b)});host.append(mode);
 const caseCountTotal=state.mode==='solo'&&campaign.finalCaseId&&campaignProgress().stage===0?Math.max(0,cases.length-1):cases.length;
 const top=el('div','case-workspace-top');top.append(el('span','data-label',state.mode==='runner'?'CASE MANAGEMENT':'SOLO INVESTIGATION'),el('span','case-count',state.mode==='runner'?cases.length+' CASE FILES':availableIds().length+' / '+caseCountTotal+' FILES AVAILABLE'));host.append(top);
 
@@ -488,7 +541,7 @@ visibleCases.forEach(c=>{
   b.append(el('strong','',c.title),...(state.mode==='solo'?[]:[el('small','',c.subtitle)]),
    el('span','case-card-theme',state.mode==='solo'?(cold?'COLD CASE · ':closed?'CASE CLOSED · '+(outcome==='success'?'SUCCESS':'FAILED')+' · ':'')+(soloCaseFileNumbers[c.id]||'LAPD CASE FILE'):(cold?'COLD CASE · ':closed?'CASE CLOSED · ':'')+(c.theme||'CASE FILE').toUpperCase()));
   b.addEventListener('click',()=>{
-   state.active=c.id;sync(c);
+   state.active=c.id;state.mapCaseId=c.id;sync(c);
    if(state.mode==='solo'){
     const pr=state.progress[c.id]||(state.progress[c.id]={found:[],visited:[],sceneResults:{}}),scenes=c.scenes||[];
     const first=scenes.find(x=>x.id===pr.activeScene)||scenes.find(x=>(c.initialSceneIds||[]).includes(x.id))||scenes[0];
@@ -668,11 +721,12 @@ function renderInvestigation(p,c,pr){
    pr.unlockedScenes=pr.unlockedScenes.filter(id=>id!=='nightclub');state.progress[c.id]=pr;save();
   }
  }
- const results=pr.sceneResults||(pr.sceneResults={});const unlocked=pr.unlockedScenes||(pr.unlockedScenes=(c.initialSceneIds||scenes.slice(0,Math.min(2,scenes.length)).map(x=>x.id)));evaluateSceneUnlocks(c,pr);
+ const results=pr.sceneResults||(pr.sceneResults={});const unlocked=pr.unlockedScenes||(pr.unlockedScenes=(c.initialSceneIds||scenes.slice(0,Math.min(2,scenes.length)).map(x=>x.id)));evaluateSceneUnlocks(c,pr);state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);
  if(!pr.activeScene||!unlocked.includes(pr.activeScene))pr.activeScene=unlocked[0]||scenes[0]?.id;
  if(pr.pendingEntry&&!unlocked.includes(pr.pendingEntry)){pr.pendingEntry=null;pr.pendingComplication=null;pr.selectedApproach=null;}
  const discoveredScenes=scenes.filter(scene=>unlocked.includes(scene.id));
- const locationHeading=el('div','case-location-heading');locationHeading.append(el('span','data-label','WHERE WOULD YOU LIKE TO GO?'),el('span','case-location-count',discoveredScenes.length+'/'+scenes.length+' LOCATIONS DISCOVERED'));p.append(locationHeading);
+ const locationHeading=el('div','case-location-heading');locationHeading.append(el('span','data-label','WHERE WOULD YOU LIKE TO GO?'),el('span','case-location-count',discoveredScenes.length+'/'+scenes.length+' LOCATIONS DISCOVERED'));
+ const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'runner'}}))});locationHeading.append(mapButton);p.append(locationHeading);
  const nav=el('div','case-scene-choices');
  discoveredScenes.forEach(scene=>{const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i))),riskClass=aware?' risk-known-high':'',b=el('button','case-scene-choice'+(scene.id===pr.activeScene?' active':'')+riskClass);b.type='button';b.append(el('strong','',scene.name),el('small','',scene.short||scene.overview||'Investigation location'));if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));b.addEventListener('click',()=>{if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){pr.pendingEntry=scene.id;pr.pendingComplication=null;pr.selectedApproach=null;state.progress[c.id]=pr;save();render();return}pr.pendingEntry=null;pr.pendingComplication=null;if(pr.selectedApproach?.sceneId!==scene.id)pr.selectedApproach=null;state.progress[c.id]=pr;recordVisit(pr,scene.name)});nav.append(b)});p.append(nav);
  if(pr.pendingEntry){const target=scenes.find(x=>x.id===pr.pendingEntry);if(target){
@@ -925,7 +979,7 @@ function resetCase(c){
 }
 function resetAllCases(){
  if(!confirm('RESET ALL CASE PROGRESS? This will relock every discovered case and clear all case clues, results, hypotheses, completed cases and cold cases. This cannot be undone.'))return;
- state.progress={};state.completed=[];state.coldCases=[];state.lastVisit=null;state.chiefCaseIntroAcknowledged=false;state.unlocked=['silent-witness','ghosts-machine','price-of-freedom'];state.chiefBriefing=false;state.chiefBriefingCaseId=null;state.chiefBriefingCount=0;state.legacyChiefBriefingUnlocks=false;state.generated=(state.generated||[]).filter(x=>!String(x.id||'').startsWith('chief-briefing-'));cases=cases.filter(x=>!String(x.id||'').startsWith('chief-briefing-'));state.active=null;save();render()
+ state.progress={};state.completed=[];state.coldCases=[];state.lastVisit=null;state.mapCaseId=null;clearCaseMapContext();state.chiefCaseIntroAcknowledged=false;state.unlocked=['silent-witness','ghosts-machine','price-of-freedom'];state.chiefBriefing=false;state.chiefBriefingCaseId=null;state.chiefBriefingCount=0;state.legacyChiefBriefingUnlocks=false;state.generated=(state.generated||[]).filter(x=>!String(x.id||'').startsWith('chief-briefing-'));cases=cases.filter(x=>!String(x.id||'').startsWith('chief-briefing-'));state.active=null;save();render()
 }
 function downloadJSON(name,data){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)}
 function exportTemplate(){fetch('./data/solo-case-template.json').then(r=>{if(!r.ok)throw Error('Template unavailable');return r.json()}).then(d=>downloadJSON('blade-runner-solo-case-template.json',d)).catch(()=>alert('The case template could not be loaded.'))}
@@ -933,7 +987,7 @@ function normalizeImportedCase(raw){const c=raw.case||raw;if(!c.id||!c.title||!c
 const locations=c.locations.map(x=>typeof x==='string'?x:x.name);const locationCosts={...(c.pacing?.locationCosts||{})};c.locations.forEach(x=>{if(typeof x==='object'&&x.name&&x.shiftCost)locationCosts[x.name]=Number(x.shiftCost)});
 const clues=c.clues.map(x=>Array.isArray(x)?x:[x.title||'Evidence',x.playerText||x.description||'',x.location||locations[0]||'Unknown',x.discoveryMethod||'physical']);
 const planned=locations.reduce((sum,name)=>sum+Number(locationCosts[name]||1),0);if(planned>28)throw Error('The planned location route is '+planned+' shifts. A Solo case must fit within 28 shifts (seven days at four shifts per day). Reduce mandatory visits or provide alternative clue routes.');return {...c,id:String(c.id),title:String(c.title),npcs:c.npcs.map(x=>typeof x==='string'?x:x.name).filter(Boolean),locations,clues,leads:c.leads.map(x=>typeof x==='string'?x:x.text).filter(Boolean),pacing:{maxDays:7,shiftsPerDay:4,locationCosts},outcomes:Array.isArray(c.outcomes)?c.outcomes:[],tags:[...new Set([...(c.tags||[]),'SOLO CASES'])]}}
-function importCase(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const c=normalizeImportedCase(JSON.parse(String(reader.result)));if(cases.some(x=>x.id===c.id)){alert('A case with this ID already exists. Change the ID in the JSON before importing.');return}state.generated=[...(state.generated||[]),c];cases.push(c);sync(c);state.active=c.id;save();render()}catch(e){alert('Case import failed: '+e.message)}};reader.onerror=()=>alert('Could not read the selected file.');reader.readAsText(file)}
+function importCase(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const c=normalizeImportedCase(JSON.parse(String(reader.result)));if(cases.some(x=>x.id===c.id)){alert('A case with this ID already exists. Change the ID in the JSON before importing.');return}state.generated=[...(state.generated||[]),c];cases.push(c);sync(c);state.active=c.id;state.mapCaseId=c.id;save();render()}catch(e){alert('Case import failed: '+e.message)}};reader.onerror=()=>alert('Could not read the selected file.');reader.readAsText(file)}
 const CHIEF_CASE_SEEDS=[
  {title:"THE EMPTY ROOM",theme:"Missing persons · housing exploitation",brief:"DEPUTY CHIEF HOLDEN — A tenant has vanished from a sealed residential unit. The landlord claims the tenant left voluntarily, but the utility record shows the apartment remained occupied. Find the person before the building is cleared. Keep this quiet until we know whether there is a crime.",truth:"The landlord concealed a fatal structural collapse in a storage conversion and used a false eviction record to avoid compensation. The tenant's neighbour helped move personal effects after the landlord threatened their family. No Replicant or wider conspiracy is involved.",npc:["Merrily","Gaff"],locations:["Apartment","Office","Warehouse"],clues:[["A fresh seal on an empty room","The unit was sealed after its occupant disappeared, but the dust pattern shows the door was opened again.","Apartment","physical"],["A neighbour's delivery ticket","A delivery was signed for after the tenant's last known sighting.","Apartment","witness"],["A rent ledger with a false eviction date","The official eviction date is later than the building's maintenance shutdown.","Office","document"],["A storage transfer manifest","The tenant's possessions were moved to a commercial storage unit.","Warehouse","document"]],final:"Confront the landlord at the storage unit. Arrest, negotiate for the location of the remains, or protect the neighbour from retaliation.",answers:[["WHAT HAPPENED TO THE TENANT?","They died in a concealed structural collapse.","They left for an off-world colony.","They were retired by the RDU.","They staged a disappearance to avoid debt."],["WHY WAS THE ROOM SEALED?","The landlord wanted to hide an illegal conversion and avoid compensation.","The neighbour was hiding a Replicant.","The tenant was under witness protection.","A city inspector ordered a routine closure."],["WHO HELPED MOVE THE EFFECTS?","The neighbour, under threat from the landlord.","A Wallace security team.","The RDU evidence clerk.","An unknown Underground cell."],["WHAT IS THE BEST OUTCOME?","Find the remains, preserve the neighbour's safety and prosecute the landlord.","Publicly accuse the neighbour.","Destroy the storage manifest.","Let the landlord choose the witness's future."]]},
  {title:"THE SECOND SHIFT",theme:"Workplace identity · labour exploitation",brief:"DEPUTY CHIEF HOLDEN — A factory's shift records show the same worker clocking in at two sites at once. One worker has disappeared, and the supervisor insists the duplicate entry is clerical error. I need an answer before the next shift starts. Do not assume a Replicant is responsible simply because the records look synthetic.",truth:"A supervisor used a borrowed identity token to put a Replicant worker on two shifts and conceal an industrial injury. The missing worker is alive but kept in an unregistered clinic until the injury can be hidden. The foreman is protecting their job, not a larger operation.",npc:["Misha","Szal"],locations:["Factory","Clinic","Office"],clues:[["Two timecards with the same biometric seal","The same identity token was used at two sites within the same hour.","Factory","document"],["A worker's damaged glove","The glove carries residue from a process absent from the shift log.","Factory","physical"],["An unregistered clinic receipt","A patient was admitted under the missing worker's identity.","Clinic","document"],["A rewritten overtime ledger","The supervisor altered the shift total after the injury report.","Office","document"]],final:"Reach the clinic before the missing worker is moved. Arrest the supervisor, persuade them to testify, or let them flee in exchange for the worker's location.",answers:[["WHY DO THE TIME RECORDS OVERLAP?","A supervisor reused one identity token to conceal an illegal double shift.","A second copy of the worker was manufactured.","A clerk entered the wrong date.","The worker travelled between sites in a Spinner."],["WHERE IS THE MISSING WORKER?","At an unregistered clinic.","In a Wallace memory vault.","At the Sea Wall.","In the LAPD Tower."],["WHY WAS THE RECORD ALTERED?","To conceal an industrial injury and illegal working conditions.","To hide an Underground weapons shipment.","To protect a senior LAPD officer.","To frame a rival supervisor."],["WHO IS MOST RESPONSIBLE?","The supervisor who ordered the double shift and concealed the injury.","The injured worker.","The clinic receptionist.","A random street informant."]]},
@@ -959,7 +1013,22 @@ function maybeIssueChiefBriefing(){
  if(!available.length||!available.every(id=>state.completed.includes(id)))return;
  createChiefBriefing();
 }
-function generate(){const pick=a=>a[Math.floor(Math.random()*a.length)],c={id:'generated-'+Date.now(),title:'UNFILED CASE '+String((state.generated||[]).length+1).padStart(2,'0'),subtitle:'Procedural case prompt · expand before play',theme:pick(generator.themes),brief:pick(generator.assignments),truth:'Game Runner: develop a coherent explanation linking motive, means and opportunity.',countdown:'Set a credible deadline within seven days; essential clues must have alternative routes.',npcs:['Create 3–5 NPCs using the official generator and personnel files.'],locations:[pick(generator.locations)],clues:[['Physical evidence','Add evidence supporting or challenging the theory.',pick(generator.locations),'physical'],['Witness account','Add an independent account with a reason to be incomplete.',pick(generator.locations),'witness']],leads:['Connect each clue to another person, location or record.'],final:'Choose a confrontation that follows from the evidence and opposition goal.',outcomes:[pick(generator.endings)],pacing:{maxDays:7,shiftsPerDay:4,locationCosts:{}},tags:['SOLO CASES']};state.generated=[...(state.generated||[]),c];cases.push(c);state.active=c.id;save();render()}
+window.addEventListener('br:case-map-open-scene',event=>{
+ const detail=event.detail||{},c=get(detail.caseId),scene=c?.scenes?.find(item=>item.id===detail.sceneId);
+ if(!c||!scene)return;
+ state.mode='solo';state.active=c.id;state.mapCaseId=c.id;
+ const pr=state.progress[c.id]||(state.progress[c.id]={found:[],visited:[],sceneResults:{}});
+ const unlocked=pr.unlockedScenes||(pr.unlockedScenes=(c.initialSceneIds||[]));
+ if(!unlocked.includes(scene.id))return;
+ pr.activeScene=scene.id;
+ if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){
+  pr.pendingEntry=scene.id;pr.pendingComplication=null;pr.selectedApproach=null;
+  state.progress[c.id]=pr;save();render();return;
+ }
+ pr.pendingEntry=null;pr.pendingComplication=null;
+ state.progress[c.id]=pr;recordVisit(pr,scene.name,false);save();render();
+});
+function generate(){const pick=a=>a[Math.floor(Math.random()*a.length)],c={id:'generated-'+Date.now(),title:'UNFILED CASE '+String((state.generated||[]).length+1).padStart(2,'0'),subtitle:'Procedural case prompt · expand before play',theme:pick(generator.themes),brief:pick(generator.assignments),truth:'Game Runner: develop a coherent explanation linking motive, means and opportunity.',countdown:'Set a credible deadline within seven days; essential clues must have alternative routes.',npcs:['Create 3–5 NPCs using the official generator and personnel files.'],locations:[pick(generator.locations)],clues:[['Physical evidence','Add evidence supporting or challenging the theory.',pick(generator.locations),'physical'],['Witness account','Add an independent account with a reason to be incomplete.',pick(generator.locations),'witness']],leads:['Connect each clue to another person, location or record.'],final:'Choose a confrontation that follows from the evidence and opposition goal.',outcomes:[pick(generator.endings)],pacing:{maxDays:7,shiftsPerDay:4,locationCosts:{}},tags:['SOLO CASES']};state.generated=[...(state.generated||[]),c];cases.push(c);state.active=c.id;state.mapCaseId=c.id;save();render()}
 BREvents.on(BREvents.types.SHIFT_RECORDED,event=>{
  if(state.mode!=='solo')return;const detail=event.detail||{},running=Array.isArray(detail.countdownCaseIds)?new Set(detail.countdownCaseIds):null;let changed=false;
  Object.entries(state.progress||{}).forEach(([caseId,pr])=>{
@@ -980,5 +1049,5 @@ BREvents.on(BREvents.types.SHIFT_REMOVED,event=>{
  });
  if(changed)save();if(state.active)render();
 });
-Promise.all([fetch('./data/solo-cases.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05417').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncStartupRecords(cases.filter(x=>!x.id.startsWith('generated-')));rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
+Promise.all([fetch('./data/solo-cases.json?build=05532').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05417').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncStartupRecords(cases.filter(x=>!x.id.startsWith('generated-')));rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
 })();
