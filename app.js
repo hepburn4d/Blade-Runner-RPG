@@ -1468,7 +1468,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
       const animationRoll=activeRoll;
       screen.classList.add('is-processing');scramble.hidden=false;readout.setAttribute('aria-hidden','true');footerSignal.textContent='SIGNAL LOCKING';
       const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789·+×/=';
-      const scrambleLength=Math.min(38,Math.max(22,animationRoll.dice.length*8));
+      const scrambleLength=Math.min(36,Math.max(20,animationRoll.dice.length*8-2));
       const updateScramble=()=>{scrambleText.textContent=Array.from({length:scrambleLength},()=>alphabet[Math.floor(Math.random()*alphabet.length)]).join(' ');};
       updateScramble();rollTerminalInterval=window.setInterval(updateScramble,112);
       rollTerminalTimeout=window.setTimeout(()=>{
