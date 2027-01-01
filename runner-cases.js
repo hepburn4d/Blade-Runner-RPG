@@ -1,4 +1,4 @@
-/* BUILD 0.5.566 — load Runner dossier/map data in Runner mode, never in Player mode. */
+/* BUILD 0.5.567 — load Runner dossier/map data in Runner mode, never in Player mode. */
 (() => {
   'use strict';
   const host=document.getElementById('runnerCaseWorkspace');
@@ -44,8 +44,8 @@
   function renderIndex(){
     host.replaceChildren();
     const head=make('div','gm-library-heading');
-    label(head,'LAPD RESTRICTED ARCHIVES · GAME RUNNER');
-    text(head,'h2','gm-library-title','CASE FILES');
+    label(head,'GAME RUNNER DATABASE');
+    text(head,'h2','gm-library-title','LAPD CASE FILES');
     paragraph(head,'Complete case dossiers. Spoilers, hidden truth, NPC motivations and all investigation routes are visible in this workspace.');
     host.append(head);
     const grid=make('div','gm-case-library-grid');
