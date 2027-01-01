@@ -8029,3 +8029,99 @@ body.br-dialog-scroll-locked{
   border-color:#87e9f3!important;
   color:#e5fcff!important;
 }
+
+
+/* BUILD 0.5.518 — make lethal injury actions unmistakable and remove the empty-state message. */
+.injury-record-head .injury-remove-button{
+  min-height:32px!important;
+  margin:0!important;
+  padding:6px 10px!important;
+  border:1px solid rgba(224,76,76,.82)!important;
+  background:rgba(49,10,12,.28)!important;
+  color:#f1847d!important;
+  font:700 10px/1 'Barlow Condensed',Arial,sans-serif!important;
+  letter-spacing:1.25px!important;
+}
+.injury-record-head .injury-remove-button:focus-visible{
+  outline:1px solid #ffaaa3!important;
+  outline-offset:2px!important;
+}
+.injury-record .death-save-button{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:49px!important;
+  margin:5px 0 0!important;
+  padding:12px 14px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  position:relative!important;
+  overflow:hidden!important;
+  border:1px solid #e44b4b!important;
+  border-radius:0!important;
+  background:linear-gradient(100deg,rgba(75,8,12,.88),rgba(24,5,8,.96) 55%,rgba(75,8,12,.88))!important;
+  color:#ffaaa3!important;
+  font:800 13px/1 'Barlow Condensed',Arial,sans-serif!important;
+  letter-spacing:2.15px!important;
+  text-shadow:0 0 9px rgba(255,65,65,.44);
+  box-shadow:inset 3px 0 0 rgba(255,65,65,.30),0 0 12px rgba(180,24,32,.20);
+  animation:death-save-dread 2.35s ease-in-out infinite;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.injury-record .death-save-button::before{
+  content:"!";
+  box-sizing:border-box;
+  width:16px;
+  height:16px;
+  display:grid;
+  place-items:center;
+  border:1px solid currentColor;
+  color:#ff625c;
+  font:900 11px/1 Arial,sans-serif;
+  text-shadow:0 0 6px rgba(255,65,65,.7);
+}
+.injury-record .death-save-button:active{
+  background:#701219!important;
+  border-color:#ff7770!important;
+  color:#fff!important;
+  transform:translateY(1px);
+  box-shadow:inset 0 0 18px rgba(255,45,45,.28),0 0 18px rgba(220,35,35,.48);
+}
+.injury-record .death-save-button:focus-visible{
+  outline:1px solid #ffaaa3!important;
+  outline-offset:3px!important;
+}
+.injury-record .death-save-push-button{
+  width:100%!important;
+  margin:3px 0 0!important;
+  border-color:rgba(224,76,76,.72)!important;
+  color:#f1847d!important;
+  background:rgba(49,10,12,.30)!important;
+}
+@keyframes death-save-dread{
+  0%,100%{
+    border-color:#a92d33;
+    box-shadow:inset 3px 0 0 rgba(255,65,65,.16),0 0 5px rgba(180,24,32,.10);
+    text-shadow:0 0 4px rgba(255,65,65,.20);
+  }
+  47%{
+    border-color:#ff6962;
+    box-shadow:inset 3px 0 0 rgba(255,65,65,.5),0 0 15px rgba(220,35,35,.36);
+    text-shadow:0 0 10px rgba(255,65,65,.58);
+  }
+  50%{
+    border-color:#7d1d24;
+    box-shadow:inset 3px 0 0 rgba(255,65,65,.08),0 0 2px rgba(180,24,32,.06);
+    text-shadow:none;
+  }
+  54%{
+    border-color:#f05a55;
+    box-shadow:inset 3px 0 0 rgba(255,65,65,.42),0 0 12px rgba(220,35,35,.28);
+    text-shadow:0 0 8px rgba(255,65,65,.44);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .injury-record .death-save-button{animation:none!important}
+}
