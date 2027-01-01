@@ -965,7 +965,7 @@ function recordResourceRequestRoll(c,pr,req,outcome){
  if(outcome==='failure'){req.status='failed';req.failureNote='The request was not approved. No Promotion Points were deducted.';state.progress[c.id]=pr;save();render();return;}
  approveResourceRequest(req,c,pr);render();
 }
-/* BUILD 0.5.617 — preserve department tab position across case-file rerenders. */
+/* BUILD 0.5.618 — preserve Department and Location tab positions across case-file rerenders. */
 function renderCaseResources(parent,c,pr){
  const catalogue=Array.isArray(resourceCatalog)?resourceCatalog:[];
  const allowed=Array.isArray(c.resourceOptions)&&c.resourceOptions.length?c.resourceOptions:catalogue.filter(x=>x.category!=='equipment').slice(0,7).map(x=>x.id);
@@ -1476,7 +1476,7 @@ function renderInvestigation(p,c,pr){
  const countHiddenLocationTabs=direction=>{const railRect=nav.getBoundingClientRect();return [...nav.children].filter(tab=>{const rect=tab.getBoundingClientRect();return direction==='left'?rect.right<=railRect.left+2:rect.left>=railRect.right-2}).length};
  const updateLocationHint=()=>{const left=countHiddenLocationTabs('left'),right=countHiddenLocationTabs('right');leftArrow.textContent=left?String(left):'';rightArrow.textContent=right?String(right):'';leftArrow.hidden=!left;rightArrow.hidden=!right;leftArrow.setAttribute('aria-label',left+' earlier locations');rightArrow.setAttribute('aria-label',right+' more locations');nav.classList.toggle('has-more-left',!!left);nav.classList.toggle('has-more-right',!!right)};
  leftArrow.addEventListener('click',()=>nav.scrollBy({left:-Math.max(150,nav.clientWidth*.7),behavior:'smooth'}));rightArrow.addEventListener('click',()=>nav.scrollBy({left:Math.max(150,nav.clientWidth*.7),behavior:'smooth'}));
- nav.addEventListener('scroll',updateLocationHint,{passive:true});
+ nav.addEventListener('scroll',()=>{pr.locationTabsScrollLeft=nav.scrollLeft;updateLocationHint()},{passive:true});
  requestAnimationFrame(()=>{
   if(Number.isFinite(Number(pr.locationTabsScrollLeft)))nav.scrollLeft=Number(pr.locationTabsScrollLeft);
   const focusId=pr.locationTabsFocusScene;
