@@ -1,4 +1,4 @@
-/* BUILD 0.5.543 — finalise Player solo routes, shared Events and Citizen Database navigation. */
+/* BUILD 0.5.544 — finalise Player solo routes, shared Events and Citizen Database navigation. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -1661,10 +1661,10 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
     return true;
   }
   document.getElementById('reportHeatDecrease')?.addEventListener('click',()=>{
-    changeReportHeat(-1,'The Game Runner manually reduced investigation Heat.','manual-control');
+    changeReportHeat(-1,'Investigation Heat was manually reduced.','manual-control');
   });
   document.getElementById('reportHeatIncrease')?.addEventListener('click',()=>{
-    changeReportHeat(1,'The Game Runner manually increased investigation Heat.','manual-control');
+    changeReportHeat(1,'Investigation Heat was manually increased.','manual-control');
   });
   BREvents.on(BREvents.types.RUNNER_HEAT_CHANGE,event=>{
     const detail=event.detail||{};changeReportHeat(detail.delta,detail.reason,detail.source||'case-event');
