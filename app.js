@@ -1,4 +1,4 @@
-/* BUILD 0.5.534 — add Player known-location finder entry point. */
+/* BUILD 0.5.535 — record official LAPD resource requests in campaign history. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -678,7 +678,7 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
     characterDraft['promotion points']=String(afterPromotion);characterDraft['humanity points']=String(afterHumanity);
     persistCharacterDraft();refreshCurrencyValues();refreshLifecycleUI();refreshCharacterCalculations();
     const applied={promotion:afterPromotion-beforePromotion,humanity:afterHumanity-beforeHumanity};detail.applied=applied;
-    recordCampaignEvent('CASE MILESTONE REWARD',(detail.caseTitle||'CASE')+' · '+(applied.promotion>=0?'+':'')+applied.promotion+' Promotion Points · '+(applied.humanity>=0?'+':'')+applied.humanity+' Humanity Points.',activeCharacterFileId);
+    recordCampaignEvent(detail.reason==='resource-request'?'LAPD RESOURCE REQUEST':'CASE MILESTONE REWARD',(detail.reason==='resource-request'?(detail.resourceTitle||'RESOURCE REQUEST'):(detail.caseTitle||'CASE'))+' · '+(applied.promotion>=0?'+':'')+applied.promotion+' Promotion Points · '+(applied.humanity>=0?'+':'')+applied.humanity+' Humanity Points.',activeCharacterFileId);
   });
   document.getElementById('nextShift')?.addEventListener('click',()=>addShiftRecord('normal'));renderShiftTimeline();
 
