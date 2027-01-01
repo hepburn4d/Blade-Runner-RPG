@@ -8071,16 +8071,8 @@ body.br-dialog-scroll-locked{
   touch-action:manipulation;
 }
 .injury-record .death-save-button::before{
-  content:"!";
-  box-sizing:border-box;
-  width:16px;
-  height:16px;
-  display:grid;
-  place-items:center;
-  border:1px solid currentColor;
-  color:#ff625c;
-  font:900 11px/1 Arial,sans-serif;
-  text-shadow:0 0 6px rgba(255,65,65,.7);
+  content:none!important;
+  display:none!important;
 }
 .injury-record .death-save-button:active{
   background:#701219!important;
