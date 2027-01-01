@@ -1,5 +1,5 @@
 {
-  "version": "1.3.6",
+  "version": "1.3.7",
   "source": "Original campaign content arranged around investigation, evidence handling and case-file play. Optional procedures are presented in the app as practical prompts, not as additional official rules. Campaign-specific solo framing, Heat changes and disposition choices are original adaptations.",
   "cases": [
     {
@@ -8137,6 +8137,12 @@
           "The appointment was booked under a false identity.",
           "Clinic",
           "document"
+        ],
+        [
+          "A corrected recollection",
+          "The Replicant separates a sensory fragment from a lived event. The fragment was introduced during the procedure and does not correspond to anything at the real crime scene.",
+          "Safehouse",
+          "witness"
         ]
       ],
       "leads": [
@@ -8855,8 +8861,7 @@
           ],
           "requiresClues": [
             0,
-            1,
-            2
+            1
           ],
           "unlockLead": "The mismatch, implant trace and clinic appointment form one evidential chain. A forensic lab can test the physical inconsistency against the diagnostic record.",
           "nextStep": "Have Ash test the disputed physical detail against the implant record and distinguish deliberate alteration from ordinary degradation.",
@@ -8875,7 +8880,17 @@
             "precision": "named-site",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
         },
         {
           "id": "safehouse",
@@ -8891,17 +8906,20 @@
               "title": "RECONSTRUCT THE WITNESS'S ACCOUNT",
               "prompt": "Let the witness describe the memory without prompting them with the evidence. Compare what they recall with the physical mismatch and the appointment time.",
               "success": {
-                "text": "The witness separates what they remember directly from the fragments they cannot place. Their account gives the team a specific detail to test against the physical evidence.",
-                "unlocks": []
+                "text": "The witness separates what they remember directly from the fragments they cannot place. A sensory cue was introduced during the procedure and does not match the physical scene.",
+                "unlocks": [],
+                "clueIndex": 3
               },
               "strong": {
-                "text": "The witness identifies a detail that can be independently checked and agrees to preserve the account under protection. The investigators now have a way to test the confession without relying on the memory alone.",
-                "unlocks": []
+                "text": "The witness identifies a detail that can be checked independently and agrees to preserve the account under protection. The corrected recollection distinguishes the false cue from the lived experience.",
+                "unlocks": [],
+                "clueIndex": 3
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has the evidence already gathered to work from; the next step is to speak with the Replicant away from the clinic and establish which parts of the account can be independently corroborated. Try a different source or approach before drawing a conclusion.",
+                "text": "The interview is interrupted, but a short statement survives: the sensory fragment did not belong to the original event. The detail can be checked against the scene and implant trace.",
                 "alternateText": "The lead is not lost. Speak with the Replicant away from the clinic and establish which parts of the account can be independently corroborated.",
-                "unlocks": []
+                "unlocks": [],
+                "clueIndex": 3
               },
               "checkProfile": {
                 "tier": "challenging",
@@ -8958,13 +8976,13 @@
                   "OBSERVATION"
                 ],
                 "failForward": "A setback changes the cost, timing, witness safety or strength of the evidence. It does not erase a clue already established."
-              }
+              },
+              "terminal": true
             }
           ],
           "requiresClues": [
             0,
-            1,
-            2
+            1
           ],
           "unlockLead": "The case evidence shows that the confession may be sincere but unreliable. The safehouse offers a protected place to interview the Replicant away from the clinic and check the account without coercion.",
           "riskLevel": "high",
@@ -9001,7 +9019,18 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "terminal": true
         }
       ],
       "initialSceneIds": [
@@ -9271,7 +9300,9 @@
           "2": "The clinic appointment alias belongs to a receptionist, not the real killer."
         },
         "routeNotes": {
-          "memory-archive": "The forensic mismatch and memory-tool trace form one route. The clinic appointment is a separate, potentially misleading lead that can also take the investigators to the archive."
+          "memory-archive": "The forensic mismatch and memory-tool trace form one route. The clinic appointment is a separate, potentially misleading lead that can also take the investigators to the archive.",
+          "forensic-lab": "The lab needs the physical mismatch plus the implant-tool trace, or the implant trace plus the false clinic appointment. The appointment is not proof of the killer's identity; it is an alternative corroboration of the unauthorised session.",
+          "safehouse": "This is the protected-witness resolution scene. The corrected recollection records the witness's account; the final action secures the witness and resolves the confession without treating implanted material as lived memory."
         }
       }
     },
@@ -11912,8 +11943,7 @@
             }
           ],
           "requiresClues": [
-            0,
-            1
+            0
           ],
           "unlockLead": "A shared identity signature and the suppressed transmission indicate that the same architecture operated across cases. Ash's diagnostic holds the original access key and may identify a human controller.",
           "nextStep": "Ask Ash to identify the access key's origin and establish who could have commissioned the identity architecture.",
@@ -11933,7 +11963,15 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
         },
         {
           "id": "warehouse",
@@ -12036,7 +12074,6 @@
           ],
           "requiresClues": [
             0,
-            1,
             2
           ],
           "unlockLead": "The access key links the system to Dr. Soren Vale, while the transmission establishes a narrow transfer window. Warehouse manifests list separate identities for the archive, witnesses and security detail; Luv can trace the shipment.",
@@ -12074,7 +12111,17 @@
             "precision": "named-site",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
         },
         {
           "id": "sea-wall",
@@ -12146,7 +12193,8 @@
                   "MANIPULATION"
                 ],
                 "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
-              }
+              },
+              "terminal": true
             }
           ],
           "requiresClues": [
@@ -12190,7 +12238,8 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "terminal": true
         }
       ],
       "caseAudit": {
@@ -12499,6 +12548,11 @@
         ],
         "misdirectionNotes": {
           "2": "The access key links Vale to the identity architecture, but does not prove he conceived the entire operation."
+        },
+        "routeNotes": {
+          "workshop": "Either the common identity signature or the suppressed transmission gives a reason to take the trace to Ash's workshop. Both together are stronger, but the first technical check does not require both.",
+          "warehouse": "The transfer warehouse can be traced through the access key plus either the common identity signature or the suppressed transmission. The final Sea Wall platform still requires the complete chain and manifest.",
+          "sea-wall": "This is the campaign finale and the final transfer site. Its single full-evidence route is intentional; the preceding workshop and warehouse stages provide the alternative approaches."
         }
       }
     },
@@ -13118,7 +13172,8 @@
                   "MANIPULATION"
                 ],
                 "failForward": "Do not hide an essential clue behind a single failed check. Complicate the route, consume time, alert opposition or make the next attempt riskier instead."
-              }
+              },
+              "terminal": true
             }
           ],
           "mapLocation": "AUTO REPAIR",
@@ -13139,7 +13194,8 @@
             "precision": "named-site",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "terminal": true
         }
       ],
       "bladeRunnerBrief": {
@@ -13192,7 +13248,8 @@
           "0": "The contractor token is generic and shared. It is not proof of a common operator."
         },
         "routeNotes": {
-          "property-office": "The generic maintenance-support signature points to the property office. Nia's message from the bar independently points back to the same records."
+          "property-office": "The generic maintenance-support signature points to the property office. Nia's message from the bar independently points back to the same records.",
+          "property-office-final": "This is the final confrontation with Kessler's runner. The earlier apartment, property-office and bar evidence deliberately converge here."
         }
       }
     }
