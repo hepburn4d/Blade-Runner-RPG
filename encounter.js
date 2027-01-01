@@ -1,4 +1,4 @@
-/* BUILD 0.5.484 — mobile-first encounter setup, NPC generation and combat flow. */
+/* BUILD 0.5.511 — mobile-first encounter setup, NPC generation and combat flow. */
 (() => {
   'use strict';
 
@@ -39,6 +39,7 @@
   dialog.id = 'runnerEncounterDialog';
   dialog.className = 'sample-dialog runner-encounter-dialog lapd-standard-dialog';
   dialog.setAttribute('aria-labelledby', 'encounterTitle');
+  dialog.setAttribute('tabindex', '-1');
   dialog.innerHTML = [
     '<div class="dialog-frame encounter-frame lapd-standard-shell">',
       '<div class="lapd-dialog-header lapd-dialog-header-compact encounter-sticky-header"><h2 id="encounterTitle">ENCOUNTER TRACKER</h2><button type="button" class="outline-button reference-close lapd-dialog-close" id="closeEncounterDialog" aria-label="Close encounter tracker">×</button></div>',
@@ -627,7 +628,10 @@
     renderCharacterPicker();
     populateNpcPicker();
     render();
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+      dialog.focus({preventScroll:true});
+    }
   }
 
   $('#closeEncounterDialog').addEventListener('click',() => dialog.close());
