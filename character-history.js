@@ -1,4 +1,4 @@
-/* BUILD 0.5.441 — character personal history biography and editor. */
+/* BUILD 0.5.516 — render Key Memory companions as natural read-mode sentences. */
 (() => {
   'use strict';
   window.BRCharacterHistory=Object.freeze({
@@ -17,6 +17,24 @@
     if(className)node.className=className;
     node.textContent=value;
     parent.append(node);
+  }
+
+  function whoWasThereSentence(who){
+    const phrases={
+      'Your parent(s)':'Your parent or parents were there.',
+      'Your sibling':'Your sibling was there.',
+      'A superior or authority figure':'A superior or authority figure was there.',
+      'Your romantic partner':'Your romantic partner was there.',
+      'A trusted friend':'A trusted friend was there.',
+      'An LAPD cop':'An LAPD cop was there.',
+      'A Blade Runner':'A Blade Runner was there.',
+      'A throng of faceless people':'A throng of faceless people was there.',
+      'Masked killers':'Masked killers were there.',
+      'A perfect stranger':'A perfect stranger was there.',
+      'A hunted Replicant':'A hunted Replicant was there.',
+      'No one but you':'No one else was there.'
+    };
+    return phrases[who]||who+' was there.';
   }
   function renderPersonalHistory(){
     if(!personalHistoryPanel)return;
@@ -37,7 +55,7 @@
     if(selected.length){
       let narrative='';
       if(when)narrative+='You remember a moment from '+when.charAt(0).toLowerCase()+when.slice(1)+'. ';
-      if(who)narrative+='Who was there: '+who+'. ';
+      if(who)narrative+=whoWasThereSentence(who)+' ';
       if(where)narrative+=where+'. ';
       if(what)narrative+=what+'. ';
       if(feeling)narrative+='It left you feeling '+feeling.toLowerCase()+'.';
