@@ -1,10 +1,10 @@
-/* BUILD 0.5.513 — present local backup and restore as a standard More page. */
+/* BUILD 0.5.553 — local backup and restore as a full-page More destination. */
 (() => {
   'use strict';
 
   const FORMAT = 'blade-runner-rpg-backup';
   const SCHEMA_VERSION = 1;
-  const APP_VERSION = '0.5.512';
+  const APP_VERSION = '0.5.553';
   const PREFIX = 'br-';
   const MAX_FILE_BYTES = 25 * 1024 * 1024;
   const MAX_ENTRIES = 2000;
