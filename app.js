@@ -1,4 +1,4 @@
-/* BUILD 0.5.568 — simplify Report icon and keep shift history bottom-anchored. */
+/* BUILD 0.5.569 — open new report entries without focusing a form field. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -1919,7 +1919,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
     if(!storyDay)return;const count=Array.isArray(characterDraft.shiftHistory)?characterDraft.shiftHistory.length:0,suggestedDay=Math.floor(count/4)+1,selected=Math.max(1,Number(storyDay.value)||suggestedDay),maxDay=Math.max(7,suggestedDay+7,selected,...storyEntries.map(entry=>Number(entry.day)||1));
     storyDay.replaceChildren(...Array.from({length:maxDay},(_,i)=>{const option=document.createElement('option');option.value=String(i+1);option.textContent='Day '+(i+1);return option;}));storyDay.value=String(selected);
   }
-  function openStoryEntry(){if(!storyDialog)return;const count=Array.isArray(characterDraft.shiftHistory)?characterDraft.shiftHistory.length:0;if(storyDay)storyDay.value=String(Math.floor(count/4)+1);if(storyShift)storyShift.value=String(count%4+1);refreshStoryDayOptions();storyDialog.showModal();storyBody?.focus();}
+  function openStoryEntry(){if(!storyDialog)return;const count=Array.isArray(characterDraft.shiftHistory)?characterDraft.shiftHistory.length:0;if(storyDay)storyDay.value=String(Math.floor(count/4)+1);if(storyShift)storyShift.value=String(count%4+1);refreshStoryDayOptions();storyDialog.showModal();}
   document.getElementById('newStoryEntry')?.addEventListener('click',openStoryEntry);
   document.getElementById('closeStoryEntry')?.addEventListener('click',()=>storyDialog?.close());
   storyDialog?.addEventListener('click',event=>{if(event.target===storyDialog)storyDialog.close();});
