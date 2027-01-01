@@ -1532,6 +1532,17 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
     pushButton.disabled=!!activeRoll.finalized||!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes||!activeRoll.dice.some(d=>d.selected&&d.value!==1);
     pushButton.textContent=activeRoll.pushes>=activeRoll.maxPushes?'PUSH LIMIT REACHED':'PUSH ROLL';
   }
+  function renderRollNotice(message){
+    activeRoll=null;
+    renderRollResult();
+    const screen=rollResult?.querySelector('.roll-crt-screen');
+    const status=screen?.querySelector('.roll-crt-status');
+    const readout=screen?.querySelector('.roll-crt-readout');
+    const footerHint=screen?.querySelector('.roll-crt-footer span');
+    if(status)status.textContent='> ROLL RESTRICTED';
+    if(readout){readout.replaceChildren();const notice=document.createElement('p');notice.className='roll-crt-notice';notice.textContent=message;readout.append(notice);}
+    if(footerHint)footerHint.textContent='ACTION UNAVAILABLE';
+  }
   function renderRollHistory(){
     const host=document.getElementById('rollHistory');if(!host)return;host.replaceChildren();
     if(!rollHistory.length){const p=document.createElement('p');p.className='muted';p.textContent='No rolls recorded.';host.append(p);return;}
@@ -1677,10 +1688,10 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
   document.getElementById('vehicleDie')?.addEventListener('change',refreshRollPreview);
   document.getElementById('rollDice')?.addEventListener('click',()=>{
     if(Number(characterDraft.healthCurrent||0)<=0||Number(characterDraft.resolveCurrent||0)<=0){
-      rollResult.hidden=false;rollResult.replaceChildren();const p=document.createElement('p');p.textContent='You are Broken and cannot make skill rolls until you recover.';rollResult.append(p);return;
+      renderRollNotice('You are Broken and cannot make skill rolls until you recover.');return;
     }
-    if(characterDraft.permanentStress){rollResult.hidden=false;rollResult.replaceChildren();const p=document.createElement('p');p.textContent='This character has permanently lost their final Resolve point and is retired from service.';rollResult.append(p);return;}
-    if(rollCondition().stressBlocked){rollResult.hidden=false;rollResult.replaceChildren();const p=document.createElement('p');p.textContent='Your current critical stress effect prevents skill rolls. Recover Resolve to clear the effect.';rollResult.append(p);return;}
+    if(characterDraft.permanentStress){renderRollNotice('This character has permanently lost their final Resolve point and is retired from service.');return;}
+    if(rollCondition().stressBlocked){renderRollNotice('Your current critical stress effect prevents skill rolls. Recover Resolve to clear the effect.');return;}
     rollInitial();
   });
   const pushInfoDialog=document.getElementById('pushInfoDialog');
