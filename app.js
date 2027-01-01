@@ -1440,6 +1440,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
       });
       const value=document.createElement('strong');value.className='roll-crt-value-number';value.textContent=String(d.value);
       chip.append(value);
+      const dieSize=document.createElement('span');dieSize.className='roll-crt-die-size';dieSize.textContent='D'+d.sides;dieSize.setAttribute('aria-hidden','true');chip.append(dieSize);
       if(d.value===1||d.value>=6){
         const symbol=document.createElement('span');
         symbol.className='roll-symbol '+(d.value===1?'roll-symbol-unicorn':d.value>=10?'roll-symbol-eye roll-symbol-double':'roll-symbol-eye');
@@ -1496,16 +1497,16 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
     const session=Number(BRStorage.getItem('br-campaign-session')||1);
     const memoryButton=document.createElement('button');memoryButton.type='button';memoryButton.className='outline-button key-memory-use-button';
     memoryButton.textContent='USE KEY MEMORY';
-    memoryButton.disabled=!!activeRoll.finalized;
+    memoryButton.disabled=!!activeRoll.finalized||!!activeRoll.keyMemoryUsed;
     memoryButton.title='Use your Key Memory to add a die to this skill roll.';
     memoryButton.addEventListener('click',()=>{
-      if(!activeRoll)return;
+      if(!activeRoll||activeRoll.keyMemoryUsed||activeRoll.finalized)return;
       const sides=Math.min(activeRoll.attributeDie,activeRoll.skillDie);
       const usedAt=new Date();
       activeRoll.dice.push({sides,kind:'key-memory',value:dieRoll(sides)});
       activeRoll.keyMemoryUsed=true;activeRoll.criticalReward=null;activeRoll.finalized=false;characterDraft.keyMemoryUsedSession=session;characterDraft.keyMemoryLastUsedAt=usedAt.toISOString();
       recordCampaignEvent('KEY MEMORY','Key Memory invoked after the initial roll; added D'+sides+'. Last used '+usedAt.toLocaleString()+'.',activeCharacterFileId);
-      persistCharacterDraft();refreshKeyMemoryControl();renderRollResult(true);
+      persistCharacterDraft();refreshKeyMemoryControl();renderRollResult(false);
     });
     const memoryControlRow=document.createElement('div');memoryControlRow.className='key-memory-control-row';
     memoryControlRow.append(pushButton,memoryButton);
