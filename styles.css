@@ -8017,3 +8017,15 @@ body.br-dialog-scroll-locked{
   box-shadow:0 0 8px rgba(135,233,243,.7);
   transition:width .12s linear;
 }
+
+
+/* BUILD 0.5.515 — match the City Map Plan Route control to the standard cyan buttons. */
+.city-map-route-button{
+  border-color:rgba(135,233,243,.7)!important;
+  color:#dffbfa!important;
+}
+.city-map-route-button[aria-pressed="true"]{
+  background:rgba(10,27,31,.98)!important;
+  border-color:#87e9f3!important;
+  color:#e5fcff!important;
+}
