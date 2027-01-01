@@ -669,7 +669,14 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
   const active=pr.activeFolderTab===tab.id,button=el('button','case-folder-tab case-folder-tab-'+tab.colour+(active?' is-active':''));
   button.type='button';button.setAttribute('role','tab');button.setAttribute('aria-selected',String(active));button.setAttribute('aria-controls','case-folder-sheet');
   button.append(el('span','case-folder-tab-label',tab.label));
-  button.addEventListener('click',()=>{pr.activeFolderTab=tab.id;pr.activePanel='location';state.progress[c.id]=pr;save();render()});
+  button.addEventListener('click',()=>{
+   pr.activeFolderTab=tab.id;pr.activePanel='location';state.progress[c.id]=pr;save();render();
+   requestAnimationFrame(()=>{
+    const overlay=host.querySelector('.case-detail-overlay');
+    if(overlay)overlay.scrollTo({top:0,behavior:'smooth'});
+    else window.scrollTo({top:0,behavior:'smooth'});
+   });
+  });
   tabs.append(button);
  });
  const selected=SOLO_FOLDER_TABS.find(tab=>tab.id===pr.activeFolderTab)||SOLO_FOLDER_TABS[0];
@@ -1535,10 +1542,12 @@ function renderInvestigation(p,c,pr){
  const fieldChecklist=panel.querySelector('.case-field-tasks');
  if(fieldChecklist)mapButton.after(fieldChecklist);
  p.append(panel);renderLastChance(p,c,pr,scenes,unlocked);
- const backToLocations=el('button','case-back-to-locations','↑ BACK TO LOCATIONS');
+ const backToLocations=el('button','case-back-to-locations','BACK TO TOP');
  backToLocations.type='button';
  backToLocations.addEventListener('click',()=>{
-  locationHeading.scrollIntoView({behavior:'smooth',block:'start'});
+  const overlay=p.closest('.case-detail-overlay');
+  if(overlay)overlay.scrollTo({top:0,behavior:'smooth'});
+  else window.scrollTo({top:0,behavior:'smooth'});
  });
  p.append(backToLocations);
 }
