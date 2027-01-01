@@ -11266,3 +11266,10 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
  .case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-folder-top-arrow,
  .case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-folder-top-arrow{height:54px!important;min-height:54px!important;max-height:54px!important}
 }
+
+
+/* BUILD 0.5.615 — raise the Locations and Department document frame to meet the shorter tab rail. */
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap)>.case-folder-sheet-body:before,
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap)>.case-folder-sheet-body:before{
+  top:54px!important;
+}
