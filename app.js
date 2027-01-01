@@ -1391,10 +1391,31 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
   ];
   function isGeneralCriticalRewardEligible(){return !!activeRoll&&!['close combat','firearms'].includes(activeRoll.skill)}
   function renderRollResult(animate=false){
-    if(!activeRoll||!rollResult)return;
+    if(!rollResult)return;
     clearRollTerminalAnimation();
     rollResult.hidden=false;
     rollResult.replaceChildren();
+    if(!activeRoll){
+      const terminal=document.createElement('section');terminal.className='roll-crt-terminal is-idle';terminal.setAttribute('aria-label','LAPD skill roll terminal, awaiting roll');
+      const header=document.createElement('div');header.className='roll-crt-header';
+      const brand=document.createElement('strong');brand.className='roll-crt-brand';brand.textContent='LAPD';
+      const name=document.createElement('span');name.className='roll-crt-name';name.textContent='SKILL ROLL TERMINAL';
+      const unit=document.createElement('span');unit.className='roll-crt-unit';unit.textContent='FIELD SYSTEM / 01';header.append(brand,name,unit);
+      const screen=document.createElement('div');screen.className='roll-crt-screen';
+      const status=document.createElement('span');status.className='roll-crt-status';status.textContent='> SYSTEM READY';
+      const readout=document.createElement('div');readout.className='roll-crt-readout roll-crt-idle-readout';
+      const placeholder=document.createElement('div');placeholder.className='roll-crt-placeholder';
+      ['—','·','—','·','—'].forEach((glyph,index)=>{const item=document.createElement('span');item.textContent=glyph;item.className=index%2?'is-separator':'is-placeholder-value';placeholder.append(item);});
+      const idleSummary=document.createElement('div');idleSummary.className='roll-crt-idle-summary';
+      const idleNumber=document.createElement('strong');idleNumber.textContent='—';
+      const idleLabel=document.createElement('span');idleLabel.textContent='SUCCESS';
+      idleSummary.append(idleNumber,idleLabel);readout.append(placeholder,idleSummary);
+      const footer=document.createElement('div');footer.className='roll-crt-footer';
+      const hint=document.createElement('span');hint.textContent='AWAITING SKILL CHECK';
+      const signal=document.createElement('span');signal.className='roll-crt-signal';signal.textContent='SYSTEM ONLINE';
+      footer.append(hint,signal);screen.append(status,readout,footer);terminal.append(header,screen);rollResult.append(terminal);
+      return;
+    }
     const totalSuccesses=successes(activeRoll.dice),generalCritical=isGeneralCriticalRewardEligible()&&totalSuccesses>=2;
     const title=document.createElement('strong');title.className='roll-total roll-crt-summary'+(generalCritical?' roll-total-critical':'');
     title.setAttribute('aria-label',totalSuccesses+' success'+(totalSuccesses===1?'':'es')+(generalCritical?', critical success':''));
@@ -1402,24 +1423,23 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
     const summaryLabel=document.createElement('span');summaryLabel.className='roll-crt-summary-label';summaryLabel.textContent=totalSuccesses===1?'SUCCESS':'SUCCESSES';
     title.append(summaryCount,summaryLabel);
     if(generalCritical){const critical=document.createElement('span');critical.className='roll-crt-critical';critical.textContent='CRITICAL';title.append(critical);}
-    const dice=document.createElement('div');dice.className='roll-dice roll-crt-dice';
+    const dice=document.createElement('div');dice.className='roll-crt-values';
     const canSelectRollDice=activeRoll.canPush&&activeRoll.pushes<activeRoll.maxPushes;
     activeRoll.dice.forEach((d,index)=>{
       const chip=document.createElement('button');
       chip.type='button';
-      chip.className='roll-die roll-crt-die die-d'+d.sides+(d.value===1?' is-one':d.value>=6?' is-success':'')+(d.selected?' is-selected':'');
+      chip.className='roll-crt-value'+(d.value===1?' is-one':d.value>=6?' is-success':'')+(d.selected?' is-selected':'');
       chip.disabled=animate||d.value===1||!canSelectRollDice;
       chip.setAttribute('aria-pressed',String(!!d.selected));
       chip.setAttribute('aria-label','D'+d.sides+' showing '+d.value+(d.value===1?', locked and cannot be pushed':d.selected?', selected to push':', select to push'));
-      chip.title=d.value===1?'A 1 cannot be rerolled when pushing.':d.selected?'Selected for the next push.':'Select this die to reroll when pushing.';
+      chip.title=d.value===1?'A 1 cannot be rerolled when pushing.':d.selected?'Selected for the next push.':'Select this result to push.';
       chip.addEventListener('click',()=>{
         if(!activeRoll||d.value===1||!activeRoll.canPush||activeRoll.pushes>=activeRoll.maxPushes)return;
         d.selected=!d.selected;
         renderRollResult();
       });
-      const dieType=document.createElement('span');dieType.className='roll-crt-die-type';dieType.textContent='D'+d.sides;
-      const value=document.createElement('strong');value.className='roll-crt-die-value';value.textContent=String(d.value);
-      chip.append(dieType,value);
+      const value=document.createElement('strong');value.className='roll-crt-value-number';value.textContent=String(d.value);
+      chip.append(value);
       if(d.value===1||d.value>=6){
         const symbol=document.createElement('span');
         symbol.className='roll-symbol '+(d.value===1?'roll-symbol-unicorn':d.value>=10?'roll-symbol-eye roll-symbol-double':'roll-symbol-eye');
@@ -1465,7 +1485,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
         if(activeRoll!==animationRoll)return;
         screen.classList.remove('is-processing');scramble.hidden=true;readout.removeAttribute('aria-hidden');
         status.textContent='> RESULT VERIFIED';footerSignal.textContent='SIGNAL STABLE';
-        dice.querySelectorAll('.roll-crt-die').forEach((button,index)=>{
+        dice.querySelectorAll('.roll-crt-value').forEach((button,index)=>{
           const die=animationRoll.dice[index];
           button.disabled=!die||die.value===1||!animationRoll.canPush||animationRoll.pushes>=animationRoll.maxPushes;
         });
@@ -1668,7 +1688,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
   pushInfoDialog?.addEventListener('click',event=>{if(event.target===pushInfoDialog)pushInfoDialog.close();});
   pushButton?.addEventListener('click',pushActiveRoll);
   document.getElementById('clearRollHistory')?.addEventListener('click',()=>{rollHistory=[];BRStorage.removeItem(rollKey);renderRollHistory()});
-  refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();refreshKeyMemoryControl();refreshSignatureItemUseControl();
+  refreshRollPreview();refreshSpecialtyOptions();renderRollHistory();renderRollResult();refreshKeyMemoryControl();refreshSignatureItemUseControl();
   // Compact, character-specific Heat selector.
   // BUILD 0.5.442 — render the Events Heat Meter as a clear six-stage field indicator.
   const reportHeatKey='br-runner-event-heat';
