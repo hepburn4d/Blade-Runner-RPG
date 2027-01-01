@@ -7719,3 +7719,24 @@ body.br-dialog-scroll-locked{
   dominant-baseline:central;
   pointer-events:none;
 }
+
+
+/* BUILD 0.5.507 — tighten the More-tool headers and standardise their close controls. */
+#playerReferenceDialog.lapd-standard-dialog .lapd-standard-shell,
+.app-backup-dialog.lapd-standard-dialog .app-backup-frame,
+#runnerEncounterDialog.lapd-standard-dialog .encounter-frame{
+  padding-top:8px!important;
+}
+.lapd-standard-dialog .lapd-dialog-header-compact .lapd-dialog-close{
+  box-sizing:border-box!important;
+  flex:0 0 30px!important;
+  width:30px!important;
+  min-width:30px!important;
+  height:30px!important;
+  min-height:30px!important;
+  padding:0!important;
+  font:400 19px/1 Arial,sans-serif!important;
+}
+#runnerNpcDialog .lapd-dialog-header-compact .lapd-dialog-close{
+  transform:translateY(5px);
+}
