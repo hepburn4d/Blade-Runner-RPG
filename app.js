@@ -1,4 +1,4 @@
-/* BUILD 0.5.564 — separate Game Runner case dossier experience from Solo Case Files. */
+/* BUILD 0.5.565 — lazy-load Game Runner spoiler dossiers by mode. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
