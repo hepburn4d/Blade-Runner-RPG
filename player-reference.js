@@ -1,4 +1,4 @@
-/* BUILD 0.5.553 — shared rules reference as a full-page More destination. */
+/* BUILD 0.5.571 — route contextual info buttons to the matching reference entry. */
 (() => {
   'use strict';
   // Player-facing Core Rulebook reference data and presentation.
@@ -41,7 +41,7 @@
     {category:'Vehicles',topic:'Civilian Ground Car',page:'201',summary:'Conventional civilian road vehicle.',detail:'Capacity: 4 passengers; Maneuverability C; Hull 4; Armor D; Availability Premium; Cost 3. CORE RULEBOOK P. 201.',tags:'civilian car ground vehicle'},
     {category:'Vehicles',topic:'Civilian Ground Truck',page:'201',summary:'Conventional civilian utility truck.',detail:'Capacity: 3 passengers; Maneuverability D; Hull 8; Armor D; Availability Rare; Cost 4. CORE RULEBOOK P. 201.',tags:'civilian truck ground vehicle'},
     {category:'Vehicles',topic:'LAPD Spinner Cycle – Detective Special 08-3',page:'202',summary:'Fast, discreet one-person aerial surveillance cycle.',detail:'One passenger; Maneuverability A; Hull 2; no Armor; Availability Rare; Cost 5. Average speed 100 km/h, top speed 295 km/h. Designed for stealth surveillance and reconnaissance, with an Omnivision camera/sensor array, encrypted LAPD communications and infrared helmet HUD. Offensive weaponry is not included. CORE RULEBOOK P. 202.',tags:'spinner cycle motorcycle surveillance'},
-    {category:'Equipment & Resources',topic:'Signature item',page:'034',summary:'A personal item with sentimental value rather than practical use.',detail:'It is usually connected to your key memory, key relationship or both. By interacting with it, once per game session you can immediately recover one point of Resolve.',tags:'memory relationship stress'},
+    {category:'Equipment & Resources',topic:'Signature item',page:'034, 076',summary:'A small personal item with little practical use but strong sentimental value, usually linked to a Key Memory or Key Relationship.',detail:'A signature item may be carried or kept in a meaningful place. Interacting with it once per game session restores one Resolve without spending a Downtime Shift. It cannot be used while already Broken by stress. Rulebook wording note: page 034 describes the recovery as one point of stress; the later recovery procedure on page 076 specifies one point of Resolve.',items:[{label:'1',text:'A photograph'},{label:'2',text:'A book'},{label:'3',text:'A ring'},{label:'4',text:'A necklace'},{label:'5',text:'A musical instrument'},{label:'6',text:'An old coat'},{label:'7',text:'A dog tag'},{label:'8',text:'An origami bird'},{label:'9',text:'A cheap souvenir'},{label:'10',text:'A second-hand animoid pet'},{label:'11',text:'An open stool at your favorite bar'},{label:'12',text:'A tombstone'}],tags:'memory relationship stress resolve sentimental D12'},
     {category:'Equipment & Resources',topic:'Standard issue',page:'035, 174',summary:'Equipment supplied cost-free to LAPD Rep-Detect Blade Runners.',detail:'Badge; PK-D Blaster or .357 Subcompact; Knowledge Integration Assistant (KIA); Detective Special Spinner. Standard issue is replaced cost-free if lost, but losing it also costs Promotion Points and may cause disciplinary action.',tags:'badge blaster kia spinner'},
     {category:'Equipment & Resources',topic:'Black-market purchases',page:'204',summary:'Acquire equipment privately rather than through the LAPD.',detail:'Black-market purchases use Chinyen Points and a Connections roll. The relevant item’s availability and cost are listed in the equipment tables.',tags:'black market chinyen'},
     {"category":"Equipment & Resources","topic":"Weapons & range","page":"178–185","summary":"Weapon entries show the information needed to resolve an attack and compare effective range.","items":[{"label":"Damage","text":"The weapon’s base Damage is inflicted when an attack hits. Each additional success beyond the first adds one more damage."},{"label":"Critical Die","text":"Two or more successes on a ranged attack cause a critical injury. Roll the weapon’s Critical Die on the appropriate injury table."},{"label":"Damage type","text":"The weapon lists its damage type, which determines which critical injury table is used."},{"label":"Minimum / maximum range","text":"The weapon lists the range bands at which it is effective. Shooting closer than its minimum range or one range category beyond its maximum gives disadvantage."},{"label":"Ammunition","text":"Ammunition is assumed to be available and is not counted during play."}],"detail":"The app’s Combat category explains the ranged attack sequence, Called Shots, Full Auto, cover and Careful Aim."},
@@ -140,7 +140,7 @@
       referenceResults.append(empty);return;
     }
     entries.forEach(entry=>{
-      const article=document.createElement('article');article.className='player-reference-entry';
+      const article=document.createElement('article');article.className='player-reference-entry';article.dataset.referenceCategory=entry.category;article.dataset.referenceTopic=entry.topic;
       if(entry.steps?.length)article.classList.add('player-reference-flow');
       if(entry.items?.length)article.classList.add('player-reference-lookup');
       const source=document.createElement('span');source.className='reference-entry-source';
@@ -194,8 +194,18 @@
     referenceControlsToggle.setAttribute('aria-expanded',String(expanded));
     referenceControlsToggle.setAttribute('aria-label',expanded?'Collapse filters and search':'Expand filters and search');
   }
-  function openPlayerReference(category){
+  function normalizeReferenceTopic(value){
+    return String(value||'').trim().toLowerCase().replace(/[–—]/g,'-').replace(/\\s+/g,' ');
+  }
+  function openPlayerReference(category,topic=null){
     if(!referenceView)return;
+    let requestedTopic=topic;
+    if(requestedTopic==='CURRENT_ARCHETYPE')requestedTopic=document.getElementById('archetypeSelect')?.value||'';
+    if(requestedTopic==='CURRENT_VEHICLE')requestedTopic=document.getElementById('currentVehiclePicker')?.value||'';
+    const selectedEntry=requestedTopic
+      ? playerReferenceEntries.find(entry=>(!category||entry.category===category)&&normalizeReferenceTopic(entry.topic)===normalizeReferenceTopic(requestedTopic))
+      : null;
+    if(selectedEntry)category=selectedEntry.category;
     if(category&&[...referenceCategoryPicker.options].some(option=>option.value===category)){
       playerReferenceCategory=category;
       referenceCategoryPicker.value=category;
@@ -206,6 +216,13 @@
     setReferenceControlsExpanded(false);
     renderPlayerReference();
     window.dispatchEvent(new CustomEvent('br:navigate-view',{detail:{view:'reference'}}));
+    if(selectedEntry){
+      requestAnimationFrame(()=>{
+        const target=[...referenceResults.querySelectorAll('.player-reference-entry')]
+          .find(article=>article.dataset.referenceCategory===selectedEntry.category&&article.dataset.referenceTopic===selectedEntry.topic);
+        target?.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    }
   }
   referenceControlsToggle?.addEventListener('click',()=>{
     setReferenceControlsExpanded(referenceControlsToggle.getAttribute('aria-expanded')!=='true');
@@ -223,10 +240,11 @@
     bookmarkFilterButton.textContent=bookmarksOnly?'ALL RULES':'BOOKMARKS';
     renderPlayerReference();
   });
-  document.querySelectorAll('[data-reference-open]').forEach(button=>button.addEventListener('click',()=>openPlayerReference(button.dataset.referenceOpen)));
+  document.querySelectorAll('[data-reference-open]').forEach(button=>button.addEventListener('click',()=>openPlayerReference(button.dataset.referenceOpen,button.dataset.referenceTopic)));
   document.addEventListener('br:open-reference',event=>{
     const category=event.detail&&event.detail.category;
-    openPlayerReference(typeof category==='string'?category:'Combat');
+    const topic=event.detail&&event.detail.topic;
+    openPlayerReference(typeof category==='string'?category:'Combat',typeof topic==='string'?topic:null);
   });
   document.getElementById('openRunnerRulesReference')?.addEventListener('click',()=>openPlayerReference('Game Runner'));
 })();
