@@ -1,4 +1,4 @@
-/* BUILD 0.5.517 — Game Runner reference and Player known-location finders. */
+/* BUILD 0.5.518 — finalise dual-mode location finder and resource map links. */
 (() => {
   'use strict';
 
@@ -737,7 +737,7 @@
   function loadMapLocationData() {
     if (mapLocationData) return Promise.resolve(mapLocationData);
     if (mapLocationRequest) return mapLocationRequest;
-    mapLocationRequest = fetch('./data/map-locations.json?build=05533')
+    mapLocationRequest = fetch('./data/map-locations.json?build=05536')
       .then(response => {
         if (!response.ok) throw new Error('Location index unavailable');
         return response.json();
