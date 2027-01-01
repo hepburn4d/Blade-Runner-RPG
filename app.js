@@ -1,4 +1,4 @@
-/* BUILD 0.5.541 — finalise shared City Map navigation and safe return behaviour. */
+/* BUILD 0.5.542 — separate Player solo cases and lore tools from Game Runner navigation. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -52,7 +52,7 @@
     if (!target) return;
     const activeMode = document.documentElement.dataset.mode === 'player' ? 'player' : 'runner';
     const belongsToMode = name === 'player-city-map' || (activeMode === 'player'
-      ? (target.classList.contains('player-view') || name.startsWith('player-'))
+      ? (target.classList.contains('player-view') || name.startsWith('player-') || name === 'cases' || name === 'campaign')
       : (!target.classList.contains('player-view') && !name.startsWith('player-')));
     if (belongsToMode && name !== 'player-city-map') {
       try { BRStorage.setItem(lastViewKeys[activeMode], name); } catch (_) {}
@@ -71,22 +71,27 @@
     });
     navItems.forEach(item => {
       const mapHomeView=activeMode==='player'?'player-more':'runner-more';
-      const active = item.dataset.view === name || (item.dataset.view === 'player-profile' && ['player-profile','player-stats','player-gear','player-status'].includes(name)) || (item.dataset.view === mapHomeView && name === 'player-city-map');
+      const isHomeTool=name==='player-city-map'||(activeMode==='player'&&['cases','campaign'].includes(name))||(activeMode==='runner'&&name==='campaign');
+      const active = item.dataset.view === name
+        || (item.dataset.view === 'player-profile' && ['player-profile','player-stats','player-gear','player-status'].includes(name))
+        || (item.dataset.view === mapHomeView && isHomeTool);
       item.classList.toggle('active', active);
       if (active) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
     });
     const brandSubtitle=document.getElementById('brandSubtitle');
-    if(brandSubtitle)brandSubtitle.textContent=({
+    const brandTitles={
       'player-city-map':'CITY MAP',
-      'cases':'CASE FILE',
+      'runner-citizens':'CITIZEN DATABASE',
       'runner-locations':'LOCATION DATABASE',
-      'campaign':'INCIDENT DATABASE',
-      'runner-more':'RESTRICTED ARCHIVES',
+      'runner-more':'LORE & EVENTS',
       'player-story':'TIME REPORT',
       'player-dice':'IMPACT ASSESSMENT',
       'player-more':'ARCHIVES'
-    })[name]||(document.documentElement.dataset.mode==='runner'?'CASE FILE':'PROFILE DATABASE');
+    };
+    if(name==='cases')brandTitles.cases=activeMode==='player'?'SOLO CASE FILES':'CASE FILE';
+    if(name==='campaign')brandTitles.campaign='LORE & EVENTS';
+    if(brandSubtitle)brandSubtitle.textContent=brandTitles[name]||(activeMode==='runner'?'CASE FILE':'PROFILE DATABASE');
     document.querySelectorAll('[data-character-tab]').forEach(item => {
       const active = item.dataset.characterTab === name;
       item.classList.toggle('active', active);
@@ -96,6 +101,9 @@
     document.getElementById('mainContent')?.focus({preventScroll:true});
     if(!(name==='cases'&&activeMode==='runner'))window.scrollTo({top:0,left:0,behavior:'auto'});
     queueVisibleImageDecode(target);
+    if(name==='cases'){
+      window.dispatchEvent(new CustomEvent('br:case-workspace-mode',{detail:{mode:activeMode==='player'?'solo':'runner'}}));
+    }
     // Every route into the map (including a remembered Player view) activates
     // its loader only after the hidden section has become measurable.
     if(name==='player-city-map'){
@@ -321,9 +329,14 @@
   window.addEventListener('br:open-case-scene',event=>{
     const detail=event.detail||{};
     if(!detail.caseId||!detail.sceneId)return;
-    if(mode!=='runner')setMode('runner','cases');
+    const destinationMode=detail.returnMode||detail.mapMode||mode;
+    if(mode!==destinationMode)setMode(destinationMode,'cases');
     else showView('cases');
     window.dispatchEvent(new CustomEvent('br:case-map-open-scene',{detail}));
+  });
+  window.addEventListener('br:navigate-view',event=>{
+    const destination=event.detail?.view;
+    if(destination)showView(destination);
   });
 
   document.querySelectorAll('[data-go]').forEach(item => item.addEventListener('click', () => {
@@ -342,7 +355,6 @@
   let runnerNpcFiles=[];
   try{runnerNpcFiles=JSON.parse(BRStorage.getItem(runnerNpcStorageKey)||'[]');}catch(_){runnerNpcFiles=[];}
   if(!Array.isArray(runnerNpcFiles))runnerNpcFiles=[];
-  const runnerNpcDialog=document.getElementById('runnerNpcDialog');
   const createRunnerNpcDialog=document.getElementById('createRunnerNpcDialog');
   const runnerNpcList=document.getElementById('runnerNpcList');
   const runnerNpcForm=document.getElementById('runnerNpcForm');
@@ -408,8 +420,6 @@
     document.getElementById('runnerNpcConnection').value=npc.connection||'';
     showDialogWithoutControlFocus(createRunnerNpcDialog);
   }
-  document.getElementById('openRunnerNpcFiles')?.addEventListener('click',()=>{renderRunnerNpcFiles();showDialogWithoutControlFocus(runnerNpcDialog);});
-  document.getElementById('closeRunnerNpcDialog')?.addEventListener('click',()=>runnerNpcDialog?.close());
   document.getElementById('createRunnerNpc')?.addEventListener('click',()=>openRunnerNpcEditor(null));
   document.getElementById('closeCreateRunnerNpc')?.addEventListener('click',()=>createRunnerNpcDialog?.close());
   runnerNpcForm?.addEventListener('submit',event=>{
