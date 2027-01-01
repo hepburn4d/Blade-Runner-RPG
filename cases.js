@@ -1,6 +1,11 @@
 /* BUILD 0.5.566 — keep Player Solo Case data separate from Game Runner map data. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
+let activeFolderRailUpdate=null;
+const notifyFolderRailScroll=()=>{if(activeFolderRailUpdate)activeFolderRailUpdate()};
+window.addEventListener('scroll',notifyFolderRailScroll,{passive:true,capture:true});
+document.addEventListener('scroll',notifyFolderRailScroll,{passive:true,capture:true});
+window.addEventListener('resize',notifyFolderRailScroll,{passive:true});
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1',RUNNER_MAP_INDEX_KEY='br-runner-case-map-index-v1';
 let state={active:null,mapCaseId:null,mode:'runner',progress:{},generated:[],unlocked:['silent-witness','ghosts-machine','price-of-freedom'],completed:[],chiefBriefing:false,chiefCaseIntroAcknowledged:false,lastVisit:null};
 try{state={...state,...JSON.parse(BRStorage.getItem(K)||'{}')}}catch(_){}
@@ -717,19 +722,22 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  shell.append(tabs,sheet);p.append(shell);
  const overlay=p.closest('.case-detail-overlay')||p;
  let folderRailFrame=0;
- const updateFolderRailVisibility=()=>{
-  folderRailFrame=0;
-  const overlayRect=overlay.getBoundingClientRect(),tabsRect=tabs.getBoundingClientRect();
-  const tabsHavePassedTop=tabsRect.bottom<=overlayRect.top+4;
-  shell.classList.toggle('case-folder-tabs-away',tabsHavePassedTop);
- };
- const scheduleFolderRailUpdate=()=>{
+ activeFolderRailUpdate=()=>{
   if(folderRailFrame)return;
-  folderRailFrame=requestAnimationFrame(updateFolderRailVisibility);
+  folderRailFrame=requestAnimationFrame(()=>{
+   folderRailFrame=0;
+   if(!shell.isConnected){activeFolderRailUpdate=null;return}
+   const overlayRect=overlay.getBoundingClientRect();
+   const tabsRect=tabs.getBoundingClientRect();
+   // Use the viewport's actual clipping edge, not the overlay's moving top.
+   // This works whether the page or the case-file panel is the scroll container.
+   const visibleTop=Math.max(0,overlayRect.top);
+   const tabsHavePassedTop=tabsRect.bottom<=visibleTop+3;
+   shell.classList.toggle('case-folder-tabs-away',tabsHavePassedTop);
+  });
  };
- overlay.addEventListener('scroll',scheduleFolderRailUpdate,{passive:true});
- window.addEventListener('resize',scheduleFolderRailUpdate,{passive:true});
- requestAnimationFrame(updateFolderRailVisibility);
+ overlay.addEventListener('scroll',notifyFolderRailScroll,{passive:true});
+ requestAnimationFrame(()=>activeFolderRailUpdate&&activeFolderRailUpdate());
 }
 function render(){const playerExperience=document.documentElement.dataset.mode==='player';state.mode=playerExperience?'solo':'runner';host.hidden=!playerExperience;const runnerHost=document.getElementById('runnerCaseWorkspace');if(runnerHost)runnerHost.hidden=playerExperience;if(!playerExperience){document.body.classList.remove('case-file-open');host.replaceChildren();return;}document.body.classList.remove('case-file-open');if(state.mode==='solo'&&state.active)state.mapCaseId=state.active;refreshCaseMapContext();if(state.mode==='solo'&&!state.active)maybeIssueChiefBriefing();const preservedScrollY=window.scrollY,preservedOverlayScroll=host.querySelector('.case-detail-overlay')?.scrollTop||0;host.replaceChildren();
 const caseCountTotal=state.mode==='solo'&&campaign.finalCaseId&&campaignProgress().stage===0?Math.max(0,cases.length-1):cases.length;
