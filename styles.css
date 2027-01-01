@@ -9930,3 +9930,23 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   background:transparent;
   box-shadow:none;
 }
+
+
+/* BUILD 0.5.580 — slower terminal decoding and a geometric origami unicorn on a 1. */
+.roll-crt-screen.is-processing .roll-crt-scramble{
+  animation-duration:.42s;
+}
+.roll-crt-screen.is-processing::after{
+  animation-duration:1.4s;
+}
+#view-player-dice .roll-crt-value.is-one .roll-symbol{
+  width:36px;
+  height:36px;
+  opacity:.48;
+}
+@media(max-width:390px){
+  #view-player-dice .roll-crt-value.is-one .roll-symbol{
+    width:32px;
+    height:32px;
+  }
+}
