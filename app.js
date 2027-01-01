@@ -1,4 +1,4 @@
-/* BUILD 0.5.553 — standardise every More destination as a full app view. */
+/* BUILD 0.5.554 — hide inactive More destination views. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
