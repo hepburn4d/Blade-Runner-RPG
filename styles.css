@@ -9125,3 +9125,17 @@ body.br-dialog-scroll-locked{
   .more-reference-shell{gap:10px}
   .runner-encounter-view .encounter-frame{padding-bottom:18px}
 }
+
+
+/* BUILD 0.5.553 — consistent service-directory pages outside modal shells. */
+.service-page-shell .service-item{
+  gap:12px;
+  padding:12px 2px;
+  border-bottom:1px solid var(--line-soft);
+}
+.service-page-shell .service-item-info strong{font-size:18px;line-height:1.2}
+.service-page-shell .service-item-info p{font-size:12px;line-height:1.45}
+.service-page-shell .service-shop{padding:12px 0;border-top:1px solid var(--line-soft)}
+.service-page-shell .service-shop h3{margin:0 0 4px}
+.service-page-shell .service-shop p{font-size:12px;line-height:1.45}
+.service-page-shell .service-shop-table-wrap{max-width:100%}
