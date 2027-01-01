@@ -1,4 +1,4 @@
-/* BUILD 0.5.542 — separate Player solo cases and lore tools from Game Runner navigation. */
+/* BUILD 0.5.543 — finalise Player solo routes, shared Events and Citizen Database navigation. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -38,6 +38,10 @@
     if (playerNav) playerNav.hidden = mode !== 'player';
     document.querySelectorAll('.runner-home').forEach(item => item.hidden = mode !== 'runner');
     let rememberedView = BRStorage.getItem(lastViewKeys[mode]);
+    if(mode==='runner'&&rememberedView==='characters'){
+      rememberedView='runner-citizens';
+      try{BRStorage.setItem(lastViewKeys.runner,rememberedView)}catch(_){}
+    }
     // The City Map is a tool, never a remembered landing page. Migrate older builds
     // that accidentally stored it as the Player's last view.
     if(mode==='player'&&rememberedView==='player-city-map'){
