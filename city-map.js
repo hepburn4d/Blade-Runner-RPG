@@ -1,4 +1,4 @@
-/* BUILD 0.5.524 — finalise map filters, marker scaling and scene targeting. */
+/* BUILD 0.5.525 — return Player map case markers to Solo Case Files. */
 (() => {
   'use strict';
 
@@ -759,7 +759,7 @@
         open.textContent = 'OPEN IN CASE FILE';
         open.addEventListener('click', () => {
           window.dispatchEvent(new CustomEvent('br:open-case-scene', {
-            detail: { caseId: caseMapContext.caseId, sceneId: scene.id }
+            detail: { caseId: caseMapContext.caseId, sceneId: scene.id, returnMode:'player', mapMode:'player' }
           }));
         });
         card.append(open);
