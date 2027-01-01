@@ -1,4 +1,4 @@
-/* BUILD 0.5.547 — keep More named More and standardise Events labels. */
+/* BUILD 0.5.548 — complete navigation correction and case graph progression audit. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
