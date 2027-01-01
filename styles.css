@@ -10840,3 +10840,214 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
  .case-detail-overlay-solo .case-location-tabs .case-scene-choice,
  .case-detail-overlay-solo .case-resource-tabs .case-resource-tab{transition:none!important}
 }
+
+/* BUILD 0.5.603 — unified folder tabs, borderless case frame and reversible scroll rail. */
+/* Remove the unnecessary frame around the case folder while retaining its surface. */
+.case-detail-overlay-solo{
+  border:0!important;
+  box-shadow:none!important;
+  padding:10px 7px calc(18px + env(safe-area-inset-bottom))!important;
+}
+.case-detail-overlay-solo .case-folder-shell{
+  display:grid!important;
+  width:100%!important;
+  max-width:100%!important;
+  grid-template-columns:43px minmax(0,1fr)!important;
+  grid-template-areas:"head head" "tabs sheet" "foot foot"!important;
+  gap:0!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  transition:grid-template-columns .32s cubic-bezier(.2,.75,.25,1)!important;
+}
+.case-detail-overlay-solo .case-folder-heading{
+  position:relative!important;
+  background:transparent!important;
+  border:0!important;
+  border-bottom:1px solid rgba(135,233,243,.22)!important;
+  box-shadow:none!important;
+  margin:0 0 8px!important;
+  padding:5px 52px 9px 0!important;
+}
+.case-detail-overlay-solo .case-folder-heading-copy{
+  min-width:0!important;
+}
+.case-detail-overlay-solo .case-folder-tabs{
+  display:flex!important;
+  width:43px!important;
+  min-width:43px!important;
+  max-width:43px!important;
+  opacity:1;
+  transform:translateX(0);
+  transition:opacity .2s ease,transform .28s cubic-bezier(.2,.75,.25,1)!important;
+}
+.case-detail-overlay-solo .case-folder-sheet{
+  min-width:0!important;
+  max-width:100%!important;
+  transition:width .32s cubic-bezier(.2,.75,.25,1),max-width .32s cubic-bezier(.2,.75,.25,1)!important;
+}
+/* Keep the rail's real layout box measurable while it is visually tucked away.
+   This lets IntersectionObserver bring it back when the user scrolls upward. */
+.case-detail-overlay-solo .case-folder-shell.case-folder-tabs-away{
+  grid-template-columns:0 minmax(0,1fr)!important;
+  grid-template-areas:"head head" "tabs sheet" "foot foot"!important;
+}
+.case-detail-overlay-solo .case-folder-shell.case-folder-tabs-away>.case-folder-tabs{
+  display:flex!important;
+  width:43px!important;
+  min-width:43px!important;
+  max-width:43px!important;
+  opacity:0!important;
+  transform:translateX(-7px)!important;
+  pointer-events:none!important;
+  overflow:visible!important;
+}
+.case-detail-overlay-solo .case-folder-shell.case-folder-tabs-away>.case-folder-sheet{
+  grid-column:2!important;
+  width:100%!important;
+  max-width:100%!important;
+  border-left:0!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs),
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs){
+  border:0!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs)>.case-folder-sheet-body,
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs)>.case-folder-sheet-body{
+  padding:0!important;
+}
+/* Shared top-tab rail: location and department tabs use one geometry and spacing system. */
+.case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs-wrap,
+.case-detail-overlay-solo .case-folder-sheet-body .case-resource-tabs-wrap{
+  position:relative!important;
+  display:flex!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0 0 12px!important;
+  padding:7px 7px 0!important;
+  background:linear-gradient(145deg,rgba(31,46,53,.96),rgba(17,28,34,.96))!important;
+  border:0!important;
+  border-bottom:1px solid rgba(135,233,243,.25)!important;
+}
+.case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs,
+.case-detail-overlay-solo .case-folder-sheet-body .case-resource-tabs{
+  display:flex!important;
+  flex:1 1 auto!important;
+  align-items:stretch!important;
+  gap:5px!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0 2px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scroll-snap-type:x proximity;
+  scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch;
+}
+.case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs .case-scene-choice,
+.case-detail-overlay-solo .case-folder-sheet-body .case-resource-tabs .case-resource-tab{
+  position:relative!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  min-width:max-content!important;
+  max-width:none!important;
+  min-height:48px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:10px 14px 9px!important;
+  border:1px solid rgba(155,184,190,.25)!important;
+  border-bottom:3px solid rgba(135,233,243,.35)!important;
+  border-radius:3px 3px 0 0!important;
+  background:linear-gradient(145deg,rgba(34,49,56,.98),rgba(19,31,37,.98))!important;
+  color:#d9e8e9!important;
+  box-shadow:2px 3px 7px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08)!important;
+  font:600 11px/1.2 'Barlow Condensed',Arial,sans-serif!important;
+  letter-spacing:.75px!important;
+  text-align:center!important;
+  text-transform:uppercase!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.32);
+  scroll-snap-align:start;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease,transform .18s ease!important;
+}
+.case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs .case-scene-choice strong{
+  display:block!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:max-content!important;
+  margin:0!important;
+  padding:0!important;
+  font:inherit!important;
+  letter-spacing:inherit!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+.case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs .case-scene-choice.active,
+.case-detail-overlay-solo .case-folder-sheet-body .case-resource-tabs .case-resource-tab.is-active{
+  z-index:2!important;
+  color:#f1fbfc!important;
+  border-color:rgba(135,233,243,.78)!important;
+  border-bottom-color:#65d5df!important;
+  background:linear-gradient(145deg,rgba(39,91,98,.98),rgba(23,59,66,.98))!important;
+  box-shadow:0 5px 12px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.17),0 0 0 1px rgba(95,211,221,.12)!important;
+  filter:none!important;
+  transform:translateY(-2px)!important;
+}
+.case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs .case-scene-choice:focus-visible,
+.case-detail-overlay-solo .case-folder-sheet-body .case-resource-tabs .case-resource-tab:focus-visible{
+  outline:2px solid #9be7ec!important;
+  outline-offset:2px!important;
+}
+.case-detail-overlay-solo .case-location-arrow,
+.case-detail-overlay-solo .case-resource-arrow{
+  align-self:stretch!important;
+  flex:0 0 27px!important;
+  width:27px!important;
+  min-width:27px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:rgba(11,21,26,.92)!important;
+  color:#a9dce0!important;
+  box-shadow:none!important;
+  font:400 25px/1 'Barlow Condensed',sans-serif!important;
+}
+.case-detail-overlay-solo .case-location-arrow-left,
+.case-detail-overlay-solo .case-resource-arrow-left{border-right:1px solid rgba(135,233,243,.16)!important}
+.case-detail-overlay-solo .case-location-arrow-right,
+.case-detail-overlay-solo .case-resource-arrow-right{border-left:1px solid rgba(135,233,243,.16)!important}
+.case-detail-overlay-solo .case-location-arrow[hidden],
+.case-detail-overlay-solo .case-resource-arrow[hidden]{display:none!important}
+@media(max-width:390px){
+  .case-detail-overlay-solo{padding-left:6px!important;padding-right:6px!important}
+  .case-detail-overlay-solo .case-folder-heading{padding-left:0!important;padding-right:48px!important}
+  .case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs-wrap,
+  .case-detail-overlay-solo .case-folder-sheet-body .case-resource-tabs-wrap{padding-left:5px!important;padding-right:5px!important}
+  .case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs .case-scene-choice,
+  .case-detail-overlay-solo .case-folder-sheet-body .case-resource-tabs .case-resource-tab{padding-left:12px!important;padding-right:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .case-detail-overlay-solo .case-folder-shell,
+  .case-detail-overlay-solo .case-folder-tabs,
+  .case-detail-overlay-solo .case-folder-sheet,
+  .case-detail-overlay-solo .case-location-tabs .case-scene-choice,
+  .case-detail-overlay-solo .case-resource-tabs .case-resource-tab{transition:none!important}
+}
