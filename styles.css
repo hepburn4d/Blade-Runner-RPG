@@ -9811,3 +9811,34 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   letter-spacing:.45px;
   text-shadow:0 0 8px rgba(217,154,131,.16);
 }
+
+/* BUILD 0.5.577 — stabilise the CRT during decoding and centre the result readout. */
+#view-player-dice .roll-crt-screen{
+  box-sizing:border-box;
+  height:104px;
+  min-height:104px;
+  max-height:104px;
+  grid-template-rows:auto minmax(0,1fr) auto;
+}
+#view-player-dice .roll-crt-readout{min-height:0}
+#view-player-dice .roll-crt-values{
+  justify-content:center;
+  align-content:center;
+  min-height:0;
+  overflow:hidden;
+}
+#view-player-dice .roll-crt-screen .roll-crt-scramble{
+  position:absolute;
+  inset:27px 10px 20px;
+  z-index:3;
+  min-height:0;
+  pointer-events:none;
+}
+@media(max-width:390px){
+  #view-player-dice .roll-crt-screen{
+    height:100px;
+    min-height:100px;
+    max-height:100px;
+  }
+  #view-player-dice .roll-crt-screen .roll-crt-scramble{inset:26px 8px 18px}
+}
