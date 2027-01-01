@@ -74,6 +74,16 @@ h1 em{font-style:normal;color:var(--text);font-weight:300}
 /* Compact Game Runner workspace */
 .runner-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .runner-tile{min-height:112px;padding:14px 13px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;background:rgba(5,7,8,.48);border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer}
+.runner-tile{flex-direction:row;align-items:center;justify-content:flex-start;gap:13px}
+.more-tile-icon{width:30px;height:30px;min-width:30px;fill:none;stroke:var(--accent);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.more-tile-copy{display:flex;min-width:0;flex:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+.more-tile-copy strong,.more-tile-copy>span{font:400 22px 'Barlow Condensed';letter-spacing:1.7px;color:var(--accent)}
+.more-tile-copy small{font-size:10px;color:var(--muted);letter-spacing:normal}
+.player-tool-button{justify-content:flex-start;gap:13px}
+.player-tool-button .more-tile-icon{width:25px;height:25px;min-width:25px}
+.player-tool-button .more-tile-copy{gap:3px}
+.player-tool-button .more-tile-copy>span{font:inherit;font-size:14px;letter-spacing:.08em;color:inherit}
+.player-tool-button .more-tile-copy small{font-size:9px;letter-spacing:.08em}
 .runner-tile:active,.runner-tile:hover{background:rgba(var(--accent-rgb),.1)}
 .runner-tile strong{font:400 22px 'Barlow Condensed';letter-spacing:1.7px;color:var(--accent)}
 .runner-tile small{font-size:10px;color:var(--muted)}
