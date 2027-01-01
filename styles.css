@@ -9033,3 +9033,95 @@ body.br-dialog-scroll-locked{
 #view-runner-citizens>.runner-npc-list{padding-bottom:20px}
 
 /* BUILD 0.5.546 — final navigation restructure release. */
+
+
+/* BUILD 0.5.553 — consistent full-page destinations from both More menus. */
+.more-content-page{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+  padding:0 0 24px;
+}
+.more-page-heading{
+  display:grid;
+  gap:5px;
+  margin:0 0 2px;
+  padding:2px 0 12px;
+  border-bottom:1px solid var(--line);
+}
+.more-page-heading>.data-label{
+  color:var(--secondary);
+  font-size:9px;
+  letter-spacing:1.7px;
+}
+.more-page-heading h2{
+  margin:0;
+  color:var(--accent);
+  font:500 clamp(26px,6vw,34px)/1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+.more-reference-shell{
+  display:grid;
+  width:100%;
+  max-width:900px;
+  gap:12px;
+  margin:0 auto;
+  padding:0;
+  background:transparent;
+}
+.more-reference-shell .player-reference-results{
+  max-height:none;
+  overflow:visible;
+  padding:0 0 12px;
+}
+.more-reference-shell .reference-controls-panel{margin:0}
+.service-page-shell{
+  display:grid;
+  width:100%;
+  max-width:none;
+  gap:12px;
+  padding:0!important;
+  background:transparent;
+}
+.service-page-shell .service-intro{margin:0;font-size:13px;line-height:1.5}
+.service-page-shell .service-balance{margin:0}
+.more-content-page .service-list{width:100%;min-width:0}
+.app-backup-frame{width:100%;max-height:none;overflow:visible;padding:0}
+.app-backup-frame .more-page-heading{margin-bottom:2px}
+.app-backup-section{gap:10px}
+.runner-encounter-view .encounter-frame{
+  width:min(100%,900px);height:auto;min-height:0;margin:0 auto;
+  padding:0 0 24px;overflow:visible;
+}
+.runner-encounter-view .encounter-header{
+  align-items:flex-start;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);
+}
+.runner-encounter-view .encounter-header h2{
+  margin:0;color:var(--accent);
+  font:500 clamp(26px,6vw,34px)/1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.4px;
+}
+.runner-encounter-view .encounter-intro{
+  margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.5;
+}
+.about-purpose-panel p,.about-guidance-card p,.about-data-note p{
+  margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.55;
+}
+.about-guidance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.about-guidance-card h3{
+  margin:7px 0 3px;color:var(--text);
+  font:600 19px/1.1 'Barlow Condensed',Arial,sans-serif;letter-spacing:1px;
+}
+.about-guidance-card p+p{margin-top:9px}
+.about-guidance-card p strong{color:var(--text);font-weight:600}
+.about-data-note{margin:0}
+@media(max-width:560px){
+  .about-guidance-grid{grid-template-columns:1fr}
+  .more-content-page{gap:10px}
+  .more-reference-shell{gap:10px}
+  .runner-encounter-view .encounter-frame{padding-bottom:18px}
+}
