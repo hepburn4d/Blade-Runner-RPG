@@ -1,4 +1,4 @@
-/* BUILD 0.5.536 — finalise Player location finder and resource facility routing. */
+/* BUILD 0.5.537 — make City Map navigation return-safe and block iOS click-through. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -26,7 +26,7 @@
   const lastViewKeys = { runner: 'br-last-runner-view', player: 'br-last-player-view' };
   const defaultViews = { runner: 'cases', player: 'player-profile' };
 
-  function setMode(next) {
+  function setMode(next, viewOverride=null) {
     mode = next;
     BRStorage.setItem('br-companion-mode', mode);
     document.documentElement.dataset.mode = mode;
@@ -37,8 +37,14 @@
     document.querySelectorAll('.bottom-nav > .nav-item').forEach(item => item.hidden = mode !== 'runner');
     if (playerNav) playerNav.hidden = mode !== 'player';
     document.querySelectorAll('.runner-home').forEach(item => item.hidden = mode !== 'runner');
-    const rememberedView = BRStorage.getItem(lastViewKeys[mode]);
-    showView(rememberedView || defaultViews[mode]);
+    let rememberedView = BRStorage.getItem(lastViewKeys[mode]);
+    // The City Map is a tool, never a remembered landing page. Migrate older builds
+    // that accidentally stored it as the Player's last view.
+    if(mode==='player'&&rememberedView==='player-city-map'){
+      rememberedView='player-more';
+      try{BRStorage.setItem(lastViewKeys.player,rememberedView)}catch(_){}
+    }
+    showView(viewOverride || rememberedView || defaultViews[mode]);
   }
   function showView(name) {
     if(name!=='cases'&&document.body.classList.contains('case-file-open')&&document.documentElement.dataset.mode==='runner')document.querySelector('#caseWorkspace .case-overlay-close')?.click();
@@ -48,7 +54,7 @@
     const belongsToMode = activeMode === 'player'
       ? (target.classList.contains('player-view') || name.startsWith('player-'))
       : (!target.classList.contains('player-view') && !name.startsWith('player-'));
-    if (belongsToMode) {
+    if (belongsToMode && name !== 'player-city-map') {
       try { BRStorage.setItem(lastViewKeys[activeMode], name); } catch (_) {}
     }
     // Reset the page scroll before revealing a fixed case-file overlay.
@@ -259,30 +265,40 @@
   // Return to the exact Game Runner or Player section that opened the city map.
   let mapReturnView='player-more';
   let mapReturnMode='player';
+  let blockMapCloseClickThroughUntil=0;
+  // iOS can synthesise a second click after the map has been hidden. Eat that
+  // follow-up click so it cannot activate the Player/Runner navigation beneath it.
+  document.addEventListener('click',event=>{
+    if(Date.now()<blockMapCloseClickThroughUntil){
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  },true);
   function openCityMapFrom(returnView,returnMode=mode){
     mapReturnView=returnView;
     mapReturnMode=returnMode;
-    // Reveal the map first so its stage has real dimensions before image sizing
-    // and pointer geometry are calculated. The map module owns its loading lifecycle.
-    showView('player-city-map');
+    // Switch directly into the map view. Do not briefly restore the Player's
+    // remembered page, which may itself have been the map in older builds.
+    if(mode!=='player')setMode('player','player-city-map');
+    else showView('player-city-map');
   }
-  document.getElementById('openRunnerCityMap')?.addEventListener('click',()=>{
+  document.getElementById('openRunnerCityMap')?.addEventListener('click',event=>{
+    event.preventDefault();event.stopPropagation();
     openCityMapFrom('runner-more','runner');
   });
-  document.getElementById('openPlayerLocations')?.addEventListener('click',()=>{
-    openCityMapFrom('player-more','player');
-    requestAnimationFrame(()=>window.dispatchEvent(new Event('citymap:open-known-locations')));
-  });
-  document.getElementById('closeCityMap')?.addEventListener('click',()=>{
-    if(mapReturnMode!==mode)setMode(mapReturnMode);
-    showView(mapReturnView);
+  document.getElementById('closeCityMap')?.addEventListener('click',event=>{
+    event.preventDefault();event.stopPropagation();
+    const returnView=mapReturnView,returnMode=mapReturnMode;
+    blockMapCloseClickThroughUntil=Date.now()+650;
+    // Restore the intended destination in one render. Avoid setMode() first
+    // showing a remembered page behind the map and then showing the target.
+    setMode(returnMode,returnView);
   });
   window.addEventListener('br:open-player-city-map',event=>{
     const detail=event.detail||{};
     const activeView=views.find(view=>view.classList.contains('active'));
     const returnMode=detail.returnMode||mode;
     const returnView=detail.returnView||activeView?.id.replace(/^view-/,'')||(returnMode==='runner'?'cases':'player-more');
-    if(mode!=='player')setMode('player');
     openCityMapFrom(returnView,returnMode);
   });
   window.addEventListener('br:locate-resource-anchor',event=>{
@@ -290,15 +306,20 @@
     if(!detail.anchorId)return;
     const returnMode=detail.returnMode||mode;
     const returnView=detail.returnView||'cases';
-    if(mode!=='player')setMode('player');
     openCityMapFrom(returnView,returnMode);
     requestAnimationFrame(()=>window.dispatchEvent(new CustomEvent('citymap:locate-anchor',{detail})));
+  });
+  window.addEventListener('br:locate-case-scene',event=>{
+    const detail=event.detail||{};
+    if(!detail.caseId||!detail.sceneId)return;
+    openCityMapFrom(detail.returnView||'cases',detail.returnMode||'runner');
+    requestAnimationFrame(()=>window.dispatchEvent(new CustomEvent('citymap:locate-case-scene',{detail})));
   });
   window.addEventListener('br:open-case-scene',event=>{
     const detail=event.detail||{};
     if(!detail.caseId||!detail.sceneId)return;
-    if(mode!=='runner')setMode('runner');
-    showView('cases');
+    if(mode!=='runner')setMode('runner','cases');
+    else showView('cases');
     window.dispatchEvent(new CustomEvent('br:case-map-open-scene',{detail}));
   });
 
