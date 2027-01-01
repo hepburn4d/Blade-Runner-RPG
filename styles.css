@@ -10223,3 +10223,7 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
  .case-folder-sheet-body{padding-right:9px;padding-left:23px}
 }
 @media(prefers-reduced-motion:reduce){.case-folder-tab{transition:none}}
+
+/* BUILD 0.5.592 — reset inherited case-panel button spacing inside the folder spine. */
+.case-folder-shell .case-folder-tab{margin-top:0}
+.case-folder-shell .case-folder-footer button{margin-top:0}
