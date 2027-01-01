@@ -11301,7 +11301,7 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 @media(max-width:390px){.case-detail-overlay-solo .case-network-viewport{height:360px;max-height:54vh}.case-detail-overlay-solo .case-network-toolbar{padding-left:6px;padding-right:6px}.case-detail-overlay-solo .case-network-toolbar-title{font-size:9px}.case-detail-overlay-solo .case-network-zoom-button{width:25px;min-width:25px;height:25px;min-height:25px}}
 
 
-/* BUILD 0.5.617 — manual case-file tab scrolling stays free; selection handlers perform the only alignment. */
+/* BUILD 0.5.618 — manual case-file tab scrolling stays free; selection handlers perform the only alignment. */
 .case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-folder-top-tabs,
 .case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-folder-top-tabs{scroll-snap-type:none!important;}
 .case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-folder-top-tab,
