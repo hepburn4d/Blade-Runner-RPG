@@ -1170,7 +1170,7 @@ BREvents.on(BREvents.types.SHIFT_RECORDED,event=>{
  if(state.mode!=='solo')return;const detail=event.detail||{},running=Array.isArray(detail.countdownCaseIds)?new Set(detail.countdownCaseIds):null;let changed=false;
  Object.entries(state.progress||{}).forEach(([caseId,pr])=>{
   const c=get(caseId);if(!c)return;
-  (pr.resourceRequests||[]).forEach(req=>{if(req.status==='pending'&&Number(req.remainingShifts||0)>0){req.remainingShifts=Math.max(0,Number(req.remainingShifts)-1);if(req.remainingShifts===0){req.status='complete';req.completedAt={at:new Date().toISOString(),campaignDay:detail.consumedDay,campaignShift:detail.consumedShift};}changed=true;}});
+  (pr.resourceRequests||[]).forEach(req=>{if(req.status==='pending'&&Number(req.remainingShifts||0)>0){req.remainingShifts=Math.max(0,Number(req.remainingShifts)-1);req.lastAdvancedAt={campaignDay:detail.consumedDay,campaignShift:detail.consumedShift};if(req.remainingShifts===0){req.status='complete';req.completedAt={at:new Date().toISOString(),campaignDay:detail.consumedDay,campaignShift:detail.consumedShift};}changed=true;}});
   if(!pr?.countdownStarted||state.completed.includes(caseId)||state.coldCases.includes(caseId)||(running&&!running.has(caseId)))return;
   pr.elapsedShifts=(Number(pr.elapsedShifts)||0)+1;pr.countdownEventStatus=pr.countdownEventStatus||{};
   (c.countdownEvents||[]).forEach((countdown,index)=>{if((pr.elapsedShifts||0)>=Number(countdown.shift||Infinity)&&!pr.countdownEventStatus[index])pr.countdownEventStatus[index]='pending'});
@@ -1180,7 +1180,7 @@ BREvents.on(BREvents.types.SHIFT_RECORDED,event=>{
 });
 BREvents.on(BREvents.types.SHIFT_REMOVED,event=>{
  const detail=event.detail||{},caseIds=Array.isArray(detail.countdownCaseIds)?detail.countdownCaseIds:[];let changed=false;
- Object.entries(state.progress||{}).forEach(([caseId,pr])=>{(pr.resourceRequests||[]).forEach(req=>{const done=req.completedAt||{};if(req.status==='complete'&&Number(done.campaignDay)===Number(detail.campaignDay)&&done.campaignShift===detail.campaignShift){req.status='pending';req.remainingShifts=1;req.completedAt=null;changed=true;}});if(changed)state.progress[caseId]=pr;});
+ Object.entries(state.progress||{}).forEach(([caseId,pr])=>{(pr.resourceRequests||[]).forEach(req=>{const last=req.lastAdvancedAt||{};if((req.status==='pending'||req.status==='complete')&&Number(last.campaignDay)===Number(detail.campaignDay)&&last.campaignShift===detail.campaignShift){req.remainingShifts=Number(req.remainingShifts||0)+1;if(req.status==='complete')req.status='pending';req.completedAt=null;req.lastAdvancedAt=null;changed=true;}});if(changed)state.progress[caseId]=pr;});
  caseIds.forEach(caseId=>{const pr=state.progress[caseId],c=get(caseId);if(!pr?.countdownStarted||!c)return;pr.elapsedShifts=Math.max(0,(Number(pr.elapsedShifts)||0)-1);pr.countdownEventStatus=pr.countdownEventStatus||{};
   (c.countdownEvents||[]).forEach((countdown,index)=>{const stateValue=pr.countdownEventStatus[index];if((pr.elapsedShifts||0)<Number(countdown.shift||Infinity)&&stateValue==='pending')delete pr.countdownEventStatus[index]});
   if(detail.source==='solo-event-intervention'&&detail.countdownEventIndex!==null&&detail.countdownEventIndex!==undefined&&pr.countdownEventStatus[detail.countdownEventIndex]==='intervening')pr.countdownEventStatus[detail.countdownEventIndex]='pending';
