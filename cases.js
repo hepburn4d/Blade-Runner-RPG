@@ -574,7 +574,7 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  if(!validTabs.includes(pr.activeFolderTab))pr.activeFolderTab='brief';
  const shell=el('section','case-folder-shell');
  const folderHead=el('div','case-folder-heading'),headCopy=el('div','case-folder-heading-copy');
- headCopy.append(el('span','data-label','RDU · INVESTIGATION DOSSIER'),el('strong','case-folder-heading-title','FIELD CASE FOLDER'));
+ headCopy.append(el('span','data-label','RDU · INVESTIGATION DOSSIER'),el('strong','case-folder-heading-title',c.title));
  const status=state.coldCases.includes(c.id)?'COLD CASE':state.completed.includes(c.id)?'CASE SUBMITTED':'ACTIVE INVESTIGATION';
  folderHead.append(headCopy,el('span','case-folder-status '+(state.coldCases.includes(c.id)?'is-cold':state.completed.includes(c.id)?'is-closed':''),status));
  shell.append(folderHead);
@@ -583,7 +583,7 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  SOLO_FOLDER_TABS.forEach(tab=>{
   const active=pr.activeFolderTab===tab.id,button=el('button','case-folder-tab case-folder-tab-'+tab.colour+(active?' is-active':''));
   button.type='button';button.setAttribute('role','tab');button.setAttribute('aria-selected',String(active));button.setAttribute('aria-controls','case-folder-sheet');
-  button.append(el('span','case-folder-tab-icon',tab.icon),el('span','case-folder-tab-label',tab.label));
+  button.append(el('span','case-folder-tab-label',tab.label));
   if(tabCounts[tab.id])button.append(el('span','case-folder-tab-count',tabCounts[tab.id]));
   button.addEventListener('click',()=>{pr.activeFolderTab=tab.id;pr.activePanel='location';state.progress[c.id]=pr;save();render()});
   tabs.append(button);
@@ -732,7 +732,7 @@ const t=el('button','outline-button','EXPORT BLANK TEMPLATE');t.type='button';t.
 const i=el('button','outline-button','IMPORT CASE JSON');i.type='button';i.addEventListener('click',()=>filePicker.click());actions.append(i);
 const filePicker=el('input');filePicker.type='file';filePicker.accept='.json,application/json';filePicker.hidden=true;filePicker.addEventListener('change',()=>importCase(filePicker.files?.[0]));actions.append(filePicker);host.append(actions)
 }return}
-const c=get(state.active);if(!c)return;const p=el('section','case-detail-panel case-detail-overlay');const close=el('button','case-overlay-close','×');close.type='button';close.setAttribute('aria-label','Close case file');close.title='Close case file';close.addEventListener('click',()=>{state.active=null;state.lastVisit=null;save();render()});p.append(close,el('span','data-label',state.mode==='runner'?'FULL CASE FILE · GAME RUNNER':'LAPD CASE ASSIGNMENT'),el('h2','',c.title),...(state.mode==='solo'?[]:[el('p','case-subtitle',c.subtitle)]));
+const c=get(state.active);if(!c)return;const p=el('section','case-detail-panel case-detail-overlay'+(state.mode==='solo'?' case-detail-overlay-solo':''));const close=el('button','case-overlay-close','×');close.type='button';close.setAttribute('aria-label','Close case file');close.title='Close case file';close.addEventListener('click',()=>{state.active=null;state.lastVisit=null;save();render()});if(state.mode==='runner')p.append(close,el('span','data-label','FULL CASE FILE · GAME RUNNER'),el('h2','',c.title),el('p','case-subtitle',c.subtitle));else p.append(close);
 if(state.mode==='runner'){
  promptControls(p,c);
  [['BRIEFING',c.brief],['HIDDEN TRUTH',c.truth],['MAIN NPCs',c.npcs],['LOCATIONS',c.scenes?.length?c.scenes.map(scene=>scene.displayName||scene.name):c.locations],['LEADS',c.leads],['FINAL CONFRONTATION',c.final],['AFTERMATH',c.outcomes]].forEach(([k,v])=>block(p,k,v));
