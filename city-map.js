@@ -1,4 +1,4 @@
-/* BUILD 0.5.506 — compact, vertically centred green ETA label. */
+/* BUILD 0.5.514 — report real city-map image download progress. */
 (() => {
   'use strict';
 
@@ -13,6 +13,9 @@
   const zoomOutButton = document.getElementById('cityMapZoomOut');
   const resetButton = document.getElementById('cityMapReset');
   const status = document.getElementById('cityMapStatus');
+  const statusLabel = document.getElementById('cityMapStatusLabel');
+  const loadingTrack = document.getElementById('cityMapLoadingTrack');
+  const loadingFill = document.getElementById('cityMapLoadingFill');
   const retryButton = document.getElementById('cityMapRetry');
   const markerLayer = document.getElementById('cityMapMarkerLayer');
   const locationButton = document.getElementById('cityMapLocationButton');
@@ -36,6 +39,8 @@
   let imageLoading = false;
   let retryCount = 0;
   let retryTimer = 0;
+  let mapRequest = null;
+  let mapObjectUrl = '';
   let transitionTimer = 0;
   let transitionBusy = false;
   let down = null;
@@ -53,10 +58,24 @@
 
   function setStatus(message, canRetry = false) {
     if (status) {
-      status.textContent = message;
       status.hidden = !message;
+      if (statusLabel) statusLabel.textContent = message;
+      else status.textContent = message;
     }
     if (retryButton) retryButton.hidden = !canRetry;
+    if (loadingTrack) loadingTrack.hidden = !imageLoading || canRetry;
+    if (!imageLoading && loadingFill) loadingFill.style.width = '0%';
+  }
+
+  function updateDownloadProgress(loaded, total) {
+    if (!loadingTrack || !loadingFill || !total) {
+      if (loadingTrack) loadingTrack.removeAttribute('aria-valuenow');
+      return;
+    }
+    const percent = Math.max(0, Math.min(100, Math.round((loaded / total) * 100)));
+    loadingFill.style.width = percent + '%';
+    loadingTrack.setAttribute('aria-valuenow', String(percent));
+    if (statusLabel) statusLabel.textContent = 'LOADING CITY MAP DATA… ' + percent + '%';
   }
 
   function geometry() {
@@ -168,10 +187,37 @@
     imageLoading = true;
     imageReady = false;
     setStatus('LOADING CITY MAP DATA…');
-    cityImage.loading = 'eager';
-    cityImage.decoding = 'async';
-    cityImage.fetchPriority = 'high';
-    cityImage.src = source;
+    if (mapRequest) mapRequest.abort();
+    const request = new XMLHttpRequest();
+    mapRequest = request;
+    request.open('GET', source, true);
+    request.responseType = 'blob';
+    request.onprogress = event => {
+      if (mapRequest !== request) return;
+      updateDownloadProgress(event.loaded, event.lengthComputable ? event.total : 0);
+    };
+    request.onload = () => {
+      if (mapRequest !== request) return;
+      mapRequest = null;
+      if (request.status < 200 || request.status >= 300 || !request.response || !request.response.size) {
+        handleImageError();
+        return;
+      }
+      if (mapObjectUrl) URL.revokeObjectURL(mapObjectUrl);
+      mapObjectUrl = URL.createObjectURL(request.response);
+      cityImage.loading = 'eager';
+      cityImage.decoding = 'async';
+      cityImage.src = mapObjectUrl;
+    };
+    request.onerror = () => {
+      if (mapRequest !== request) return;
+      mapRequest = null;
+      handleImageError();
+    };
+    request.onabort = () => {
+      if (mapRequest === request) mapRequest = null;
+    };
+    request.send();
   }
 
   function retrySource() {
@@ -180,6 +226,11 @@
   }
 
   function handleImageError() {
+    if (mapRequest) {
+      const request = mapRequest;
+      mapRequest = null;
+      request.abort();
+    }
     imageLoading = false;
     imageReady = false;
     if (retryTimer) return;
