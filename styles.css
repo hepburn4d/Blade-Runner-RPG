@@ -10138,3 +10138,11 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 @media(prefers-reduced-motion:reduce){
   .baseline-polygraph-scroll,.baseline-polygraph-current,.baseline-test-polygraph::after{animation:none!important}
 }
+
+
+/* BUILD 0.5.589 — remove the moving CRT sweep and graph cursor; retain static CRT texture and animated traces. */
+.baseline-test-crt::after,
+.baseline-test-polygraph::after,
+.baseline-polygraph-current{
+  display:none!important;
+}
