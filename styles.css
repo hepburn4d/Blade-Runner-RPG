@@ -8374,9 +8374,3 @@ body.br-dialog-scroll-locked{
   opacity:1!important;
   mix-blend-mode:normal!important;
 }
-
-/* BUILD 0.5.529 — JS owns the extended layer dimensions at every zoom level. */
-#view-player-city-map .city-map-vector-underlay{
-  width:auto!important;
-  height:auto!important;
-}
