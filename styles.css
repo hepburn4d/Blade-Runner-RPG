@@ -10582,3 +10582,7 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
  .case-detail-overlay-solo .case-folder-heading{padding-right:50px!important}
  .case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs .case-scene-choice{min-width:112px!important;max-width:160px!important}
 }
+
+/* BUILD 0.5.596 — connections tab reserved colour. */
+.case-detail-overlay-solo .case-folder-tab-green{--folder-tab-bg:#245e50}
+.case-detail-overlay-solo .case-folder-sheet-green{--folder-sheet-outline:#55a88c}
