@@ -9974,3 +9974,32 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 #view-player-dice .roll-crt-value.is-one .roll-crt-die-size{color:rgba(255,174,165,.82)}
 #view-player-dice .roll-crt-value.is-success:not(.is-one) .roll-crt-die-size{color:rgba(177,245,200,.82)}
 #view-player-dice .roll-crt-value.is-success:not(.is-one):has(.roll-symbol-double) .roll-crt-die-size{color:rgba(250,228,154,.86)}
+
+
+/* BUILD 0.5.583 — make investigation support a dedicated, mutually exclusive Solo case view. */
+.case-scene-support-choice{
+  grid-column:1/-1;
+  min-height:48px;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-color:rgba(var(--accent-rgb),.42);
+  background:linear-gradient(100deg,rgba(var(--accent-rgb),.09),rgba(0,0,0,.28));
+}
+.case-scene-support-choice strong{
+  color:var(--accent);
+  font-size:15px;
+  letter-spacing:1.15px;
+}
+.case-scene-support-choice small{
+  text-align:right;
+}
+.case-resource-back{
+  width:100%;
+  margin:10px 0 2px;
+}
+@media(max-width:390px){
+  .case-scene-support-choice{align-items:flex-start;flex-direction:column;gap:3px}
+  .case-scene-support-choice small{text-align:left}
+}
