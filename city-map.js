@@ -1,4 +1,4 @@
-/* BUILD 0.5.521 — keep marker count labels screen-sized at every zoom. */
+/* BUILD 0.5.522 — finalise unified map filters and case marker rendering. */
 (() => {
   'use strict';
 
@@ -777,7 +777,7 @@
   function loadMapLocationData() {
     if (mapLocationData) return Promise.resolve(mapLocationData);
     if (mapLocationRequest) return mapLocationRequest;
-    mapLocationRequest = fetch('./data/map-locations.json?build=05536')
+    mapLocationRequest = fetch('./data/map-locations.json?build=05540')
       .then(response => {
         if (!response.ok) throw new Error('Location index unavailable');
         return response.json();
