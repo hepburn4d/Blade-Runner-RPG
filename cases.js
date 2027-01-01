@@ -1,4 +1,4 @@
-/* BUILD 0.5.451 — conceal future route topology in the Player evidence graph. */
+/* BUILD 0.5.452 — complete prerequisite clue and cross-case graph edges. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1',RUNNER_MAP_INDEX_KEY='br-runner-case-map-index-v1';
@@ -917,13 +917,21 @@ function buildInvestigationGraph(c,pr={},runnerMode=false){
   const sets=scene.requiresClueSets||[];
   if(sets.length){
    sets.forEach((set,setIndex)=>set.forEach(index=>{
-    if(Number.isInteger(Number(index))&&Number(index)>=0&&Number(index)<clues.length&&(runnerMode||found.has(Number(index))))
-     addEdge('clue:'+index,scene.id,'ALTERNATIVE ROUTE '+(setIndex+1)+' · REQUIRES ALL');
+    const clueIndex=Number(index);
+    if(Number.isInteger(clueIndex)&&clueIndex>=0&&clueIndex<clues.length&&(runnerMode||found.has(clueIndex))){
+     addEdge('clue:'+clueIndex,scene.id,'ALTERNATIVE ROUTE '+(setIndex+1)+' · REQUIRES ALL');
+     if(!clueLocations.has(clueIndex))clueLocations.set(clueIndex,new Set());
+     clueLocations.get(clueIndex).add(scene.id);
+    }
    }));
   }else{
    (scene.requiresClues||[]).forEach(index=>{
-    if(Number.isInteger(Number(index))&&Number(index)>=0&&Number(index)<clues.length&&(runnerMode||found.has(Number(index))))
-     addEdge('clue:'+index,scene.id,'PREREQUISITE CLUE · REQUIRED');
+    const clueIndex=Number(index);
+    if(Number.isInteger(clueIndex)&&clueIndex>=0&&clueIndex<clues.length&&(runnerMode||found.has(clueIndex))){
+     addEdge('clue:'+clueIndex,scene.id,'PREREQUISITE CLUE · REQUIRED');
+     if(!clueLocations.has(clueIndex))clueLocations.set(clueIndex,new Set());
+     clueLocations.get(clueIndex).add(scene.id);
+    }
    });
   }
  });
@@ -941,6 +949,17 @@ function buildInvestigationGraph(c,pr={},runnerMode=false){
     ? ['success','strong','failure'].map(outcome=>({outcome,data:action[outcome]})).filter(x=>x.data)
     : result?([{outcome:result.result||'success',data:action[result.result]||action.success,result}]):[];
    outcomes.forEach(entry=>{
+    const linkedCases=Array.isArray(entry.data?.crossCaseLeads)?entry.data.crossCaseLeads:[];
+    linkedCases.forEach(link=>{
+     const linkedCaseId=typeof link==='string'?link:link.caseId;
+     const target=(runnerMode||state.unlocked.includes(linkedCaseId))?get(linkedCaseId):null;
+     if(!target)return;
+     const nodeId='case:'+target.id;
+     if(!nodes.cases.some(node=>node.id===nodeId))nodes.cases.push({id:nodeId,title:target.title,status:state.completed.includes(target.id)?'CLOSED':'LINKED'});
+     const clueIndices=graphClueIndices(entry.data);
+     if(clueIndices.length)clueIndices.forEach(index=>addEdge('clue:'+index,nodeId,'CROSS-CASE LEAD',typeof link==='string'?'':link.text||link.reason||''));
+     else addEdge(scene.id,nodeId,'CROSS-CASE LEAD',typeof link==='string'?'':link.text||link.reason||'');
+    });
     graphClueIndices(entry.data).forEach(index=>{
      if(index>=clues.length||(!runnerMode&&!found.has(index)))return;
      const id='clue:'+index;
