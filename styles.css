@@ -11214,3 +11214,20 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   max-width:100%!important;
   overflow-wrap:anywhere!important;
 }
+
+
+/* BUILD 0.5.613 — compact the map and collapsed location-setup controls by 50%. */
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-view-map-button{
+  min-height:34px!important;
+  height:34px!important;
+  padding:0 12px!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-field-tasks:not([open]){
+  min-height:34px!important;
+  height:34px!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-field-tasks:not([open])>summary{
+  min-height:34px!important;
+  height:34px!important;
+  padding:0 13px!important;
+}
