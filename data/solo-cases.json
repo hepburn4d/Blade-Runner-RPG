@@ -1,5 +1,5 @@
 {
-  "version": "1.3.8",
+  "version": "1.3.9",
   "source": "Original campaign content arranged around investigation, evidence handling and case-file play. Optional procedures are presented in the app as practical prompts, not as additional official rules. Campaign-specific solo framing, Heat changes and disposition choices are original adaptations.",
   "cases": [
     {
@@ -6467,6 +6467,12 @@
           "The survivor's signal is routed through a maintenance repeater whose service code belongs to the lower works. It offers an alternate route to the floodgate without relying on the barge manifest.",
           "Sea Wall",
           "digital"
+        ],
+        [
+          "A pressure-compartment diagram",
+          "The floodgate service panel contains a contractor diagram of the lower works. It marks an emergency bypass from the service shaft to the pressure chamber, avoiding the submerged tunnel.",
+          "Floodgate Access",
+          "document"
         ]
       ],
       "leads": [
@@ -7343,27 +7349,35 @@
               "title": "FIND THE SAFE OPENING SEQUENCE",
               "prompt": "Find the safe sequence for opening the hatch. Use TECH for the mechanism and the Core Rulebook hazard procedures for any dangerous environment.",
               "success": {
-                "text": "The safe opening sequence exposes a fresh service-side cut beneath the hatch seal.",
+                "text": "The safe opening sequence exposes a fresh service-side cut beneath the hatch seal. The panel also contains a contractor pressure-compartment diagram showing an emergency bypass to the chamber.",
                 "unlocks": [
                   "submerged-service-tunnel"
                 ],
                 "unlockReasons": {
                   "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
                 },
-                "clueIndex": 8
+                "clueIndex": 8,
+                "clueIndices": [
+                  8,
+                  11
+                ]
               },
               "strong": {
-                "text": "The gauge history and latch marks confirm that the hatch was opened from the lower works during the transfer window.",
+                "text": "The gauge history and latch marks confirm that the hatch was opened during the transfer window. A recovered contractor diagram shows a separate emergency bypass from this shaft to the pressure chamber.",
                 "unlocks": [
                   "submerged-service-tunnel"
                 ],
                 "unlockReasons": {
                   "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
                 },
-                "clueIndex": 8
+                "clueIndex": 8,
+                "clueIndices": [
+                  8,
+                  11
+                ]
               },
               "failure": {
-                "text": "The original sequence has been partly reset, but the retained gauge trace still establishes recent access.",
+                "text": "The original sequence has been partly reset, but the retained gauge trace still establishes recent access. A service diagram survives and shows an alternate route directly to the pressure chamber.",
                 "alternateText": "The lead is not lost. Examine the gate mechanism for signs of manual operation and establish which side was used to seal it.",
                 "unlocks": [
                   "submerged-service-tunnel"
@@ -7371,7 +7385,11 @@
                 "unlockReasons": {
                   "submerged-service-tunnel": "The service tunnel is partially flooded and the signal is intermittent."
                 },
-                "clueIndex": 8
+                "clueIndex": 8,
+                "clueIndices": [
+                  8,
+                  11
+                ]
               },
               "checkProfile": {
                 "tier": "routine",
@@ -7419,7 +7437,7 @@
           "id": "submerged-service-tunnel",
           "name": "SUBMERGED SERVICE TUNNEL",
           "short": "A flooded route with a narrow air pocket",
-          "overview": "The tunnel is filling from the lower end. A maintenance ladder reaches a small air pocket, and a cable bundle leads towards the pressure chamber. The route is passable only while the pump sequence is interrupted.",
+          "overview": "The tunnel is filling from the lower end. A maintenance ladder reaches a small air pocket, and a cable bundle leads towards the pressure chamber. It can be entered from the floodgate hatch or through an external cable inspection shaft identified by the survivor's repeater code.",
           "npcs": [
             "Merrily"
           ],
@@ -7520,7 +7538,7 @@
           "requiresClues": [
             8
           ],
-          "unlockLead": "A transmission from below the waterline is now supported by the pump, gate and staffing records. Follow the intermittent signal through the submerged service tunnel.",
+          "unlockLead": "The floodgate trace or the survivor's repeater code identifies a route into the submerged service tunnel. The code can lead to an external cable inspection shaft, avoiding the main hatch.",
           "riskLevel": "high",
           "riskReason": "The route is flooded and unstable; an immediate rescue or hazardous encounter is possible.",
           "riskAwarenessClues": [
@@ -7558,6 +7576,9 @@
           "requiresClueSets": [
             [
               8
+            ],
+            [
+              10
             ]
           ]
         },
@@ -7565,7 +7586,7 @@
           "id": "pressure-chamber",
           "name": "PRESSURE CHAMBER",
           "short": "A worker trapped behind the pressure door",
-          "overview": "The chamber is buckling under pressure. A worker is audible behind the door, but the release mechanism has been isolated from the main controls.",
+          "overview": "The chamber is buckling under pressure. A worker is audible behind the door, but the release mechanism has been isolated from the main controls. It can be approached through the submerged tunnel or by the contractor's emergency bypass.",
           "npcs": [
             "Merrily",
             "Janka Tabor"
@@ -7618,7 +7639,7 @@
           "requiresClues": [
             9
           ],
-          "unlockLead": "The service tunnel leads to a pressure chamber with a manually secured door and an abnormal pressure cycle. The chamber can establish how the workers were isolated.",
+          "unlockLead": "The response pulse from the submerged tunnel locates the worker, or the contractor pressure-compartment diagram reveals an emergency bypass from the floodgate service shaft.",
           "riskLevel": "high",
           "riskReason": "The chamber may contain trapped workers and a hostile contractor presence; prepare for a rescue under pressure.",
           "riskAwarenessClues": [
@@ -7656,6 +7677,9 @@
           "requiresClueSets": [
             [
               9
+            ],
+            [
+              11
             ]
           ]
         },
@@ -8093,8 +8117,8 @@
           "pump-control-station": "Three leads can justify a pressure-control inspection: the cut line and pump delivery together, the revised roster, or the borrowed maintenance credential. The credential is deliberately misleading; it identifies whose access token was used, not who operated it.",
           "maintenance-barge": "The contractor pressure-test audit from the control station or the movement chit from the Protein Farm office independently identifies the maintenance barge.",
           "floodgate-access": "The barge actuator tag identifies the floodgate hardware. The survivor's signal repeater provides a separate route to the same hatch, allowing the investigators to reach it without relying on the barge paperwork.",
-          "submerged-service-tunnel": "The floodgate inspection establishes that the hatch was opened and the route below is accessible. The scene remains hidden until this evidence is recovered.",
-          "pressure-chamber": "The response pulse from the submerged service tunnel confirms that someone is alive beyond the cable junction. The pressure chamber becomes available only when that signal is traced.",
+          "submerged-service-tunnel": "The tunnel can be reached by inspecting the opened floodgate seal, or by tracing the survivor's service-repeater code to the external cable inspection shaft. The latter is a genuine bypass and does not require the barge paperwork.",
+          "pressure-chamber": "The worker's response pulse from the submerged tunnel provides one route. A contractor pressure-compartment diagram recovered at the floodgate reveals a separate emergency bypass directly to the chamber.",
           "sea-wall-floodgate-return": "This is the planned rescue and case-resolution scene. It intentionally follows the worker's response pulse from the pressure chamber rather than offering another independent entry route."
         }
       }
@@ -10845,8 +10869,7 @@
           ],
           "requiresClues": [
             0,
-            1,
-            2
+            1
           ],
           "unlockLead": "The signature anomaly, sealed complaint and clerk's testimony now support formal escalation. Commissioner Havelock can authorise access, but the team must decide how much to disclose.",
           "riskLevel": "high",
@@ -10870,7 +10893,14 @@
           "requiresClueSets": [
             [
               0,
+              1
+            ],
+            [
               1,
+              2
+            ],
+            [
+              0,
               2
             ]
           ],
@@ -11157,7 +11187,8 @@
             "precision": "parent-building",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "terminal": true
         }
       ],
       "initialSceneIds": [
@@ -11435,7 +11466,9 @@
           "office": "Either the signature anomaly or the sealed complaint gives a lawful reason to seek the records witness. Neither clue alone proves who filed the order.",
           "evidence-intake": "Any two independent sources—the signature anomaly, the sealed complaint or the records witness—justify a chain-of-custody comparison. The third source strengthens the case but is not the only route forward.",
           "archive-sublevel": "The restricted archive can be reached using the signature anomaly and witness, or the sealed complaint and witness. This keeps both protected-witness routes viable.",
-          "parking-structure": "The courier trail can be established from the sealed complaint and witness, or from the signature anomaly and witness. A credential match still does not prove the officer physically moved the file."
+          "parking-structure": "The courier trail can be established from the sealed complaint and witness, or from the signature anomaly and witness. A credential match still does not prove the officer physically moved the file.",
+          "commissioner-s-office": "Formal escalation can be supported by any two independent strands: the signature anomaly and sealed complaint, the complaint and records witness, or the signature anomaly and records witness. All three strengthen the submission but are not a mandatory bottleneck.",
+          "lapd-tower-archive-return": "This is the final resolution scene for the case. The three actions are alternative ways to access the archive, recover the source record and conclude the internal review; they intentionally do not unlock another location."
         }
       }
     },
