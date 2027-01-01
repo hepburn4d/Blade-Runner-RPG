@@ -1,5 +1,5 @@
 {
-  "version": "1.3.5",
+  "version": "1.3.6",
   "source": "Original campaign content arranged around investigation, evidence handling and case-file play. Optional procedures are presented in the app as practical prompts, not as additional official rules. Campaign-specific solo framing, Heat changes and disposition choices are original adaptations.",
   "cases": [
     {
@@ -3031,12 +3031,12 @@
                   "OBSERVATION"
                 ],
                 "failForward": "A setback changes the cost, timing, witness safety or strength of the evidence. It does not erase a clue already established."
-              }
+              },
+              "terminal": true
             }
           ],
           "requiresClues": [
-            0,
-            1
+            0
           ],
           "unlockLead": "The fused component and the altered maintenance warning both point to the power plant. Its control room and witness can establish who kept a known fault running.",
           "riskLevel": "high",
@@ -3073,7 +3073,16 @@
             "precision": "named-site",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "terminal": true
         }
       ],
       "initialSceneIds": [
@@ -3331,6 +3340,9 @@
         ],
         "misdirectionNotes": {
           "0": "The failure pattern is consistent with neglected maintenance, not deliberate overload."
+        },
+        "routeNotes": {
+          "power-plant": "This is the intended resolution scene. The control bay is reached from either the component analysis or the altered maintenance record; the confrontation concludes the case."
         }
       }
     },
@@ -3379,6 +3391,12 @@
           "A concealed transfer",
           "The adviser benefits from the disputed assets. The transfer's approval record also carries a dormant LAPD credential.",
           "Courthouse",
+          "document"
+        ],
+        [
+          "A dormant auction authorisation",
+          "The auction file carries a dormant approval token entered after the treatment. It gives the adviser authority to sell, but the executive's own consent record is incomplete.",
+          "Ogilvy's Auction",
           "document"
         ]
       ],
@@ -3948,8 +3966,7 @@
             }
           ],
           "requiresClues": [
-            1,
-            2
+            1
           ],
           "unlockLead": "The treatment records show when the executive was absent, while the court file shows the adviser benefited from a concealed transfer. The security access log can test when the adviser entered the residence.",
           "riskLevel": "high",
@@ -3984,7 +4001,15 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
         },
         {
           "id": "asset-registry",
@@ -4084,7 +4109,6 @@
           ],
           "requiresClues": [
             0,
-            1,
             2
           ],
           "unlockLead": "The edited security log aligns with the adviser's visits, and the court transfer identifies the adviser as beneficiary. The registry can trace the legal approvals and ownership chain.",
@@ -4104,7 +4128,17 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
         },
         {
           "id": "executive-residence-annex",
@@ -4121,17 +4155,20 @@
               "title": "RECONSTRUCT THE AUCTION TRANSFER",
               "prompt": "Establish the order in which the collection was valued, pledged and entered for auction. The adviser is moving the assets through a legitimate venue; determine which authority is false.",
               "success": {
-                "text": "The executive residence annex enquiry produces a corroborating lead. A prominent executive's family reports that the person who returned from an extended absence is not the same individual. Corporate records insist nothing changed.",
-                "unlocks": []
+                "text": "The auction file carries a dormant approval token entered after treatment. The token authorised the sale, but the executive's own consent record is incomplete.",
+                "unlocks": [],
+                "clueIndex": 3
               },
               "strong": {
-                "text": "You establish a firmer lead and identify the evidence that should be corroborated next: A changed routine, Treatment records, A concealed transfer. No single trace is treated as conclusive; compare the records and testimony before drawing a conclusion.",
-                "unlocks": []
+                "text": "You recover the original transfer instruction and establish that the adviser used a dormant approval token after treatment. The sale was not authorised by the executive.",
+                "unlocks": [],
+                "clueIndex": 3
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has the evidence already gathered to work from; the next step is to recover the duplicate correspondence and establish whether the executive authorised the transfer or was kept out of it. Try a different source or approach before drawing a conclusion.",
+                "text": "The original ledger is withheld, but a bidder's carbon copy preserves the post-treatment authorisation number. The record is incomplete, not conclusive.",
                 "alternateText": "The lead is not lost. Recover the duplicate correspondence and establish whether the executive authorised the transfer or was kept out of it.",
-                "unlocks": []
+                "unlocks": [],
+                "clueIndex": 3
               },
               "checkProfile": {
                 "tier": "challenging",
@@ -4188,7 +4225,8 @@
                   "MOBILITY"
                 ],
                 "failForward": "A setback changes the cost, timing, witness safety or strength of the evidence. It does not erase a clue already established."
-              }
+              },
+              "terminal": true
             }
           ],
           "requiresClues": [
@@ -4231,7 +4269,8 @@
             "precision": "named-site",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "terminal": true
         }
       ],
       "initialSceneIds": [
@@ -4497,6 +4536,11 @@
         ],
         "misdirectionNotes": {
           "0": "The changed routine is a genuine treatment side effect, not evidence of identity replacement."
+        },
+        "routeNotes": {
+          "private-security-office": "Treatment records or the concealed transfer each provide a separate reason to inspect the adviser's security access. Both together give stronger context, but neither is a mandatory first step.",
+          "asset-registry": "The ownership trail needs the concealed transfer plus one independent identity strand: the changed routine or the treatment records. Do not infer a Replicant replacement from the routine alone.",
+          "executive-residence-annex": "This is the case's final confrontation. The full set of routine, treatment and transfer evidence is deliberately required before the private auction is challenged."
         }
       }
     },
@@ -5027,12 +5071,12 @@
                   "TECH"
                 ],
                 "failForward": "A setback changes the cost, timing, witness safety or strength of the evidence. It does not erase a clue already established."
-              }
+              },
+              "terminal": true
             }
           ],
           "requiresClues": [
-            0,
-            1
+            0
           ],
           "unlockLead": "The deleted paragraph and the alias receipt point to a meeting connected to a procurement amendment. The courthouse holds the filed contract that can identify who authorised it.",
           "riskLevel": "high",
@@ -5069,7 +5113,16 @@
             "precision": "named-site",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "terminal": true
         }
       ],
       "initialSceneIds": [
@@ -5345,7 +5398,10 @@
         "redHerringClueIndices": [],
         "redHerringNotes": {},
         "misdirectionClueIndices": [],
-        "misdirectionNotes": {}
+        "misdirectionNotes": {},
+        "routeNotes": {
+          "courthouse": "This is the final location for the case. The court record establishes the genuine procurement offence; the journalist encounter resolves the false wider allegation and protects the source."
+        }
       }
     },
     {
@@ -5390,6 +5446,12 @@
           "The cache contains copied session metadata and an unauthorised core-memory implant access trace, including a false-recall marker matching a separate confession investigation.",
           "Workshop",
           "digital"
+        ],
+        [
+          "A duplicate service docket",
+          "Szal's private maintenance register lists a service room below Nightclub Row under a second contractor identity. Its access timestamp matches the missing guest's final session.",
+          "Apartment",
+          "document"
         ]
       ],
       "leads": [
@@ -5796,17 +5858,35 @@
               "title": "Trace the private service record",
               "prompt": "Check the guest's last DiJi session against the club's access log. The abrupt end may show when the guest discovered the service; it does not establish what they remember.",
               "success": {
-                "text": "The service record confirms that the technician maintained equipment away from the nightclub. It provides a traceable route to the service area without identifying the affected guests.",
-                "unlocks": []
+                "text": "The private docket confirms that the technician maintained equipment below Nightclub Row. Its access timestamp matches the missing guest's final session.",
+                "unlocks": [
+                  "nightclub-service-area"
+                ],
+                "clueIndex": 3,
+                "unlockReasons": {
+                  "nightclub-service-area": "The duplicate service docket identifies the concealed service room below Nightclub Row."
+                }
               },
               "strong": {
-                "text": "You verify the record against the nightclub's service token and establish the technician's off-site maintenance route. The copy is preserved without exposing the guests' private information.",
-                "unlocks": []
+                "text": "You verify the docket against the service token and preserve a duplicate access entry for the concealed room below the club.",
+                "unlocks": [
+                  "nightclub-service-area"
+                ],
+                "clueIndex": 3,
+                "unlockReasons": {
+                  "nightclub-service-area": "The duplicate service docket identifies the concealed service room below Nightclub Row."
+                }
               },
               "failure": {
-                "text": "The first contact does not provide a reliable answer. The team still has the evidence already gathered to work from; the next step is to find Szal's duplicate service record and establish who had access to the copied session data. Try a different source or approach before drawing a conclusion.",
+                "text": "The original register is missing, but a cached docket preserves the service-room reference and its timestamp.",
                 "alternateText": "The lead is not lost. Find Szal's duplicate service record and establish who had access to the copied session data.",
-                "unlocks": []
+                "unlocks": [
+                  "nightclub-service-area"
+                ],
+                "clueIndex": 3,
+                "unlockReasons": {
+                  "nightclub-service-area": "The duplicate service docket identifies the concealed service room below Nightclub Row."
+                }
               },
               "checkProfile": {
                 "tier": "challenging",
@@ -5821,7 +5901,6 @@
           ],
           "requiresClues": [
             0,
-            1,
             2
           ],
           "unlockLead": "The corrupted cache shows copied session metadata and unauthorised implant access. The service token and booking record point to Szal's private address, where duplicate service records were kept.",
@@ -5858,7 +5937,17 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
         },
         {
           "id": "nightclub-service-area",
@@ -5872,8 +5961,7 @@
           ],
           "requiresClues": [
             0,
-            1,
-            2
+            1
           ],
           "unlockLead": "The repeated gap establishes a shared event, the token identifies the private technician and the cache records an unauthorised implant access. Szal's service copy identifies the concealed room beneath the club.",
           "nextStep": "Reach the service room before the cache is purged, free the guest and decide how to preserve the other clients' private records.",
@@ -5923,7 +6011,8 @@
                   "STEALTH"
                 ],
                 "failForward": "The route remains discoverable; a setback alerts the technician or costs time."
-              }
+              },
+              "terminal": true
             },
             {
               "id": "nightclub-service-rescue",
@@ -5969,7 +6058,8 @@
                   "CONNECTIONS"
                 ],
                 "failForward": "A setback changes the cost, timing, witness safety or strength of the evidence. It does not erase a clue already established."
-              }
+              },
+              "terminal": true
             }
           ],
           "displayName": "NIGHTCLUB ROW · SERVICE-LEVEL HOLDING ROOM",
@@ -5985,7 +6075,21 @@
             "precision": "area",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "requiresClueSets": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "terminal": true
         }
       ],
       "initialSceneIds": [
@@ -6253,6 +6357,10 @@
         ],
         "misdirectionNotes": {
           "0": "One guest's recording gap was a disclosed, voluntary edit. Do not generalise it to every guest."
+        },
+        "routeNotes": {
+          "apartment": "The corrupted cache plus either the repeated gap or the service token is enough to identify the guest's private address. The voluntary edit remains a possible false inference.",
+          "nightclub-service-area": "This is the case's resolution scene: reach the concealed room, protect the guest and preserve the cache. The two actions are alternative final approaches, not missing clue links."
         }
       }
     },
