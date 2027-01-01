@@ -1,4 +1,4 @@
-/* BUILD 0.5.567 — load GM dossier map index only in Game Runner mode. */
+/* BUILD 0.5.568 — simplify Report icon and keep shift history bottom-anchored. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -652,7 +652,7 @@
   const shiftTypeLabels={normal:'Normal shift',downtime:'Downtime',baseline:'Baseline test'};
   const shiftEntryDialog=document.getElementById('shiftEntryDialog');
   const shiftEntryDetails=document.getElementById('shiftEntryDetails');
-  function renderShiftTimeline(){
+  function renderShiftTimeline(jumpToBottom=false){
     if(!shiftTimeline)return;const entries=Array.isArray(characterDraft.shiftHistory)?characterDraft.shiftHistory:[],currentDay=Math.floor(entries.length/4)+1,lastIndex=entries.length-1;
     shiftTimeline.replaceChildren();
     for(let day=0;day<Math.max(1,currentDay);day++){
@@ -662,7 +662,19 @@
       row.append(label,blocks);shiftTimeline.append(row);
     }
     if(shiftDayReadout)shiftDayReadout.textContent='DAY '+currentDay;
+    if(jumpToBottom)requestAnimationFrame(()=>{shiftTimeline.scrollTop=shiftTimeline.scrollHeight;});
   }
+  function scrollShiftHistoryToLatest(){
+    if(!shiftTimeline)return;
+    requestAnimationFrame(()=>{
+      if(document.getElementById('view-player-story')?.classList.contains('active')){
+        shiftTimeline.scrollTop=shiftTimeline.scrollHeight;
+      }
+    });
+  }
+  window.addEventListener('br:view-shown',event=>{
+    if(event.detail?.view==='player-story')scrollShiftHistoryToLatest();
+  });
   function openShiftEntry(entry,index){
     if(!shiftEntryDialog||!shiftEntryDetails)return;
     const day=Math.floor(index/4)+1,slot=index%4;
@@ -689,7 +701,7 @@
       if(typeof refreshPlayerDashboard==='function')refreshPlayerDashboard();
     }
     if(shiftStressNotice){shiftStressNotice.hidden=true;shiftStressNotice.textContent='';}
-    persistCharacterDraft();renderShiftTimeline();shiftEntryDialog?.close();
+    persistCharacterDraft();renderShiftTimeline(true);shiftEntryDialog?.close();
   }
   document.getElementById('removeLastShift')?.addEventListener('click',removeLastShift);
   document.getElementById('closeShiftEntry')?.addEventListener('click',()=>shiftEntryDialog?.close());
@@ -698,7 +710,7 @@
     if(!window.confirm('Reset all recorded shifts? This will clear every shift block and return the shift history to 0.'))return;
     while(characterDraft.shiftHistory.length)removeLastShift();
     if(shiftStressNotice){shiftStressNotice.hidden=true;shiftStressNotice.textContent='';}
-    persistCharacterDraft();renderShiftTimeline();
+    persistCharacterDraft();renderShiftTimeline(true);
   });
   function addShiftRecord(type,context={}){
     if(!['normal','downtime','baseline'].includes(type))return;if(!Array.isArray(characterDraft.shiftHistory))characterDraft.shiftHistory=[];
@@ -724,7 +736,7 @@ if(context.source==='solo-case-visit')recordCampaignEvent('LOCATION VISIT',(cont
 if(context.source==='solo-event-intervention')recordCampaignEvent('COUNTDOWN INTERVENTION',(context.caseTitle||'CASE')+' · '+(context.location||'EVENT')+' · one additional Shift spent trying to avert the event.',activeCharacterFileId);
 if(context.source==='scene-check-complication')recordCampaignEvent('SCENE COMPLICATION',(context.caseTitle||'CASE')+' · '+(context.location||'LOCATION')+' · one extra Shift spent overcoming a complicated arrival.',activeCharacterFileId);
 const consumedDay=shiftState.day,consumedShift=shifts[shiftState.shift];shiftState.shift++;if(shiftState.shift>=4){shiftState.shift=0;shiftState.day++;}saveCampaignState();renderShift();
-persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT_RECORDED,{type,source:context.source||'player-clock',caseId:context.caseId||'',caseTitle:context.caseTitle||'',location:context.location||'',countdownCaseIds:record.countdownCaseIds,countdownEventIndex:record.countdownEventIndex,visitId:record.visitId,consumedDay,consumedShift});
+persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.SHIFT_RECORDED,{type,source:context.source||'player-clock',caseId:context.caseId||'',caseTitle:context.caseTitle||'',location:context.location||'',countdownCaseIds:record.countdownCaseIds,countdownEventIndex:record.countdownEventIndex,visitId:record.visitId,consumedDay,consumedShift});
   }
   // Case-file actions never advance the Player shift clock; shifts are recorded manually.
   BREvents.on(BREvents.types.SOLO_AWARD_POINTS,event=>{
@@ -736,7 +748,7 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
     const applied={promotion:afterPromotion-beforePromotion,humanity:afterHumanity-beforeHumanity};detail.applied=applied;
     recordCampaignEvent(detail.reason==='resource-request'?'LAPD RESOURCE REQUEST':'CASE MILESTONE REWARD',(detail.reason==='resource-request'?(detail.resourceTitle||'RESOURCE REQUEST'):(detail.caseTitle||'CASE'))+' · '+(applied.promotion>=0?'+':'')+applied.promotion+' Promotion Points · '+(applied.humanity>=0?'+':'')+applied.humanity+' Humanity Points.',activeCharacterFileId);
   });
-  document.getElementById('nextShift')?.addEventListener('click',()=>addShiftRecord('normal'));renderShiftTimeline();
+  document.getElementById('nextShift')?.addEventListener('click',()=>addShiftRecord('normal'));renderShiftTimeline(true);
 
   const characterPortraits=window.BRCharacterPortraits.mount({character:characterDraft,persist:persistCharacterDraft,showDialog:showDialogWithoutControlFocus});
 
@@ -2019,7 +2031,7 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
     reportHeat=Number(characterDraft.reportHeat||1);
     if(!Number.isInteger(reportHeat)||reportHeat<1||reportHeat>6)reportHeat=1;
     renderReportHeat();
-    renderShiftTimeline();
+    renderShiftTimeline(true);
   }
   document.getElementById('selectCharacterFile')?.addEventListener('change',event=>{
     loadCharacterFileInPlace(event.target.value);
