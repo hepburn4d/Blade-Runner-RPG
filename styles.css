@@ -8315,3 +8315,13 @@ body.br-dialog-scroll-locked{
   z-index:1;
   mix-blend-mode:screen;
 }
+
+
+
+/* BUILD 0.5.526 — keep the city map opaque; feather only its outer edge. */
+#view-player-city-map .city-map-stage img{
+  opacity:1!important;
+  mix-blend-mode:normal!important;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 96.5%,rgba(0,0,0,.96) 98.5%,transparent 100%)!important;
+  mask-image:radial-gradient(ellipse at center,#000 96.5%,rgba(0,0,0,.96) 98.5%,transparent 100%)!important;
+}
