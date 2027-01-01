@@ -1,4 +1,4 @@
-/* BUILD 0.5.563 — route Game Runner Cases to independent GM dossier library. */
+/* BUILD 0.5.564 — separate Game Runner case dossier experience from Solo Case Files. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
