@@ -9000,7 +9000,7 @@ body.br-dialog-scroll-locked{
 /* BUILD 0.5.541 — final Stage 4 investigation graph and map UI. */
 
 
-/* BUILD 0.5.543 — new Game Runner Citizen Database and shared Player lore navigation. */
+/* BUILD 0.5.545 — final Citizen Database, Player Solo Case Files and shared Lore UI. */
 .case-mode-switch{
   display:flex;
   align-items:center;
@@ -9031,3 +9031,5 @@ body.br-dialog-scroll-locked{
 }
 #view-runner-citizens>.runner-create-npc{margin:0 0 12px}
 #view-runner-citizens>.runner-npc-list{padding-bottom:20px}
+
+/* BUILD 0.5.545 — final navigation restructure release. */
