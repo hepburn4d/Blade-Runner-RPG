@@ -285,6 +285,15 @@
     if(mode!=='player')setMode('player');
     openCityMapFrom(returnView,returnMode);
   });
+  window.addEventListener('br:locate-resource-anchor',event=>{
+    const detail=event.detail||{};
+    if(!detail.anchorId)return;
+    const returnMode=detail.returnMode||mode;
+    const returnView=detail.returnView||'cases';
+    if(mode!=='player')setMode('player');
+    openCityMapFrom(returnView,returnMode);
+    requestAnimationFrame(()=>window.dispatchEvent(new CustomEvent('citymap:locate-anchor',{detail})));
+  });
   window.addEventListener('br:open-case-scene',event=>{
     const detail=event.detail||{};
     if(!detail.caseId||!detail.sceneId)return;
