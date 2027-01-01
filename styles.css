@@ -9494,3 +9494,20 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   min-height:58px!important;
   padding:5px 0!important;
 }
+
+
+/* BUILD 0.5.568 — show three shift-history days, with older days scrollable above. */
+.shift-timeline{
+  box-sizing:border-box;
+  max-height:87px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior-y:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) transparent;
+  scroll-behavior:auto;
+}
+.shift-timeline::-webkit-scrollbar{width:4px}
+.shift-timeline::-webkit-scrollbar-track{background:transparent}
+.shift-timeline::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.shift-timeline:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
