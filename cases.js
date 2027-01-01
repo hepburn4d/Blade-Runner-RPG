@@ -882,10 +882,10 @@ function renderCaseResources(parent,c,pr){
  choices.forEach(resource=>{const option=el('option','',resource.title);option.value=resource.id;picker.append(option)});
  picker.value=choices.some(x=>x.id===pr.selectedResourceId)?pr.selectedResourceId:choices[0].id;
  pr.selectedResourceId=picker.value;
- const resourceTabs=el('nav','case-resource-tabs');resourceTabs.setAttribute('aria-label','Department resources');
- choices.forEach(resource=>{const tab=el('button','case-resource-tab'+(resource.id===picker.value?' is-active':''),resource.title);tab.type='button';tab.dataset.resourceId=resource.id;tab.setAttribute('aria-pressed',String(resource.id===picker.value));tab.addEventListener('click',()=>{picker.value=resource.id;renderDetail();requestAnimationFrame(()=>{const selected=resourceTabs.querySelector('[data-resource-id="'+resource.id+'"]');if(selected)resourceTabs.scrollTo({left:Math.max(0,selected.offsetLeft-resourceTabs.offsetLeft-6),behavior:'smooth'});updateResourceArrows()})});resourceTabs.append(tab)});
- const resourceWrap=el('div','case-resource-tabs-wrap');const resourceLeft=el('button','case-resource-arrow case-resource-arrow-left',''),resourceRight=el('button','case-resource-arrow case-resource-arrow-right','');resourceLeft.type='button';resourceRight.type='button';resourceLeft.setAttribute('aria-label','Earlier department resources');resourceRight.setAttribute('aria-label','Later department resources');resourceWrap.append(resourceLeft,resourceTabs,resourceRight);
- const countHiddenTabs=(rail,direction)=>[...rail.children].filter(tab=>direction==='left'?tab.offsetLeft+tab.offsetWidth<=rail.scrollLeft+3:tab.offsetLeft>=rail.scrollLeft+rail.clientWidth-3).length;
+ const resourceTabs=el('nav','case-resource-tabs case-folder-top-tabs');resourceTabs.setAttribute('aria-label','Department resources');
+ choices.forEach(resource=>{const tab=el('button','case-resource-tab case-folder-top-tab'+(resource.id===picker.value?' is-active':''));tab.type='button';tab.dataset.resourceId=resource.id;tab.append(el('span','case-folder-top-tab-label',resource.title));tab.setAttribute('aria-pressed',String(resource.id===picker.value));tab.addEventListener('click',()=>{picker.value=resource.id;renderDetail();requestAnimationFrame(()=>{const selected=resourceTabs.querySelector('[data-resource-id="'+resource.id+'"]');if(selected)(()=>{const railRect=resourceTabs.getBoundingClientRect(),tabRect=selected.getBoundingClientRect();resourceTabs.scrollTo({left:Math.max(0,resourceTabs.scrollLeft+tabRect.left-railRect.left-6),behavior:'smooth'})})();updateResourceArrows()})});resourceTabs.append(tab)});
+ const resourceWrap=el('div','case-resource-tabs-wrap case-folder-top-tabs-wrap');const resourceLeft=el('button','case-resource-arrow case-resource-arrow-left case-folder-top-arrow',''),resourceRight=el('button','case-resource-arrow case-resource-arrow-right case-folder-top-arrow','');resourceLeft.type='button';resourceRight.type='button';resourceLeft.setAttribute('aria-label','Earlier department resources');resourceRight.setAttribute('aria-label','Later department resources');resourceWrap.append(resourceLeft,resourceTabs,resourceRight);
+ const countHiddenTabs=(rail,direction)=>{const railRect=rail.getBoundingClientRect();return [...rail.children].filter(tab=>{const rect=tab.getBoundingClientRect();return direction==='left'?rect.right<=railRect.left+2:rect.left>=railRect.right-2}).length};
  const updateResourceArrows=()=>{const left=countHiddenTabs(resourceTabs,'left'),right=countHiddenTabs(resourceTabs,'right');resourceLeft.textContent=left?String(left):'';resourceRight.textContent=right?String(right):'';resourceLeft.hidden=!left;resourceRight.hidden=!right;resourceLeft.setAttribute('aria-label',left+' earlier department resources');resourceRight.setAttribute('aria-label',right+' more department resources')};
  resourceLeft.addEventListener('click',()=>resourceTabs.scrollBy({left:-Math.max(150,resourceTabs.clientWidth*.7),behavior:'smooth'}));resourceRight.addEventListener('click',()=>resourceTabs.scrollBy({left:Math.max(150,resourceTabs.clientWidth*.7),behavior:'smooth'}));resourceTabs.addEventListener('scroll',updateResourceArrows,{passive:true});
  const detail=el('article','case-resource-detail');
@@ -1350,16 +1350,14 @@ function renderInvestigation(p,c,pr){
  const discoveredScenes=scenes.filter(scene=>unlocked.includes(scene.id));
  if(pr.activePanel==='support'){pr.activePanel='location';pr.activeFolderTab='department';state.progress[c.id]=pr;save()}
   const locationHeading=el('div','case-location-heading');
- const nav=el('div','case-scene-choices case-location-tabs');
+ const nav=el('div','case-scene-choices case-location-tabs case-folder-top-tabs');
  discoveredScenes.forEach(scene=>{
-  const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i)));
-  const riskClass=aware?' risk-known-high':'';
   const isActive=scene.id===pr.activeScene;
-  const b=el('button','case-scene-choice'+(isActive?' active is-selected':''));
+  const b=el('button','case-scene-choice case-folder-top-tab'+(isActive?' active is-selected':''));
   b.type='button';
   b.dataset.sceneId=scene.id;
   b.setAttribute('aria-pressed',String(isActive));
-  b.append(el('strong','',scene.displayName||scene.name));
+  b.append(el('strong','case-folder-top-tab-label',scene.displayName||scene.name));
   b.addEventListener('click',()=>{
    pr.locationTabsScrollLeft=nav.scrollLeft;
    pr.locationTabsFocusScene=scene.id;
@@ -1376,18 +1374,18 @@ function renderInvestigation(p,c,pr){
   });
   nav.append(b);
  });
- const navWrap=el('div','case-location-tabs-wrap');
- const leftArrow=el('button','case-location-arrow case-location-arrow-left',''),rightArrow=el('button','case-location-arrow case-location-arrow-right','');
+ const navWrap=el('div','case-location-tabs-wrap case-folder-top-tabs-wrap');
+ const leftArrow=el('button','case-location-arrow case-location-arrow-left case-folder-top-arrow',''),rightArrow=el('button','case-location-arrow case-location-arrow-right case-folder-top-arrow','');
  leftArrow.type='button';rightArrow.type='button';leftArrow.setAttribute('aria-label','Earlier locations');rightArrow.setAttribute('aria-label','More locations');
  navWrap.append(leftArrow,nav,rightArrow);locationHeading.classList.add('case-location-scroll-anchor');p.append(locationHeading,navWrap);
- const countHiddenLocationTabs=direction=>[...nav.children].filter(tab=>direction==='left'?tab.offsetLeft+tab.offsetWidth<=nav.scrollLeft+3:tab.offsetLeft>=nav.scrollLeft+nav.clientWidth-3).length;
+ const countHiddenLocationTabs=direction=>{const railRect=nav.getBoundingClientRect();return [...nav.children].filter(tab=>{const rect=tab.getBoundingClientRect();return direction==='left'?rect.right<=railRect.left+2:rect.left>=railRect.right-2}).length};
  const updateLocationHint=()=>{const left=countHiddenLocationTabs('left'),right=countHiddenLocationTabs('right');leftArrow.textContent=left?String(left):'';rightArrow.textContent=right?String(right):'';leftArrow.hidden=!left;rightArrow.hidden=!right;leftArrow.setAttribute('aria-label',left+' earlier locations');rightArrow.setAttribute('aria-label',right+' more locations');nav.classList.toggle('has-more-left',!!left);nav.classList.toggle('has-more-right',!!right)};
  leftArrow.addEventListener('click',()=>nav.scrollBy({left:-Math.max(150,nav.clientWidth*.7),behavior:'smooth'}));rightArrow.addEventListener('click',()=>nav.scrollBy({left:Math.max(150,nav.clientWidth*.7),behavior:'smooth'}));
  nav.addEventListener('scroll',updateLocationHint,{passive:true});
  requestAnimationFrame(()=>{
   if(Number.isFinite(Number(pr.locationTabsScrollLeft)))nav.scrollLeft=Number(pr.locationTabsScrollLeft);
   const focusId=pr.locationTabsFocusScene;
-  if(focusId){const focused=[...nav.querySelectorAll('.case-scene-choice')].find(button=>button.dataset.sceneId===focusId);if(focused)nav.scrollTo({left:Math.max(0,focused.offsetLeft-nav.offsetLeft-6),behavior:'auto'});pr.locationTabsFocusScene=null;state.progress[c.id]=pr;save()}
+  if(focusId){const focused=[...nav.querySelectorAll('.case-scene-choice')].find(button=>button.dataset.sceneId===focusId);if(focused)(()=>{const railRect=nav.getBoundingClientRect(),tabRect=focused.getBoundingClientRect();nav.scrollTo({left:Math.max(0,nav.scrollLeft+tabRect.left-railRect.left-6),behavior:'auto'})})();pr.locationTabsFocusScene=null;state.progress[c.id]=pr;save()}
   updateLocationHint();
  });
  const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'player',mapMode:'player'}}))});p.append(mapButton);
