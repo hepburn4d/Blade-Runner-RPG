@@ -1,10 +1,10 @@
-/* BUILD 0.5.508 — whole-app backup and validated restore. */
+/* BUILD 0.5.509 — whole-app backup and validated restore. */
 (() => {
   'use strict';
 
   const FORMAT = 'blade-runner-rpg-backup';
   const SCHEMA_VERSION = 1;
-  const APP_VERSION = '0.5.508';
+  const APP_VERSION = '0.5.509';
   const PREFIX = 'br-';
   const MAX_FILE_BYTES = 25 * 1024 * 1024;
   const MAX_ENTRIES = 2000;
@@ -18,7 +18,6 @@
         <button type="button" class="outline-button reference-close lapd-dialog-close" data-backup-close aria-label="Close data backup">×</button>
       </div>
       <h2 class="lapd-dialog-title" id="appBackupTitle">DATA BACKUP</h2>
-      <p class="app-backup-intro">Protect your characters and investigations. Backups include all saved Blade Runner companion data on this device.</p>
       <section class="app-backup-section">
         <span class="data-label">01 / EXPORT CURRENT DATA</span>
         <p>Download a dated JSON file containing characters, cases, campaign records, locations, NPCs, journals, preferences and saved reference bookmarks.</p>
@@ -31,7 +30,6 @@
         <div class="app-backup-validation" id="appBackupValidation" role="status" aria-live="polite">NO BACKUP FILE SELECTED</div>
         <button type="button" class="outline-button app-backup-action app-backup-restore" id="restoreAppBackup" disabled>RESTORE VALIDATED BACKUP</button>
       </section>
-      <p class="app-backup-footnote">Backups are stored wherever you choose to save the downloaded file. They are not uploaded to a server. Keep a copy somewhere safe.</p>
     </div>`;
   document.body.append(dialog);
 
