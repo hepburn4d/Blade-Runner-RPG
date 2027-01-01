@@ -1447,7 +1447,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
         symbol.setAttribute('aria-label',d.value===1?'One face: stress or damage consequence when pushing':'Success'+(d.value>=10?' — counts as two successes':''));
         symbol.title=d.value===1?'The 1 face. A 1 rolled when pushing causes stress or damage.':(d.value>=10?'Two successes':'One success');
         symbol.innerHTML=d.value===1
-          ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 16 5.1 9.1 7.1 9.7 8.9 3.3 10.4 7.1 16.8 2.1 13.8 9.3 11.4 15.7 7.2 13.2Z M6.1 12.8 4.2 18 M10.2 14.2 10.1 18 M13.1 12.5 15.1 17.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter"/></svg>'
+          ? '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 27 16 20 25 18 31 12 44 2 36 17 41 22 37 29 31 30 35 46 28 34 23 42 21 31 13 29 8 38 10 28Z"/><path d="M31 12 28 6 30 17M25 18 22 25 36 17M16 20 22 25 5 27M22 25 31 30 37 29M13 29 22 25 21 31M22 25 28 34 23 42M31 30 28 34 35 46M10 28 13 29 8 38M36 17 41 22"/></g></svg>'
           : (d.value>=10
             ? '<svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M.6 10C2.2 6.8 7.8 6.8 9.4 10 7.8 13.2 2.2 13.2 .6 10Z" stroke-width="1.05"/><path d="M6.6 7.9c-1.7-.2-2.8.8-2.8 2.1 0 1.1.8 1.9 1.9 1.9-.6-.4-.6-1-.3-1.5.4-.6 1.1-.6 1.6-.1.3-1 .1-1.8-.4-2.4Z" stroke-width=".95"/><path d="M10.6 10c1.6-3.2 7.2-3.2 8.8 0-1.6 3.2-7.2 3.2-8.8 0Z" stroke-width="1.05"/><path d="M16.6 7.9c-1.7-.2-2.8.8-2.8 2.1 0 1.1.8 1.9 1.9 1.9-.6-.4-.6-1-.3-1.5.4-.6 1.1-.6 1.6-.1.3-1 .1-1.8-.4-2.4Z" stroke-width=".95"/></g></svg>'
             : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10C5 4.1 15 4.1 18.5 10 15 15.9 5 15.9 1.5 10Z" fill="none" stroke="currentColor" stroke-width="1.45"/><path d="M11.6 6.1c-3.2-.4-5.6 1.5-5.6 4.1 0 2.1 1.7 3.7 3.8 3.7-1.1-.8-1.2-2-.5-2.9.8-1.1 2.2-1.1 3-.2.6-1.9.2-3.6-.7-4.7Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>');
@@ -1478,7 +1478,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
       const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789·+×/=';
       const scrambleLength=Math.min(38,Math.max(22,animationRoll.dice.length*8));
       const updateScramble=()=>{scrambleText.textContent=Array.from({length:scrambleLength},()=>alphabet[Math.floor(Math.random()*alphabet.length)]).join(' ');};
-      updateScramble();rollTerminalInterval=window.setInterval(updateScramble,48);
+      updateScramble();rollTerminalInterval=window.setInterval(updateScramble,112);
       rollTerminalTimeout=window.setTimeout(()=>{
         if(rollTerminalInterval!==null)window.clearInterval(rollTerminalInterval);
         rollTerminalInterval=null;rollTerminalTimeout=null;
@@ -1489,7 +1489,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
           const die=animationRoll.dice[index];
           button.disabled=!die||die.value===1||!animationRoll.canPush||animationRoll.pushes>=animationRoll.maxPushes;
         });
-      },680);
+      },1000);
     }
     const cost=document.createElement('p');cost.className='roll-cost';cost.textContent=activeRoll.pushes?(activeRoll.costType==='manual'?'Driving push: resolve vehicle consequences with the Game Runner.':'Push cost applied: '+activeRoll.cost+' '+activeRoll.costType+'.'):'';
     rollResult.append(cost);
