@@ -567,8 +567,9 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  if(!validTabs.includes(pr.activeFolderTab))pr.activeFolderTab='brief';
  const shell=el('section','case-folder-shell');
  const folderHead=el('div','case-folder-heading'),headCopy=el('div','case-folder-heading-copy');
- headCopy.append(el('strong','case-folder-heading-title',c.title));
- folderHead.append(headCopy);
+ const caseNumbers={'silent-witness':'CASE 91.134-C','ghosts-machine':'CASE 87.042-W','price-of-freedom':'CASE 63.208-R','dead-air':'CASE 72.116-D','perfect-replacement':'CASE 84.203-P','last-edition':'CASE 68.091-L','beautiful-little-lies':'CASE 76.148-B','below-waterline':'CASE 59.227-W','memory-of-someone-else':'CASE 82.064-M','internal-affairs':'CASE 93.017-I','the-last-light':'CASE 99.001-L','familiar-signature':'CASE 71.052-F'};
+ headCopy.append(el('strong','case-folder-heading-title',c.title),el('small','case-folder-number',caseNumbers[c.id]||'LAPD CASE FILE'));
+ const closeControl=p.querySelector('.case-overlay-close');if(closeControl){closeControl.classList.add('case-folder-close');folderHead.append(headCopy,closeControl)}else folderHead.append(headCopy);
  shell.append(folderHead);
  const tabs=el('nav','case-folder-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Case folder sections');
  SOLO_FOLDER_TABS.forEach(tab=>{
@@ -882,7 +883,10 @@ function renderCaseResources(parent,c,pr){
  picker.value=choices.some(x=>x.id===pr.selectedResourceId)?pr.selectedResourceId:choices[0].id;
  pr.selectedResourceId=picker.value;
  const resourceTabs=el('nav','case-resource-tabs');resourceTabs.setAttribute('aria-label','Department resources');
- choices.forEach(resource=>{const tab=el('button','case-resource-tab'+(resource.id===picker.value?' is-active':''),resource.title);tab.type='button';tab.setAttribute('aria-pressed',String(resource.id===picker.value));tab.addEventListener('click',()=>{picker.value=resource.id;renderDetail()});resourceTabs.append(tab)});
+ choices.forEach(resource=>{const tab=el('button','case-resource-tab'+(resource.id===picker.value?' is-active':''),resource.title);tab.type='button';tab.dataset.resourceId=resource.id;tab.setAttribute('aria-pressed',String(resource.id===picker.value));tab.addEventListener('click',()=>{picker.value=resource.id;renderDetail();requestAnimationFrame(()=>resourceTabs.querySelector('[data-resource-id="'+resource.id+'"]')?.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}))});resourceTabs.append(tab)});
+ const resourceWrap=el('div','case-resource-tabs-wrap');const resourceLeft=el('button','case-resource-arrow case-resource-arrow-left','‹'),resourceRight=el('button','case-resource-arrow case-resource-arrow-right','›');resourceLeft.type='button';resourceRight.type='button';resourceLeft.setAttribute('aria-label','Scroll to earlier department resources');resourceRight.setAttribute('aria-label','Scroll to later department resources');resourceWrap.append(resourceLeft,resourceTabs,resourceRight);
+ const updateResourceArrows=()=>{resourceLeft.hidden=resourceTabs.scrollLeft<=4;resourceRight.hidden=resourceTabs.scrollLeft+resourceTabs.clientWidth>=resourceTabs.scrollWidth-4};
+ resourceLeft.addEventListener('click',()=>resourceTabs.scrollBy({left:-Math.max(150,resourceTabs.clientWidth*.7),behavior:'smooth'}));resourceRight.addEventListener('click',()=>resourceTabs.scrollBy({left:Math.max(150,resourceTabs.clientWidth*.7),behavior:'smooth'}));resourceTabs.addEventListener('scroll',updateResourceArrows,{passive:true});
  const detail=el('article','case-resource-detail');
  const requests=el('div','case-resource-request-log');
  const refreshRequests=()=>{
@@ -974,7 +978,7 @@ function renderCaseResources(parent,c,pr){
   }
  };
  picker.addEventListener('change',renderDetail);
- box.append(picker,resourceTabs,detail);
+ box.append(picker,resourceWrap,detail);
  const log=el('div','case-resource-log');log.append(el('span','data-label','REQUEST HISTORY'),requests);box.append(log);
  box.append(el('small','case-resource-source','CORE RULEBOOK · LAPD RESOURCE REQUESTS · P. 163 · KIA REMOTE ACCESS P. 216'));
  parent.append(box);renderDetail();refreshRequests();
@@ -1350,12 +1354,10 @@ function renderInvestigation(p,c,pr){
   const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i)));
   const riskClass=aware?' risk-known-high':'';
   const isActive=scene.id===pr.activeScene;
-  const b=el('button','case-scene-choice'+(isActive?' active':'')+riskClass);
+  const b=el('button','case-scene-choice'+(isActive?' active':''));
   b.type='button';
   b.dataset.sceneId=scene.id;
   b.append(el('strong','',scene.displayName||scene.name));
-  if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));
-  else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));
   b.addEventListener('click',()=>{
    pr.locationTabsScrollLeft=nav.scrollLeft;
    pr.locationTabsFocusScene=scene.id;
@@ -1371,14 +1373,16 @@ function renderInvestigation(p,c,pr){
   nav.append(b);
  });
  const navWrap=el('div','case-location-tabs-wrap');
- const scrollHint=el('span','case-location-scroll-hint','SWIPE FOR MORE →');
- navWrap.append(nav,scrollHint);locationHeading.classList.add('case-location-scroll-anchor');p.append(locationHeading,navWrap);
- const updateLocationHint=()=>{const hasRight=nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4,hasLeft=nav.scrollLeft>4;scrollHint.hidden=!(hasRight||hasLeft);scrollHint.textContent=hasLeft&&hasRight?'← SWIPE FOR MORE →':hasLeft?'← MORE LOCATIONS':'MORE LOCATIONS →';nav.classList.toggle('has-more-left',hasLeft);nav.classList.toggle('has-more-right',hasRight)};
+ const leftArrow=el('button','case-location-arrow case-location-arrow-left','‹'),rightArrow=el('button','case-location-arrow case-location-arrow-right','›');
+ leftArrow.type='button';rightArrow.type='button';leftArrow.setAttribute('aria-label','Scroll to earlier locations');rightArrow.setAttribute('aria-label','Scroll to later locations');
+ navWrap.append(leftArrow,nav,rightArrow);locationHeading.classList.add('case-location-scroll-anchor');p.append(locationHeading,navWrap);
+ const updateLocationHint=()=>{const hasRight=nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4,hasLeft=nav.scrollLeft>4;leftArrow.hidden=!hasLeft;rightArrow.hidden=!hasRight;nav.classList.toggle('has-more-left',hasLeft);nav.classList.toggle('has-more-right',hasRight)};
+ leftArrow.addEventListener('click',()=>nav.scrollBy({left:-Math.max(150,nav.clientWidth*.7),behavior:'smooth'}));rightArrow.addEventListener('click',()=>nav.scrollBy({left:Math.max(150,nav.clientWidth*.7),behavior:'smooth'}));
  nav.addEventListener('scroll',updateLocationHint,{passive:true});
  requestAnimationFrame(()=>{
   if(Number.isFinite(Number(pr.locationTabsScrollLeft)))nav.scrollLeft=Number(pr.locationTabsScrollLeft);
   const focusId=pr.locationTabsFocusScene;
-  if(focusId){const focused=[...nav.querySelectorAll('.case-scene-choice')].find(button=>button.dataset.sceneId===focusId);focused?.scrollIntoView({block:'nearest',inline:'nearest'});pr.locationTabsFocusScene=null;state.progress[c.id]=pr;save()}
+  if(focusId){const focused=[...nav.querySelectorAll('.case-scene-choice')].find(button=>button.dataset.sceneId===focusId);if(focused)nav.scrollTo({left:Math.max(0,focused.offsetLeft-nav.offsetLeft-(nav.clientWidth-focused.offsetWidth)/2),behavior:'auto'});pr.locationTabsFocusScene=null;state.progress[c.id]=pr;save()}
   updateLocationHint();
  });
  const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'player',mapMode:'player'}}))});p.append(mapButton);
