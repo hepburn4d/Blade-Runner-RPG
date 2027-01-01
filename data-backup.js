@@ -1,10 +1,10 @@
-/* BUILD 0.5.510 — whole-app backup and validated restore. */
+/* BUILD 0.5.511 — whole-app backup and validated restore. */
 (() => {
   'use strict';
 
   const FORMAT = 'blade-runner-rpg-backup';
   const SCHEMA_VERSION = 1;
-  const APP_VERSION = '0.5.510';
+  const APP_VERSION = '0.5.511';
   const PREFIX = 'br-';
   const MAX_FILE_BYTES = 25 * 1024 * 1024;
   const MAX_ENTRIES = 2000;
@@ -12,6 +12,7 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'app-backup-dialog lapd-standard-dialog';
   dialog.setAttribute('aria-labelledby', 'appBackupTitle');
+  dialog.setAttribute('tabindex', '-1');
   dialog.innerHTML = `
     <div class="app-backup-frame lapd-standard-shell">
       <div class="lapd-dialog-header lapd-dialog-header-compact">
@@ -194,7 +195,10 @@
     fileInput.value = '';
     restoreButton.disabled = true;
     setValidation('NO BACKUP FILE SELECTED');
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+      dialog.focus({preventScroll:true});
+    }
   }
 
   document.querySelectorAll('[data-open-data-backup]').forEach(button => button.addEventListener('click', openDialog));
