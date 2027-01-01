@@ -1,11 +1,6 @@
-/* BUILD 0.5.513 — move collapsible rules filters into a labelled full-width disclosure bar. */
+/* BUILD 0.5.514 — show the shared rules reference as a standard More view. */
 (() => {
   'use strict';
-  function showDialogWithoutControlFocus(dialog){
-    if(!dialog||dialog.open)return;
-    dialog.showModal();
-    dialog.focus({preventScroll:true});
-  }
   // Player-facing Core Rulebook reference data and presentation.
   const playerReferenceEntries = [
     {category:'Archetypes',topic:'Analyst',page:'039',summary:'Forensics and crime-lab specialist focused on evidence, research and technical analysis.',detail:'Key attribute: Intelligence. Key skills: Observation, Medical Aid and Tech. Available to Humans and Replicants.',tags:'forensics crime lab science'},
@@ -102,7 +97,7 @@
 ,
     {"category":"Combat","topic":"Zones & Range — Quick Lookup","page":"064–065","summary":"Use zones for mapped combat and range categories to measure distance between opponents. Exact distances can vary with the environment.","items":[{"label":"Engaged","text":"Right next to you."},{"label":"Short","text":"A few metres away, in the same zone."},{"label":"Medium","text":"Up to 25 metres away, in an adjacent zone."},{"label":"Long","text":"Up to about 100 metres away, approximately four zones."},{"label":"Extreme","text":"Up to about one kilometre away."},{"label":"Zones","text":"A zone is typically a room, corridor or area of ground. It may be only a few steps across or up to about 25 metres; cramped environments use smaller zones."},{"label":"Open / blocked borders","text":"An open border does not block movement or sight. A blocked border usually blocks both movement and line of sight. A door or hatch may allow movement; line of sight is generally blocked unless you stand at the doorway and peek through."},{"label":"Cluttered","text":"Roll Mobility when entering. Failure still gets you into the zone, but you fall."},{"label":"Dark","text":"Observation rolls in the zone have disadvantage. Ranged attacks into the zone have disadvantage and cannot pass through it."},{"label":"Cramped","text":"You can crawl but cannot run. You cannot move or shoot past people next to you to target someone behind them."}]}
   ];
-  const referenceDialog=document.getElementById('playerReferenceDialog');
+  const referenceView=document.getElementById('view-reference');
   const referenceResults=document.getElementById('playerReferenceResults');
   const referenceCategoryPicker=document.getElementById('playerReferenceCategoryPicker');
   const referenceSearch=document.getElementById('playerReferenceSearch');
@@ -200,7 +195,7 @@
     referenceControlsToggle.setAttribute('aria-label',expanded?'Collapse filters and search':'Expand filters and search');
   }
   function openPlayerReference(category){
-    if(!referenceDialog)return;
+    if(!referenceView)return;
     if(category&&[...referenceCategoryPicker.options].some(option=>option.value===category)){
       playerReferenceCategory=category;
       referenceCategoryPicker.value=category;
@@ -210,13 +205,12 @@
     if(bookmarkFilterButton)bookmarkFilterButton.textContent='BOOKMARKS';
     setReferenceControlsExpanded(false);
     renderPlayerReference();
-    showDialogWithoutControlFocus(referenceDialog);
+    window.dispatchEvent(new CustomEvent('br:navigate-view',{detail:{view:'reference'}}));
   }
   referenceControlsToggle?.addEventListener('click',()=>{
     setReferenceControlsExpanded(referenceControlsToggle.getAttribute('aria-expanded')!=='true');
   });
   document.getElementById('openPlayerReference')?.addEventListener('click',()=>openPlayerReference('Archetypes'));
-  document.getElementById('closePlayerReference')?.addEventListener('click',()=>referenceDialog?.close());
   referenceCategoryPicker?.addEventListener('change',()=>{playerReferenceCategory=referenceCategoryPicker.value;renderPlayerReference();});
   referenceSearch?.addEventListener('input',()=>{referenceQuery=referenceSearch.value;renderPlayerReference();});
   bookmarkFilterButton?.addEventListener('click',()=>{
