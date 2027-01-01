@@ -1,4 +1,4 @@
-/* BUILD 0.5.511 — collapsible controls for the searchable rules reference. */
+/* BUILD 0.5.513 — move collapsible rules filters into a labelled full-width disclosure bar. */
 (() => {
   'use strict';
   function showDialogWithoutControlFocus(dialog){
@@ -197,7 +197,7 @@
     if(!referenceControlsToggle||!referenceControlsPanel)return;
     referenceControlsPanel.hidden=!expanded;
     referenceControlsToggle.setAttribute('aria-expanded',String(expanded));
-    referenceControlsToggle.setAttribute('aria-label',expanded?'Hide search and filters':'Show search and filters');
+    referenceControlsToggle.setAttribute('aria-label',expanded?'Collapse filters and search':'Expand filters and search');
   }
   function openPlayerReference(category){
     if(!referenceDialog)return;
