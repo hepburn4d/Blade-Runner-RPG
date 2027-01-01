@@ -7836,3 +7836,50 @@ body.br-dialog-scroll-locked{
     letter-spacing:1.25px!important;
   }
 }
+
+
+/* BUILD 0.5.511 — prevent mobile dialogs from focusing the close action and collapse reference controls. */
+.app-backup-dialog .lapd-dialog-close:focus,
+.runner-encounter-dialog .lapd-dialog-close:focus{
+  outline:none!important;
+  box-shadow:none!important;
+}
+#playerReferenceDialog .reference-dialog-actions{
+  width:86px!important;
+  gap:10px!important;
+  justify-content:space-between!important;
+}
+#playerReferenceDialog .reference-controls-toggle{
+  box-sizing:border-box!important;
+  flex:0 0 38px!important;
+  width:38px!important;
+  min-width:38px!important;
+  height:38px!important;
+  min-height:38px!important;
+  margin:0!important;
+  padding:0!important;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line-soft);
+  background:rgba(0,0,0,.20);
+  color:var(--accent);
+  font:400 25px/1 Arial,sans-serif;
+  transition:transform .2s ease,border-color .2s ease,color .2s ease;
+}
+#playerReferenceDialog .reference-controls-toggle[aria-expanded="true"]{
+  transform:rotate(45deg);
+  border-color:var(--accent);
+}
+#playerReferenceDialog .lapd-dialog-title{
+  padding-right:98px!important;
+}
+#playerReferenceDialog .reference-controls-panel{
+  display:grid;
+  gap:10px;
+}
+#playerReferenceDialog .reference-controls-panel[hidden]{
+  display:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #playerReferenceDialog .reference-controls-toggle{transition:none}
+}
