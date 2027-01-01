@@ -879,18 +879,25 @@ function buildInvestigationGraph(c,pr={},runnerMode=false){
  const sceneById=new Map(scenes.map(scene=>[scene.id,scene]));
  const caseRoot='case:'+c.id;
  const routePaths=new Map(scenes.map(scene=>[scene.id,new Set()]));
- scenes.forEach(source=>{
-  (source.actions||[]).forEach(action=>{
-   ['success','strong','failure'].forEach(outcome=>{
-    const data=action[outcome]||{},targets=Array.isArray(data.unlocks)?data.unlocks:(data.unlocks?[data.unlocks]:[]);
-    targets.forEach(targetId=>routePaths.get(targetId)?.add('ACTION:'+source.id+':'+action.id));
-   });
-  });
- });
+ // For scenes with explicit clue requirements, those requirements define the
+ // real unlock paths. Do not double-count action buttons that merely request
+ // an unlock after the required evidence has already been found.
  scenes.forEach(scene=>{
   const sets=scene.requiresClueSets||[];
   if(sets.length)sets.forEach((set,index)=>routePaths.get(scene.id)?.add('CLUE_SET:'+index));
   else if((scene.requiresClues||[]).length)routePaths.get(scene.id)?.add('REQUIRES_ALL_CLUES');
+ });
+ scenes.forEach(source=>{
+  (source.actions||[]).forEach(action=>{
+   ['success','strong','failure'].forEach(outcome=>{
+    const data=action[outcome]||{},targets=Array.isArray(data.unlocks)?data.unlocks:(data.unlocks?[data.unlocks]:[]);
+    targets.forEach(targetId=>{
+     const target=sceneById.get(targetId);
+     if(!target||(target.requiresClueSets||[]).length||(target.requiresClues||[]).length)return;
+     routePaths.get(targetId)?.add('ACTION:'+source.id+':'+action.id);
+    });
+   });
+  });
  });
  const locations=scenes.filter(scene=>runnerMode||unlocked.has(scene.id));
  locations.forEach(scene=>{
