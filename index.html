@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090d12">
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILES</title>
-  <link rel="stylesheet" href="./styles.css?build=05586">
+  <link rel="stylesheet" href="./styles.css?build=05588">
   <script src="./core.js?build=05478" defer></script>
   <script src="./chase.js?build=05478" defer></script>
   <script src="./character-identity.js?build=05478" defer></script>
@@ -400,27 +400,26 @@
           </header>
           <div class="baseline-test-crt" id="baselineTestCrt">
             <div class="baseline-test-crt-header"><span>RDU / PTBT-09</span><span class="baseline-test-crt-state" id="baselineTestStatus">BIOMETRIC SYSTEM READY</span></div>
-            <div class="baseline-test-eye">
-              <svg viewBox="0 0 260 112" role="img" aria-label="Retinal scan graphic">
-                <defs>
-                  <radialGradient id="baselineIrisGradient"><stop offset="0" stop-color="#d7fff5"/><stop offset=".22" stop-color="#65d3c8"/><stop offset=".66" stop-color="#167e7b"/><stop offset="1" stop-color="#062b30"/></radialGradient>
-                  <clipPath id="baselineEyeClip"><path d="M18 56 Q130 -2 242 56 Q130 114 18 56Z"/></clipPath>
-                </defs>
-                <path class="baseline-eye-outline" d="M18 56 Q130 -2 242 56 Q130 114 18 56Z"/>
-                <g clip-path="url(#baselineEyeClip)">
-                  <path class="baseline-eye-white" d="M18 56 Q130 -2 242 56 Q130 114 18 56Z"/>
-                  <circle class="baseline-eye-iris" cx="130" cy="56" r="31" fill="url(#baselineIrisGradient)"/>
-                  <circle class="baseline-eye-iris-detail" cx="130" cy="56" r="24"/>
-                  <circle class="baseline-eye-pupil" cx="130" cy="56" r="12"/>
-                  <circle class="baseline-eye-glint" cx="121" cy="47" r="4"/>
-                  <path class="baseline-eye-radial" d="M130 22V32M130 80V90M96 56H106M154 56H164M106 32L113 40M147 72L154 80M106 80L113 72M147 40L154 32"/>
+            <div class="baseline-test-polygraph" role="img" aria-label="Animated biometric response chart with fluctuating signal traces">
+            <div class="baseline-polygraph-labels"><span>RESPONSE MONITOR</span><span>LIVE SIGNAL</span></div>
+            <svg viewBox="0 0 320 116" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <clipPath id="baselineGraphClip"><rect x="0" y="0" width="320" height="116"/></clipPath>
+                <linearGradient id="baselineGraphFade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#06201f" stop-opacity="0"/><stop offset=".08" stop-color="#06201f" stop-opacity="1"/><stop offset=".92" stop-color="#06201f" stop-opacity="1"/><stop offset="1" stop-color="#06201f" stop-opacity="0"/></linearGradient>
+              </defs>
+              <g clip-path="url(#baselineGraphClip)">
+                <g class="baseline-polygraph-scroll">
+                  <path class="baseline-polygraph-trace baseline-polygraph-trace-primary" d="M0 28 L13 28 L18 27 L22 29 L27 28 L34 28 L40 26 L44 29 L49 28 L58 28 L64 8 L69 49 L74 19 L79 28 L92 28 L101 28 L106 27 L110 29 L116 28 L128 28 L134 26 L139 29 L144 28 L153 28 L159 12 L164 45 L169 21 L174 28 L188 28 L196 28 L201 26 L206 29 L211 28 L221 28 L227 7 L232 50 L237 18 L242 28 L256 28 L263 28 L268 26 L273 29 L278 28 L289 28 L295 11 L300 46 L305 20 L310 28 L320 28"/>
+                  <path class="baseline-polygraph-trace baseline-polygraph-trace-primary" transform="translate(320 0)" d="M0 28 L13 28 L18 27 L22 29 L27 28 L34 28 L40 26 L44 29 L49 28 L58 28 L64 8 L69 49 L74 19 L79 28 L92 28 L101 28 L106 27 L110 29 L116 28 L128 28 L134 26 L139 29 L144 28 L153 28 L159 12 L164 45 L169 21 L174 28 L188 28 L196 28 L201 26 L206 29 L211 28 L221 28 L227 7 L232 50 L237 18 L242 28 L256 28 L263 28 L268 26 L273 29 L278 28 L289 28 L295 11 L300 46 L305 20 L310 28 L320 28"/>
+                  <path class="baseline-polygraph-trace baseline-polygraph-trace-secondary" d="M0 83 L16 83 L21 80 L26 86 L31 83 L44 83 L49 81 L54 84 L59 83 L72 83 L77 72 L82 94 L87 78 L92 83 L107 83 L113 80 L118 86 L123 83 L136 83 L142 81 L147 84 L152 83 L165 83 L170 73 L175 93 L180 78 L185 83 L201 83 L207 81 L212 86 L217 83 L231 83 L237 80 L242 84 L247 83 L260 83 L266 72 L271 94 L276 78 L281 83 L296 83 L302 81 L307 86 L312 83 L320 83"/>
+                  <path class="baseline-polygraph-trace baseline-polygraph-trace-secondary" transform="translate(320 0)" d="M0 83 L16 83 L21 80 L26 86 L31 83 L44 83 L49 81 L54 84 L59 83 L72 83 L77 72 L82 94 L87 78 L92 83 L107 83 L113 80 L118 86 L123 83 L136 83 L142 81 L147 84 L152 83 L165 83 L170 73 L175 93 L180 78 L185 83 L201 83 L207 81 L212 86 L217 83 L231 83 L237 80 L242 84 L247 83 L260 83 L266 72 L271 94 L276 78 L281 83 L296 83 L302 81 L307 86 L312 83 L320 83"/>
                 </g>
-                <path class="baseline-eye-corner" d="M18 56Q8 48 4 43M242 56Q252 48 256 43"/>
-                <path class="baseline-eye-reticle" d="M130 4V17M130 95V108M70 56H86M174 56H190"/>
-              </svg>
-              <span class="baseline-eye-scanline" aria-hidden="true"></span>
-            </div>
-            <div class="baseline-test-prompt">
+                <path class="baseline-polygraph-current" d="M0 0V116"/>
+              </g>
+            </svg>
+            <div class="baseline-polygraph-scale"><span>LOW</span><span>NEUTRAL</span><span>HIGH</span></div>
+          </div>
+          <div class="baseline-test-prompt">
               <span id="baselineTestQuestionLabel">PROMPT 01 · EMOTIONAL RESPONSE</span>
               <p id="baselineTestQuestion">A memory brings you to tears. An examiner tells you that the event never happened. What do you do?</p>
             </div>
@@ -441,7 +440,7 @@
         </div>
       </dialog>
 
-      <div class="app-version">BUILD 0.5.587</div>
+      <div class="app-version">BUILD 0.5.588</div>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
