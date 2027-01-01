@@ -1,4 +1,4 @@
-/* BUILD 0.5.544 — finalise Player solo routes, shared Events and Citizen Database navigation. */
+/* BUILD 0.5.545 — complete remembered navigation migration and shared Player/Game Runner events. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -40,6 +40,11 @@
     let rememberedView = BRStorage.getItem(lastViewKeys[mode]);
     if(mode==='runner'&&rememberedView==='characters'){
       rememberedView='runner-citizens';
+      try{BRStorage.setItem(lastViewKeys.runner,rememberedView)}catch(_){}
+    }
+    // The former Events bottom tab now lives under Game Runner Lore.
+    if(mode==='runner'&&rememberedView==='campaign'){
+      rememberedView='runner-more';
       try{BRStorage.setItem(lastViewKeys.runner,rememberedView)}catch(_){}
     }
     // The City Map is a tool, never a remembered landing page. Migrate older builds
@@ -1670,7 +1675,7 @@ persistCharacterDraft();renderShiftTimeline();BREvents.emit(BREvents.types.SHIFT
     const detail=event.detail||{};changeReportHeat(detail.delta,detail.reason,detail.source||'case-event');
   });
   document.getElementById('resetReportHeat')?.addEventListener('click',()=>{
-    if(reportHeat>1)changeReportHeat(1-reportHeat,'The Game Runner deliberately clears the current attention level.','manual-reset');
+    if(reportHeat>1)changeReportHeat(1-reportHeat,'The current investigation attention level is reset.','manual-reset');
     heatDialog?.close();
   });
 
