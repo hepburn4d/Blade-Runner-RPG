@@ -214,7 +214,7 @@
       const toggleLocation=()=>{const expanded=!descriptionPanel.hidden;descriptionPanel.hidden=expanded;top.setAttribute('aria-expanded',String(!expanded));};
       top.addEventListener('click',toggleLocation);
       top.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLocation();}});
-      if(location.caseEntries?.length){const list=document.createElement('ul');list.className='location-entry-list';location.caseEntries.forEach(entry=>{const item=document.createElement('li');item.textContent=(entry.caseTitle||'CASE')+' · '+(entry.whyVisited||'Investigation')+' — '+(entry.description||'');list.append(item)});descriptionPanel.append(list)}else if(location.description){
+      if(location.caseEntries?.length){const list=document.createElement('ul');list.className='location-entry-list case-location-entry-list';location.caseEntries.forEach(entry=>{const item=document.createElement('li');const clean=value=>String(value||'').replace(/[\\r\\n\\t]+/g,' ').replace(/\\s{2,}/g,' ').trim();item.textContent=[clean(entry.caseTitle)||'CASE',clean(entry.whyVisited)||'Investigation'].join(' · ')+(clean(entry.description)?' — '+clean(entry.description):'');list.append(item)});descriptionPanel.append(list)}else if(location.description){
         if(location.official){
           const list=document.createElement('ul');list.className='location-entry-list';
           location.description.split('\\n').filter(line=>line&&!line.startsWith('Source:')).forEach(line=>{const item=document.createElement('li');item.textContent=line;list.append(item);});
