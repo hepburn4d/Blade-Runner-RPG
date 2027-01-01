@@ -10692,3 +10692,21 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   .case-detail-overlay-solo .case-folder-sheet,
   .case-detail-overlay-solo .case-folder-top-tab{transition:none!important}
 }
+
+
+/* BUILD 0.5.607 — final alignment details for the shared folder tabs. */
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-location-heading{display:none!important}
+.case-detail-overlay-solo .case-folder-sheet-green{
+  --folder-sheet-outline:#55a88c;
+  --case-top-tab:#245e50;
+  --case-top-tab-dark:#193f36;
+  --case-top-tab-active:#1d302b;
+  --case-top-tab-text:#e6f5ee;
+}
+.case-detail-overlay-solo .case-folder-tab-green{--folder-tab-bg:#245e50}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-folder-top-tab.active,
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-folder-top-tab.is-selected,
+.case-detail-overlay-solo .case-folder-sheet:has(.case-resource-tabs-wrap) .case-folder-top-tab.is-active{
+  border-bottom-color:var(--case-top-tab-active,#1b3036)!important;
+  transform:none!important;
+}
