@@ -276,7 +276,7 @@ function renderScenePhotoEvidence(panel,c,scene){
 
 function renderSceneAssets(panel,c,scene,pr){
  const names=new Set(scene.npcs||[]),isSentinel=String(scene.name||'').toLowerCase().includes('sentinel')||scene.id===c.finalScene,news=isSentinel?(c.newspaperRefs||[]).map(id=>papers.find(x=>x.id===id)).filter(Boolean):[],tasks=el('details','case-field-tasks');
- tasks.append(el('summary','','GAME RUNNER FIELD CHECKLIST'));
+ tasks.append(el('summary','','SETUP CHECKS'));
  const people=el('article','case-task-card case-task-npc');people.append(el('strong','','NPCs / PEOPLE'));
  if(names.size){const records=read(NK);[...names].forEach(name=>{const npc=records.find(x=>(x.name||'').trim().toLowerCase()===name.trim().toLowerCase()),attitude=['FAVOURABLE','INDIFFERENT','HOSTILE'].includes(npc?.attitude)?npc.attitude:'INDIFFERENT',line=el('p','',name+' · '+attitude);people.append(line);if(attitude!=='INDIFFERENT')people.append(el('small','case-contact-effect',attitude==='FAVOURABLE'?'FAVOURABLE CONTACT · Apply Advantage to an appropriate check when this person actively helps. Their support may come with expectations.':'HOSTILE CONTACT · Apply Disadvantage to an appropriate cooperative check when their opposition matters. Their hostility may still create leverage or open a rival route.'))});people.append(el('small','','Use the contact’s attitude only when their help or opposition genuinely affects the action.'))}else people.append(el('p','','No named NPC is assigned to this scene.'));tasks.append(people);
  const map=(c.mapScenes||[]).find(m=>normalizeLocationName(m.location)===normalizeLocationName(scene.mapLocation||scene.name)),mapCard=el('article','case-task-card case-task-map');mapCard.append(el('strong','','MAP SETUP'));
