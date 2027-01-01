@@ -770,12 +770,21 @@
 
   function focusCaseMapGroup(group) {
     if (!group) return;
-    // Case locations use the amber layer only. Clear any previous generic
-    // cyan location target/route so a stale circle is not left underneath.
-    selectedMapLocation = null;
+    // Case locations use the amber layer. In Player / Solo mode, also make
+    // this map point the active destination so the existing HQ route plot can be used.
+    const soloCaseMap = document.documentElement.dataset.mode === 'player' && !!caseMapContext?.caseId;
+    selectedMapLocation = soloCaseMap ? {
+      x: group.x,
+      y: group.y,
+      name: group.scenes.map(scene => scene.displayName || scene.mapLabel || 'CASE LOCATION').join(' / ')
+    } : null;
     routeToHeadquarters = false;
     markerLayer?.replaceChildren();
-    if(routeButton){routeButton.hidden=true;routeButton.textContent='PLAN ROUTE';routeButton.setAttribute('aria-pressed','false');}
+    if(routeButton){
+      routeButton.hidden=!soloCaseMap;
+      routeButton.textContent='PLAN ROUTE';
+      routeButton.setAttribute('aria-pressed','false');
+    }
     selectedCaseMapGroupKey = group.key;
     drawCaseMapPoints();
     showCaseMapPanel(group);
