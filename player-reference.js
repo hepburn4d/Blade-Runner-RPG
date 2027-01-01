@@ -1,4 +1,4 @@
-/* BUILD 0.5.514 — show the shared rules reference as a standard More view. */
+/* BUILD 0.5.553 — shared rules reference as a full-page More destination. */
 (() => {
   'use strict';
   // Player-facing Core Rulebook reference data and presentation.
