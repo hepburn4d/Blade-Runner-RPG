@@ -798,6 +798,15 @@
     if (caseContextLabel) caseContextLabel.hidden = true;
     caseMarkerLayer?.replaceChildren();
     if (locationPanel && locationPanelMode === 'case') closeLocationPanel();
+    if (caseContextToggle) caseContextToggle.hidden = false;
+  });
+
+  const caseContextToggle = document.getElementById('cityMapCaseContextToggle');
+  caseContextToggle?.addEventListener('click', () => {
+    caseOverlayDismissed = false;
+    caseContextToggle.hidden = true;
+    refreshCaseMapOverlay();
+    if (imageReady) drawCaseMapPoints();
   });
 
   function loadMapLocationData() {
