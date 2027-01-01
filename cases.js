@@ -1352,6 +1352,7 @@ function renderInvestigation(p,c,pr){
   const isActive=scene.id===pr.activeScene;
   const b=el('button','case-scene-choice'+(isActive?' active':'')+riskClass);
   b.type='button';
+  b.dataset.sceneId=scene.id;
   b.append(el('strong','',scene.displayName||scene.name));
   if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));
   else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));
@@ -1377,7 +1378,7 @@ function renderInvestigation(p,c,pr){
  requestAnimationFrame(()=>{
   if(Number.isFinite(Number(pr.locationTabsScrollLeft)))nav.scrollLeft=Number(pr.locationTabsScrollLeft);
   const focusId=pr.locationTabsFocusScene;
-  if(focusId){const focused=[...nav.querySelectorAll('.case-scene-choice')].find(button=>button.classList.contains('active')&&button.textContent.trim()===(scenes.find(item=>item.id===focusId)?.displayName||scenes.find(item=>item.id===focusId)?.name));focused?.scrollIntoView({block:'nearest',inline:'nearest'});pr.locationTabsFocusScene=null;state.progress[c.id]=pr;save()}
+  if(focusId){const focused=[...nav.querySelectorAll('.case-scene-choice')].find(button=>button.dataset.sceneId===focusId);focused?.scrollIntoView({block:'nearest',inline:'nearest'});pr.locationTabsFocusScene=null;state.progress[c.id]=pr;save()}
   updateLocationHint();
  });
  const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'player',mapMode:'player'}}))});p.append(mapButton);
