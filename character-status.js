@@ -199,7 +199,7 @@
     const instantDeath=entry[1]&&entry[2]==='—'&&entry[3]==='—';const record={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),type,die,roll,name:entry[0],lethal:entry[1],deathSave:entry[2],healing:entry[3],effect:entry[4],status:instantDeath?'dead':'active'};
     characterDraft[injuryKey].push(record);saveInjuries();
     recordCampaignEvent('CRITICAL INJURY',record.name+' · '+(record.lethal?'Lethal':'Non-lethal')+' · '+record.type+'.',getActiveCharacterFileId());
-    const result=document.getElementById('injuryResult');result.textContent='D'+sides+' · '+roll+' — '+record.name+(record.lethal?' · LETHAL':'');
+    const result=document.getElementById('injuryResult');if(result)result.textContent='D'+sides+' · '+roll+' — '+record.name+(record.lethal?' · LETHAL':'');
   });
   document.getElementById('rerollStressEffect')?.addEventListener('click',rerollCriticalStress);
   renderStressEffect();renderInjuries();
