@@ -1,4 +1,4 @@
-/* BUILD 0.5.555 — restore Rules Reference filter disclosure styling. */
+/* BUILD 0.5.556 — rename Game Runner Cases navigation. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
