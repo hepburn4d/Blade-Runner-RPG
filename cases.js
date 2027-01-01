@@ -1,4 +1,4 @@
-/* BUILD 0.5.447 — finalise Rulebook resource workflow and case reference index. */
+/* BUILD 0.5.448 — render GM full graph and Player discovered graph. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1',RUNNER_MAP_INDEX_KEY='br-runner-case-map-index-v1';
@@ -596,7 +596,7 @@ if(state.mode==='runner'){
  if(c.caseLinks?.length)block(p,'CROSS-CASE LEADS',c.caseLinks.map(x=>x.text+' → '+(get(x.caseId)?.title||x.caseId)));
  renderRunnerSetPieces(p,c);
  if(c.relationshipChoices?.length)block(p,'CASE DECISIONS / RELATIONSHIP CONSEQUENCES',c.relationshipChoices.map(x=>x.title+' — '+x.summary+' '+(x.effects||[]).map(y=>y.npc+': '+y.note).join(' ')));
- assets(p,c);maps(p,c);block(p,'HYPOTHESIS CHECK',c.hypothesisQuestions||[]);if(c.next)block(p,'FOLLOW-ON CASE',get(c.next)?.title||c.next);
+ assets(p,c);maps(p,c);renderInvestigationGraph(p,c,state.progress[c.id]||{},true);block(p,'HYPOTHESIS CHECK',c.hypothesisQuestions||[]);if(c.next)block(p,'FOLLOW-ON CASE',get(c.next)?.title||c.next);
 }
 else{const pr=state.progress[c.id]||{found:[],visited:[],notes:'',hypothesis:'',submitted:false};block(p,c.briefingSource||'INITIAL BRIEFING',c.brief);renderInvestigation(p,c,pr);
 closeCase(p,c,pr);label(p,'PROGRESS');para(p,pr.found.length+' / '+c.clues.length+' clues recovered · '+pr.visited.length+' locations visited · '+(pr.elapsedShifts||0)+' case Shifts elapsed · '+(pr.visitLog||[]).length+' location visits recorded')}
@@ -810,7 +810,7 @@ function renderCaseResources(parent,c,pr){
   let locate=null;
   if(resource.mapAnchor){
    locate=el('button','text-button case-resource-map-link','VIEW FACILITY ON CITY MAP');locate.type='button';
-   locate.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('br:locate-resource-anchor',{detail:{anchorId:resource.mapAnchor,title:resource.title,returnView:'cases',returnMode:'runner'}})));
+   locate.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('br:locate-resource-anchor',{detail:{anchorId:resource.mapAnchor,title:resource.title,returnView:'cases',returnMode:'runner',mapMode:'player'}})));
    detail.append(locate);
   }
   const updateLocateVisibility=()=>{
@@ -1100,9 +1100,9 @@ function renderInvestigation(p,c,pr){
  if(pr.pendingEntry&&!unlocked.includes(pr.pendingEntry)){pr.pendingEntry=null;pr.pendingComplication=null;pr.selectedApproach=null;}
  const discoveredScenes=scenes.filter(scene=>unlocked.includes(scene.id));
  const locationHeading=el('div','case-location-heading');locationHeading.append(el('span','data-label','WHERE WOULD YOU LIKE TO GO?'),el('span','case-location-count',discoveredScenes.length+'/'+scenes.length+' LOCATIONS DISCOVERED'));
- const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'runner'}}))});locationHeading.append(mapButton);p.append(locationHeading);
+ const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'runner',mapMode:'player'}}))});locationHeading.append(mapButton);p.append(locationHeading);
  const nav=el('div','case-scene-choices');
- discoveredScenes.forEach(scene=>{const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i))),riskClass=aware?' risk-known-high':'',b=el('button','case-scene-choice'+(scene.id===pr.activeScene?' active':'')+riskClass);b.type='button';b.append(el('strong','',scene.displayName||scene.name),el('small','',scene.short||scene.overview||'Investigation location'));if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));b.addEventListener('click',()=>{if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){pr.pendingEntry=scene.id;pr.pendingComplication=null;pr.selectedApproach=null;state.progress[c.id]=pr;save();render();return}pr.pendingEntry=null;pr.pendingComplication=null;if(pr.selectedApproach?.sceneId!==scene.id)pr.selectedApproach=null;state.progress[c.id]=pr;recordVisit(pr,scene.name)});nav.append(b)});p.append(nav);renderCaseResources(p,c,pr);
+ discoveredScenes.forEach(scene=>{const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i))),riskClass=aware?' risk-known-high':'',b=el('button','case-scene-choice'+(scene.id===pr.activeScene?' active':'')+riskClass);b.type='button';b.append(el('strong','',scene.displayName||scene.name),el('small','',scene.short||scene.overview||'Investigation location'));if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));b.addEventListener('click',()=>{if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){pr.pendingEntry=scene.id;pr.pendingComplication=null;pr.selectedApproach=null;state.progress[c.id]=pr;save();render();return}pr.pendingEntry=null;pr.pendingComplication=null;if(pr.selectedApproach?.sceneId!==scene.id)pr.selectedApproach=null;state.progress[c.id]=pr;recordVisit(pr,scene.name)});nav.append(b)});p.append(nav);renderCaseResources(p,c,pr);renderInvestigationGraph(p,c,pr,false);
  if(pr.pendingEntry){const target=scenes.find(x=>x.id===pr.pendingEntry);if(target){
   const gate=el('section','case-entry-gate');gate.append(el('span','data-label','LOCATION APPROACH'),el('h3','',target.displayName||target.name));
   para(gate,target.riskReason||'Choose how the team will reach and enter this location.');
