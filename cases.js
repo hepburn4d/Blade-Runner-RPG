@@ -1,4 +1,4 @@
-/* BUILD 0.5.565 — isolate Solo Case Files data from Game Runner case map indexing. */
+/* BUILD 0.5.566 — keep Player Solo Case data separate from Game Runner map data. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1',RUNNER_MAP_INDEX_KEY='br-runner-case-map-index-v1';
