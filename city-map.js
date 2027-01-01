@@ -1,4 +1,4 @@
-/* BUILD 0.5.522 — finalise unified map filters and case marker rendering. */
+/* BUILD 0.5.523 — keep amber case markers constant through zoom transitions. */
 (() => {
   'use strict';
 
@@ -140,6 +140,7 @@
       caseMarkerLayer.style.width = (dimensions.width * scale) + 'px';
       caseMarkerLayer.style.height = (dimensions.height * scale) + 'px';
       caseMarkerLayer.style.transform = cityImage.style.transform;
+      scaleCaseMapMarkers();
     }
 
     if (markerLayer) {
@@ -671,6 +672,31 @@
         }
       });
       caseMarkerLayer.append(marker);
+    });
+  }
+
+  function scaleCaseMapMarkers() {
+    if (!caseMarkerLayer || !imageReady) return;
+    const dimensions=geometry(),width=cityImage.naturalWidth;
+    if(!dimensions||!width)return;
+    const displayFactor=(dimensions.width/width)*scale;
+    const haloRadius=14/Math.max(displayFactor,0.001);
+    const dotRadius=5.2/Math.max(displayFactor,0.001);
+    const offset=haloRadius+6/Math.max(displayFactor,0.001);
+    const countFont=10/Math.max(displayFactor,0.001);
+    caseMarkerLayer.querySelectorAll('.city-map-case-marker').forEach(marker=>{
+      const halo=marker.querySelector('.city-map-case-marker-halo');
+      const dot=marker.querySelector('.city-map-case-marker-dot');
+      if(!halo||!dot)return;
+      const cx=Number(halo.getAttribute('cx')),cy=Number(halo.getAttribute('cy'));
+      halo.setAttribute('r',String(haloRadius));
+      dot.setAttribute('r',String(dotRadius));
+      const count=marker.querySelector('.city-map-case-marker-count');
+      if(count){
+        count.setAttribute('x',String(cx+offset));
+        count.setAttribute('y',String(cy-offset));
+        count.style.fontSize=countFont+'px';
+      }
     });
   }
 
