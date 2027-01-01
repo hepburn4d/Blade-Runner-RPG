@@ -1,4 +1,4 @@
-/* BUILD 0.5.512 — whole-app backup and validated restore. */
+/* BUILD 0.5.513 — present local backup and restore as a standard More page. */
 (() => {
   'use strict';
 
@@ -9,16 +9,15 @@
   const MAX_FILE_BYTES = 25 * 1024 * 1024;
   const MAX_ENTRIES = 2000;
 
-  const dialog = document.createElement('dialog');
-  dialog.className = 'app-backup-dialog lapd-standard-dialog';
-  dialog.setAttribute('aria-labelledby', 'appBackupTitle');
-  dialog.setAttribute('tabindex', '-1');
-  dialog.innerHTML = `
-    <div class="app-backup-frame lapd-standard-shell">
-      <div class="lapd-dialog-header lapd-dialog-header-compact">
-        <button type="button" class="outline-button reference-close lapd-dialog-close" data-backup-close aria-label="Close data backup">×</button>
+  const view = document.getElementById('view-data-backup');
+  const mount = document.getElementById('appBackupMount');
+  if (!view || !mount) return;
+  mount.innerHTML = `
+    <div class="app-backup-frame">
+      <div class="more-page-heading">
+        <span class="data-label">LOCAL STORAGE · DATA MANAGEMENT</span>
+        <h2 id="appBackupTitle">DATA BACKUP &amp; RESTORE</h2>
       </div>
-      <h2 class="lapd-dialog-title" id="appBackupTitle">DATA BACKUP</h2>
       <section class="app-backup-section">
         <span class="data-label">01 / EXPORT CURRENT DATA</span>
         <p>Download a dated JSON file containing characters, cases, campaign records, locations, NPCs, journals, preferences and saved reference bookmarks.</p>
@@ -31,12 +30,11 @@
         <div class="app-backup-validation" id="appBackupValidation" role="status" aria-live="polite">NO BACKUP FILE SELECTED</div>
         <button type="button" class="outline-button app-backup-action app-backup-restore" id="restoreAppBackup" disabled>RESTORE VALIDATED BACKUP</button>
       </section>
+      <p class="app-backup-footnote">BACKUPS STAY ON YOUR DEVICE UNTIL YOU CHOOSE TO SAVE OR MOVE THE FILE.</p>
     </div>`;
-  document.body.append(dialog);
-
-  const validation = dialog.querySelector('#appBackupValidation');
-  const fileInput = dialog.querySelector('#appBackupFile');
-  const restoreButton = dialog.querySelector('#restoreAppBackup');
+  const validation = mount.querySelector('#appBackupValidation');
+  const fileInput = mount.querySelector('#appBackupFile');
+  const restoreButton = mount.querySelector('#restoreAppBackup');
   let pendingBackup = null;
   let pendingFileName = '';
 
@@ -189,24 +187,18 @@
     }
   }
 
-  function openDialog() {
+  function prepareBackupView() {
     pendingBackup = null;
     pendingFileName = '';
     fileInput.value = '';
     restoreButton.disabled = true;
     setValidation('NO BACKUP FILE SELECTED');
-    if (!dialog.open) {
-      dialog.showModal();
-      dialog.focus({preventScroll:true});
-    }
   }
 
-  document.querySelectorAll('[data-open-data-backup]').forEach(button => button.addEventListener('click', openDialog));
-  dialog.querySelector('[data-backup-close]')?.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
+  window.addEventListener('br:view-shown', event => {
+    if (event.detail?.view === 'data-backup') prepareBackupView();
   });
-  dialog.querySelector('#exportAppBackup')?.addEventListener('click', downloadBackup);
+  mount.querySelector('#exportAppBackup')?.addEventListener('click', downloadBackup);
   fileInput.addEventListener('change', () => readBackupFile(fileInput.files?.[0]));
   restoreButton.addEventListener('click', restoreBackup);
 })();
