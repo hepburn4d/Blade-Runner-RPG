@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090d12">
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILE</title>
-  <link rel="stylesheet" href="./styles.css?build=05522">
+  <link rel="stylesheet" href="./styles.css?build=05523">
   <script src="./core.js?build=05478" defer></script>
   <script src="./chase.js?build=05478" defer></script>
   <script src="./character-identity.js?build=05478" defer></script>
@@ -326,15 +326,44 @@
         </form>
       </dialog>
       <dialog class="maximum-dialog currency-dialog" id="currencyDialog" aria-labelledby="currencyDialogTitle" tabindex="-1"><form method="dialog" class="maximum-dialog-form"><h2 id="currencyDialogTitle" tabindex="-1">EDIT PROMOTION POINTS</h2><div class="currency-stepper"><button class="outline-button currency-step" id="decreaseCurrency" type="button" aria-label="Decrease amount">−</button><input id="currencyDialogValue" type="number" min="0" step="1" inputmode="numeric" aria-label="Amount"><button class="outline-button currency-step" id="increaseCurrency" type="button" aria-label="Increase amount">+</button></div><div class="maximum-dialog-actions"><button class="outline-button" value="cancel">CANCEL</button><button class="outline-button" id="saveCurrency" type="button">SAVE</button></div></form></dialog>
-      <div class="app-version">BUILD 0.5.522</div>
+      <div class="app-version">BUILD 0.5.523</div>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
-      <button class="nav-item active" data-view="cases" aria-current="page"><span>⌕</span><small>CASE</small></button>
-      <button class="nav-item" data-view="runner-locations"><span>⌖</span><small>LOCATIONS</small></button>
-      <button class="nav-item" data-view="campaign"><span>▤</span><small>EVENTS</small></button>
-      <button class="nav-item" data-view="runner-more"><span>···</span><small>MORE</small></button>
-      <div class="nav-set player-nav" id="playerNav" hidden><button class="nav-item active" data-view="player-profile" aria-current="page"><span>◉</span><small>PROFILE</small></button><button class="nav-item" data-view="player-story"><span>▤</span><small>REPORT</small></button><button class="nav-item" data-view="player-dice"><span>⚄</span><small>DICE</small></button><button class="nav-item" data-view="player-more"><span>···</span><small>MORE</small></button></div>
+      <button class="nav-item active" data-view="cases" aria-current="page">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M7 19h19l5 6h26v27H7z"/><path d="M7 25h50"/><rect x="20" y="32" width="24" height="13" rx="1"/><path d="M25 36h14M25 41h9"/></svg></span>
+        <small>CASE</small>
+      </button>
+      <button class="nav-item" data-view="runner-locations">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M32 56S16 39 16 25a16 16 0 1 1 32 0C48 39 32 56 32 56Z"/><circle cx="32" cy="25" r="5"/><path d="M6 16h8M50 16h8M6 49h8M50 49h8" class="nav-detail"/></svg></span>
+        <small>LOCATIONS</small>
+      </button>
+      <button class="nav-item" data-view="campaign">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><circle cx="32" cy="36" r="19"/><path d="M26 7h12M32 7v10M45 19l5-5M32 24v12l8 5"/><path d="M13 36h5M46 36h5" class="nav-detail"/></svg></span>
+        <small>EVENTS</small>
+      </button>
+      <button class="nav-item" data-view="runner-more">
+        <span class="nav-icon nav-icon-more" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><circle cx="15" cy="32" r="2.8" class="nav-dot"/><circle cx="32" cy="32" r="2.8" class="nav-dot"/><circle cx="49" cy="32" r="2.8" class="nav-dot"/></svg></span>
+        <small>MORE</small>
+      </button>
+      <div class="nav-set player-nav" id="playerNav" hidden>
+        <button class="nav-item active" data-view="player-profile" aria-current="page">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><circle cx="32" cy="23" r="8"/><path d="M14 53c1.5-10 8-16 18-16s16.5 6 18 16"/><path d="M7 17V8h9M48 8h9v9M7 47v9h9M57 47v9h-9" class="nav-detail"/></svg></span>
+          <small>PROFILE</small>
+        </button>
+        <button class="nav-item" data-view="player-story">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M16 7h23l10 10v40H16z"/><path d="M39 7v11h10M23 28h19M23 35h15"/><circle cx="42" cy="45" r="8"/><path d="M42 40v5l3 2"/></svg></span>
+          <small>REPORT</small>
+        </button>
+        <button class="nav-item" data-view="player-dice">
+          <span class="nav-icon nav-icon-dice" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="m32 5 22 13v28L32 59 10 46V18Z"/><path d="m10 18 22 13 22-13M32 31v28"/><circle cx="32" cy="15" r="2" class="nav-dot"/><circle cx="19" cy="27" r="2" class="nav-dot"/><circle cx="27" cy="34" r="2" class="nav-dot"/><circle cx="19" cy="42" r="2" class="nav-dot"/><circle cx="27" cy="50" r="2" class="nav-dot"/><circle cx="43" cy="25" r="2" class="nav-dot"/><circle cx="43" cy="42" r="2" class="nav-dot"/></svg></span>
+          <small>DICE</small>
+        </button>
+        <button class="nav-item" data-view="player-more">
+          <span class="nav-icon nav-icon-more" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><circle cx="15" cy="32" r="2.8" class="nav-dot"/><circle cx="32" cy="32" r="2.8" class="nav-dot"/><circle cx="49" cy="32" r="2.8" class="nav-dot"/></svg></span>
+          <small>MORE</small>
+        </button>
+      </div>
     </nav>
   </div>
 </body>
