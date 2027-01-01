@@ -1,4 +1,4 @@
-/* BUILD 0.5.442 — case-scoped location identities and Player map context. */
+/* BUILD 0.5.443 — show descriptive case location names throughout Solo and Runner views. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1';
@@ -573,7 +573,7 @@ const filePicker=el('input');filePicker.type='file';filePicker.accept='.json,app
 const c=get(state.active);if(!c)return;const p=el('section','case-detail-panel case-detail-overlay');const close=el('button','case-overlay-close','×');close.type='button';close.setAttribute('aria-label','Close case file');close.title='Close case file';close.addEventListener('click',()=>{state.active=null;state.lastVisit=null;save();render()});p.append(close,el('span','data-label',state.mode==='runner'?'FULL CASE FILE · GAME RUNNER':'LAPD CASE ASSIGNMENT'),el('h2','',c.title),...(state.mode==='solo'?[]:[el('p','case-subtitle',c.subtitle)]));
 if(state.mode==='runner'){
  promptControls(p,c);
- [['BRIEFING',c.brief],['HIDDEN TRUTH',c.truth],['MAIN NPCs',c.npcs],['LOCATIONS',c.locations],['LEADS',c.leads],['FINAL CONFRONTATION',c.final],['AFTERMATH',c.outcomes]].forEach(([k,v])=>block(p,k,v));
+ [['BRIEFING',c.brief],['HIDDEN TRUTH',c.truth],['MAIN NPCs',c.npcs],['LOCATIONS',c.scenes?.length?c.scenes.map(scene=>scene.displayName||scene.name):c.locations],['LEADS',c.leads],['FINAL CONFRONTATION',c.final],['AFTERMATH',c.outcomes]].forEach(([k,v])=>block(p,k,v));
  if(c.caseAudit){block(p,'CASE ARC',c.caseAudit.arc);block(p,'MOTIVES / INDEPENDENT TRUTH',c.caseAudit.motiveWeb);block(p,'WHAT IS NOT CONNECTED',c.caseAudit.independentTruth);block(p,'CAMPAIGN CONNECTIONS',c.caseAudit.campaignLinks||[]);block(p,'DELIBERATE RED HERRINGS',c.caseAudit.deliberateDeadEnds||[])}
  if(c.caseLinks?.length)block(p,'CROSS-CASE LEADS',c.caseLinks.map(x=>x.text+' → '+(get(x.caseId)?.title||x.caseId)));
  renderRunnerSetPieces(p,c);
@@ -728,9 +728,9 @@ function renderInvestigation(p,c,pr){
  const locationHeading=el('div','case-location-heading');locationHeading.append(el('span','data-label','WHERE WOULD YOU LIKE TO GO?'),el('span','case-location-count',discoveredScenes.length+'/'+scenes.length+' LOCATIONS DISCOVERED'));
  const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'runner'}}))});locationHeading.append(mapButton);p.append(locationHeading);
  const nav=el('div','case-scene-choices');
- discoveredScenes.forEach(scene=>{const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i))),riskClass=aware?' risk-known-high':'',b=el('button','case-scene-choice'+(scene.id===pr.activeScene?' active':'')+riskClass);b.type='button';b.append(el('strong','',scene.name),el('small','',scene.short||scene.overview||'Investigation location'));if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));b.addEventListener('click',()=>{if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){pr.pendingEntry=scene.id;pr.pendingComplication=null;pr.selectedApproach=null;state.progress[c.id]=pr;save();render();return}pr.pendingEntry=null;pr.pendingComplication=null;if(pr.selectedApproach?.sceneId!==scene.id)pr.selectedApproach=null;state.progress[c.id]=pr;recordVisit(pr,scene.name)});nav.append(b)});p.append(nav);
+ discoveredScenes.forEach(scene=>{const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i))),riskClass=aware?' risk-known-high':'',b=el('button','case-scene-choice'+(scene.id===pr.activeScene?' active':'')+riskClass);b.type='button';b.append(el('strong','',scene.displayName||scene.name),el('small','',scene.short||scene.overview||'Investigation location'));if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));b.addEventListener('click',()=>{if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){pr.pendingEntry=scene.id;pr.pendingComplication=null;pr.selectedApproach=null;state.progress[c.id]=pr;save();render();return}pr.pendingEntry=null;pr.pendingComplication=null;if(pr.selectedApproach?.sceneId!==scene.id)pr.selectedApproach=null;state.progress[c.id]=pr;recordVisit(pr,scene.name)});nav.append(b)});p.append(nav);
  if(pr.pendingEntry){const target=scenes.find(x=>x.id===pr.pendingEntry);if(target){
-  const gate=el('section','case-entry-gate');gate.append(el('span','data-label','LOCATION APPROACH'),el('h3','',target.name));
+  const gate=el('section','case-entry-gate');gate.append(el('span','data-label','LOCATION APPROACH'),el('h3','',target.displayName||target.name));
   para(gate,target.riskReason||'Choose how the team will reach and enter this location.');
   para(gate,'Choose an approach. The suggested skill is a guide: use the check that best fits the action and the opposition.');
   const approaches=[
@@ -752,7 +752,7 @@ function renderInvestigation(p,c,pr){
  }else{pr.pendingEntry=null;pr.pendingComplication=null}}
 
  const scene=scenes.find(x=>x.id===pr.activeScene)||scenes[0];if(!scene){para(p,'No investigation scenes are available.');return}const activeMap=(c.mapScenes||[]).find(x=>normalizeLocationName(x.location)===normalizeLocationName(scene.mapLocation||scene.name));syncCaseLocation(c,{...scene,purpose:activeMap?.purpose||scene.short||'Investigation location'});
- const panel=el('article','case-active-scene');panel.append(el('span','data-label','ACTIVE SCENE'),el('h3','',scene.name),el('small','case-scene-time','LOCATION VISIT · 1 SHIFT · RECORDED IN THE TIME TRACKER'));if(scene.riskLevel==='high'){const aware=(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i));const risk=el('div','case-risk-notice');risk.append(el('strong','',aware?'KNOWN HIGH RISK':'POTENTIAL HIGH RISK'));para(risk,scene.riskReason);panel.append(risk)}if(pr.entryEvents?.[scene.id]){const event=el('div','case-entry-event');event.append(el('strong','','APPROACH COMPLICATION'));para(event,pr.entryEvents[scene.id]);panel.append(event)}renderSceneCheck(panel,c,scene,pr);renderContactReputation(panel,scene);renderActiveCheckModifiers(panel,scene,pr);para(panel,scene.overview||'Describe the location and invite the player to choose how to proceed.');renderScenePhotoEvidence(panel,c,scene);
+ const panel=el('article','case-active-scene');panel.append(el('span','data-label','ACTIVE SCENE'),el('h3','',scene.displayName||scene.name),el('small','case-scene-time','LOCATION VISIT · 1 SHIFT · RECORDED IN THE TIME TRACKER'));if(scene.riskLevel==='high'){const aware=(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i));const risk=el('div','case-risk-notice');risk.append(el('strong','',aware?'KNOWN HIGH RISK':'POTENTIAL HIGH RISK'));para(risk,scene.riskReason);panel.append(risk)}if(pr.entryEvents?.[scene.id]){const event=el('div','case-entry-event');event.append(el('strong','','APPROACH COMPLICATION'));para(event,pr.entryEvents[scene.id]);panel.append(event)}renderSceneCheck(panel,c,scene,pr);renderContactReputation(panel,scene);renderActiveCheckModifiers(panel,scene,pr);para(panel,scene.overview||'Describe the location and invite the player to choose how to proceed.');renderScenePhotoEvidence(panel,c,scene);
  const map=(c.mapScenes||[]).find(x=>x.location===(scene.mapLocation||scene.name));if(map){const setup=el('section','case-map-setup');setup.append(el('span','data-label','MAP DEPLOYMENT REQUIRED'),el('h4','',map.location+' · '+map.size+' MAP'));para(setup,map.setup);label(setup,'SCENE OBJECTIVES');para(setup,map.objectives);if(map.trigger){label(setup,'POTENTIAL COMPLICATION');para(setup,map.trigger)}panel.append(setup)}
 
  label(panel,'ACTIONS / CHALLENGES');
@@ -771,9 +771,9 @@ function renderInvestigation(p,c,pr){
  const nextScene=scenes.find(item=>item.id===nextId);
  const nextCase=outcome.crossCaseLeads?.[0];
  const cue=el('div','case-outcome-where');
- if(nextScene){cue.append(el('span','','NEXT LOCATION'),el('strong','',nextScene.name));}
+ if(nextScene){cue.append(el('span','','NEXT LOCATION'),el('strong','',nextScene.displayName||nextScene.name));}
  else if(nextCase){cue.append(el('span','','RELATED CASE'),el('strong','',nextCase.title));}
- else{cue.append(el('span','','CURRENT LOCATION'),el('strong','',scene.name));}
+ else{cue.append(el('span','','CURRENT LOCATION'),el('strong','',scene.displayName||scene.name));}
  row.append(cue);
 }else{const controls=el('div','case-challenge-controls');[['strong','STRONG SUCCESS'],['success','SUCCESS'],['failure','FAILURE']].forEach(([result,caption])=>{const btn=el('button','text-button case-result-choice case-result-'+result,caption);btn.type='button';btn.addEventListener('click',()=>resolveChallenge(c,pr,scene,action,result));controls.append(btn)});row.append(controls)}panel.append(row)});
  p.append(panel);renderSceneAssets(panel,c,scene,pr);renderLastChance(p,c,pr,scenes,unlocked);if(conclusionReady(c,pr,scenes,unlocked))renderConclusion(p,c,pr);
