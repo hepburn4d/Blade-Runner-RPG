@@ -326,6 +326,16 @@
   window.addEventListener('citymap:case-context-changed', refreshCaseMapOverlay);
   window.addEventListener('citymap:case-index-changed', refreshCaseMapOverlay);
   window.addEventListener('citymap:open-known-locations',()=>{caseOverlayDismissed=false;refreshCaseMapOverlay();openLocationPanel(true)});
+  window.addEventListener('citymap:locate-anchor',async event=>{
+    const detail=event.detail||{};
+    if(!detail.anchorId)return;
+    try{
+      await loadMapLocationData();
+      const location=(mapLocationData.locations||[]).find(item=>item.id===detail.anchorId)
+        ||(mapLocationData.groups||[]).find(item=>item.id===detail.anchorId);
+      if(location)focusMapLocation({...location,name:detail.title||location.name});
+    }catch(_){}
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       cancelTransition();
