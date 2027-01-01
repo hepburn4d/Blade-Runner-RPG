@@ -1,4 +1,4 @@
-/* BUILD 0.5.539 — separate map display mode from the saved return destination. */
+/* BUILD 0.5.540 — finalise shared City Map navigation and safe return behaviour. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
