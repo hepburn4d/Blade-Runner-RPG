@@ -1,4 +1,4 @@
-/* BUILD 0.5.519 — unify Player core and known-location filters on the City Map. */
+/* BUILD 0.5.520 — stabilise amber case markers and prevent stale target circles. */
 (() => {
   'use strict';
 
@@ -325,6 +325,29 @@
   window.addEventListener('citymap:activate', activateMap);
   window.addEventListener('citymap:case-context-changed', refreshCaseMapOverlay);
   window.addEventListener('citymap:case-index-changed', refreshCaseMapOverlay);
+  window.addEventListener('citymap:locate-case-scene',async event=>{
+    const detail=event.detail||{};
+    if(!detail.caseId||!detail.sceneId)return;
+    try{
+      if(document.documentElement.dataset.mode==='runner'){
+        await loadMapLocationData();
+      }
+      const scene=(caseMapContext?.locations||[]).find(item=>item.caseId===detail.caseId&&item.id===detail.sceneId);
+      const indexScene=(caseMapContext?.locations||[]).find(item=>item.caseId===detail.caseId&&item.id===detail.sceneId)
+        ||(readRunnerCaseMapIndex()?.locations||[]).find(item=>item.caseId===detail.caseId&&item.id===detail.sceneId);
+      const target=scene||indexScene;
+      if(target){
+        const context=caseMapContext;
+        if(!scene&&indexScene){
+          caseMapContext=readRunnerCaseMapIndex();
+          caseMapGroups=groupCaseMapLocations(caseMapContext);
+        }
+        const group=caseMapGroups.find(item=>item.key===String(target.mapPoint?.anchorId||''));
+        if(group)focusCaseMapGroup(group);
+        if(!scene)caseMapContext=context;
+      }
+    }catch(_){}
+  });
   window.addEventListener('citymap:locate-anchor',async event=>{
     const detail=event.detail||{};
     if(!detail.anchorId)return;
@@ -574,6 +597,10 @@
     const nextScope = caseMapContext?.scope || caseMapContext?.caseId || null;
     if (previousScope && previousScope !== nextScope) {
       selectedCaseMapGroupKey = null;
+      selectedMapLocation = null;
+      routeToHeadquarters = false;
+      markerLayer?.replaceChildren();
+      if(routeButton){routeButton.hidden=true;routeButton.textContent='PLAN ROUTE';routeButton.setAttribute('aria-pressed','false');}
       if (locationPanel && locationPanelMode === 'case') closeLocationPanel();
     }
     if (caseContextLabel) {
@@ -597,6 +624,12 @@
     const width = cityImage.naturalWidth;
     const height = cityImage.naturalHeight;
     if (!width || !height) return;
+    const mapGeometry=geometry();
+    const displayFactor=mapGeometry?(mapGeometry.width/width)*scale:scale;
+    const markerRadius=14/Math.max(displayFactor,0.001);
+    const dotRadius=5.2/Math.max(displayFactor,0.001);
+    const countOffset=markerRadius+6/Math.max(displayFactor,0.001);
+    const countFont=10/Math.max(displayFactor,0.001);
     caseMarkerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     caseMarkerLayer.setAttribute('preserveAspectRatio', 'none');
     caseMarkerLayer.replaceChildren();
@@ -611,13 +644,14 @@
         'aria-label': group.scenes.map(scene => scene.displayName).join(', ')
       });
       marker.append(
-        svgNode('circle', { cx, cy, r: Math.max(11, width * 0.003), class: 'city-map-case-marker-halo' }),
-        svgNode('circle', { cx, cy, r: Math.max(5, width * 0.00155), class: 'city-map-case-marker-dot' })
+        svgNode('circle', { cx, cy, r: markerRadius, class: 'city-map-case-marker-halo' }),
+        svgNode('circle', { cx, cy, r: dotRadius, class: 'city-map-case-marker-dot' })
       );
       if (group.scenes.length > 1) {
         const count = svgNode('text', {
-          x: cx + Math.max(11, width * 0.003),
-          y: cy - Math.max(9, width * 0.0024),
+          x: cx + countOffset,
+          y: cy - countOffset,
+          'font-size': countFont,
           class: 'city-map-case-marker-count'
         });
         count.textContent = String(group.scenes.length);
@@ -709,6 +743,12 @@
 
   function focusCaseMapGroup(group) {
     if (!group) return;
+    // Case locations use the amber layer only. Clear any previous generic
+    // cyan location target/route so a stale circle is not left underneath.
+    selectedMapLocation = null;
+    routeToHeadquarters = false;
+    markerLayer?.replaceChildren();
+    if(routeButton){routeButton.hidden=true;routeButton.textContent='PLAN ROUTE';routeButton.setAttribute('aria-pressed','false');}
     selectedCaseMapGroupKey = group.key;
     drawCaseMapPoints();
     showCaseMapPanel(group);
@@ -883,7 +923,7 @@
     if (!locationPanel) return;
     locationPanel.hidden = false;
     locationButton?.setAttribute('aria-expanded', 'true');
-    showMapLocationMessage('LOADING LOCATION INDEX…');
+    showLocationPanelMessage('LOADING LOCATION INDEX…');
     try {
       await loadMapLocationData();
       if (locationPanel.hidden) return;
