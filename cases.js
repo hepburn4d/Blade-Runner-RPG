@@ -1,4 +1,4 @@
-/* BUILD 0.5.454 — finalise case graph with prerequisite and discovered cross-case links. */
+/* BUILD 0.5.455 — isolate Solo Case Files to Player mode; Game Runner stays full-detail only. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1',RUNNER_MAP_INDEX_KEY='br-runner-case-map-index-v1';
@@ -8,6 +8,9 @@ if(!Array.isArray(state.unlocked))state.unlocked=['silent-witness','ghosts-machi
 if(!Array.isArray(state.completed))state.completed=[];
 if(!Array.isArray(state.runnerClosed))state.runnerClosed=[];
 if(!Array.isArray(state.coldCases))state.coldCases=[];
+// The application mode is authoritative: Game Runner gets full case files;
+// Player mode gets only the Solo investigation view.
+state.mode=document.documentElement.dataset.mode==='player'?'solo':'runner';
 let cases=[],generator={},cards={},papers=[],campaign={},photoEvidence=[],resourceCatalog=[];
 const save=()=>BRStorage.setJSON(K,state);
 const el=(t,c,s)=>{const n=document.createElement(t);if(c)n.className=c;if(s!==undefined)n.textContent=s;return n},get=id=>cases.find(x=>x.id===id);
@@ -494,7 +497,7 @@ function closeSoloCase(p,c,pr){
  }
 }
 function closeCase(p,c,pr){if(state.mode==='solo'){closeSoloCase(p,c,pr);return}if(state.coldCases.includes(c.id)){const cold=el('div','case-assessment-result assessment-failed');cold.append(el('strong','','COLD CASE · UNRESOLVED'),el('p','','This investigation was suspended without establishing the case. Evidence and progress have been retained.'));p.append(cold);const reopen=el('button','outline-button','REOPEN INVESTIGATION');reopen.type='button';reopen.addEventListener('click',()=>{state.coldCases=state.coldCases.filter(id=>id!==c.id);save();render()});p.append(reopen);return}const criteria=[['means','MEANS','Did the suspect have the ability and resources to commit the crime?'],['opportunity','OPPORTUNITY','Did the suspect have the chance to commit the crime?'],['motive','MOTIVE','Did the suspect have a reason to commit the crime?'],['intent','INTENT','Was the suspect in a sound state of mind?']];if(state.completed.includes(c.id)){const success=pr.caseOutcome==='success';const result=el('div','case-assessment-result '+(success?'assessment-success':'assessment-failed'));result.append(el('strong','',success?'CASE CLOSED · SUCCESS':'CASE CLOSED · FAILED'),el('p','',success?'All four burden-of-proof elements were supported by the investigation.':'One or more burden-of-proof elements were not established.'));p.append(result);return}label(p,'CASE ASSESSMENT');para(p,'Assess the evidence against each element. A case is successful only when all four are supported.');pr.assessment=pr.assessment||{};const panel=el('div','case-assessment-panel');criteria.forEach(([key,title,desc])=>{const row=el('div','case-assessment-row');row.append(el('strong','',title),el('p','',desc));const choice=el('select','case-assessment-select');choice.setAttribute('aria-label',title+' assessment');[['','NOT ASSESSED'],['supported','SUPPORTED BY EVIDENCE'],['unestablished','NOT ESTABLISHED']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;choice.append(o)});choice.value=pr.assessment[key]||'';choice.addEventListener('change',()=>{pr.assessment[key]=choice.value||null;state.progress[c.id]=pr;save();const ready=criteria.every(([k])=>!!pr.assessment[k]);done.disabled=!ready});row.append(choice);panel.append(row)});p.append(panel);const done=el('button','outline-button case-close-assessment','CLOSE CASE · RECORD ASSESSMENT');done.type='button';done.disabled=!criteria.every(([k])=>!!pr.assessment[k]);done.addEventListener('click',()=>{const success=criteria.every(([k])=>pr.assessment[k]==='supported');pr.caseOutcome=success?'success':'failed';pr.closedAt=new Date().toISOString();state.progress[c.id]=pr;state.completed.push(c.id);if(c.next)unlock(c.next);(c.discoveries||[]).forEach(d=>{if(pr.found.includes(d.clueIndex))unlock(d.caseId)});save();render()});p.append(done);const coldBtn=el('button','outline-button case-cold-button','LEAVE CASE UNRESOLVED · COLD CASE');coldBtn.type='button';coldBtn.addEventListener('click',()=>{if(!confirm('Suspend this investigation as a COLD CASE? Your progress and evidence will be preserved.'))return;state.coldCases=[...new Set([...state.coldCases,c.id])];state.progress[c.id]=pr;save();render()});p.append(coldBtn);}
-function render(){document.body.classList.toggle('case-file-open',!!state.active);if(state.mode==='solo'&&state.active)state.mapCaseId=state.active;refreshCaseMapContext();if(state.mode==='solo'&&!state.active)maybeIssueChiefBriefing();const preservedScrollY=window.scrollY,preservedOverlayScroll=host.querySelector('.case-detail-overlay')?.scrollTop||0;host.replaceChildren();const mode=el('div','case-mode-switch');[['runner','GAME RUNNER'],['solo','SOLO MODE']].forEach(([v,t])=>{const b=el('button',state.mode===v?'active':'',t);b.type='button';b.setAttribute('aria-pressed',String(state.mode===v));b.addEventListener('click',()=>{if(state.mode!==v)state.lastVisit=null;state.mode=v;if(v!=='solo'){state.mapCaseId=null;clearCaseMapContext()}else if(state.active)state.mapCaseId=state.active;if(state.active&&!isUnlocked(get(state.active)||{}))state.active=null;save();render()});mode.append(b)});host.append(mode);
+function render(){document.body.classList.toggle('case-file-open',!!state.active);if(state.mode==='solo'&&state.active)state.mapCaseId=state.active;refreshCaseMapContext();if(state.mode==='solo'&&!state.active)maybeIssueChiefBriefing();const preservedScrollY=window.scrollY,preservedOverlayScroll=host.querySelector('.case-detail-overlay')?.scrollTop||0;host.replaceChildren();const playerExperience=document.documentElement.dataset.mode==='player';state.mode=playerExperience?'solo':'runner';const mode=el('div','case-mode-switch');mode.append(el('span','data-label',playerExperience?'SOLO CASE FILES · PLAYER ACCESS':'GAME RUNNER · COMPLETE CASE DATABASE'));if(playerExperience){const back=el('button','outline-button case-back-to-more','BACK TO MORE');back.type='button';back.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('br:navigate-view',{detail:{view:'player-more'}})));mode.append(back)}host.append(mode);
 const caseCountTotal=state.mode==='solo'&&campaign.finalCaseId&&campaignProgress().stage===0?Math.max(0,cases.length-1):cases.length;
 const top=el('div','case-workspace-top');top.append(el('span','data-label',state.mode==='runner'?'CASE MANAGEMENT':'SOLO INVESTIGATION'),el('span','case-count',state.mode==='runner'?cases.length+' CASE FILES':availableIds().length+' / '+caseCountTotal+' FILES AVAILABLE'));host.append(top);
 
@@ -1045,6 +1048,15 @@ function buildInvestigationGraph(c,pr={},runnerMode=false){
  nodes.misdirection=runnerMode?(c.graph?.misdirectionClueIndices||[]).filter(index=>index>=0&&index<clues.length).map(index=>({index,title:Array.isArray(clues[index])?clues[index][0]:clues[index].title,note:c.graph?.misdirectionNotes?.[index]||''})):[];
  return {nodes,edges,runnerMode,visibleSceneIds:new Set(locations.map(x=>x.id)),found,unlocked,visited};
 }
+window.addEventListener('br:case-workspace-mode',event=>{
+ const next=event.detail?.mode==='solo'?'solo':'runner';
+ if(next===state.mode)return;
+ state.mode=next;state.active=null;state.lastVisit=null;
+ if(next==='runner'){state.mapCaseId=null;clearCaseMapContext();}
+ else if(state.mapCaseId)state.mapCaseId=null;
+ save();
+ render();
+});
 function renderInvestigationGraph(parent,c,pr={},runnerMode=false){
  const graph=buildInvestigationGraph(c,pr,runnerMode),nodes=graph.nodes,edges=graph.edges;
  const visibleCount=Object.values(nodes).reduce((sum,items)=>sum+items.length,0);
@@ -1488,7 +1500,7 @@ function maybeIssueChiefBriefing(){
 window.addEventListener('br:case-map-open-scene',event=>{
  const detail=event.detail||{},c=get(detail.caseId),scene=c?.scenes?.find(item=>item.id===detail.sceneId);
  if(!c||!scene)return;
- state.mode='solo';state.active=c.id;state.mapCaseId=c.id;
+ state.mode=document.documentElement.dataset.mode==='player'?'solo':'runner';state.active=c.id;state.mapCaseId=state.mode==='solo'?c.id:null;
  const pr=state.progress[c.id]||(state.progress[c.id]={found:[],visited:[],sceneResults:{}});
  const unlocked=pr.unlockedScenes||(pr.unlockedScenes=(c.initialSceneIds||[]));
  if(!unlocked.includes(scene.id))return;
