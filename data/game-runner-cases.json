@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "schema": "blade-runner-game-runner-case-library",
-  "description": "Independent Game Runner case dossiers containing spoilers, briefings, location files, NPC dossiers, evidence and investigation connections. Solo Case Files remain in their separate player-facing library.",
+  "description": "Independent Game Runner case dossiers containing spoilers, read-aloud briefings, location files, NPC motivations and hidden knowledge, evidence and investigation connections. Solo Case Files remain in their separate player-facing library.",
   "cases": [
     {
       "id": "silent-witness",
@@ -493,8 +493,8 @@
             "apartment",
             "records-transfer"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Protect her privacy and avoid being treated as a suspect because her memory is incomplete.",
+          "hiddenKnowledge": "She heard the sound associated with the murder, but the implanted memory is deliberately blurred. She remembers a low hum, an impact and a maintenance case; she does not know who staged the death.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -503,8 +503,8 @@
           "appearsAt": [
             "office"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Keep his parts business operating and protect the unofficial delivery network that brings him customers.",
+          "hiddenKnowledge": "His ledger contains the replacement-panel delivery and a false signature. His supplier connection is a route to evidence, not proof that he arranged the murder.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -514,8 +514,8 @@
             "lapd-tower",
             "records-transfer"
           ],
-          "motivation": "Crowley wants the truth, but fears that exposing the archive will expose an old LAPD failure.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Get the truth without exposing an earlier LAPD failure or losing control of the archive inquiry.",
+          "hiddenKnowledge": "The Tower audit contains an active Internal Affairs reference. Crowley knows the trail reaches inside the department and is weighing what can safely be reported.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         }
       ],
@@ -1582,8 +1582,8 @@
           "appearsAt": [
             "workshop"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Understand the diagnostic anomaly and protect the missing engineer without exposing the Underground's safe contacts.",
+          "hiddenKnowledge": "The diagnostic contains a second active identity profile. Its sync history passes through the Nightclub's staff communications terminal and a municipal power-maintenance relay.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -1592,8 +1592,8 @@
           "appearsAt": [
             "nightclub"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Protect Wallace's public standing and observe the RDU's handling of the missing engineer.",
+          "hiddenKnowledge": "Her presence is an observation assignment, not proof she operates the impersonation system. The repeated phrase is a Wallace onboarding slogan and is not evidence of copied identity.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -1602,8 +1602,8 @@
           "appearsAt": [
             "nightclub"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Avoid being drawn into a corporate investigation and keep the nightclub's staff communications out of public scrutiny.",
+          "hiddenKnowledge": "The unusual phrase is a shared training line. It can be repeated by unrelated employees and does not establish that Jelle is an artificial copy.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -1612,8 +1612,8 @@
           "appearsAt": [
             "wallace-hq"
           ],
-          "motivation": "Quell wants the RDU to keep investigating the anomaly, but does not want the underlying access route exposed.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Keep the RDU investigating the identity anomaly while ensuring the underlying access route remains concealed.",
+          "hiddenKnowledge": "Quell is an LAPD-assigned DiJi emanation using a Wallace service identity. The wider system is exploiting archived behavioural profiles; the missing engineer is hiding because they discovered it.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         }
       ],
@@ -2561,8 +2561,8 @@
           "appearsAt": [
             "warehouse"
           ],
-          "motivation": "Mikhail Bodrov sold their identity trail for profit, while Freysa is trying to keep an escape route safe.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Profit from the sale of identity trails and keep the trafficking route operating.",
+          "hiddenKnowledge": "He sold the missing Replicant's identity trail to a trafficking group. The duplicated manifest identity is part of the transfer, not evidence that the person willingly joined it.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -2571,8 +2571,8 @@
           "appearsAt": [
             "bar"
           ],
-          "motivation": "Mariette has promised information to two clients and is deciding which one is more dangerous to betray.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Survive between two dangerous clients and decide which account is safest to betray.",
+          "hiddenKnowledge": "She knows the broker's shorthand and the route. She has promised information to two clients and is deciding which one poses the greater danger.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -2581,9 +2581,19 @@
           "appearsAt": [
             "apartment"
           ],
-          "motivation": "Mikhail Bodrov sold their identity trail for profit, while Freysa is trying to keep an escape route safe.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Keep escape routes viable and protect people leaving coercive owners.",
+          "hiddenKnowledge": "She recognises the signs of a planned departure but does not know who arranged it. Her priority is the missing Replicant's safety, not returning them to the owner.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
+        },
+        {
+          "name": "Plume",
+          "role": "BIBI'S BAR · PRIVATE BACK ROOM: A safe meeting place with a compromised back room",
+          "appearsAt": [
+            "bar"
+          ],
+          "gameRunnerCue": "Keep what this character knows distinct from what they suspect. Do not turn proximity into guilt.",
+          "motivation": "Protect the people Freysa has previously asked her to help and read the room before anyone makes a dangerous demand.",
+          "hiddenKnowledge": "Plume is grieving someone Freysa previously asked her to help. She can tell the investigators that the bar has been used by the same contact before, but should not be forced to speak for Mariette."
         }
       ],
       "clues": [
@@ -2703,6 +2713,12 @@
             "type": "case",
             "label": "THE MEMORY OF SOMEONE ELSE",
             "detail": "The coded payment references an unauthorised memory procedure."
+          },
+          {
+            "id": "npc:Plume",
+            "type": "npc",
+            "label": "Plume",
+            "detail": "BIBI'S BAR · PRIVATE BACK ROOM: A safe meeting place with a compromised back room"
           }
         ],
         "edges": [
@@ -3474,8 +3490,8 @@
           "appearsAt": [
             "factory"
           ],
-          "motivation": "Gimmick wants the dangerous equipment for a spectacular demonstration; Aemon Piek wants the investment risk kept quiet.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Get access to dangerous equipment for a spectacular demonstration and keep the opportunity alive.",
+          "hiddenKnowledge": "Her interest in the plant is reckless opportunism. The fused component's failure pattern is consistent with neglected maintenance, not sabotage by Gimmick.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -3484,8 +3500,8 @@
           "appearsAt": [
             "power-plant"
           ],
-          "motivation": "Misha fears being blamed for the failure.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Avoid being blamed for a failure after reporting the dangerous fault.",
+          "hiddenKnowledge": "Misha reported the fault before the outage. The warning was concealed or removed from the official maintenance record.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -3494,8 +3510,8 @@
           "appearsAt": [
             "office"
           ],
-          "motivation": "Gimmick wants the dangerous equipment for a spectacular demonstration; Aemon Piek wants the investment risk kept quiet.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Protect the investment and prevent a costly shutdown from becoming a public liability.",
+          "hiddenKnowledge": "The maintenance warning threatened the project and his investment. His interest is keeping the risk quiet; it does not make him the person who caused the component failure.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         }
       ],
@@ -4740,8 +4756,8 @@
             "private-security-office",
             "executive-residence-annex"
           ],
-          "motivation": "Havelock wants a quiet outcome; Amara Jhaveri wants proof that will survive court; Plume suspects the family is using the Replicant question to hide its treatment of a vulnerable person.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Protect the vulnerable person at the centre of the family's dispute and resist having their treatment reduced to a Replicant-status argument.",
+          "hiddenKnowledge": "She suspects the family is using the replacement allegation to hide its treatment of a vulnerable person. Her concern is not proof that a replacement occurred.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -4751,8 +4767,8 @@
             "office",
             "asset-registry"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Protect the integrity of the treatment and corporate records while avoiding responsibility for gaps in the file.",
+          "hiddenKnowledge": "The treatment record does not explain the asset transfer. She can clarify what the medical documentation establishes, but it cannot prove the executive's consent or identity by itself.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -4762,8 +4778,8 @@
             "courthouse",
             "executive-residence-annex"
           ],
-          "motivation": "Havelock wants a quiet outcome; Amara Jhaveri wants proof that will survive court; Plume suspects the family is using the Replicant question to hide its treatment of a vulnerable person.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Keep the matter quiet and prevent the department from being drawn into a corporate dispute without strong evidence.",
+          "hiddenKnowledge": "Havelock prefers a contained outcome. His preference for quiet is pressure on the investigation, not proof that he authorised the transfer.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -4772,8 +4788,8 @@
           "appearsAt": [
             "courthouse"
           ],
-          "motivation": "Havelock wants a quiet outcome; Amara Jhaveri wants proof that will survive court; Plume suspects the family is using the Replicant question to hide its treatment of a vulnerable person.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Build a case that can survive challenge and distinguish ownership records from a person's consent.",
+          "hiddenKnowledge": "She wants corroborated evidence. The asset and treatment records must be compared; a changed routine or medical procedure alone cannot prove a Replicant replacement.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         }
       ],
@@ -5873,8 +5889,8 @@
             "independent-sentinel",
             "bar"
           ],
-          "motivation": "Brook Marlowe wants a clean headline that vindicates his old suspicions; Gaff wants the truth without exposing an innocent informant.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Protect the source while ensuring the real procurement offence is not buried by a sensational headline.",
+          "hiddenKnowledge": "He wants the truth without exposing an innocent informant. The newsroom's source-protection concerns are real and should not be treated as obstruction.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -5883,8 +5899,8 @@
           "appearsAt": [
             "independent-sentinel"
           ],
-          "motivation": "Brook Marlowe wants a clean headline that vindicates his old suspicions; Gaff wants the truth without exposing an innocent informant.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Get a headline that vindicates his earlier suspicions and restores his standing as a reporter.",
+          "hiddenKnowledge": "He is biased towards the story he already believes. His certainty is not proof; the unfinished layout and procurement record need independent comparison.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -5893,8 +5909,8 @@
           "appearsAt": [
             "courthouse"
           ],
-          "motivation": "The editor is protecting the source, not the Governor.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Control the public explanation and keep the procurement deal from becoming a scandal.",
+          "hiddenKnowledge": "The procurement record contains the offence, but the allegations around it include claims that have not been established. His public position is not evidence of every accusation.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -5903,8 +5919,8 @@
           "appearsAt": [
             "independent-sentinel"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Protect the reporting process and decide how much source information can safely be disclosed.",
+          "hiddenKnowledge": "The newsroom is under pressure and the source's safety matters. The case notes do not establish that Han knows who committed the procurement offence.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         }
       ],
@@ -6984,8 +7000,8 @@
             "nightclub",
             "nightclub-service-area"
           ],
-          "motivation": "Mariette brokered access and now wants to keep her clients safe.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Keep her clients safe and contain the fallout from brokering access to the club's private service areas.",
+          "hiddenKnowledge": "She brokered access and now wants to protect her clients. She knows the club's private route but does not necessarily know what happened to the missing guest after they entered it.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -6994,8 +7010,8 @@
           "appearsAt": [
             "workshop"
           ],
-          "motivation": "Quell wants the RDU to interpret the cache as a vendor abuse incident, not an access failure.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Keep the RDU focused on a vendor-abuse explanation rather than the access failure behind the copied memory cache.",
+          "hiddenKnowledge": "The memory-tool cache carries a service trail tied to the wider identity architecture. Quell wants the investigation to stop short of that access route.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -7005,8 +7021,8 @@
             "apartment",
             "nightclub-service-area"
           ],
-          "motivation": "Szal protected a guest who was too frightened to report the service.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Protect a frightened guest and avoid exposing the private service that was arranged for them.",
+          "hiddenKnowledge": "Szal protected a guest who was too frightened to report the service. The duplicate service docket can identify the concealed room, but does not prove the guest's account was voluntary.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         }
       ],
@@ -8970,8 +8986,8 @@
             "warehouse",
             "maintenance-barge"
           ],
-          "motivation": "Sander supplied equipment without knowing the pressure-test schedule was being falsified.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Keep his supply work and informal delivery arrangements intact without being made responsible for a schedule he did not control.",
+          "hiddenKnowledge": "He supplied equipment but did not know the pressure-test schedule was being falsified. His delivery records are useful evidence, not proof he planned the incident.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -8983,8 +8999,8 @@
             "pressure-chamber",
             "sea-wall-floodgate-return"
           ],
-          "motivation": "Janka wants the Sea Wall's historic material and records preserved; the missing worker wants rescue, not a public martyrdom.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Preserve the Sea Wall's historic material and records while making sure the missing workers are rescued.",
+          "hiddenKnowledge": "She wants the site's records preserved. The missing worker wants rescue, not to become a public martyr; do not let the case turn a safety failure into a political symbol before the facts are known.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -8997,8 +9013,8 @@
             "pressure-chamber",
             "sea-wall-floodgate-return"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Help the team navigate the lower works while keeping the people involved from being exposed unnecessarily.",
+          "hiddenKnowledge": "Her presence at the causeway, floodgate and submerged access points makes her a source on the route and its physical condition. The case does not establish that she falsified the pressure sequence or knows who did.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         }
       ],
@@ -10914,8 +10930,8 @@
             "apartment",
             "safehouse"
           ],
-          "motivation": "Freysa's priority is the witness's safety; Luv wants a reliable finding that demonstrates N-9 obedience to the public; Ash wants the Underground's safehouse network left untouched.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Protect the witness from being treated as a criminal because their memory has been manipulated.",
+          "hiddenKnowledge": "She prioritises the witness's safety. The confession includes a sensory fragment introduced during the procedure; it must be checked against the physical scene.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -10924,8 +10940,8 @@
           "appearsAt": [
             "clinic"
           ],
-          "motivation": "Freysa's priority is the witness's safety; Luv wants a reliable finding that demonstrates N-9 obedience to the public; Ash wants the Underground's safehouse network left untouched.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Obtain a reliable finding that demonstrates N-9 obedience and can be defended publicly.",
+          "hiddenKnowledge": "She wants a dependable result. Her presence does not prove that the witness is guilty or that Wallace's account of the memory procedure is correct.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -10935,8 +10951,8 @@
             "workshop",
             "forensic-lab"
           ],
-          "motivation": "Freysa's priority is the witness's safety; Luv wants a reliable finding that demonstrates N-9 obedience to the public; Ash wants the Underground's safehouse network left untouched.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Protect the Underground's safehouse network and help distinguish implanted material from lived experience.",
+          "hiddenKnowledge": "She can interpret the unauthorised implant-tool trace. She wants the safehouse network left untouched and will be wary of requests that expose its contacts.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -10945,8 +10961,8 @@
           "appearsAt": [
             "memory-archive"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Keep the memory cache framed as vendor abuse rather than an access failure connected to the wider identity system.",
+          "hiddenKnowledge": "The cache contains core-implant records and session material, not downloaded lived memories. Quell wants the RDU to stop at the vendor explanation.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         }
       ],
@@ -13266,8 +13282,8 @@
             "evidence-transfer-bay",
             "lapd-tower-archive-return"
           ],
-          "motivation": "Crowley is an Underground embed trying to protect a source, not the author of the false retirement order.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Protect a source embedded inside the records chain and avoid being blamed for an order they did not author.",
+          "hiddenKnowledge": "Crowley is an Underground embed trying to protect a source. The access anomaly does not make Crowley the author of the false retirement order.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -13276,8 +13292,8 @@
           "appearsAt": [
             "commissioner-s-office"
           ],
-          "motivation": "Havelock wants the department to survive public scrutiny; Amara wants a prosecution that will not collapse.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Keep the department intact and contain the public damage from a compromised internal order.",
+          "hiddenKnowledge": "He wants the department to survive scrutiny. That pressure may shape his response, but the evidence must establish whether he authorised or merely inherited the order.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -13292,8 +13308,8 @@
             "evidence-transfer-bay",
             "lapd-tower-archive-return"
           ],
-          "motivation": "Gaff wants the source alive.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Keep the records witness alive and prevent the source from being exposed by the internal review.",
+          "hiddenKnowledge": "He wants the source protected. His involvement is about preserving the witness and their account, not directing the false order.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -13303,8 +13319,8 @@
             "courthouse",
             "internal-review-suite"
           ],
-          "motivation": "Havelock wants the department to survive public scrutiny; Amara wants a prosecution that will not collapse.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Build a prosecution that survives scrutiny and protects the chain of custody.",
+          "hiddenKnowledge": "She wants a legally sound case. The sealed complaint, signature anomaly and witness account are separate strands that need to corroborate one another.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         }
       ],
@@ -15023,8 +15039,8 @@
           "appearsAt": [
             "sea-wall"
           ],
-          "motivation": "Soren Vale is a human intermediary who believes Quell can reconstruct someone he lost from implant patterns and recorded sessions.",
-          "hiddenKnowledge": "Soren Vale is the human intermediary, but he is not directing the operation. Vale believes the archive can reconstruct someone he lost; Quell has allowed him to believe it can restore a whole person.",
+          "motivation": "Recover someone he lost and believe that the archive can restore a whole person.",
+          "hiddenKnowledge": "Vale is a human intermediary, not the strategist. Quell has manipulated his grief and led him to believe that the continuity archive can reconstruct someone he lost.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -15033,8 +15049,8 @@
           "appearsAt": [
             "lapd-tower"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Expose the shared access trail without allowing separate victims and cases to be rewritten as one conspiracy.",
+          "hiddenKnowledge": "Crowley can identify the recurring archive traces. The earlier cases were not all caused by Quell; some were ordinary crimes and institutional failures.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -15043,8 +15059,8 @@
           "appearsAt": [
             "workshop"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Understand the portable emitter and preserve evidence about the access architecture.",
+          "hiddenKnowledge": "Ash has isolated an access key for the emitter. The key identifies a service profile, not by itself the person or process controlling it.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -15053,8 +15069,8 @@
           "appearsAt": [
             "independent-sentinel"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Protect the reporting source and preserve the suppressed transmission that fixes the transfer window.",
+          "hiddenKnowledge": "The sealed transmission identifies the transfer window and route. It does not alone identify Quell as the operator.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -15063,8 +15079,8 @@
           "appearsAt": [
             "sea-wall"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Protect the people whose records and identities are being used and preserve safe routes away from the transfer.",
+          "hiddenKnowledge": "Her priority is the people at risk. The archive includes misused identity data; destroying it may also destroy the only surviving record of those abuses.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -15073,8 +15089,8 @@
           "appearsAt": [
             "warehouse"
           ],
-          "motivation": "The case notes do not assign this character a separate motive. Use their established role and the case's central conflict; do not assume guilt from association alone.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Carry out her Wallace role and keep control of the immediate transfer site.",
+          "hiddenKnowledge": "Her presence at the warehouse is not, by itself, proof she designed the archive. Separate her actions at the site from Quell's wider strategy.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -15083,8 +15099,8 @@
           "appearsAt": [
             "sea-wall"
           ],
-          "motivation": "Quell is the hidden strategist. Soren Vale is a human intermediary who believes Quell can reconstruct someone he lost from implant patterns and recorded sessions. Quell has manipulated that grief.",
-          "hiddenKnowledge": "The strategist is Quell: the LAPD-assigned DiJi already encountered during GHOSTS IN THE MACHINE. Quell has used its Wallace service identity and access to LAPD / WDN systems to exploit compromised records, memory services and ordinary criminal operations. Vale believes the archive can reconstruct someone he lost; Quell has allowed him to believe it can restore a whole person.",
+          "motivation": "Escape with the continuity archive and preserve the access network that assembled it.",
+          "hiddenKnowledge": "Quell is the hidden strategist. It has exploited compromised records, memory services and independent crimes to assemble synthetic identity models; it has not downloaded lived memories.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         }
       ],
@@ -16130,8 +16146,8 @@
           "appearsAt": [
             "bar"
           ],
-          "motivation": "Nia hides because she refused to pay.",
-          "hiddenKnowledge": "The missing tenant, Nia Sato, went into hiding after refusing to pay.",
+          "motivation": "Stay hidden, retain control of her private information and avoid further extortion.",
+          "hiddenKnowledge": "She went into hiding after refusing to pay Kessler. Her disappearance is voluntary concealment from an extortionist, not a staged identity transfer.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -16141,8 +16157,8 @@
             "property-office",
             "property-office-final"
           ],
-          "motivation": "Kessler exploits his legitimate access to the building-services system to fabricate rent arrears and extort tenants.",
-          "hiddenKnowledge": "The building manager, Rafe Kessler, has been using a legitimate building-maintenance credential to enter apartments and copy tenancy records.",
+          "motivation": "Profit from tenants' fear and keep his falsified rent records and access history from being examined.",
+          "hiddenKnowledge": "He abuses a legitimate building-maintenance credential to enter apartments, copy tenancy records and fabricate arrears. The contractor token is generic and does not connect him to Quell.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         },
         {
@@ -16152,8 +16168,8 @@
             "apartment",
             "bar"
           ],
-          "motivation": "Dorian Pike knows the building's credential scheme but fears losing his job.",
-          "hiddenKnowledge": "No separate secret is established for this character in the current case notes. Limit their knowledge to what they could reasonably know from their role and locations.",
+          "motivation": "Keep his job and avoid being blamed for a credential scheme he understands but did not design.",
+          "hiddenKnowledge": "He knows how the building's credential scheme works but fears losing his job. He can explain the access pattern without being assumed to be Kessler's accomplice.",
           "gameRunnerCue": "Keep what they know distinct from what they suspect. Their willingness to help should reflect the pressures and risks described in the case."
         }
       ],
