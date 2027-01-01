@@ -9260,3 +9260,23 @@ body.br-dialog-scroll-locked{
 
 /* BUILD 0.5.556 — remove redundant Game Runner case database kicker and divider. */
 #caseWorkspace>.case-mode-switch:has(>span.data-label:empty){display:none!important}
+
+
+/* BUILD 0.5.558 — compact restore control for hidden case map markers. */
+.city-map-case-context-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:30px;
+  padding:5px 10px;
+  border:1px solid rgba(255,164,74,.62);
+  border-radius:2px;
+  background:rgba(36,23,12,.88);
+  color:#ffc078;
+  font:600 10px/1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.city-map-case-context-toggle[hidden]{display:none!important}
+.city-map-case-context-toggle:focus-visible{outline:1px solid #ffc078;outline-offset:2px}
