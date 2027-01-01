@@ -1,4 +1,4 @@
-/* BUILD 0.5.497 — map location finder release. */
+/* BUILD 0.5.532 — Player map routing from Solo case files. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -258,23 +258,43 @@
 
   // Return to the exact Game Runner or Player section that opened the city map.
   let mapReturnView='player-more';
-  function openCityMapFrom(returnView){
+  let mapReturnMode='player';
+  function openCityMapFrom(returnView,returnMode=mode){
     mapReturnView=returnView;
+    mapReturnMode=returnMode;
     // Reveal the map first so its stage has real dimensions before image sizing
     // and pointer geometry are calculated. The map module owns its loading lifecycle.
     showView('player-city-map');
   }
   document.getElementById('openRunnerCityMap')?.addEventListener('click',()=>{
-    openCityMapFrom('runner-more');
+    openCityMapFrom('runner-more','runner');
   });
-  document.getElementById('closeCityMap')?.addEventListener('click',()=>showView(mapReturnView));
+  document.getElementById('closeCityMap')?.addEventListener('click',()=>{
+    if(mapReturnMode!==mode)setMode(mapReturnMode);
+    showView(mapReturnView);
+  });
+  window.addEventListener('br:open-player-city-map',event=>{
+    const detail=event.detail||{};
+    const activeView=views.find(view=>view.classList.contains('active'));
+    const returnMode=detail.returnMode||mode;
+    const returnView=detail.returnView||activeView?.id.replace(/^view-/,'')||(returnMode==='runner'?'cases':'player-more');
+    if(mode!=='player')setMode('player');
+    openCityMapFrom(returnView,returnMode);
+  });
+  window.addEventListener('br:open-case-scene',event=>{
+    const detail=event.detail||{};
+    if(!detail.caseId||!detail.sceneId)return;
+    if(mode!=='runner')setMode('runner');
+    showView('cases');
+    window.dispatchEvent(new CustomEvent('br:case-map-open-scene',{detail}));
+  });
 
   document.querySelectorAll('[data-go]').forEach(item => item.addEventListener('click', () => {
     const destination=item.dataset.go;
     if(destination==='player-city-map'){
       const activeView=views.find(view=>view.classList.contains('active'));
       const returnView=activeView?.id.replace(/^view-/,'')||(mode==='player'?'player-more':'runner-more');
-      openCityMapFrom(returnView);
+      openCityMapFrom(returnView,mode);
       return;
     }
     showView(destination);
