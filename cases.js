@@ -547,9 +547,7 @@ function renderSoloEvidence(parent,c,pr){
 }
 function renderSoloCitizens(parent,c,pr){
  const known=soloKnownCitizens(c,pr),records=read(NK);
- parent.append(el('span','data-label','CITIZEN REGISTER · IDENTIFIED CONTACTS'));
- parent.append(el('h3','case-folder-section-title','People connected to the case'));
- para(parent,'This register only includes people encountered at locations you have visited. Unidentified or undiscovered contacts are not displayed.');
+
  if(!known.length){
   const empty=el('section','case-folder-empty');empty.append(el('strong','','NO CITIZENS IDENTIFIED'),el('p','','People become part of this register when you encounter them during the investigation.'));parent.append(empty);return;
  }
@@ -574,9 +572,8 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  if(!validTabs.includes(pr.activeFolderTab))pr.activeFolderTab='brief';
  const shell=el('section','case-folder-shell');
  const folderHead=el('div','case-folder-heading'),headCopy=el('div','case-folder-heading-copy');
- headCopy.append(el('span','data-label','RDU · INVESTIGATION DOSSIER'),el('strong','case-folder-heading-title',c.title));
- const status=state.coldCases.includes(c.id)?'COLD CASE':state.completed.includes(c.id)?'CASE SUBMITTED':'ACTIVE INVESTIGATION';
- folderHead.append(headCopy,el('span','case-folder-status '+(state.coldCases.includes(c.id)?'is-cold':state.completed.includes(c.id)?'is-closed':''),status));
+ headCopy.append(el('strong','case-folder-heading-title',c.title));
+ folderHead.append(headCopy);
  shell.append(folderHead);
  const tabs=el('nav','case-folder-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Case folder sections');
  const tabCounts={locations:String(unlocked.length).padStart(2,'0'),evidence:String(foundCount).padStart(2,'0'),citizens:String(known.length).padStart(2,'0'),department:String(requests.length).padStart(2,'0'),finding:ready?'READY':''};
@@ -597,13 +594,11 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
   body.append(el('h3','case-folder-cover-title',c.title));
   para(body,c.brief||'No assignment briefing has been recorded.');
   const metrics=el('div','case-folder-cover-meta');
-  [['EVIDENCE',foundCount+'/'+(c.clues||[]).length],['LOCATIONS',unlocked.length+'/'+scenes.length],['CITIZENS',known.length],['SHIFTS',Number(pr.elapsedShifts)||0]].forEach(([caption,value])=>{
+  [['EVIDENCE',String(foundCount)],['LOCATIONS',unlocked.length+' '+(unlocked.length===1?'location':'locations')],['CITIZENS',String(known.length)],['SHIFTS',String(Number(pr.elapsedShifts)||0)]].forEach(([caption,value])=>{
    const metric=el('div','case-folder-cover-metric');metric.append(el('strong','',String(value)),el('small','',caption));metrics.append(metric);
   });
   body.append(metrics);
-  const note=el('div','case-folder-cover-note');
-  note.append(el('strong','','INVESTIGATOR’S NOTE'),el('p','',pr.notes||'Use the folder tabs to review known locations, file recovered evidence, identify citizens and contacts, request department support, and submit your finding.'));
-  body.append(note);
+
  }else if(selected.id==='locations'){
   renderInvestigation(body,c,pr);
  }else if(selected.id==='evidence'){
@@ -611,9 +606,6 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  }else if(selected.id==='citizens'){
   renderSoloCitizens(body,c,pr);
  }else if(selected.id==='department'){
-  body.append(el('span','data-label','LAPD / EXTERNAL RESOURCE ACCESS'));
-  body.append(el('h3','case-folder-section-title','Department support'));
-  para(body,'Request specialist assistance, records access or external resources. Requests and their outcomes remain attached to this case file.');
   renderCaseResources(body,c,pr);
  }else if(selected.id==='finding'){
   body.append(el('span','data-label','RDU · FORMAL CASE DISPOSITION'));
@@ -892,8 +884,6 @@ function renderCaseResources(parent,c,pr){
  const choices=allowed.map(id=>catalogue.find(x=>x.id===id)).filter(Boolean);
  if(!choices.length)return;
  const box=el('section','case-resource-panel');
- box.append(el('span','data-label','LAPD / EXTERNAL RESOURCE ACCESS'),el('h3','','REQUEST INVESTIGATION SUPPORT'));
- para(box,'Use official channels, specialist teams and remote records to widen the investigation. Some requests cost a Shift or Promotion Points. Resolve any listed skill check before recording approval.');
  const picker=el('select','case-resource-picker');picker.setAttribute('aria-label','Select investigation resource');
  choices.forEach(resource=>{const option=el('option','',resource.title);option.value=resource.id;picker.append(option)});
  picker.value=choices.some(x=>x.id===pr.selectedResourceId)?pr.selectedResourceId:choices[0].id;
@@ -1359,7 +1349,7 @@ function renderInvestigation(p,c,pr){
  if(pr.pendingEntry&&!unlocked.includes(pr.pendingEntry)){pr.pendingEntry=null;pr.pendingComplication=null;pr.selectedApproach=null;}
  const discoveredScenes=scenes.filter(scene=>unlocked.includes(scene.id));
  if(pr.activePanel==='support'){pr.activePanel='location';pr.activeFolderTab='department';state.progress[c.id]=pr;save()}
-  const locationHeading=el('div','case-location-heading');locationHeading.append(el('span','data-label','WHERE WOULD YOU LIKE TO GO?'),el('span','case-location-count',discoveredScenes.length+'/'+scenes.length+' LOCATIONS DISCOVERED'));
+  const locationHeading=el('div','case-location-heading');locationHeading.append(el('span','case-location-count',discoveredScenes.length+' '+(discoveredScenes.length===1?'location':'locations')+' discovered'));
  const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'runner',mapMode:'player'}}))});locationHeading.append(mapButton);p.append(locationHeading);
  const nav=el('div','case-scene-choices');
  discoveredScenes.forEach(scene=>{
@@ -1435,8 +1425,9 @@ function renderInvestigation(p,c,pr){
  const backToLocations=el('button','case-back-to-locations','↑ BACK TO LOCATIONS');
  backToLocations.type='button';
  backToLocations.addEventListener('click',()=>{
-  const targetTop=locationHeading.getBoundingClientRect().top-p.getBoundingClientRect().top+p.scrollTop-8;
-  p.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'});
+  const scrollHost=p.closest('.case-detail-overlay')||p;
+  const targetTop=locationHeading.getBoundingClientRect().top-scrollHost.getBoundingClientRect().top+scrollHost.scrollTop-12;
+  scrollHost.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'});
  });
  p.append(backToLocations);
 }
