@@ -7690,7 +7690,8 @@
             "precision": "named-site",
             "visibility": "active-case-unlocked-only",
             "coordinateSource": "data/map-locations.json"
-          }
+          },
+          "terminal": true
         }
       ],
       "initialSceneIds": [
@@ -7967,8 +7968,7 @@
           "4": "The Replicant supervisor's old credential appears in the dispatch record, but this is not proof that they operated the terminal. It is a planted or borrowed trail; the contractor routing details at the control station can expose the distinction."
         },
         "misdirectionClueIndices": [
-          2,
-          4
+          2
         ],
         "misdirectionNotes": {
           "2": "The pump delivery was authorised and misclassified. That does not prove the supplier planned the incident.",
@@ -7979,7 +7979,8 @@
           "maintenance-barge": "The contractor pressure-test audit from the control station or the movement chit from the Protein Farm office independently identifies the maintenance barge.",
           "floodgate-access": "The barge actuator tag identifies the floodgate hardware. The survivor's signal repeater provides a separate route to the same hatch, allowing the investigators to reach it without relying on the barge paperwork.",
           "submerged-service-tunnel": "The floodgate inspection establishes that the hatch was opened and the route below is accessible. The scene remains hidden until this evidence is recovered.",
-          "pressure-chamber": "The response pulse from the submerged service tunnel confirms that someone is alive beyond the cable junction. The pressure chamber becomes available only when that signal is traced."
+          "pressure-chamber": "The response pulse from the submerged service tunnel confirms that someone is alive beyond the cable junction. The pressure chamber becomes available only when that signal is traced.",
+          "sea-wall-floodgate-return": "This is the planned rescue and case-resolution scene. It intentionally follows the worker's response pulse from the pressure chamber rather than offering another independent entry route."
         }
       }
     },
