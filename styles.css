@@ -7982,3 +7982,38 @@ body.br-dialog-scroll-locked{
     transition:none!important;
   }
 }
+
+
+/* BUILD 0.5.514 — compact progress indicator for the city-map image download. */
+.city-map-status{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:9px;
+  min-width:min(250px,calc(100% - 36px));
+}
+.city-map-status[hidden]{display:none!important}
+.city-map-status-label{
+  display:block;
+  text-align:center;
+  font:700 11px/1.35 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.35px;
+  color:#dffbfa;
+}
+.city-map-loading-track{
+  display:block;
+  width:100%;
+  height:4px;
+  overflow:hidden;
+  border:1px solid rgba(135,233,243,.42);
+  background:rgba(135,233,243,.10);
+}
+.city-map-loading-track[hidden]{display:none!important}
+.city-map-loading-track span{
+  display:block;
+  width:0%;
+  height:100%;
+  background:#87e9f3;
+  box-shadow:0 0 8px rgba(135,233,243,.7);
+  transition:width .12s linear;
+}
