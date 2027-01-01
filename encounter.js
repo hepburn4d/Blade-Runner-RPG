@@ -1,4 +1,4 @@
-/* BUILD 0.5.511 — mobile-first encounter setup, NPC generation and combat flow. */
+/* BUILD 0.5.512 — render the encounter tracker as a standard Game Runner More view. */
 (() => {
   'use strict';
 
@@ -34,15 +34,12 @@
     high: ['Corporate Killer', 'Blade Runner', 'Uniformed LAPD Officer', 'Street Thug']
   };
 
-  const dialog = document.createElement('dialog');
-  dialog.id = 'runnerEncounterDialog';
-  dialog.id = 'runnerEncounterDialog';
-  dialog.className = 'sample-dialog runner-encounter-dialog lapd-standard-dialog';
-  dialog.setAttribute('aria-labelledby', 'encounterTitle');
-  dialog.setAttribute('tabindex', '-1');
-  dialog.innerHTML = [
-    '<div class="dialog-frame encounter-frame lapd-standard-shell">',
-      '<div class="lapd-dialog-header lapd-dialog-header-compact encounter-sticky-header"><h2 id="encounterTitle">ENCOUNTER TRACKER</h2><button type="button" class="outline-button reference-close lapd-dialog-close" id="closeEncounterDialog" aria-label="Close encounter tracker">×</button></div>',
+  const view = document.getElementById('view-runner-encounter');
+  const mount = document.getElementById('runnerEncounterMount');
+  if (!view || !mount) return;
+  mount.innerHTML = [
+    '<div class="encounter-frame encounter-page-frame">',
+      '<div class="encounter-header"><div><span class="data-label">GAME RUNNER · COMBAT SUPPORT</span><h2 id="encounterTitle">ENCOUNTER TRACKER</h2></div></div>',
       '<p class="encounter-intro">Build the scene, add the Blade Runners and opposition, then record the initiative cards drawn at the table.</p>',
       '<label class="encounter-name-label">ENCOUNTER / SCENE<input id="encounterName" type="text" maxlength="90" placeholder="e.g. LAPD Tower · Records Floor"></label>',
       '<div class="encounter-status-strip">',
@@ -106,9 +103,9 @@
       '<div class="encounter-footer-actions"><button type="button" class="text-button" id="resetEncounter">CLEAR ENCOUNTER / START NEW</button><span class="source-note">TRACKER ONLY · RECORD FINAL HEALTH, RESOLVE AND INJURIES ON THE CHARACTER FILE AFTER COMBAT.</span></div>',
     '</div>'
   ].join('');
-  document.body.append(dialog);
 
-  const $ = selector => dialog.querySelector(selector);
+
+  const $ = selector => view.querySelector(selector);
   const clamp = (value, min, max) => Math.max(min, Math.min(max, Math.floor(Number(value) || 0)));
   const safeText = value => String(value === undefined || value === null ? '' : value);
   const uid = () => 'enc-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
@@ -512,7 +509,7 @@
     if (!state.combatants.length) return;
     if (state.combatants.some(item => !item.initiativeAssigned)) {
       $('#encounterPlayReadout').textContent = 'Assign an initiative card (1–10) to every combatant before starting or resuming.';
-      const firstMissing = dialog.querySelector('[data-field="initiative"]');
+      const firstMissing = view.querySelector('[data-field="initiative"]');
       firstMissing?.focus();
       return;
     }
@@ -533,7 +530,7 @@
     if (state.status !== 'active' || !ordered.length) return;
     if (state.combatants.some(item => !item.initiativeAssigned)) {
       $('#encounterPlayReadout').textContent = 'Assign initiative to every new combatant before advancing the turn.';
-      dialog.querySelector('[data-field="initiative"]')?.focus();
+      view.querySelector('[data-field="initiative"]')?.focus();
       return;
     }
     const current = ordered.find(item => item.id === state.activeTurnId) || ordered[0];
@@ -624,22 +621,18 @@
     $('.encounter-frame').scrollTop = scrollTop;
   }
 
-  function openDialog() {
-    renderCharacterPicker();
-    populateNpcPicker();
-    render();
-    if (!dialog.open) {
-      dialog.showModal();
-      dialog.focus({preventScroll:true});
+  window.addEventListener('br:view-shown',event=>{
+    if(event.detail?.view==='runner-encounter'){
+      renderCharacterPicker();
+      populateNpcPicker();
+      render();
     }
-  }
+  });
 
-  $('#closeEncounterDialog').addEventListener('click',() => dialog.close());
   $('#encounterName').addEventListener('change',event => {
     state.name = event.target.value.trim();
     save();
   });
-  dialog.addEventListener('click',event => { if (event.target === dialog) dialog.close(); });
   $('#encounterCharacterPicker').addEventListener('change',() => {
     const files = BRStorage.getJSON('br-player-character-files',[]);
     $('#importEncounterCharacter').disabled = !(Array.isArray(files) && files.some(file => file && file.id === $('#encounterCharacterPicker').value));
@@ -678,7 +671,6 @@
   $('#encounterCombatants').addEventListener('change',event => {
     if (event.target?.dataset?.combatantId) updateCombatantField(event.target);
   });
-  document.querySelectorAll('[data-open-encounter-tracker]').forEach(button => button.addEventListener('click',openDialog));
   populateNpcPicker();
   renderCharacterPicker();
   render();
