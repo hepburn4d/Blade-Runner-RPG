@@ -7893,3 +7893,92 @@ body.br-dialog-scroll-locked{
 }
 
 /* BUILD 0.5.512 — rotate only the Rules Reference plus glyph, not its button. */
+
+
+/* BUILD 0.5.513 — labelled full-width Rules Reference disclosure bar beneath the title. */
+#playerReferenceDialog .player-reference-shell{
+  gap:9px!important;
+}
+#playerReferenceDialog .lapd-dialog-title{
+  margin:0!important;
+  padding-right:52px!important;
+}
+#playerReferenceDialog .reference-filter-toggle{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:40px!important;
+  margin:0!important;
+  padding:0 12px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  border:1px solid var(--line-soft)!important;
+  border-radius:0!important;
+  background:linear-gradient(90deg,rgba(135,233,243,.075),rgba(0,0,0,.18))!important;
+  color:var(--secondary)!important;
+  text-align:left!important;
+  font:700 11px/1 'Barlow Condensed',Arial,sans-serif!important;
+  letter-spacing:1.5px!important;
+  transition:border-color .18s ease,background .18s ease,color .18s ease!important;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#playerReferenceDialog .reference-filter-toggle-label{
+  min-width:0;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+#playerReferenceDialog .reference-filter-toggle-icon{
+  display:block;
+  flex:0 0 17px;
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.35;
+  stroke-linecap:round;
+}
+#playerReferenceDialog .reference-filter-toggle-icon circle{
+  fill:#0a1115;
+}
+#playerReferenceDialog .reference-filter-toggle-chevron{
+  box-sizing:border-box;
+  display:block;
+  flex:0 0 9px;
+  width:9px;
+  height:9px;
+  margin:0 2px 4px 0;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);
+  transition:transform .18s ease;
+}
+#playerReferenceDialog .reference-filter-toggle[aria-expanded="true"]{
+  border-color:var(--accent)!important;
+  background:linear-gradient(90deg,rgba(135,233,243,.13),rgba(0,0,0,.24))!important;
+  color:var(--accent)!important;
+}
+#playerReferenceDialog .reference-filter-toggle[aria-expanded="true"] .reference-filter-toggle-chevron{
+  margin-bottom:-4px;
+  transform:rotate(225deg);
+}
+#playerReferenceDialog .reference-filter-toggle:focus-visible{
+  outline:1px solid var(--accent)!important;
+  outline-offset:2px;
+}
+#playerReferenceDialog .reference-controls-panel{
+  display:grid;
+  gap:10px;
+}
+#playerReferenceDialog .reference-controls-panel[hidden]{
+  display:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #playerReferenceDialog .reference-filter-toggle,
+  #playerReferenceDialog .reference-filter-toggle-chevron{
+    transition:none!important;
+  }
+}
