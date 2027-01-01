@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#090d12">
   <meta name="description" content="A companion for the Blade Runner tabletop roleplaying game.">
   <title>LAPD CASE FILES</title>
-  <link rel="stylesheet" href="./styles.css?build=05584">
+  <link rel="stylesheet" href="./styles.css?build=05586">
   <script src="./core.js?build=05478" defer></script>
   <script src="./chase.js?build=05478" defer></script>
   <script src="./character-identity.js?build=05478" defer></script>
   <script src="./character-portraits.js?build=05478" defer></script>
   <script src="./character-history.js?build=05516" defer></script>
   <script src="./character-attributes.js?build=05478" defer></script>
-  <script src="./character-status.js?build=05573" defer></script>
+  <script src="./character-status.js?build=05586" defer></script>
   <script src="./app.js?build=05582" defer></script>
   <script src="./player-reference.js?build=05572" defer></script>
   <script src="./cases.js?build=05584" defer></script>
@@ -391,7 +391,57 @@
         </form>
       </dialog>
       <dialog class="maximum-dialog currency-dialog" id="currencyDialog" aria-labelledby="currencyDialogTitle" tabindex="-1"><form method="dialog" class="maximum-dialog-form"><h2 id="currencyDialogTitle" tabindex="-1">EDIT PROMOTION POINTS</h2><div class="currency-stepper"><button class="outline-button currency-step" id="decreaseCurrency" type="button" aria-label="Decrease amount">−</button><input id="currencyDialogValue" type="number" min="0" step="1" inputmode="numeric" aria-label="Amount"><button class="outline-button currency-step" id="increaseCurrency" type="button" aria-label="Increase amount">+</button></div><div class="maximum-dialog-actions"><button class="outline-button" value="cancel">CANCEL</button><button class="outline-button" id="saveCurrency" type="button">SAVE</button></div></form></dialog>
-      <div class="app-version">BUILD 0.5.585</div>
+
+      <dialog class="baseline-test-dialog" id="baselineTestDialog" aria-labelledby="baselineTestTitle">
+        <div class="baseline-test-shell">
+          <header class="baseline-test-header">
+            <div><span class="baseline-test-kicker">LAPD · REPLICANT DETECTION UNIT</span><h2 id="baselineTestTitle">POST-TRAUMATIC BASELINE TEST</h2></div>
+            <button class="baseline-test-close" id="closeBaselineTest" type="button" aria-label="Close baseline test">×</button>
+          </header>
+          <div class="baseline-test-crt" id="baselineTestCrt">
+            <div class="baseline-test-crt-header"><span>RDU / PTBT-09</span><span class="baseline-test-crt-state" id="baselineTestStatus">BIOMETRIC SYSTEM READY</span></div>
+            <div class="baseline-test-eye">
+              <svg viewBox="0 0 260 112" role="img" aria-label="Retinal scan graphic">
+                <defs>
+                  <radialGradient id="baselineIrisGradient"><stop offset="0" stop-color="#d7fff5"/><stop offset=".22" stop-color="#65d3c8"/><stop offset=".66" stop-color="#167e7b"/><stop offset="1" stop-color="#062b30"/></radialGradient>
+                  <clipPath id="baselineEyeClip"><path d="M18 56 Q130 -2 242 56 Q130 114 18 56Z"/></clipPath>
+                </defs>
+                <path class="baseline-eye-outline" d="M18 56 Q130 -2 242 56 Q130 114 18 56Z"/>
+                <g clip-path="url(#baselineEyeClip)">
+                  <path class="baseline-eye-white" d="M18 56 Q130 -2 242 56 Q130 114 18 56Z"/>
+                  <circle class="baseline-eye-iris" cx="130" cy="56" r="31" fill="url(#baselineIrisGradient)"/>
+                  <circle class="baseline-eye-iris-detail" cx="130" cy="56" r="24"/>
+                  <circle class="baseline-eye-pupil" cx="130" cy="56" r="12"/>
+                  <circle class="baseline-eye-glint" cx="121" cy="47" r="4"/>
+                  <path class="baseline-eye-radial" d="M130 22V32M130 80V90M96 56H106M154 56H164M106 32L113 40M147 72L154 80M106 80L113 72M147 40L154 32"/>
+                </g>
+                <path class="baseline-eye-corner" d="M18 56Q8 48 4 43M242 56Q252 48 256 43"/>
+                <path class="baseline-eye-reticle" d="M130 4V17M130 95V108M70 56H86M174 56H190"/>
+              </svg>
+              <span class="baseline-eye-scanline" aria-hidden="true"></span>
+            </div>
+            <div class="baseline-test-prompt">
+              <span id="baselineTestQuestionLabel">PROMPT 01 · EMOTIONAL RESPONSE</span>
+              <p id="baselineTestQuestion">A memory brings you to tears. An examiner tells you that the event never happened. What do you do?</p>
+            </div>
+            <div class="baseline-test-crt-footer"><span>RETINAL RESPONSE</span><span>NEURAL PATTERN MONITORING</span></div>
+          </div>
+          <p class="baseline-test-instruction" id="baselineTestInstruction">SELECT THE RESPONSE THAT FEELS MOST NATURAL.</p>
+          <div class="baseline-test-answers" id="baselineTestAnswers">
+            <button type="button" data-baseline-answer="preserve">PRESERVE THE MEMORY <span>THE FEELING IS STILL REAL</span></button>
+            <button type="button" data-baseline-answer="investigate">QUESTION THE EXAMINER <span>FIND OUT WHO PLACED IT THERE</span></button>
+            <button type="button" data-baseline-answer="erase">ERASE IT <span>DO NOT LET IT DISTRACT YOU</span></button>
+          </div>
+          <section class="baseline-test-outcome" id="baselineTestOutcome" hidden aria-live="polite">
+            <h3 id="baselineTestOutcomeTitle">BASELINE ACCEPTED</h3>
+            <p id="baselineTestOutcomeDetail"></p>
+            <button type="button" class="outline-button" id="returnFromBaselineTest">RETURN TO PROFILE</button>
+          </section>
+          <p class="baseline-test-footnote">SIMULATED ASSESSMENT · RESPONSE SELECTION DOES NOT ALTER THE ROLL</p>
+        </div>
+      </dialog>
+
+      <div class="app-version">BUILD 0.5.586</div>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
