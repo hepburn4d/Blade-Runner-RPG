@@ -275,8 +275,8 @@ function renderScenePhotoEvidence(panel,c,scene){
 }
 
 function renderSceneAssets(panel,c,scene,pr){
- const names=new Set(scene.npcs||[]),isSentinel=String(scene.name||'').toLowerCase().includes('sentinel')||scene.id===c.finalScene,news=isSentinel?(c.newspaperRefs||[]).map(id=>papers.find(x=>x.id===id)).filter(Boolean):[],tasks=el('section','case-field-tasks');
- tasks.append(el('span','data-label','GAME RUNNER FIELD CHECKLIST'));
+ const names=new Set(scene.npcs||[]),isSentinel=String(scene.name||'').toLowerCase().includes('sentinel')||scene.id===c.finalScene,news=isSentinel?(c.newspaperRefs||[]).map(id=>papers.find(x=>x.id===id)).filter(Boolean):[],tasks=el('details','case-field-tasks');
+ tasks.append(el('summary','','GAME RUNNER FIELD CHECKLIST'));
  const people=el('article','case-task-card case-task-npc');people.append(el('strong','','NPCs / PEOPLE'));
  if(names.size){const records=read(NK);[...names].forEach(name=>{const npc=records.find(x=>(x.name||'').trim().toLowerCase()===name.trim().toLowerCase()),attitude=['FAVOURABLE','INDIFFERENT','HOSTILE'].includes(npc?.attitude)?npc.attitude:'INDIFFERENT',line=el('p','',name+' · '+attitude);people.append(line);if(attitude!=='INDIFFERENT')people.append(el('small','case-contact-effect',attitude==='FAVOURABLE'?'FAVOURABLE CONTACT · Apply Advantage to an appropriate check when this person actively helps. Their support may come with expectations.':'HOSTILE CONTACT · Apply Disadvantage to an appropriate cooperative check when their opposition matters. Their hostility may still create leverage or open a rival route.'))});people.append(el('small','','Use the contact’s attitude only when their help or opposition genuinely affects the action.'))}else people.append(el('p','','No named NPC is assigned to this scene.'));tasks.append(people);
  const map=(c.mapScenes||[]).find(m=>normalizeLocationName(m.location)===normalizeLocationName(scene.mapLocation||scene.name)),mapCard=el('article','case-task-card case-task-map');mapCard.append(el('strong','','MAP SETUP'));
@@ -505,10 +505,10 @@ const SOLO_FOLDER_TABS=[
  {id:'brief',label:'BRIEF',icon:'B',colour:'neutral',description:'Assignment cover sheet'},
  {id:'locations',label:'LOCATIONS',icon:'L',colour:'teal',description:'Known places and active scenes'},
  {id:'evidence',label:'EVIDENCE',icon:'E',colour:'amber',description:'Recovered clues and connections'},
- {id:'citizens',label:'CITIZENS',icon:'C',colour:'violet',description:'Known people and contacts'},
+ {id:'citizens',label:'LITIGANTS',icon:'L',colour:'violet',description:'Known people and contacts'},
  {id:'department',label:'DEPARTMENT',icon:'D',colour:'blue',description:'LAPD and external support'},
- {id:'finding',label:'FINDING',icon:'F',colour:'red',description:'Submit the investigation'},
- {id:'connections',label:'CONNECTIONS',icon:'N',colour:'green',description:'Investigation connections'}
+ {id:'connections',label:'CONNECTIONS',icon:'N',colour:'green',description:'Investigation connections'},
+ {id:'finding',label:'FINDING',icon:'F',colour:'red',description:'Submit the investigation'}
 ];
 function soloKnownCitizens(c,pr){
  const visited=new Set(pr.visited||[]),known=new Map();
@@ -544,7 +544,7 @@ function renderSoloCitizens(parent,c,pr){
  const known=soloKnownCitizens(c,pr),records=read(NK);
 
  if(!known.length){
-  const empty=el('section','case-folder-empty');empty.append(el('strong','','NO CITIZENS IDENTIFIED'),el('p','','People become part of this register when you encounter them during the investigation.'));parent.append(empty);return;
+  const empty=el('section','case-folder-empty');empty.append(el('strong','','NO LITIGANTS IDENTIFIED'),el('p','','People become part of this register when you encounter them during the investigation.'));parent.append(empty);return;
  }
  known.forEach(person=>{
   const record=records.find(item=>String(item.name||'').trim().toLowerCase()===person.name.toLowerCase());
@@ -584,10 +584,9 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  const body=el('div','case-folder-sheet-body');
  if(selected.id==='brief'){
   body.append(el('span','data-label',c.briefingSource||'INITIAL BRIEFING'));
-  body.append(el('h3','case-folder-cover-title',c.title));
   para(body,c.brief||'No assignment briefing has been recorded.');
   const metrics=el('div','case-folder-cover-meta');
-  [['EVIDENCE',String(foundCount)],['LOCATIONS',String(unlocked.length)],['CITIZENS',String(known.length)],['SHIFTS',String(Number(pr.elapsedShifts)||0)]].forEach(([caption,value])=>{
+  [['EVIDENCE',String(foundCount)],['LOCATIONS',String(unlocked.length)],['LITIGANTS',String(known.length)],['SHIFTS',String(Number(pr.elapsedShifts)||0)]].forEach(([caption,value])=>{
    const metric=el('div','case-folder-cover-metric');metric.append(el('strong','',String(value)),el('small','',caption));metrics.append(metric);
   });
   body.append(metrics);
@@ -615,6 +614,7 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  }
  sheet.append(body);
  shell.append(tabs,sheet);p.append(shell);
+ if('IntersectionObserver' in window){const tabObserver=new IntersectionObserver(entries=>{const visible=!!entries[0]?.isIntersecting;shell.classList.toggle('case-folder-tabs-away',!visible)},{threshold:0.08});tabObserver.observe(tabs)}
 }
 function render(){const playerExperience=document.documentElement.dataset.mode==='player';state.mode=playerExperience?'solo':'runner';host.hidden=!playerExperience;const runnerHost=document.getElementById('runnerCaseWorkspace');if(runnerHost)runnerHost.hidden=playerExperience;if(!playerExperience){document.body.classList.remove('case-file-open');host.replaceChildren();return;}document.body.classList.remove('case-file-open');if(state.mode==='solo'&&state.active)state.mapCaseId=state.active;refreshCaseMapContext();if(state.mode==='solo'&&!state.active)maybeIssueChiefBriefing();const preservedScrollY=window.scrollY,preservedOverlayScroll=host.querySelector('.case-detail-overlay')?.scrollTop||0;host.replaceChildren();
 const caseCountTotal=state.mode==='solo'&&campaign.finalCaseId&&campaignProgress().stage===0?Math.max(0,cases.length-1):cases.length;
@@ -877,10 +877,12 @@ function renderCaseResources(parent,c,pr){
  const choices=allowed.map(id=>catalogue.find(x=>x.id===id)).filter(Boolean);
  if(!choices.length)return;
  const box=el('section','case-resource-panel');
- const picker=el('select','case-resource-picker');picker.setAttribute('aria-label','Select investigation resource');
+ const picker=el('select','case-resource-picker');picker.setAttribute('aria-label','Select investigation resource');picker.hidden=true;
  choices.forEach(resource=>{const option=el('option','',resource.title);option.value=resource.id;picker.append(option)});
  picker.value=choices.some(x=>x.id===pr.selectedResourceId)?pr.selectedResourceId:choices[0].id;
  pr.selectedResourceId=picker.value;
+ const resourceTabs=el('nav','case-resource-tabs');resourceTabs.setAttribute('aria-label','Department resources');
+ choices.forEach(resource=>{const tab=el('button','case-resource-tab'+(resource.id===picker.value?' is-active':''),resource.title);tab.type='button';tab.setAttribute('aria-pressed',String(resource.id===picker.value));tab.addEventListener('click',()=>{picker.value=resource.id;renderDetail()});resourceTabs.append(tab)});
  const detail=el('article','case-resource-detail');
  const requests=el('div','case-resource-request-log');
  const refreshRequests=()=>{
@@ -925,7 +927,7 @@ function renderCaseResources(parent,c,pr){
   });
  };
  const renderDetail=()=>{
-  const resource=choices.find(x=>x.id===picker.value)||choices[0];pr.selectedResourceId=resource.id;detail.replaceChildren();
+  const resource=choices.find(x=>x.id===picker.value)||choices[0];pr.selectedResourceId=resource.id;resourceTabs.querySelectorAll('.case-resource-tab').forEach((tab,index)=>{const active=choices[index].id===resource.id;tab.classList.toggle('is-active',active);tab.setAttribute('aria-pressed',String(active))});detail.replaceChildren();
   detail.append(el('h4','',resource.title),el('p','case-resource-location',resource.location),el('p','',resource.description));
   const modeSelect=el('select','case-resource-mode');modeSelect.setAttribute('aria-label','Resource access method');
   if(resource.modes?.length)resource.modes.forEach(mode=>{const option=el('option','',mode.title);option.value=mode.id;modeSelect.append(option)});
@@ -946,7 +948,7 @@ function renderCaseResources(parent,c,pr){
   let locate=null;
   if(resource.mapAnchor){
    locate=el('button','text-button case-resource-map-link','VIEW FACILITY ON CITY MAP');locate.type='button';
-   locate.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('br:locate-resource-anchor',{detail:{anchorId:resource.mapAnchor,title:resource.title,returnView:'cases',returnMode:'runner',mapMode:'player'}})));
+   locate.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('br:locate-resource-anchor',{detail:{anchorId:resource.mapAnchor,title:resource.title,returnView:'cases',returnMode:'player',mapMode:'player'}})));
    detail.append(locate);
   }
   const updateLocateVisibility=()=>{
@@ -972,7 +974,7 @@ function renderCaseResources(parent,c,pr){
   }
  };
  picker.addEventListener('change',renderDetail);
- box.append(picker,detail);
+ box.append(picker,resourceTabs,detail);
  const log=el('div','case-resource-log');log.append(el('span','data-label','REQUEST HISTORY'),requests);box.append(log);
  box.append(el('small','case-resource-source','CORE RULEBOOK · LAPD RESOURCE REQUESTS · P. 163 · KIA REMOTE ACCESS P. 216'));
  parent.append(box);renderDetail();refreshRequests();
@@ -1365,7 +1367,11 @@ function renderInvestigation(p,c,pr){
   });
   nav.append(b);
  });
- p.append(nav);
+ const navWrap=el('div','case-location-tabs-wrap');
+ const scrollHint=el('span','case-location-scroll-hint','SWIPE FOR MORE →');
+ navWrap.append(nav,scrollHint);p.append(navWrap);
+ const updateLocationHint=()=>{const hasRight=nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4,hasLeft=nav.scrollLeft>4;scrollHint.hidden=!(hasRight||hasLeft);scrollHint.textContent=hasLeft&&hasRight?'← SWIPE FOR MORE →':hasLeft?'← MORE LOCATIONS':'MORE LOCATIONS →';nav.classList.toggle('has-more-left',hasLeft);nav.classList.toggle('has-more-right',hasRight)};
+ nav.addEventListener('scroll',updateLocationHint,{passive:true});requestAnimationFrame(updateLocationHint);
  const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'runner',mapMode:'player'}}))});p.append(mapButton);
  if(pr.pendingEntry){const target=scenes.find(x=>x.id===pr.pendingEntry);if(target){
   const gate=el('section','case-entry-gate');gate.append(el('span','data-label','LOCATION APPROACH'),el('h3','',target.displayName||target.name));
@@ -1418,9 +1424,7 @@ function renderInvestigation(p,c,pr){
  const backToLocations=el('button','case-back-to-locations','↑ BACK TO LOCATIONS');
  backToLocations.type='button';
  backToLocations.addEventListener('click',()=>{
-  const scrollHost=p.closest('.case-detail-overlay')||p;
-  const targetTop=locationHeading.getBoundingClientRect().top-scrollHost.getBoundingClientRect().top+scrollHost.scrollTop-12;
-  scrollHost.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'});
+  locationHeading.scrollIntoView({behavior:'smooth',block:'start'});
  });
  p.append(backToLocations);
 }
