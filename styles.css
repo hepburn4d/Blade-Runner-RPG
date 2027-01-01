@@ -11112,3 +11112,65 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
  .case-detail-overlay-solo .case-folder-sheet-body .case-location-tabs .case-scene-choice,.case-detail-overlay-solo .case-folder-sheet-body .case-resource-tabs .case-resource-tab{height:51px!important;min-height:51px!important;max-height:51px!important;max-width:68vw!important}
 }
 @media(prefers-reduced-motion:reduce){.case-detail-overlay-solo .case-location-tabs .case-scene-choice,.case-detail-overlay-solo .case-resource-tabs .case-resource-tab{transition:none!important}}
+
+
+/* BUILD 0.5.604 — compact, left-aligned single-line case title and reference. */
+.case-detail-overlay-solo .case-folder-heading{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ min-height:0!important;
+ height:auto!important;
+ padding:7px 52px 7px 12px!important;
+ margin:0 0 7px!important;
+ text-align:left!important;
+}
+.case-detail-overlay-solo .case-folder-heading-copy{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:wrap!important;
+ align-items:baseline!important;
+ justify-content:flex-start!important;
+ gap:4px 11px!important;
+ width:100%!important;
+ min-width:0!important;
+ text-align:left!important;
+}
+.case-detail-overlay-solo .case-folder-heading-title{
+ display:inline!important;
+ flex:0 1 auto!important;
+ min-width:0!important;
+ margin:0!important;
+ font-size:clamp(16px,4.4vw,21px)!important;
+ line-height:1.12!important;
+ letter-spacing:.9px!important;
+ text-align:left!important;
+ overflow-wrap:anywhere!important;
+}
+.case-detail-overlay-solo .case-folder-number{
+ display:inline!important;
+ flex:0 0 auto!important;
+ margin:0!important;
+ font-size:8px!important;
+ line-height:1.1!important;
+ letter-spacing:1px!important;
+ white-space:nowrap!important;
+ text-align:left!important;
+}
+.case-detail-overlay-solo .case-folder-close{
+ top:50%!important;
+ right:5px!important;
+ transform:translateY(-50%)!important;
+ width:36px!important;
+ height:36px!important;
+ min-width:36px!important;
+ min-height:36px!important;
+}
+@media(max-width:390px){
+ .case-detail-overlay-solo .case-folder-heading{padding:6px 46px 6px 9px!important;margin-bottom:6px!important}
+ .case-detail-overlay-solo .case-folder-heading-copy{gap:3px 7px!important}
+ .case-detail-overlay-solo .case-folder-heading-title{font-size:clamp(15px,4.2vw,18px)!important}
+ .case-detail-overlay-solo .case-folder-number{font-size:7px!important}
+ .case-detail-overlay-solo .case-folder-close{right:3px!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important}
+}
