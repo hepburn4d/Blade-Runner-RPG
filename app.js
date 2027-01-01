@@ -1,4 +1,4 @@
-/* BUILD 0.5.565 — lazy-load Game Runner spoiler dossiers by mode. */
+/* BUILD 0.5.566 — load GM dossier map index only in Game Runner mode. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
