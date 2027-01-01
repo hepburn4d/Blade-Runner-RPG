@@ -1354,13 +1354,16 @@ function renderInvestigation(p,c,pr){
   const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i)));
   const riskClass=aware?' risk-known-high':'';
   const isActive=scene.id===pr.activeScene;
-  const b=el('button','case-scene-choice'+(isActive?' active':''));
+  const b=el('button','case-scene-choice'+(isActive?' active is-selected':''));
   b.type='button';
   b.dataset.sceneId=scene.id;
+  b.setAttribute('aria-pressed',String(isActive));
   b.append(el('strong','',scene.displayName||scene.name));
   b.addEventListener('click',()=>{
    pr.locationTabsScrollLeft=nav.scrollLeft;
    pr.locationTabsFocusScene=scene.id;
+   pr.activeScene=scene.id;
+   nav.querySelectorAll('.case-scene-choice').forEach(tab=>{const selected=tab.dataset.sceneId===scene.id;tab.classList.toggle('active',selected);tab.classList.toggle('is-selected',selected);tab.setAttribute('aria-pressed',String(selected))});
    pr.activePanel='location';
    if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){
     pr.pendingEntry=scene.id;pr.pendingComplication=null;pr.selectedApproach=null;
