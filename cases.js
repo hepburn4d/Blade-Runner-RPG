@@ -1,4 +1,4 @@
-/* BUILD 0.5.449 — connect resource findings to case locations. */
+/* BUILD 0.5.450 — add prerequisite clue paths and No Dead Ends route audit. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1',RUNNER_MAP_INDEX_KEY='br-runner-case-map-index-v1';
@@ -866,8 +866,9 @@ function graphNodeText(value){return String(value||'').replace(/\s+/g,' ').trim(
 function buildInvestigationGraph(c,pr={},runnerMode=false){
  const scenes=Array.isArray(c.scenes)?c.scenes:[],clues=Array.isArray(c.clues)?c.clues:[];
  const unlocked=new Set(runnerMode?scenes.map(x=>x.id):(pr.unlockedScenes||c.initialSceneIds||[]));
+ const initial=new Set(c.initialSceneIds||[]);
  const visited=new Set(pr.visited||[]),found=new Set(pr.found||[]);
- const nodes={locations:[],clues:[],people:[],resources:[],events:[],cases:[],redHerrings:[],unmappedActions:[]};
+ const nodes={locations:[],clues:[],people:[],resources:[],events:[],cases:[],redHerrings:[],misdirection:[],unmappedActions:[],unmappedLocations:[],singleRouteLocations:[]};
  const edges=[],edgeKeys=new Set(),clueNodeIds=new Set(),personScenes=new Map();
  const addEdge=(from,to,relation,detail='')=>{
   if(!from||!to)return;
@@ -877,16 +878,48 @@ function buildInvestigationGraph(c,pr={},runnerMode=false){
  };
  const sceneById=new Map(scenes.map(scene=>[scene.id,scene]));
  const caseRoot='case:'+c.id;
+ const routePaths=new Map(scenes.map(scene=>[scene.id,new Set()]));
+ scenes.forEach(source=>{
+  (source.actions||[]).forEach(action=>{
+   ['success','strong','failure'].forEach(outcome=>{
+    const data=action[outcome]||{},targets=Array.isArray(data.unlocks)?data.unlocks:(data.unlocks?[data.unlocks]:[]);
+    targets.forEach(targetId=>routePaths.get(targetId)?.add('ACTION:'+source.id+':'+action.id));
+   });
+  });
+ });
+ scenes.forEach(scene=>{
+  const sets=scene.requiresClueSets||[];
+  if(sets.length)sets.forEach((set,index)=>routePaths.get(scene.id)?.add('CLUE_SET:'+index));
+  else if((scene.requiresClues||[]).length)routePaths.get(scene.id)?.add('REQUIRES_ALL_CLUES');
+ });
  const locations=scenes.filter(scene=>runnerMode||unlocked.has(scene.id));
  locations.forEach(scene=>{
-  const wasVisited=visited.has(scene.name);
-  nodes.locations.push({id:scene.id,title:scene.displayName||scene.name||'CASE LOCATION',status:wasVisited?'VISITED':unlocked.has(scene.id)?'AVAILABLE':'LOCKED',scene});
+  const wasVisited=visited.has(scene.name),routeCount=routePaths.get(scene.id)?.size||0;
+  const routeLabel=initial.has(scene.id)?'STARTING LOCATION':routeCount>=2?'MULTIPLE ROUTES':routeCount===1?'SINGLE ROUTE · REVIEW':'NO EXPLICIT ROUTE · REVIEW';
+  const status=wasVisited?'VISITED':runnerMode&&!initial.has(scene.id)?'FUTURE / GATED':'AVAILABLE';
+  nodes.locations.push({id:scene.id,title:scene.displayName||scene.name||'CASE LOCATION',status,routeCount,routeLabel,scene});
   addEdge(caseRoot,scene.id,'CASE LOCATION');
+  if(runnerMode&&!initial.has(scene.id)&&routeCount===0)nodes.unmappedLocations.push({id:scene.id,title:scene.displayName||scene.name||'CASE LOCATION'});
+  if(runnerMode&&!initial.has(scene.id)&&routeCount===1)nodes.singleRouteLocations.push({id:scene.id,title:scene.displayName||scene.name||'CASE LOCATION'});
  });
  const requests=Array.isArray(pr.resourceRequests)?pr.resourceRequests:[];
  const requestByResource=new Map();
  requests.forEach(req=>{if(!requestByResource.has(req.resourceId))requestByResource.set(req.resourceId,[]);requestByResource.get(req.resourceId).push(req)});
  const clueLocations=new Map();
+ locations.forEach(scene=>{
+  const sets=scene.requiresClueSets||[];
+  if(sets.length){
+   sets.forEach((set,setIndex)=>set.forEach(index=>{
+    if(Number.isInteger(Number(index))&&Number(index)>=0&&Number(index)<clues.length&&(runnerMode||found.has(Number(index))))
+     addEdge('clue:'+index,scene.id,'ALTERNATIVE ROUTE '+(setIndex+1)+' · REQUIRES ALL');
+   }));
+  }else{
+   (scene.requiresClues||[]).forEach(index=>{
+    if(Number.isInteger(Number(index))&&Number(index)>=0&&Number(index)<clues.length&&(runnerMode||found.has(Number(index))))
+     addEdge('clue:'+index,scene.id,'PREREQUISITE CLUE · REQUIRED');
+   });
+  }
+ });
  scenes.forEach(scene=>{
   const wasVisited=visited.has(scene.name);
   (scene.npcs||[]).forEach(name=>{
@@ -929,7 +962,7 @@ function buildInvestigationGraph(c,pr={},runnerMode=false){
  clues.forEach((clue,index)=>{
   if(!runnerMode&&!found.has(index))return;
   const id='clue:'+index,linked=[...(clueLocations.get(index)||[])];
-  nodes.clues.push({id,index,title:Array.isArray(clue)?clue[0]:(clue.title||'UNTITLED CLUE'),description:Array.isArray(clue)?clue[1]:(clue.description||''),kind:Array.isArray(clue)?clue[3]:(clue.type||'evidence'),source:Array.isArray(clue)?clue[2]:(clue.location||''),linkedSceneIds:linked,redHerring:(c.graph?.redHerringClueIndices||[]).includes(index)});
+  nodes.clues.push({id,index,title:Array.isArray(clue)?clue[0]:(clue.title||'UNTITLED CLUE'),description:Array.isArray(clue)?clue[1]:(clue.description||''),kind:Array.isArray(clue)?clue[3]:(clue.type||'evidence'),source:Array.isArray(clue)?clue[2]:(clue.location||''),linkedSceneIds:linked,redHerring:(c.graph?.redHerringClueIndices||[]).includes(index),misdirection:(c.graph?.misdirectionClueIndices||[]).includes(index)});
   if(!linked.length&&runnerMode)addEdge(caseRoot,id,'UNPLACED EVIDENCE',Array.isArray(clue)?clue[2]:'');
  });
  nodes.locations.forEach(node=>{
@@ -982,7 +1015,8 @@ function buildInvestigationGraph(c,pr={},runnerMode=false){
   if(!nodes.cases.some(node=>node.id===id))nodes.cases.push({id,title:target.title,status:state.completed.includes(target.id)?'CLOSED':'LINKED'});
   addEdge('clue:'+clueIndex,id,'CROSS-CASE LEAD',link.text||link.reason||'');
  });
- nodes.redHerrings=(c.graph?.redHerringClueIndices||[]).filter(index=>index>=0&&index<clues.length&&(runnerMode||found.has(index))).map(index=>({index,title:Array.isArray(clues[index])?clues[index][0]:clues[index].title}));
+ nodes.redHerrings=runnerMode?(c.graph?.redHerringClueIndices||[]).filter(index=>index>=0&&index<clues.length).map(index=>({index,title:Array.isArray(clues[index])?clues[index][0]:clues[index].title,note:c.graph?.redHerringNotes?.[index]||''})):[];
+ nodes.misdirection=runnerMode?(c.graph?.misdirectionClueIndices||[]).filter(index=>index>=0&&index<clues.length).map(index=>({index,title:Array.isArray(clues[index])?clues[index][0]:clues[index].title,note:c.graph?.misdirectionNotes?.[index]||''})):[];
  return {nodes,edges,runnerMode,visibleSceneIds:new Set(locations.map(x=>x.id)),found,unlocked,visited};
 }
 function renderInvestigationGraph(parent,c,pr={},runnerMode=false){
@@ -1020,13 +1054,15 @@ function renderInvestigationGraph(parent,c,pr={},runnerMode=false){
    card.append(el('strong','',node.title));
    if(kind==='location'){
     card.append(el('small','',node.status+' · '+(node.scene.mapPoint?.sectorName||'LOS ANGELES')));
+    card.append(el('small','case-graph-route-status',node.routeLabel+' · '+node.routeCount+' ROUTE(S)'));
     const locate=el('button','text-button','LOCATE ON CITY MAP');locate.type='button';
     locate.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('br:locate-case-scene',{detail:{caseId:c.id,sceneId:node.id,returnView:'cases',returnMode:'runner',mapMode:runnerMode?'runner':'player'}})));
     card.append(locate);
    }else if(kind==='clue'){
     card.append(el('small','',(node.kind||'EVIDENCE').toUpperCase()+' · '+(node.source||'SOURCE UNASSIGNED')));
     if(node.description)para(card,node.description);
-    if(node.redHerring)card.append(el('em','case-graph-red-herring','RED HERRING · GAME RUNNER TAG'));
+    if(runnerMode&&node.redHerring)card.append(el('em','case-graph-red-herring','RED HERRING · GAME RUNNER TAG'));
+    if(runnerMode&&node.misdirection)card.append(el('em','case-graph-misdirection','AMBIGUOUS EVIDENCE · GAME RUNNER NOTE'));
    }else if(kind==='person'){
     const sceneNames=node.sceneIds.map(id=>sceneByIdPlaceholder(id,c)).filter(Boolean);
     card.append(el('small','',sceneNames.join(' · ')));
@@ -1063,10 +1099,33 @@ function renderInvestigationGraph(parent,c,pr={},runnerMode=false){
   nodes.unmappedActions.forEach(item=>review.append(el('p','',item.sceneTitle+' · '+item.title)));
   body.append(review);
  }
+ if(runnerMode&&nodes.singleRouteLocations.length){
+  const review=el('section','case-graph-review case-graph-route-review');
+  review.append(el('div','case-graph-lane-heading','SINGLE-ROUTE LOCATIONS · REVIEW'));
+  para(review,'The Core Rulebook recommends at least two different paths to each new location, preferably more. These locations currently have one explicit incoming route. Consider adding an alternative clue, resource or contact route.');
+  nodes.singleRouteLocations.forEach(item=>review.append(el('p','',item.title)));
+  body.append(review);
+ }
+ if(runnerMode&&nodes.unmappedLocations.length){
+  const review=el('section','case-graph-review case-graph-route-review');
+  review.append(el('div','case-graph-lane-heading','LOCATIONS WITHOUT AN EXPLICIT ROUTE'));
+  nodes.unmappedLocations.forEach(item=>review.append(el('p','',item.title+' · No action or clue prerequisite found.')));
+  body.append(review);
+ }
  if(runnerMode&&nodes.redHerrings.length){
   const decoys=el('section','case-graph-review');
   decoys.append(el('div','case-graph-lane-heading','DESIGNATED RED HERRINGS'));
-  nodes.redHerrings.forEach(item=>decoys.append(el('p','',item.title)));
+  nodes.redHerrings.forEach(item=>{
+   decoys.append(el('p','',item.title+(item.note?' — '+item.note:'')));
+  });
+  body.append(decoys);
+ }
+ if(runnerMode&&nodes.misdirection.length){
+  const decoys=el('section','case-graph-review');
+  decoys.append(el('div','case-graph-lane-heading','AMBIGUOUS EVIDENCE / FALSE INFERENCES'));
+  nodes.misdirection.forEach(item=>{
+   decoys.append(el('p','',item.title+(item.note?' — '+item.note:'')));
+  });
   body.append(decoys);
  }
  if(runnerMode&&(c.caseAudit?.deliberateDeadEnds||[]).length){
