@@ -123,8 +123,8 @@
       'translate3d(calc(-50% + ' + x + 'px),calc(-50% + ' + y + 'px),0)';
 
     if (vectorUnderlay) {
-      vectorUnderlay.style.width = (dimensions.width * scale * 1.85) + 'px';
-      vectorUnderlay.style.height = (dimensions.height * scale * 1.85) + 'px';
+      vectorUnderlay.style.width = (dimensions.width * scale * 2.10) + 'px';
+      vectorUnderlay.style.height = (dimensions.height * scale * 1.95) + 'px';
       vectorUnderlay.style.transform = cityImage.style.transform;
     }
 
