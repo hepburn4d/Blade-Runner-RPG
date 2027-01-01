@@ -1,4 +1,4 @@
-/* BUILD 0.5.563 — independent Game Runner case dossier library and reader. */
+/* BUILD 0.5.564 — separate Game Runner dossiers and publish their own map index. */
 (() => {
   'use strict';
   const host=document.getElementById('runnerCaseWorkspace');
@@ -370,6 +370,19 @@
     renderConnections(host,c);
   }
 
+  function publishRunnerMapIndex(){
+    const stored=BRStorage.getJSON('br-runner-case-map-index-v1',null);
+    const generated=Array.isArray(stored?.locations)?stored.locations.filter(item=>String(item.caseId||'').startsWith('generated-')):[];
+    const locations=dossierCases.flatMap(c=>c.locations.filter(loc=>loc.mapPoint&&Number.isFinite(Number(loc.mapPoint.x))&&Number.isFinite(Number(loc.mapPoint.y))).map(loc=>({
+      id:loc.id,caseId:c.id,caseTitle:c.title,
+      displayName:loc.name||'CASE LOCATION',mapLabel:loc.name||'CASE LOCATION',
+      short:loc.shortDescription||'Investigation location',overview:loc.environment||loc.shortDescription||'Investigation location.',
+      sectorName:loc.mapPoint.sectorName||loc.sector||'Los Angeles',mapPoint:loc.mapPoint,visited:false,active:false
+    })));
+    BRStorage.setJSON('br-runner-case-map-index-v1',{version:1,title:'ALL CASE FILE LOCATIONS',updatedAt:new Date().toISOString(),locations:[...locations,...generated]});
+    window.dispatchEvent(new Event('citymap:case-index-changed'));
+  }
+
   function render(){
     const runnerMode=document.documentElement.dataset.mode!=='player';
     host.hidden=!runnerMode;
@@ -405,9 +418,9 @@
     });
   });
 
-  fetch('./data/game-runner-cases.json?build=05563')
+  fetch('./data/game-runner-cases.json?build=05564')
     .then(response=>{if(!response.ok)throw new Error('Unable to load the independent Game Runner case library.');return response.json();})
-    .then(data=>{dossierCases=data.cases||[];loading=false;if(document.documentElement.dataset.mode!=='player')render();})
+    .then(data=>{dossierCases=data.cases||[];loading=false;publishRunnerMapIndex();if(document.documentElement.dataset.mode!=='player')render();})
     .catch(error=>{loading=false;loadError='GAME RUNNER CASE DOSSIERS UNAVAILABLE. '+error.message;render();});
 
   if(document.documentElement.dataset.mode!=='player')render();
