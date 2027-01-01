@@ -8998,3 +8998,36 @@ body.br-dialog-scroll-locked{
 /* BUILD 0.5.540 — final Stage 4 graph and unified map presentation. */
 
 /* BUILD 0.5.541 — final Stage 4 investigation graph and map UI. */
+
+
+/* BUILD 0.5.543 — new Game Runner Citizen Database and shared Player lore navigation. */
+.case-mode-switch{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:42px;
+  border-bottom:1px solid var(--line);
+  margin:14px 0;
+  padding:0 0 8px;
+}
+.case-mode-switch>[data-label]{
+  color:var(--secondary);
+  font-size:9px;
+  letter-spacing:1.25px;
+}
+.case-mode-switch .case-back-to-more{
+  flex:0 0 auto;
+  min-height:34px;
+  margin:0;
+  padding:7px 10px;
+  font-size:8px;
+}
+.runner-citizens-intro{margin:0 0 14px}
+.runner-citizens-intro p{
+  margin:8px 0 0;
+  color:var(--muted);
+  font:300 12px/1.5 Barlow,Arial,sans-serif;
+}
+#view-runner-citizens>.runner-create-npc{margin:0 0 12px}
+#view-runner-citizens>.runner-npc-list{padding-bottom:20px}
