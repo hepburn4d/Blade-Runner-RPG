@@ -299,7 +299,21 @@
           ],
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "APARTMENT"
+          "mapLocation": "APARTMENT",
+          "displayName": "THE CLERK'S APARTMENT · VENDERTON GARDENS",
+          "mapLabel": "CLERK'S APARTMENT",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-housing-venderton-gardens",
+            "anchorType": "location",
+            "anchorName": "Venderton Gardens",
+            "x": 0.61999,
+            "y": 0.550946,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "office",
@@ -366,7 +380,21 @@
           "nextStep": "Ask Sander Pim to trace the supplier entry and identify who signed for the replacement panel.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "STREET STORE"
+          "mapLocation": "STREET STORE",
+          "displayName": "SANDER PIM'S PARTS COUNTER · HYSTERIA HALL",
+          "mapLabel": "PARTS COUNTER",
+          "mapPoint": {
+            "anchorId": "sector-2-hysteria-hall",
+            "anchorType": "area",
+            "anchorName": "Hysteria Hall",
+            "x": 0.6946666666666667,
+            "y": 0.283,
+            "sectorId": "sector-2",
+            "sectorName": "Sector 2 — Arts District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "lapd-tower",
@@ -430,7 +458,21 @@
           "nextStep": "Take the retired credential to Inspector Crowley and retrieve its archived access history.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "LAPD TOWER"
+          "mapLocation": "LAPD TOWER",
+          "displayName": "LAPD TOWER · ARCHIVE ACCESS FLOOR",
+          "mapLabel": "RDU ARCHIVE FLOOR",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters",
+            "anchorType": "area",
+            "anchorName": "LAPD Headquarters",
+            "x": 0.4973,
+            "y": 0.566,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "parent-building",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "records-transfer",
@@ -498,7 +540,21 @@
           "mapLocation": "STREET",
           "nextStep": "Stop the pending purge, secure the remaining fragments and question Merrily about the contractor handover.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "MUNICIPAL RECORDS TRANSFER DEPOT · SECTOR 5",
+          "mapLabel": "RECORDS DEPOT",
+          "mapPoint": {
+            "anchorId": "sector-5-city-hall",
+            "anchorType": "area",
+            "anchorName": "City Hall",
+            "x": 0.49000000000000005,
+            "y": 0.63,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         }
       ],
       "caseAudit": {
@@ -1058,7 +1114,21 @@
           ],
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "OFFICE"
+          "mapLocation": "OFFICE",
+          "displayName": "WALLACE HQ · ACCESS CONTROL RECEPTION",
+          "mapLabel": "WALLACE RECEPTION",
+          "mapPoint": {
+            "anchorId": "sector-4-wallace-hq-reception-area",
+            "anchorType": "location",
+            "anchorName": "Reception Area",
+            "x": 0.522019,
+            "y": 0.199647,
+            "sectorId": "sector-4",
+            "sectorName": "Sector 4 — Industrial District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "workshop",
@@ -1163,7 +1233,21 @@
           "nextStep": "Have Ash examine the bypass hardware and compare its maintenance history with the missing engineer's credentials.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "WORKSHOP"
+          "mapLocation": "WORKSHOP",
+          "displayName": "ASH'S DIAGNOSTIC WORKSHOP · DNA ROW",
+          "mapLabel": "DIAGNOSTIC WORKSHOP",
+          "mapPoint": {
+            "anchorId": "sector-4-dna-row",
+            "anchorType": "area",
+            "anchorName": "DNA Row",
+            "x": 0.5253333333333333,
+            "y": 0.22200000000000003,
+            "sectorId": "sector-4",
+            "sectorName": "Sector 4 — Industrial District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "nightclub",
@@ -1275,7 +1359,21 @@
           "nextStep": "Check the staff communications terminal and question Jelle Schylar about the duplicate profile. Establish who has been using the account.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "NIGHT CLUB"
+          "mapLocation": "NIGHT CLUB",
+          "displayName": "NIGHTCLUB ROW · SERVICE TERMINAL",
+          "mapLabel": "NIGHTCLUB TERMINAL",
+          "mapPoint": {
+            "anchorId": "sector-1-nightclub-row",
+            "anchorType": "area",
+            "anchorName": "Nightclub Row",
+            "x": 0.06999999999999998,
+            "y": 0.16999999999999998,
+            "sectorId": "sector-1",
+            "sectorName": "Sector 1 — Entertainment District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         }
       ],
       "initialSceneIds": [
@@ -1807,7 +1905,21 @@
           ],
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "APARTMENT"
+          "mapLocation": "APARTMENT",
+          "displayName": "THE MISSING REPLICANT'S APARTMENT · BURT JACKSON BLOCK",
+          "mapLabel": "MISSING REPLICANT'S FLAT",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-housing-burt-jackson-block",
+            "anchorType": "location",
+            "anchorName": "Burt Jackson Block",
+            "x": 0.33057,
+            "y": 0.496978,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "bar",
@@ -1959,7 +2071,21 @@
           "nextStep": "Find Mariette among the bar's regulars and establish who arranged the Replicant's departure.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "BIBI'S BAR"
+          "mapLocation": "BIBI'S BAR",
+          "displayName": "BIBI'S BAR · PRIVATE BACK ROOM",
+          "mapLabel": "BIBI'S BACK ROOM",
+          "mapPoint": {
+            "anchorId": "sector-5-bar-district-bibi-s-bar",
+            "anchorType": "location",
+            "anchorName": "Bibi’s Bar",
+            "x": 0.511755,
+            "y": 0.657899,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "warehouse",
@@ -2072,7 +2198,21 @@
           "nextStep": "Compare the shipment manifest with the broker's route and ask Mikhail Bodrov who moved the unlisted passenger.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "TRASH MESA"
+          "mapLocation": "TRASH MESA",
+          "displayName": "TRASH MESA · SCRAP TRANSFER YARD",
+          "mapLabel": "TRASH MESA YARD",
+          "mapPoint": {
+            "anchorId": "beyond-san-diego-trash-mesa-scavenge-yard",
+            "anchorType": "location",
+            "anchorName": "Scavenge Yard",
+            "x": 0.870191,
+            "y": 0.926542,
+            "sectorId": "beyond",
+            "sectorName": "Beyond Downtown",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         }
       ],
       "initialSceneIds": [
@@ -2596,7 +2736,21 @@
           ],
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "FACTORY"
+          "mapLocation": "FACTORY",
+          "displayName": "ENERGY EMPIRE · INDUSTRIAL FACTORY FLOOR",
+          "mapLabel": "FACTORY FLOOR",
+          "mapPoint": {
+            "anchorId": "sector-4-dna-row",
+            "anchorType": "area",
+            "anchorName": "DNA Row",
+            "x": 0.5253333333333333,
+            "y": 0.22200000000000003,
+            "sectorId": "sector-4",
+            "sectorName": "Sector 4 — Industrial District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "office",
@@ -2701,7 +2855,21 @@
           "nextStep": "Ask Aemon Piek for both versions of the shift record and identify who removed the warning.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "OFFICE"
+          "mapLocation": "OFFICE",
+          "displayName": "CONTRACTOR'S MAINTENANCE OFFICE · DNA ROW",
+          "mapLabel": "MAINTENANCE OFFICE",
+          "mapPoint": {
+            "anchorId": "sector-4-dna-row",
+            "anchorType": "area",
+            "anchorName": "DNA Row",
+            "x": 0.5253333333333333,
+            "y": 0.22200000000000003,
+            "sectorId": "sector-4",
+            "sectorName": "Sector 4 — Industrial District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "power-plant",
@@ -2815,7 +2983,21 @@
           "nextStep": "Speak with Misha away from the supervisor, then compare the control-room log with the recorded maintenance decision.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "HIGHWAY"
+          "mapLocation": "HIGHWAY",
+          "displayName": "ENERGY EMPIRE · POWER PLANT CONTROL BAY",
+          "mapLabel": "POWER PLANT",
+          "mapPoint": {
+            "anchorId": "beyond-the-energy-empire-power-plant",
+            "anchorType": "location",
+            "anchorName": "Power Plant",
+            "x": 0.772904,
+            "y": 0.63494,
+            "sectorId": "beyond",
+            "sectorName": "Beyond Downtown",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         }
       ],
       "initialSceneIds": [
@@ -3320,7 +3502,21 @@
           ],
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "APARTMENT"
+          "mapLocation": "APARTMENT",
+          "displayName": "DE VRIES ESTATE · EXECUTIVE MANSION",
+          "mapLabel": "DE VRIES MANSION",
+          "mapPoint": {
+            "anchorId": "beyond-santa-barbara-de-vries-mansion",
+            "anchorType": "location",
+            "anchorName": "De Vries Mansion",
+            "x": 0.699665,
+            "y": 0.643899,
+            "sectorId": "beyond",
+            "sectorName": "Beyond Downtown",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "office",
@@ -3425,7 +3621,21 @@
           "nextStep": "Ask Vinita to establish the exact intervention timeline and identify which records were created during the executive's absence.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "OFFICE"
+          "mapLocation": "OFFICE",
+          "displayName": "WALLACE HQ · CORPORATE RECORDS OFFICE",
+          "mapLabel": "WALLACE RECORDS",
+          "mapPoint": {
+            "anchorId": "sector-4-wallace-hq-wallace-records-library",
+            "anchorType": "location",
+            "anchorName": "Wallace Records Library",
+            "x": 0.53469,
+            "y": 0.12478,
+            "sectorId": "sector-4",
+            "sectorName": "Sector 4 — Industrial District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "courthouse",
@@ -3531,7 +3741,21 @@
           "nextStep": "Trace the court transfer to its beneficiary and establish who requested the change in ownership.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "COURTHOUSE"
+          "mapLocation": "COURTHOUSE",
+          "displayName": "CITY HALL · LA COURTHOUSE",
+          "mapLabel": "LA COURTHOUSE",
+          "mapPoint": {
+            "anchorId": "sector-5-city-hall-la-courthouse",
+            "anchorType": "location",
+            "anchorName": "LA Courthouse",
+            "x": 0.48388,
+            "y": 0.571897,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "private-security-office",
@@ -3652,7 +3876,21 @@
           },
           "nextStep": "Have Plume reconstruct the entry log around the adviser's visits and identify which gaps were deliberately edited.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "EXECUTIVE PROTECTION · PRIVATE SECURITY OFFICE",
+          "mapLabel": "SECURITY OFFICE",
+          "mapPoint": {
+            "anchorId": "sector-9-financial-district",
+            "anchorType": "area",
+            "anchorName": "Financial District",
+            "x": 0.43500000000000005,
+            "y": 0.8150000000000001,
+            "sectorId": "sector-9",
+            "sectorName": "Sector 9 — Commercial District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "asset-registry",
@@ -3758,7 +3996,21 @@
           "unlockLead": "The edited security log aligns with the adviser's visits, and the court transfer identifies the adviser as beneficiary. The registry can trace the legal approvals and ownership chain.",
           "nextStep": "Ask Vinita to reconstruct the ownership chain and identify the approval added after the medical intervention.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "FINANCIAL DISTRICT · ASSET REGISTRY",
+          "mapLabel": "ASSET REGISTRY",
+          "mapPoint": {
+            "anchorId": "sector-9-financial-district",
+            "anchorType": "area",
+            "anchorName": "Financial District",
+            "x": 0.43500000000000005,
+            "y": 0.8150000000000001,
+            "sectorId": "sector-9",
+            "sectorName": "Sector 9 — Commercial District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "executive-residence-annex",
@@ -3871,7 +4123,21 @@
           "nextStep": "Recover the duplicate correspondence and establish whether the executive authorised the transfer or was kept out of it.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "AUCTION HOUSE"
+          "mapLocation": "AUCTION HOUSE",
+          "displayName": "OGILVY'S AUCTION · EXECUTIVE RESIDENCE ANNEX",
+          "mapLabel": "OGILVY'S AUCTION",
+          "mapPoint": {
+            "anchorId": "sector-9-fashion-district-ogilvy-s-auction",
+            "anchorType": "location",
+            "anchorName": "Ogilvy’s Auction",
+            "x": 0.386592,
+            "y": 0.818705,
+            "sectorId": "sector-9",
+            "sectorName": "Sector 9 — Commercial District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         }
       ],
       "initialSceneIds": [
@@ -4430,7 +4696,21 @@
           ],
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "OFFICE"
+          "mapLocation": "OFFICE",
+          "displayName": "INDEPENDENT SENTINEL · NEWSROOM",
+          "mapLabel": "SENTINEL NEWSROOM",
+          "mapPoint": {
+            "anchorId": "sector-5-city-hall-independent-sentinel",
+            "anchorType": "location",
+            "anchorName": "Independent Sentinel",
+            "x": 0.423212,
+            "y": 0.530239,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "bar",
@@ -4535,7 +4815,21 @@
           "nextStep": "Use Gaff's contacts to find the staff who remember the alias and establish whether the journalist left under their own power.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "STREET"
+          "mapLocation": "STREET",
+          "displayName": "PRESS DISTRICT · COURIER DROP",
+          "mapLabel": "COURIER DROP",
+          "mapPoint": {
+            "anchorId": "sector-5-city-hall-press-area",
+            "anchorType": "location",
+            "anchorName": "Press Area",
+            "x": 0.548882,
+            "y": 0.637454,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "courthouse",
@@ -4649,7 +4943,21 @@
           "nextStep": "Obtain the original contract and trace the amendment to the office that approved it.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "COURTHOUSE"
+          "mapLocation": "COURTHOUSE",
+          "displayName": "CITY HALL · LA COURTHOUSE · SEALED FILES",
+          "mapLabel": "SEALED COURT FILE",
+          "mapPoint": {
+            "anchorId": "sector-5-city-hall-la-courthouse",
+            "anchorType": "location",
+            "anchorName": "LA Courthouse",
+            "x": 0.48388,
+            "y": 0.571897,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         }
       ],
       "initialSceneIds": [
@@ -5212,7 +5520,21 @@
           ],
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "NIGHT CLUB"
+          "mapLocation": "NIGHT CLUB",
+          "displayName": "NIGHTCLUB ROW · MAIN FLOOR",
+          "mapLabel": "NIGHTCLUB FLOOR",
+          "mapPoint": {
+            "anchorId": "sector-1-nightclub-row",
+            "anchorType": "area",
+            "anchorName": "Nightclub Row",
+            "x": 0.06999999999999998,
+            "y": 0.16999999999999998,
+            "sectorId": "sector-1",
+            "sectorName": "Sector 1 — Entertainment District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "workshop",
@@ -5319,7 +5641,21 @@
           "nextStep": "Ask Quell to compare the venue's service token with the off-book maintenance records and identify the technician who handled the equipment.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "WORKSHOP"
+          "mapLocation": "WORKSHOP",
+          "displayName": "DNA ROW · MEMORY-TOOL WORKSHOP",
+          "mapLabel": "MEMORY TOOL WORKSHOP",
+          "mapPoint": {
+            "anchorId": "sector-4-dna-row",
+            "anchorType": "area",
+            "anchorName": "DNA Row",
+            "x": 0.5253333333333333,
+            "y": 0.22200000000000003,
+            "sectorId": "sector-4",
+            "sectorName": "Sector 4 — Industrial District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "apartment",
@@ -5383,7 +5719,21 @@
           "nextStep": "Find Szal's duplicate service record and establish who had access to the copied session data.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "APARTMENT"
+          "mapLocation": "APARTMENT",
+          "displayName": "MID-CITY · GUEST'S APARTMENT",
+          "mapLabel": "GUEST'S APARTMENT",
+          "mapPoint": {
+            "anchorId": "sector-1-mid-city",
+            "anchorType": "area",
+            "anchorName": "Mid-City",
+            "x": 0.12699999999999997,
+            "y": 0.23299999999999998,
+            "sectorId": "sector-1",
+            "sectorName": "Sector 1 — Entertainment District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "nightclub-service-area",
@@ -5496,7 +5846,21 @@
                 "failForward": "A setback changes the cost, timing, witness safety or strength of the evidence. It does not erase a clue already established."
               }
             }
-          ]
+          ],
+          "displayName": "NIGHTCLUB ROW · SERVICE-LEVEL HOLDING ROOM",
+          "mapLabel": "SERVICE-LEVEL ROOM",
+          "mapPoint": {
+            "anchorId": "sector-1-nightclub-row",
+            "anchorType": "area",
+            "anchorName": "Nightclub Row",
+            "x": 0.06999999999999998,
+            "y": 0.16999999999999998,
+            "sectorId": "sector-1",
+            "sectorName": "Sector 1 — Entertainment District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         }
       ],
       "initialSceneIds": [
@@ -6087,7 +6451,21 @@
           ],
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "HIGHWAY"
+          "mapLocation": "HIGHWAY",
+          "displayName": "SEA WALL · SERVICE CAUSEWAY",
+          "mapLabel": "SERVICE CAUSEWAY",
+          "mapPoint": {
+            "anchorId": "sector-12-sea-wall-docks-sea-wall-watch-station",
+            "anchorType": "location",
+            "anchorName": "Sea Wall Watch Station",
+            "x": 0.074071,
+            "y": 0.66504,
+            "sectorId": "sector-12",
+            "sectorName": "Sector 12 — LAX Spaceport",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "warehouse",
@@ -6192,7 +6570,21 @@
           "nextStep": "Ask Sander Pim to trace the pump shipment, including the person who authorised delivery outside the maintenance window.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "WAREHOUSE"
+          "mapLocation": "WAREHOUSE",
+          "displayName": "SECTOR 12 · FREIGHT WAREHOUSE",
+          "mapLabel": "FREIGHT WAREHOUSE",
+          "mapPoint": {
+            "anchorId": "sector-12-warehouse-district-logistics-hub-d",
+            "anchorType": "location",
+            "anchorName": "Logistics Hub D",
+            "x": 0.116818,
+            "y": 0.681064,
+            "sectorId": "sector-12",
+            "sectorName": "Sector 12 — LAX Spaceport",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "office",
@@ -6297,7 +6689,21 @@
           "nextStep": "Compare the original shift sheet with the revised copy and establish who reclassified the missing workers.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "PROTEIN FARM"
+          "mapLocation": "PROTEIN FARM",
+          "displayName": "ENERGY EMPIRE · PROTEIN FARM SHIFT OFFICE",
+          "mapLabel": "FARM SHIFT OFFICE",
+          "mapPoint": {
+            "anchorId": "beyond-the-energy-empire-protein-farm",
+            "anchorType": "location",
+            "anchorName": "Protein Farm",
+            "x": 0.75596,
+            "y": 0.718703,
+            "sectorId": "beyond",
+            "sectorName": "Beyond Downtown",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "pump-control-station",
@@ -6402,7 +6808,21 @@
           "unlockLead": "The cut line and out-of-window pump delivery point to deliberate interference with the water controls. Compare the live pressure readings with the control station's manual override log.",
           "nextStep": "Read the pressure cycle against the manual override log and establish when the lower access route was sealed.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "SEA WALL · PUMP CONTROL STATION",
+          "mapLabel": "PUMP CONTROL",
+          "mapPoint": {
+            "anchorId": "sector-12-sea-wall-docks",
+            "anchorType": "area",
+            "anchorName": "Sea Wall Docks",
+            "x": 0.2,
+            "y": 0.735,
+            "sectorId": "sector-12",
+            "sectorName": "Sector 12 — LAX Spaceport",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "maintenance-barge",
@@ -6509,7 +6929,21 @@
           "nextStep": "Inspect the barge's tools and delivery paperwork, then question the crew about the unregistered pump movement.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "LANDING BAY"
+          "mapLocation": "LANDING BAY",
+          "displayName": "SEA WALL · MAINTENANCE BARGE",
+          "mapLabel": "MAINTENANCE BARGE",
+          "mapPoint": {
+            "anchorId": "sector-12-sea-wall-docks",
+            "anchorType": "area",
+            "anchorName": "Sea Wall Docks",
+            "x": 0.2,
+            "y": 0.735,
+            "sectorId": "sector-12",
+            "sectorName": "Sector 12 — LAX Spaceport",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "floodgate-access",
@@ -6616,7 +7050,21 @@
           "unlockLead": "The survivor's signal, tampered shift sheet and unapproved pump delivery point to the floodgate route. The mechanism can show whether someone sealed the lower access from this side.",
           "nextStep": "Examine the gate mechanism for signs of manual operation and establish which side was used to seal it.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "SEA WALL · FLOODGATE ACCESS HATCH",
+          "mapLabel": "FLOODGATE HATCH",
+          "mapPoint": {
+            "anchorId": "sector-12-sea-wall-docks",
+            "anchorType": "area",
+            "anchorName": "Sea Wall Docks",
+            "x": 0.2,
+            "y": 0.735,
+            "sectorId": "sector-12",
+            "sectorName": "Sector 12 — LAX Spaceport",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "submerged-service-tunnel",
@@ -6740,7 +7188,21 @@
           },
           "nextStep": "Follow the intermittent transmission and establish whether the missing workers reached the lower chamber.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "SEA WALL · SUBMERGED SERVICE TUNNEL",
+          "mapLabel": "SERVICE TUNNEL",
+          "mapPoint": {
+            "anchorId": "sector-12-sea-wall-docks",
+            "anchorType": "area",
+            "anchorName": "Sea Wall Docks",
+            "x": 0.2,
+            "y": 0.735,
+            "sectorId": "sector-12",
+            "sectorName": "Sector 12 — LAX Spaceport",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "pressure-chamber",
@@ -6822,7 +7284,21 @@
           },
           "nextStep": "Reconstruct the pressure cycle and inspect the secured door to establish how the workers were isolated.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "SEA WALL · PRESSURE CHAMBER",
+          "mapLabel": "PRESSURE CHAMBER",
+          "mapPoint": {
+            "anchorId": "sector-12-sea-wall-docks",
+            "anchorType": "area",
+            "anchorName": "Sea Wall Docks",
+            "x": 0.2,
+            "y": 0.735,
+            "sectorId": "sector-12",
+            "sectorName": "Sector 12 — LAX Spaceport",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "sea-wall-floodgate-return",
@@ -6953,7 +7429,21 @@
           "unlockLead": "The pressure chamber records show that the floodgate was reset after the initial incident. Return to the Sea Wall to identify who changed the settings and whether the lower route is still passable.",
           "nextStep": "Identify who reset the control panel after the incident and determine whether the lower route can still be used.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "SEA WALL · FLOODGATE RETURN PANEL",
+          "mapLabel": "FLOODGATE RETURN",
+          "mapPoint": {
+            "anchorId": "sector-12-sea-wall-docks-sea-wall-watch-station",
+            "anchorType": "location",
+            "anchorName": "Sea Wall Watch Station",
+            "x": 0.074071,
+            "y": 0.66504,
+            "sectorId": "sector-12",
+            "sectorName": "Sector 12 — LAX Spaceport",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         }
       ],
       "initialSceneIds": [
@@ -7499,7 +7989,21 @@
           ],
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "APARTMENT"
+          "mapLocation": "APARTMENT",
+          "displayName": "BURT JACKSON BLOCK · CONFESSION APARTMENT",
+          "mapLabel": "CONFESSION APARTMENT",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-housing-burt-jackson-block",
+            "anchorType": "location",
+            "anchorName": "Burt Jackson Block",
+            "x": 0.33057,
+            "y": 0.496978,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "workshop",
@@ -7604,7 +8108,21 @@
           "nextStep": "Have Ash compare the physical inconsistency with the implant diagnostic and identify the unregistered session.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "WORKSHOP"
+          "mapLocation": "WORKSHOP",
+          "displayName": "DNA ROW · IMPLANT-TOOL WORKSHOP",
+          "mapLabel": "IMPLANT TOOL WORKSHOP",
+          "mapPoint": {
+            "anchorId": "sector-4-dna-row",
+            "anchorType": "area",
+            "anchorName": "DNA Row",
+            "x": 0.5253333333333333,
+            "y": 0.22200000000000003,
+            "sectorId": "sector-4",
+            "sectorName": "Sector 4 — Industrial District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "clinic",
@@ -7708,7 +8226,21 @@
           "unlockLead": "The diagnostic reveals an unauthorised alteration to the core-memory implant. The clinic appointment system can identify who booked the session under a false identity and whether the patient was coerced.",
           "nextStep": "Trace the appointment under the false identity and establish who booked it and who was present.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "UNIVERSITY MEDICAL CENTER · MEMORY CLINIC",
+          "mapLabel": "MEMORY CLINIC",
+          "mapPoint": {
+            "anchorId": "sector-2-university-of-los-angeles-medical-center-medical-research-lab",
+            "anchorType": "location",
+            "anchorName": "Medical Research Lab",
+            "x": 0.655217,
+            "y": 0.284657,
+            "sectorId": "sector-2",
+            "sectorName": "Sector 2 — Arts District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "memory-archive",
@@ -7813,7 +8345,21 @@
           "unlockLead": "The forensic mismatch and unauthorised implant trace suggest a fabricated recall cue. The archive holds copied implant data and provenance records that can confirm what was altered; it is not a copy of anyone's lived memory.",
           "nextStep": "Compare the copied implant data with the workshop trace and establish the provenance of the fabricated recall cue.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "WALLACE HQ · MEMORY VAULTS",
+          "mapLabel": "MEMORY VAULTS",
+          "mapPoint": {
+            "anchorId": "sector-4-wallace-hq-memory-vaults",
+            "anchorType": "location",
+            "anchorName": "Memory Vaults",
+            "x": 0.5397,
+            "y": 0.141685,
+            "sectorId": "sector-4",
+            "sectorName": "Sector 4 — Industrial District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "forensic-lab",
@@ -7919,7 +8465,21 @@
           "unlockLead": "The mismatch, implant trace and clinic appointment form one evidential chain. A forensic lab can test the physical inconsistency against the diagnostic record.",
           "nextStep": "Have Ash test the disputed physical detail against the implant record and distinguish deliberate alteration from ordinary degradation.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "LAPD TOWER · FORENSIC CRIME LAB",
+          "mapLabel": "FORENSIC CRIME LAB",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters-crime-lab",
+            "anchorType": "location",
+            "anchorName": "Crime Lab",
+            "x": 0.494811,
+            "y": 0.533375,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "safehouse",
@@ -8031,7 +8591,21 @@
           "nextStep": "Speak with the Replicant away from the clinic and establish which parts of the account can be independently corroborated.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "SAFE HOUSE"
+          "mapLocation": "SAFE HOUSE",
+          "displayName": "HAWKER'S CIRCLE · SAFEHOUSE ABOVE THE CLOSED SHOP",
+          "mapLabel": "HAWKER'S CIRCLE SAFEHOUSE",
+          "mapPoint": {
+            "anchorId": "sector-4-hawker-s-circle",
+            "anchorType": "area",
+            "anchorName": "Hawker’s Circle",
+            "x": 0.5603333333333333,
+            "y": 0.242,
+            "sectorId": "sector-4",
+            "sectorName": "Sector 4 — Industrial District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         }
       ],
       "initialSceneIds": [
@@ -8547,7 +9121,21 @@
           ],
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "LAPD TOWER"
+          "mapLocation": "LAPD TOWER",
+          "displayName": "LAPD TOWER · RDU RECORDS FLOOR",
+          "mapLabel": "RDU RECORDS FLOOR",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters-rep-detect-unit",
+            "anchorType": "location",
+            "anchorName": "Rep Detect Unit",
+            "x": 0.507109,
+            "y": 0.528895,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "courthouse",
@@ -8652,7 +9240,21 @@
           "nextStep": "Ask Amara Jhaveri for the sealed complaint and establish whether it predates the disputed retirement order.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "COURTHOUSE"
+          "mapLocation": "COURTHOUSE",
+          "displayName": "CITY HALL · LA COURTHOUSE · SEALED COMPLAINT",
+          "mapLabel": "SEALED COMPLAINT",
+          "mapPoint": {
+            "anchorId": "sector-5-city-hall-la-courthouse",
+            "anchorType": "location",
+            "anchorName": "LA Courthouse",
+            "x": 0.48388,
+            "y": 0.571897,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "office",
@@ -8761,7 +9363,21 @@
           "nextStep": "Speak with the records clerk through Gaff and establish who used the dormant credential.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "OFFICE"
+          "mapLocation": "OFFICE",
+          "displayName": "SECTOR 5 · RECORDS WITNESS OFFICE",
+          "mapLabel": "WITNESS OFFICE",
+          "mapPoint": {
+            "anchorId": "sector-5-city-hall",
+            "anchorType": "area",
+            "anchorName": "City Hall",
+            "x": 0.49000000000000005,
+            "y": 0.63,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "records-annex",
@@ -8870,7 +9486,21 @@
           ],
           "nextStep": "Have Crowley retrieve the duplicate register and compare it with the disputed order before the archive is purged.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "LAPD TOWER · RECORDS ANNEX",
+          "mapLabel": "RECORDS ANNEX",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters",
+            "anchorType": "area",
+            "anchorName": "LAPD Headquarters",
+            "x": 0.4973,
+            "y": 0.566,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "parent-building",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "evidence-intake",
@@ -8985,7 +9615,21 @@
           ],
           "nextStep": "Trace the file's custody record from receipt to amendment and identify the point where the chain was broken.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "LAPD TOWER · EVIDENCE INTAKE",
+          "mapLabel": "EVIDENCE INTAKE",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters-crime-lab",
+            "anchorType": "location",
+            "anchorName": "Crime Lab",
+            "x": 0.494811,
+            "y": 0.533375,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "parent-building",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "internal-review-suite",
@@ -9100,7 +9744,21 @@
           ],
           "nextStep": "Ask Amara to separate the original authorised review from the material inserted afterwards.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "LAPD TOWER · INTERNAL REVIEW SUITE",
+          "mapLabel": "INTERNAL REVIEW",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters-rep-detect-unit",
+            "anchorType": "location",
+            "anchorName": "Rep Detect Unit",
+            "x": 0.507109,
+            "y": 0.528895,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "parent-building",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "secure-interview-room",
@@ -9215,7 +9873,21 @@
           ],
           "nextStep": "Use Gaff's protection to take the clerk's statement off-record and establish what they saw without exposing their identity.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "LAPD TOWER · SECURE INTERVIEW ROOM",
+          "mapLabel": "SECURE INTERVIEW",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters-rep-detect-unit",
+            "anchorType": "location",
+            "anchorName": "Rep Detect Unit",
+            "x": 0.507109,
+            "y": 0.528895,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "parent-building",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "archive-sublevel",
@@ -9326,7 +9998,21 @@
           ],
           "nextStep": "Have Crowley identify the legacy credential series and establish who still had authority to use it.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "LAPD TOWER · ARCHIVE SUBLEVEL",
+          "mapLabel": "ARCHIVE SUBLEVEL",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters-mainframe",
+            "anchorType": "location",
+            "anchorName": "Mainframe",
+            "x": 0.494811,
+            "y": 0.523072,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "parent-building",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "communications-hub",
@@ -9441,7 +10127,21 @@
           ],
           "nextStep": "Trace the disputed instruction's relay path and identify the terminal or account that originated it.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "LAPD TOWER · COMMUNICATIONS HUB",
+          "mapLabel": "COMMUNICATIONS HUB",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters-mainframe",
+            "anchorType": "location",
+            "anchorName": "Mainframe",
+            "x": 0.494811,
+            "y": 0.523072,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "parent-building",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "parking-structure",
@@ -9553,7 +10253,21 @@
           "nextStep": "Compare vehicle and access records to establish who physically moved the evidence file.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "AUTO REPAIR"
+          "mapLocation": "AUTO REPAIR",
+          "displayName": "LAPD TOWER · SERVICE PARKING STRUCTURE",
+          "mapLabel": "SERVICE PARKING",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters",
+            "anchorType": "area",
+            "anchorName": "LAPD Headquarters",
+            "x": 0.4973,
+            "y": 0.566,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "parent-building",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "commissioner-s-office",
@@ -9684,7 +10398,21 @@
           ],
           "nextStep": "Seek Havelock's authorisation, but decide how much of the evidence to disclose before the chain of command is alerted.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "LAPD TOWER · COMMISSIONER'S OFFICE",
+          "mapLabel": "COMMISSIONER'S OFFICE",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters",
+            "anchorType": "area",
+            "anchorName": "LAPD Headquarters",
+            "x": 0.4973,
+            "y": 0.566,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "parent-building",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "evidence-transfer-bay",
@@ -9774,7 +10502,21 @@
           ],
           "nextStep": "Compare the intake record with the outgoing manifest and identify the handover where the evidence disappeared.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "LAPD TOWER · EVIDENCE TRANSFER BAY",
+          "mapLabel": "EVIDENCE TRANSFER",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters",
+            "anchorType": "area",
+            "anchorName": "LAPD Headquarters",
+            "x": 0.4973,
+            "y": 0.566,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "parent-building",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "lapd-tower-archive-return",
@@ -9920,7 +10662,21 @@
           ],
           "nextStep": "Recover the original transfer record before it is moved, then compare its audit trail with the clerk's account.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "LAPD TOWER · SEALED ARCHIVE RETURN",
+          "mapLabel": "SEALED ARCHIVE RETURN",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters-mainframe",
+            "anchorType": "location",
+            "anchorName": "Mainframe",
+            "x": 0.494811,
+            "y": 0.523072,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "parent-building",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         }
       ],
       "initialSceneIds": [
@@ -10453,7 +11209,21 @@
           ],
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "LAPD TOWER"
+          "mapLocation": "LAPD TOWER",
+          "displayName": "LAPD TOWER · CAMPAIGN ARCHIVE TERMINAL",
+          "mapLabel": "CAMPAIGN ARCHIVE",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-headquarters-mainframe",
+            "anchorType": "location",
+            "anchorName": "Mainframe",
+            "x": 0.494811,
+            "y": 0.523072,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "independent-sentinel",
@@ -10558,7 +11328,21 @@
           "nextStep": "Meet the Sentinel's source through Gaff and authenticate the transmission fragment before the transfer window closes.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "OFFICE"
+          "mapLocation": "OFFICE",
+          "displayName": "INDEPENDENT SENTINEL · SEALED TRANSMISSION ROOM",
+          "mapLabel": "SEALED TRANSMISSION",
+          "mapPoint": {
+            "anchorId": "sector-5-city-hall-independent-sentinel",
+            "anchorType": "location",
+            "anchorName": "Independent Sentinel",
+            "x": 0.423212,
+            "y": 0.530239,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "workshop",
@@ -10667,7 +11451,21 @@
           "nextStep": "Ask Ash to identify the access key's origin and establish who could have commissioned the identity architecture.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "WORKSHOP"
+          "mapLocation": "WORKSHOP",
+          "displayName": "DNA ROW · PORTABLE-EMITTER WORKSHOP",
+          "mapLabel": "EMITTER WORKSHOP",
+          "mapPoint": {
+            "anchorId": "sector-4-dna-row",
+            "anchorType": "area",
+            "anchorName": "DNA Row",
+            "x": 0.5253333333333333,
+            "y": 0.22200000000000003,
+            "sectorId": "sector-4",
+            "sectorName": "Sector 4 — Industrial District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "warehouse",
@@ -10794,7 +11592,21 @@
           "nextStep": "Have Luv trace the manifest through the loading sequence and identify the least-protected route to the archive shipment.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "WAREHOUSE"
+          "mapLocation": "WAREHOUSE",
+          "displayName": "SECTOR 12 · TRANSFER WAREHOUSE",
+          "mapLabel": "TRANSFER WAREHOUSE",
+          "mapPoint": {
+            "anchorId": "sector-12-warehouse-district-logistics-hub-d",
+            "anchorType": "location",
+            "anchorName": "Logistics Hub D",
+            "x": 0.116818,
+            "y": 0.681064,
+            "sectorId": "sector-12",
+            "sectorName": "Sector 12 — LAX Spaceport",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "sea-wall",
@@ -10896,7 +11708,21 @@
           "mapLocation": "LANDING BAY",
           "nextStep": "Locate the live control point, verify the transfer signal and confront Vale before Quell completes the operation.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "SEA WALL · FINAL TRANSFER PLATFORM",
+          "mapLabel": "TRANSFER PLATFORM",
+          "mapPoint": {
+            "anchorId": "sector-12-sea-wall-docks",
+            "anchorType": "area",
+            "anchorName": "Sea Wall Docks",
+            "x": 0.2,
+            "y": 0.735,
+            "sectorId": "sector-12",
+            "sectorName": "Sector 12 — LAX Spaceport",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         }
       ],
       "caseAudit": {
@@ -11600,7 +12426,21 @@
           ],
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "APARTMENT"
+          "mapLocation": "APARTMENT",
+          "displayName": "BURT JACKSON BLOCK · TENANT'S APARTMENT",
+          "mapLabel": "TENANT'S APARTMENT",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-housing-burt-jackson-block",
+            "anchorType": "location",
+            "anchorName": "Burt Jackson Block",
+            "x": 0.33057,
+            "y": 0.496978,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "property-office",
@@ -11656,7 +12496,21 @@
           "nextStep": "Trace the maintenance token through the property terminal and compare its use with Kessler's rent accounts.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "OFFICE"
+          "mapLocation": "OFFICE",
+          "displayName": "SECTOR 5 · PROPERTY MANAGEMENT OFFICE",
+          "mapLabel": "PROPERTY OFFICE",
+          "mapPoint": {
+            "anchorId": "sector-5-lapd-housing",
+            "anchorType": "area",
+            "anchorName": "LAPD Housing",
+            "x": 0.575,
+            "y": 0.5830000000000001,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "area",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "bar",
@@ -11711,7 +12565,21 @@
           "nextStep": "Find Nia through Dorian's contact before Kessler's runner reaches her; establish what she can safely confirm.",
           "sceneCheck": "d8",
           "estimatedShiftCost": 1,
-          "mapLocation": "BAR"
+          "mapLocation": "BAR",
+          "displayName": "BIBI'S BAR · WITNESS BOOTH",
+          "mapLabel": "WITNESS BOOTH",
+          "mapPoint": {
+            "anchorId": "sector-5-bar-district-bibi-s-bar",
+            "anchorType": "location",
+            "anchorName": "Bibi’s Bar",
+            "x": 0.511755,
+            "y": 0.657899,
+            "sectorId": "sector-5",
+            "sectorName": "Sector 5 — Central District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         },
         {
           "id": "property-office-final",
@@ -11763,7 +12631,21 @@
           "unlockLead": "The generic token, fabricated rent ledger and Nia's account together establish Kessler's extortion scheme. Return to the property office to secure the original records before they are removed.",
           "nextStep": "Secure the terminal and original ledger before Kessler can destroy them, then obtain his payment instructions.",
           "sceneCheck": "d8",
-          "estimatedShiftCost": 1
+          "estimatedShiftCost": 1,
+          "displayName": "SECTOR 2 · VEHICLE-CHANGE GARAGE",
+          "mapLabel": "VEHICLE-CHANGE GARAGE",
+          "mapPoint": {
+            "anchorId": "sector-2-hysteria-hall-crazy-legs-larry-used-autos",
+            "anchorType": "location",
+            "anchorName": "Crazy Legs Larry Used Autos",
+            "x": 0.696768,
+            "y": 0.326197,
+            "sectorId": "sector-2",
+            "sectorName": "Sector 2 — Arts District",
+            "precision": "named-site",
+            "visibility": "active-case-unlocked-only",
+            "coordinateSource": "data/map-locations.json"
+          }
         }
       ],
       "bladeRunnerBrief": {
@@ -12115,5 +12997,13 @@
     },
     "playerFacingGuidance": "Treat the files as separate investigations until a specific piece of evidence links them. Recurring names, suppliers and ordinary access tokens are not proof of a shared operator. When a new location opens, its file states which evidence led there and what the investigators can establish next."
   },
-  "contentRevision": "0.5.419"
+  "contentRevision": "0.5.419",
+  "mapIntegration": {
+    "schemaVersion": "1.0",
+    "coordinateSystem": "Normalized source-map coordinates (0–1); x increases rightward and y increases downward.",
+    "pointSource": "data/map-locations.json",
+    "visibilityRule": "Player map markers are scoped to the active case and only its unlocked scenes. Game Runner case authoring may inspect all scenes.",
+    "markerIntent": "Case locations use the amber/orange case overlay; standard city locations remain in the existing city-map layer.",
+    "precisionRule": "named-site points reuse mapped named places; area and parent-building points are approximate anchors, not invented building-level coordinates."
+  }
 }
