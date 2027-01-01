@@ -1,4 +1,4 @@
-/* BUILD 0.5.484 — searchable, category-filtered and bookmarkable rules reference. */
+/* BUILD 0.5.511 — collapsible controls for the searchable rules reference. */
 (() => {
   'use strict';
   function showDialogWithoutControlFocus(dialog){
@@ -108,6 +108,8 @@
   const referenceSearch=document.getElementById('playerReferenceSearch');
   const referenceResultCount=document.getElementById('playerReferenceResultCount');
   const bookmarkFilterButton=document.getElementById('toggleReferenceBookmarks');
+  const referenceControlsToggle=document.getElementById('toggleReferenceControls');
+  const referenceControlsPanel=document.getElementById('referenceControlsPanel');
   const bookmarkStorageKey='br-player-reference-bookmarks';
   let playerReferenceCategory='Archetypes';
   let referenceQuery='';
@@ -191,6 +193,12 @@
       referenceResults.append(article);
     });
   }
+  function setReferenceControlsExpanded(expanded){
+    if(!referenceControlsToggle||!referenceControlsPanel)return;
+    referenceControlsPanel.hidden=!expanded;
+    referenceControlsToggle.setAttribute('aria-expanded',String(expanded));
+    referenceControlsToggle.setAttribute('aria-label',expanded?'Hide search and filters':'Show search and filters');
+  }
   function openPlayerReference(category){
     if(!referenceDialog)return;
     if(category&&[...referenceCategoryPicker.options].some(option=>option.value===category)){
@@ -200,9 +208,13 @@
     bookmarksOnly=false;
     bookmarkFilterButton?.setAttribute('aria-pressed','false');
     if(bookmarkFilterButton)bookmarkFilterButton.textContent='BOOKMARKS';
+    setReferenceControlsExpanded(false);
     renderPlayerReference();
     showDialogWithoutControlFocus(referenceDialog);
   }
+  referenceControlsToggle?.addEventListener('click',()=>{
+    setReferenceControlsExpanded(referenceControlsToggle.getAttribute('aria-expanded')!=='true');
+  });
   document.getElementById('openPlayerReference')?.addEventListener('click',()=>openPlayerReference('Archetypes'));
   document.getElementById('closePlayerReference')?.addEventListener('click',()=>referenceDialog?.close());
   referenceCategoryPicker?.addEventListener('change',()=>{playerReferenceCategory=referenceCategoryPicker.value;renderPlayerReference();});
