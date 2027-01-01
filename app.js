@@ -1,4 +1,4 @@
-/* BUILD 0.5.562 — clear More navigation highlight on destination and simplify case header. */
+/* BUILD 0.5.563 — route Game Runner Cases to independent GM dossier library. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
