@@ -1,4 +1,4 @@
-/* BUILD 0.5.565 — lazy-load Game Runner spoilers only in Game Runner mode. */
+/* BUILD 0.5.566 — load Runner dossier/map data in Runner mode, never in Player mode. */
 (() => {
   'use strict';
   const host=document.getElementById('runnerCaseWorkspace');
@@ -388,7 +388,7 @@
     if(loaded||loading)return;
     loading=true;
     host.replaceChildren(make('p','muted','Loading Game Runner case dossiers…'));
-    fetch('./data/game-runner-cases.json?build=05565')
+    fetch('./data/game-runner-cases.json?build=05566')
       .then(response=>{if(!response.ok)throw new Error('Unable to load the independent Game Runner case library.');return response.json();})
       .then(data=>{
         dossierCases=data.cases||[];
@@ -419,10 +419,13 @@
     if(runner){selectedCaseId=null;render();}
   });
   window.addEventListener('br:view-shown',event=>{
-    if(event.detail?.view==='cases'){
-      const runner=event.detail?.mode!=='player';
-      host.hidden=!runner;if(soloHost)soloHost.hidden=runner;
-      if(runner)render();
+    const runnerMode=event.detail?.mode!=='player';
+    host.hidden=!runnerMode;if(soloHost)soloHost.hidden=runnerMode;
+    if(runnerMode){
+      // Refresh the Game Runner map reference on entry to any Runner section,
+      // but never fetch spoiler dossiers in Player mode.
+      loadDossiers();
+      if(event.detail?.view==='cases')render();
     }
   });
   window.addEventListener('br:case-map-open-scene',event=>{
@@ -437,5 +440,5 @@
     });
   });
 
-  if(document.documentElement.dataset.mode!=='player')render();
+  if(document.documentElement.dataset.mode!=='player')loadDossiers();
 })();
