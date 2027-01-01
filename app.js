@@ -85,7 +85,7 @@
       const moreDestination=['player-city-map','cases','campaign','reference','data-backup','about','runner-encounter','player-requisition','player-shops'].includes(name);
       const active = item.dataset.view === name
         || (item.dataset.view === 'player-profile' && ['player-profile','player-stats','player-gear','player-status'].includes(name))
-        || (item.dataset.view === mapHomeView && moreDestination);
+        || (activeMode === 'player' && item.dataset.view === mapHomeView && moreDestination);
       item.classList.toggle('active', active);
       if (active) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
