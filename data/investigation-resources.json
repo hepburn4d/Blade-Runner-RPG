@@ -1,0 +1,355 @@
+{
+  "version": "1.0.0",
+  "source": "Blade Runner RPG Core Rulebook, printed page 163; remote Mainframe and KIA procedures, page 216.",
+  "notes": [
+    "Turnaround is the official minimum stated in the resource table. A Day is represented as four Shifts for countdown tracking.",
+    "Variable Promotion Point costs are entered by the Game Runner or player at the point of request; minimums follow the printed table.",
+    "A listed skill is the requested procedure, not a fixed difficulty. The Game Runner sets difficulty and opposition."
+  ],
+  "resources": [
+    {
+      "id": "apb",
+      "title": "APB · FUGITIVE OR MISSING PERSON",
+      "category": "dispatch",
+      "location": "DISPATCH · REMOTE",
+      "turnaround": "Instant",
+      "turnaroundShifts": 0,
+      "ppMin": 0,
+      "ppLabel": "—",
+      "skills": [],
+      "description": "Request an All Points Bulletin for a fugitive or missing person.",
+      "casework": "Dispatch circulates the identifying information through the appropriate channels.",
+      "mapAnchor": null
+    },
+    {
+      "id": "backup",
+      "title": "BACKUP · CRIME IN PROGRESS",
+      "category": "dispatch",
+      "location": "DISPATCH · REMOTE",
+      "turnaround": "Instant",
+      "turnaroundShifts": 0,
+      "ppMin": 0,
+      "ppLabel": "—",
+      "skills": [],
+      "description": "Request immediate backup to suppress a crime in progress.",
+      "casework": "Emergency support is coordinated by Dispatch.",
+      "mapAnchor": null
+    },
+    {
+      "id": "interrogation-room",
+      "title": "INTERROGATION ROOM",
+      "category": "facility",
+      "location": "CRIMINAL INVESTIGATIONS · LAPD TOWER",
+      "turnaround": "Instant",
+      "turnaroundShifts": 0,
+      "ppMin": 0,
+      "ppLabel": "—",
+      "skills": [],
+      "description": "Secure an interrogation room through Criminal Investigations.",
+      "casework": "The resource table lists instant access with no Promotion Point cost or skill requirement.",
+      "mapAnchor": "sector-5-lapd-headquarters"
+    },
+    {
+      "id": "arrest-warrant",
+      "title": "ARREST WARRANT",
+      "category": "authority",
+      "location": "DEPUTY CHIEF · LAPD TOWER",
+      "turnaround": "Instant",
+      "turnaroundShifts": 0,
+      "ppMin": 1,
+      "ppLabel": "1 Promotion Point",
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "Request an arrest warrant through the Deputy Chief.",
+      "casework": "Requires a CONNECTIONS check and one Promotion Point.",
+      "mapAnchor": "sector-5-lapd-headquarters"
+    },
+    {
+      "id": "retirement-order",
+      "title": "RETIREMENT ORDER",
+      "category": "authority",
+      "location": "DEPUTY CHIEF · LAPD TOWER",
+      "turnaround": "A Shift",
+      "turnaroundShifts": 1,
+      "ppMin": 2,
+      "ppLabel": "2 Promotion Points",
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "Request a formal Replicant retirement order through the Deputy Chief.",
+      "casework": "Requires a CONNECTIONS check, two Promotion Points and one Shift.",
+      "mapAnchor": "sector-5-lapd-headquarters"
+    },
+    {
+      "id": "mainframe-nonclassified",
+      "title": "NON-CLASSIFIED LAPD MAINFRAME DATA",
+      "category": "digital",
+      "location": "LAPD MAINFRAME / KIA",
+      "turnaround": "Instant via KIA · 1 Shift on site",
+      "turnaroundShifts": 0,
+      "ppMin": 0,
+      "ppLabel": "—",
+      "skills": [],
+      "description": "Search public and non-classified personnel, entity, location and case records.",
+      "casework": "Remote KIA access is instant and provides the same clues as a physical visit. On-site access takes a Shift and grants Advantage to applicable TECH rolls.",
+      "mapAnchor": "sector-5-lapd-headquarters-mainframe",
+      "modes": [
+        {
+          "id": "remote",
+          "title": "REMOTE · KIA",
+          "turnaround": "Instant",
+          "turnaroundShifts": 0,
+          "ppMin": 0,
+          "ppLabel": "—",
+          "skills": [],
+          "benefit": "No Shift required. Access the non-classified Mainframe records remotely."
+        },
+        {
+          "id": "onsite",
+          "title": "ON SITE · LAPD TOWER",
+          "turnaround": "1 Shift",
+          "turnaroundShifts": 1,
+          "ppMin": 0,
+          "ppLabel": "—",
+          "skills": [
+            "TECH"
+          ],
+          "advantage": true,
+          "benefit": "Spend a Shift at the Mainframe. Applicable TECH rolls receive Advantage."
+        }
+      ]
+    },
+    {
+      "id": "mainframe-classified",
+      "title": "CLASSIFIED LAPD MAINFRAME DATA",
+      "category": "digital",
+      "location": "LAPD MAINFRAME · LAPD TOWER",
+      "turnaround": "A Shift",
+      "turnaroundShifts": 1,
+      "ppMin": 1,
+      "ppLabel": "1 or more Promotion Points",
+      "variablePP": true,
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "Request access to classified case or personnel data. The Game Runner sets the cost above the one-point minimum when appropriate.",
+      "casework": "Requests are logged through official channels. A Shift and a CONNECTIONS check are required.",
+      "mapAnchor": "sector-5-lapd-headquarters-mainframe"
+    },
+    {
+      "id": "esper-wall",
+      "title": "ESPER WALL ACCESS",
+      "category": "digital",
+      "location": "ESPER WALL · LAPD TOWER",
+      "turnaround": "A Shift",
+      "turnaroundShifts": 1,
+      "ppMin": 1,
+      "ppLabel": "1 Promotion Point",
+      "skills": [
+        "CONNECTIONS",
+        "TECH"
+      ],
+      "description": "Request analysis through the RDU Esper Wall and its linked Esper Network.",
+      "casework": "The characters cannot access the Esper Wall remotely. The request requires a Shift, one Promotion Point, CONNECTIONS and TECH.",
+      "mapAnchor": "sector-5-lapd-headquarters-mainframe"
+    },
+    {
+      "id": "wallace-records",
+      "title": "WALLACE REPLICANT RECORDS",
+      "category": "corporate",
+      "location": "WALLACE HQ",
+      "turnaround": "A Shift",
+      "turnaroundShifts": 1,
+      "ppMin": 1,
+      "ppLabel": "1 or more Promotion Points",
+      "variablePP": true,
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "Request access to Wallace Corporation Replicant records.",
+      "casework": "Requires a Shift and a CONNECTIONS check. The Game Runner sets the Promotion Point cost at one or more.",
+      "mapAnchor": "sector-4-wallace-hq"
+    },
+    {
+      "id": "standard-equipment",
+      "title": "STANDARD EQUIPMENT",
+      "category": "equipment",
+      "location": "RDU ARMORY",
+      "turnaround": "Instant",
+      "turnaroundShifts": 0,
+      "ppMin": 1,
+      "ppLabel": "1 Promotion Point",
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "Requisition standard LAPD equipment.",
+      "casework": "Handled by the existing RDU Armory and requisition interface.",
+      "mapAnchor": "sector-5-lapd-headquarters-armory",
+      "existingFeature": "armory"
+    },
+    {
+      "id": "premium-equipment",
+      "title": "PREMIUM EQUIPMENT",
+      "category": "equipment",
+      "location": "RDU ARMORY",
+      "turnaround": "A Shift",
+      "turnaroundShifts": 1,
+      "ppMin": 2,
+      "ppLabel": "2 Promotion Points",
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "Requisition premium LAPD equipment.",
+      "casework": "Handled by the existing RDU Armory and requisition interface.",
+      "mapAnchor": "sector-5-lapd-headquarters-armory",
+      "existingFeature": "armory"
+    },
+    {
+      "id": "rare-equipment",
+      "title": "RARE EQUIPMENT",
+      "category": "equipment",
+      "location": "RDU ARMORY",
+      "turnaround": "A day or more",
+      "turnaroundShifts": 4,
+      "ppMin": 3,
+      "ppLabel": "3 or more Promotion Points",
+      "variablePP": true,
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "Request rare or exceptional equipment.",
+      "casework": "Handled by the existing RDU Armory and requisition interface. Four Shifts represent the minimum one-day turnaround.",
+      "mapAnchor": "sector-5-lapd-headquarters-armory",
+      "existingFeature": "armory"
+    },
+    {
+      "id": "victim-autopsy",
+      "title": "VICTIM AUTOPSY",
+      "category": "forensics",
+      "location": "RDU CRIME LAB · LAPD TOWER",
+      "turnaround": "A Shift",
+      "turnaroundShifts": 1,
+      "ppMin": 0,
+      "ppLabel": "—",
+      "skills": [],
+      "description": "Request a victim autopsy through Coco and the RDU Crime Lab.",
+      "casework": "The resource table lists a one-Shift turnaround with no Promotion Point cost or skill requirement.",
+      "mapAnchor": "sector-5-lapd-headquarters-crime-lab"
+    },
+    {
+      "id": "drone-surveillance",
+      "title": "DRONE SURVEILLANCE",
+      "category": "forensics",
+      "location": "RIT · LAPD TOWER",
+      "turnaround": "A Shift",
+      "turnaroundShifts": 1,
+      "ppMin": 1,
+      "ppLabel": "1 Promotion Point",
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "Request RIT drone surveillance support.",
+      "casework": "Requires a Shift, one Promotion Point and a CONNECTIONS check.",
+      "mapAnchor": "sector-5-lapd-headquarters-crime-lab"
+    },
+    {
+      "id": "animoid-support",
+      "title": "ANIMOID SUPPORT",
+      "category": "specialist",
+      "location": "SPECIAL OPS & SECURITY",
+      "turnaround": "A Shift",
+      "turnaroundShifts": 1,
+      "ppMin": 1,
+      "ppLabel": "1 Promotion Point",
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "Request specialist Animoid support from Special Ops & Security.",
+      "casework": "Requires a Shift, one Promotion Point and a CONNECTIONS check.",
+      "mapAnchor": "sector-5-lapd-headquarters"
+    },
+    {
+      "id": "wiretap-search-warrant",
+      "title": "WIRETAP / SEARCH & SEIZURE WARRANT",
+      "category": "specialist",
+      "location": "SPECIAL OPS & SECURITY",
+      "turnaround": "A Shift",
+      "turnaroundShifts": 1,
+      "ppMin": 1,
+      "ppLabel": "1 Promotion Point",
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "Request a wiretap or search and seizure warrant.",
+      "casework": "Requires a Shift, one Promotion Point and a CONNECTIONS check.",
+      "mapAnchor": "sector-5-lapd-headquarters"
+    },
+    {
+      "id": "departmental-help",
+      "title": "HELP FROM ANOTHER DEPARTMENT OR AGENCY",
+      "category": "authority",
+      "location": "DEPUTY CHIEF · LAPD TOWER",
+      "turnaround": "A Shift",
+      "turnaroundShifts": 1,
+      "ppMin": 2,
+      "ppLabel": "2 or more Promotion Points",
+      "variablePP": true,
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "Request assistance from another LAPD department or outside agency.",
+      "casework": "Requires a Shift, a CONNECTIONS check and at least two Promotion Points.",
+      "mapAnchor": "sector-5-lapd-headquarters"
+    },
+    {
+      "id": "formal-complaint",
+      "title": "FORMAL COMPLAINT · FELLOW OFFICER",
+      "category": "authority",
+      "location": "ADMINISTRATION · LAPD TOWER",
+      "turnaround": "A Shift",
+      "turnaroundShifts": 1,
+      "ppMin": 1,
+      "ppLabel": "1 Promotion Point",
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "File a formal complaint about a fellow officer.",
+      "casework": "Requires a Shift, one Promotion Point and a CONNECTIONS check.",
+      "mapAnchor": "sector-5-lapd-headquarters"
+    },
+    {
+      "id": "specops-assault-team",
+      "title": "SPEC OPS ASSAULT TEAM",
+      "category": "specialist",
+      "location": "SPECIAL OPS & SECURITY",
+      "turnaround": "A Shift",
+      "turnaroundShifts": 1,
+      "ppMin": 3,
+      "ppLabel": "3 Promotion Points",
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "Request a Special Ops assault team.",
+      "casework": "Requires a Shift, three Promotion Points and a CONNECTIONS check.",
+      "mapAnchor": "sector-5-lapd-headquarters"
+    },
+    {
+      "id": "governor-meeting",
+      "title": "MEETING WITH UN DELEGATES / GOVERNOR",
+      "category": "authority",
+      "location": "DEPUTY CHIEF · LAPD TOWER",
+      "turnaround": "A day or more",
+      "turnaroundShifts": 4,
+      "ppMin": 3,
+      "ppLabel": "3 or more Promotion Points",
+      "variablePP": true,
+      "skills": [
+        "CONNECTIONS"
+      ],
+      "description": "Request a meeting with UN delegates or the Governor.",
+      "casework": "Requires at least a day, a CONNECTIONS check and three or more Promotion Points.",
+      "mapAnchor": "sector-5-lapd-headquarters"
+    }
+  ]
+}
