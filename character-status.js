@@ -155,12 +155,12 @@
   }
   function renderInjuries(){
     const host=document.getElementById('injuryRecords');if(!host){updateStatusTabAlert();return;}host.replaceChildren();
-    if(!characterDraft[injuryKey].length){const p=document.createElement('p');p.className='muted';p.textContent='No critical injuries recorded.';host.append(p);updateStatusTabAlert();return;}
+    if(!characterDraft[injuryKey].length){updateStatusTabAlert();return;}
     characterDraft[injuryKey].forEach((injury,index)=>{
       const card=document.createElement('article');card.className='injury-record';
       const head=document.createElement('div');head.className='injury-record-head';
       const title=document.createElement('strong');title.textContent=injury.name;
-      const remove=document.createElement('button');remove.type='button';remove.className='outline-button';remove.textContent='REMOVE';remove.addEventListener('click',()=>{characterDraft[injuryKey].splice(index,1);saveInjuries();});
+      const remove=document.createElement('button');remove.type='button';remove.className='outline-button injury-remove-button';remove.textContent='REMOVE';remove.addEventListener('click',()=>{characterDraft[injuryKey].splice(index,1);saveInjuries();});
       head.append(title,remove);
       const meta=document.createElement('p');meta.textContent=injury.type.toUpperCase()+' · D'+injury.die+' ROLL '+injury.roll+' · '+(injury.lethal?'LETHAL':'NON-LETHAL')+' · HEALING '+injury.healing;
       const effect=document.createElement('p');effect.textContent=injury.effect;
@@ -169,7 +169,7 @@
       [['active','Active'],['stabilized','Stabilized'],['healed','Healed'],['permanent','Permanent effect'],['dead','Dead']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;select.append(o)});
       select.value=injury.status||'active';select.addEventListener('change',()=>{injury.status=select.value;saveInjuries()});status.append(select);
       card.append(head,meta,effect,status);
-      if(injury.lethal){const save=document.createElement('p');save.className='source-note';save.textContent='Lethal injury: death save due '+injury.deathSave+'. A successful MEDICAL AID roll extends the death-save interval; follow the Core Rulebook timing.';card.append(save);if(injury.deathSave!=='—'){const deathButton=document.createElement('button');deathButton.type='button';deathButton.className='outline-button';deathButton.textContent='ROLL DEATH SAVE';deathButton.addEventListener('click',()=>rollDeathSave(injury));card.append(deathButton);if(injury.deathSaveFailed&&Number(characterDraft.healthCurrent||0)>0&&Number(characterDraft.resolveCurrent||0)>0){const pushDeath=document.createElement('button');pushDeath.type='button';pushDeath.className='outline-button';pushDeath.textContent='PUSH DEATH SAVE';pushDeath.addEventListener('click',()=>rollDeathSave(injury,true));card.append(pushDeath);}if(injury.deathSaveResult){const result=document.createElement('p');result.textContent='Last death save: '+injury.deathSaveResult;card.append(result);}}}
+      if(injury.lethal){const save=document.createElement('p');save.className='source-note';save.textContent='Lethal injury: death save due '+injury.deathSave+'. A successful MEDICAL AID roll extends the death-save interval; follow the Core Rulebook timing.';card.append(save);if(injury.deathSave!=='—'){const deathButton=document.createElement('button');deathButton.type='button';deathButton.className='outline-button death-save-button';deathButton.textContent='ROLL DEATH SAVE';deathButton.addEventListener('click',()=>rollDeathSave(injury));card.append(deathButton);if(injury.deathSaveFailed&&Number(characterDraft.healthCurrent||0)>0&&Number(characterDraft.resolveCurrent||0)>0){const pushDeath=document.createElement('button');pushDeath.type='button';pushDeath.className='outline-button death-save-push-button';pushDeath.textContent='PUSH DEATH SAVE';pushDeath.addEventListener('click',()=>rollDeathSave(injury,true));card.append(pushDeath);}if(injury.deathSaveResult){const result=document.createElement('p');result.textContent='Last death save: '+injury.deathSaveResult;card.append(result);}}}
       host.append(card);
     });
     updateStatusTabAlert();
