@@ -787,7 +787,7 @@ function renderCaseResources(parent,c,pr){
     const related=el('select','case-resource-related-scene');
     const none=el('option','','NO LOCATION LINK');none.value='';related.append(none);
     const unlockedIds=new Set(pr.unlockedScenes||c.initialSceneIds||[]);
-    (c.scenes||[]).filter(scene=>unlockedIds.has(scene.id)||runnerMode).forEach(scene=>{
+    (c.scenes||[]).filter(scene=>unlockedIds.has(scene.id)).forEach(scene=>{
       const option=el('option','',scene.displayName||scene.name);option.value=scene.id;related.append(option);
     });
     related.value=req.relatedSceneId||'';
