@@ -1,4 +1,4 @@
-/* BUILD 0.5.563 — keep Solo Case Files renderer Player-only. */
+/* BUILD 0.5.564 — isolate Solo Case Files data from Game Runner case map indexing. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1',RUNNER_MAP_INDEX_KEY='br-runner-case-map-index-v1';
@@ -27,7 +27,9 @@ function addUniqueValue(target,key,value){
  return changed;
 }
 function publishRunnerCaseMapIndex(sourceCases=cases){
- const locations=(sourceCases||[]).flatMap(c=>(c.scenes||[]).filter(scene=>scene.mapPoint&&Number.isFinite(Number(scene.mapPoint.x))&&Number.isFinite(Number(scene.mapPoint.y))).map(scene=>({
+ const stored=BRStorage.getJSON(RUNNER_MAP_INDEX_KEY,null);
+ const gmLocations=Array.isArray(stored?.locations)?stored.locations.filter(item=>!String(item.caseId||'').startsWith('generated-')):[];
+ const generatedLocations=(sourceCases||[]).filter(c=>String(c.id||'').startsWith('generated-')).flatMap(c=>(c.scenes||[]).filter(scene=>scene.mapPoint&&Number.isFinite(Number(scene.mapPoint.x))&&Number.isFinite(Number(scene.mapPoint.y))).map(scene=>({
   id:scene.id,caseId:c.id,caseTitle:c.title,
   displayName:scene.displayName||scene.name||'CASE LOCATION',
   mapLabel:scene.mapLabel||scene.displayName||scene.name||'CASE LOCATION',
@@ -36,7 +38,7 @@ function publishRunnerCaseMapIndex(sourceCases=cases){
   sectorName:scene.mapPoint.sectorName||'Los Angeles',
   mapPoint:scene.mapPoint,visited:false,active:false
  })));
- BRStorage.setJSON(RUNNER_MAP_INDEX_KEY,{version:1,title:'ALL CASE FILE LOCATIONS',updatedAt:new Date().toISOString(),locations});
+ BRStorage.setJSON(RUNNER_MAP_INDEX_KEY,{version:1,title:'ALL CASE FILE LOCATIONS',updatedAt:new Date().toISOString(),locations:[...gmLocations,...generatedLocations]});
  window.dispatchEvent(new Event('citymap:case-index-changed'));
 }
 function clearCaseMapContext(){
@@ -1548,5 +1550,5 @@ BREvents.on(BREvents.types.SHIFT_REMOVED,event=>{
  });
  if(changed)save();if(state.active)render();
 });
-Promise.all([fetch('./data/solo-cases.json?build=05561').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05417').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/investigation-resources.json?build=05561').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p,r])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];resourceCatalog=r?.resources||[];publishRunnerCaseMapIndex(cases);attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncStartupRecords(cases.filter(x=>!x.id.startsWith('generated-')));rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
+Promise.all([fetch('./data/solo-cases.json?build=05561').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05417').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/investigation-resources.json?build=05561').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p,r])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];resourceCatalog=r?.resources||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncStartupRecords(cases.filter(x=>!x.id.startsWith('generated-')));rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
 })();
