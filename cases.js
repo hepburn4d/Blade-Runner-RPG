@@ -497,6 +497,7 @@ function closeSoloCase(p,c,pr){
  }else if(!state.completed.includes(c.id)){
   const cold=el('button','outline-button case-cold-button','LET THIS CASE GO COLD');cold.type='button';cold.addEventListener('click',()=>{state.coldCases=[...new Set([...(state.coldCases||[]),c.id])];if(state.chiefBriefingCaseId===c.id){state.chiefBriefingCaseId=null;state.chiefBriefing=false}state.progress[c.id]=pr;save();render()});p.append(cold);
  }
+ const reset=el('button','outline-button case-folder-reset','RESET CASE');reset.type='button';reset.addEventListener('click',()=>resetCase(c));p.append(reset);
 }
 function closeCase(p,c,pr){if(state.mode==='solo'){closeSoloCase(p,c,pr);return}if(state.coldCases.includes(c.id)){const cold=el('div','case-assessment-result assessment-failed');cold.append(el('strong','','COLD CASE · UNRESOLVED'),el('p','','This investigation was suspended without establishing the case. Evidence and progress have been retained.'));p.append(cold);const reopen=el('button','outline-button','REOPEN INVESTIGATION');reopen.type='button';reopen.addEventListener('click',()=>{state.coldCases=state.coldCases.filter(id=>id!==c.id);save();render()});p.append(reopen);return}const criteria=[['means','MEANS','Did the suspect have the ability and resources to commit the crime?'],['opportunity','OPPORTUNITY','Did the suspect have the chance to commit the crime?'],['motive','MOTIVE','Did the suspect have a reason to commit the crime?'],['intent','INTENT','Was the suspect in a sound state of mind?']];if(state.completed.includes(c.id)){const success=pr.caseOutcome==='success';const result=el('div','case-assessment-result '+(success?'assessment-success':'assessment-failed'));result.append(el('strong','',success?'CASE CLOSED · SUCCESS':'CASE CLOSED · FAILED'),el('p','',success?'All four burden-of-proof elements were supported by the investigation.':'One or more burden-of-proof elements were not established.'));p.append(result);return}label(p,'CASE ASSESSMENT');para(p,'Assess the evidence against each element. A case is successful only when all four are supported.');pr.assessment=pr.assessment||{};const panel=el('div','case-assessment-panel');criteria.forEach(([key,title,desc])=>{const row=el('div','case-assessment-row');row.append(el('strong','',title),el('p','',desc));const choice=el('select','case-assessment-select');choice.setAttribute('aria-label',title+' assessment');[['','NOT ASSESSED'],['supported','SUPPORTED BY EVIDENCE'],['unestablished','NOT ESTABLISHED']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;choice.append(o)});choice.value=pr.assessment[key]||'';choice.addEventListener('change',()=>{pr.assessment[key]=choice.value||null;state.progress[c.id]=pr;save();const ready=criteria.every(([k])=>!!pr.assessment[k]);done.disabled=!ready});row.append(choice);panel.append(row)});p.append(panel);const done=el('button','outline-button case-close-assessment','CLOSE CASE · RECORD ASSESSMENT');done.type='button';done.disabled=!criteria.every(([k])=>!!pr.assessment[k]);done.addEventListener('click',()=>{const success=criteria.every(([k])=>pr.assessment[k]==='supported');pr.caseOutcome=success?'success':'failed';pr.closedAt=new Date().toISOString();state.progress[c.id]=pr;state.completed.push(c.id);if(c.next)unlock(c.next);(c.discoveries||[]).forEach(d=>{if(pr.found.includes(d.clueIndex))unlock(d.caseId)});save();render()});p.append(done);const coldBtn=el('button','outline-button case-cold-button','LEAVE CASE UNRESOLVED · COLD CASE');coldBtn.type='button';coldBtn.addEventListener('click',()=>{if(!confirm('Suspend this investigation as a COLD CASE? Your progress and evidence will be preserved.'))return;state.coldCases=[...new Set([...state.coldCases,c.id])];state.progress[c.id]=pr;save();render()});p.append(coldBtn);}
 
@@ -506,7 +507,8 @@ const SOLO_FOLDER_TABS=[
  {id:'evidence',label:'EVIDENCE',icon:'E',colour:'amber',description:'Recovered clues and connections'},
  {id:'citizens',label:'CITIZENS',icon:'C',colour:'violet',description:'Known people and contacts'},
  {id:'department',label:'DEPARTMENT',icon:'D',colour:'blue',description:'LAPD and external support'},
- {id:'finding',label:'FINDING',icon:'F',colour:'red',description:'Submit the investigation'}
+ {id:'finding',label:'FINDING',icon:'F',colour:'red',description:'Submit the investigation'},
+ {id:'connections',label:'CONNECTIONS',icon:'N',colour:'green',description:'Investigation connections'}
 ];
 function soloKnownCitizens(c,pr){
  const visited=new Set(pr.visited||[]),known=new Map();
@@ -523,9 +525,7 @@ function soloKnownCitizens(c,pr){
 }
 function renderSoloEvidence(parent,c,pr){
  const found=new Set(pr.found||[]),recovered=(c.clues||[]).map((clue,index)=>({clue,index})).filter(item=>found.has(item.index));
- parent.append(el('span','data-label','EVIDENCE LEDGER · RECOVERED MATERIAL'));
- parent.append(el('h3','case-folder-section-title','Recovered evidence'));
- para(parent,'Only evidence established during this investigation is filed here. Unrecovered leads and the hidden case truth remain sealed.');
+
  if(!recovered.length){
   const empty=el('section','case-folder-empty');empty.append(el('strong','','NO EVIDENCE ENTERED'),el('p','','Recovered clues will be filed here as the investigation progresses. Visit a known location and examine its available leads.'));parent.append(empty);
  }else recovered.forEach(({clue,index},position)=>{
@@ -538,12 +538,7 @@ function renderSoloEvidence(parent,c,pr){
   card.append(el('h4','',title));if(detail)para(card,detail);
   card.append(el('small','case-folder-record-source','ORIGIN · '+source));parent.append(card);
  });
- const graphHost=el('section','case-folder-connections');
- const toggle=el('button','outline-button case-folder-expand','VIEW INVESTIGATION CONNECTIONS');
- toggle.type='button';toggle.setAttribute('aria-expanded','false');
- const graphBody=el('div','case-folder-connections-body');graphBody.hidden=true;
- toggle.addEventListener('click',()=>{graphBody.hidden=!graphBody.hidden;toggle.setAttribute('aria-expanded',String(!graphBody.hidden));toggle.textContent=graphBody.hidden?'VIEW INVESTIGATION CONNECTIONS':'HIDE INVESTIGATION CONNECTIONS'});
- renderInvestigationGraph(graphBody,c,pr,false);graphHost.append(toggle,graphBody);parent.append(graphHost);
+
 }
 function renderSoloCitizens(parent,c,pr){
  const known=soloKnownCitizens(c,pr),records=read(NK);
@@ -576,12 +571,10 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  folderHead.append(headCopy);
  shell.append(folderHead);
  const tabs=el('nav','case-folder-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Case folder sections');
- const tabCounts={locations:String(unlocked.length).padStart(2,'0'),evidence:String(foundCount).padStart(2,'0'),citizens:String(known.length).padStart(2,'0'),department:String(requests.length).padStart(2,'0'),finding:ready?'READY':''};
  SOLO_FOLDER_TABS.forEach(tab=>{
   const active=pr.activeFolderTab===tab.id,button=el('button','case-folder-tab case-folder-tab-'+tab.colour+(active?' is-active':''));
   button.type='button';button.setAttribute('role','tab');button.setAttribute('aria-selected',String(active));button.setAttribute('aria-controls','case-folder-sheet');
   button.append(el('span','case-folder-tab-label',tab.label));
-  if(tabCounts[tab.id])button.append(el('span','case-folder-tab-count',tabCounts[tab.id]));
   button.addEventListener('click',()=>{pr.activeFolderTab=tab.id;pr.activePanel='location';state.progress[c.id]=pr;save();render()});
   tabs.append(button);
  });
@@ -594,7 +587,7 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
   body.append(el('h3','case-folder-cover-title',c.title));
   para(body,c.brief||'No assignment briefing has been recorded.');
   const metrics=el('div','case-folder-cover-meta');
-  [['EVIDENCE',String(foundCount)],['LOCATIONS',unlocked.length+' '+(unlocked.length===1?'location':'locations')],['CITIZENS',String(known.length)],['SHIFTS',String(Number(pr.elapsedShifts)||0)]].forEach(([caption,value])=>{
+  [['EVIDENCE',String(foundCount)],['LOCATIONS',String(unlocked.length)],['CITIZENS',String(known.length)],['SHIFTS',String(Number(pr.elapsedShifts)||0)]].forEach(([caption,value])=>{
    const metric=el('div','case-folder-cover-metric');metric.append(el('strong','',String(value)),el('small','',caption));metrics.append(metric);
   });
   body.append(metrics);
@@ -607,6 +600,8 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
   renderSoloCitizens(body,c,pr);
  }else if(selected.id==='department'){
   renderCaseResources(body,c,pr);
+ }else if(selected.id==='connections'){
+  // Reserved for a future visual relationship and evidence graph.
  }else if(selected.id==='finding'){
   body.append(el('span','data-label','RDU · FORMAL CASE DISPOSITION'));
   body.append(el('h3','case-folder-section-title','Submit finding'));
@@ -619,9 +614,7 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
   closeSoloCase(body,c,pr);
  }
  sheet.append(body);
- const footer=el('div','case-folder-footer');
- const reset=el('button','text-button case-folder-reset','RESET CASE');reset.type='button';reset.addEventListener('click',()=>resetCase(c));footer.append(reset);
- shell.append(tabs,sheet,footer);p.append(shell);
+ shell.append(tabs,sheet);p.append(shell);
 }
 function render(){const playerExperience=document.documentElement.dataset.mode==='player';state.mode=playerExperience?'solo':'runner';host.hidden=!playerExperience;const runnerHost=document.getElementById('runnerCaseWorkspace');if(runnerHost)runnerHost.hidden=playerExperience;if(!playerExperience){document.body.classList.remove('case-file-open');host.replaceChildren();return;}document.body.classList.remove('case-file-open');if(state.mode==='solo'&&state.active)state.mapCaseId=state.active;refreshCaseMapContext();if(state.mode==='solo'&&!state.active)maybeIssueChiefBriefing();const preservedScrollY=window.scrollY,preservedOverlayScroll=host.querySelector('.case-detail-overlay')?.scrollTop||0;host.replaceChildren();
 const caseCountTotal=state.mode==='solo'&&campaign.finalCaseId&&campaignProgress().stage===0?Math.max(0,cases.length-1):cases.length;
@@ -1349,16 +1342,15 @@ function renderInvestigation(p,c,pr){
  if(pr.pendingEntry&&!unlocked.includes(pr.pendingEntry)){pr.pendingEntry=null;pr.pendingComplication=null;pr.selectedApproach=null;}
  const discoveredScenes=scenes.filter(scene=>unlocked.includes(scene.id));
  if(pr.activePanel==='support'){pr.activePanel='location';pr.activeFolderTab='department';state.progress[c.id]=pr;save()}
-  const locationHeading=el('div','case-location-heading');locationHeading.append(el('span','case-location-count',discoveredScenes.length+' '+(discoveredScenes.length===1?'location':'locations')+' discovered'));
- const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'runner',mapMode:'player'}}))});locationHeading.append(mapButton);p.append(locationHeading);
- const nav=el('div','case-scene-choices');
+  const locationHeading=el('div','case-location-heading');
+ const nav=el('div','case-scene-choices case-location-tabs');
  discoveredScenes.forEach(scene=>{
   const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i)));
   const riskClass=aware?' risk-known-high':'';
   const isActive=scene.id===pr.activeScene;
   const b=el('button','case-scene-choice'+(isActive?' active':'')+riskClass);
   b.type='button';
-  b.append(el('strong','',scene.displayName||scene.name),el('small','',scene.short||scene.overview||'Investigation location'));
+  b.append(el('strong','',scene.displayName||scene.name));
   if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));
   else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));
   b.addEventListener('click',()=>{
@@ -1374,6 +1366,7 @@ function renderInvestigation(p,c,pr){
   nav.append(b);
  });
  p.append(nav);
+ const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'runner',mapMode:'player'}}))});p.append(mapButton);
  if(pr.pendingEntry){const target=scenes.find(x=>x.id===pr.pendingEntry);if(target){
   const gate=el('section','case-entry-gate');gate.append(el('span','data-label','LOCATION APPROACH'),el('h3','',target.displayName||target.name));
   para(gate,target.riskReason||'Choose how the team will reach and enter this location.');
