@@ -588,8 +588,8 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
   button.addEventListener('click',()=>{pr.activeFolderTab=tab.id;pr.activePanel='location';state.progress[c.id]=pr;save();render()});
   tabs.append(button);
  });
- const sheet=el('div','case-folder-sheet');sheet.id='case-folder-sheet';sheet.setAttribute('role','tabpanel');
  const selected=SOLO_FOLDER_TABS.find(tab=>tab.id===pr.activeFolderTab)||SOLO_FOLDER_TABS[0];
+ const sheet=el('div','case-folder-sheet case-folder-sheet-'+selected.colour);sheet.id='case-folder-sheet';sheet.setAttribute('role','tabpanel');
  sheet.append(el('div','case-folder-sheet-header',selected.label+' / '+selected.description.toUpperCase()));
  const body=el('div','case-folder-sheet-body');
  if(selected.id==='brief'){
@@ -620,14 +620,11 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
   body.append(el('h3','case-folder-section-title','Submit finding'));
   if(ready)renderConclusion(body,c,pr);
   else{
-   const pending=el('section','case-folder-pending');pending.append(el('strong','','FINDING NOT YET READY'));
-   para(pending,'Continue investigating and recover the evidence needed to establish the case. The formal conclusion becomes available when the final location and its actions have been resolved.');
-   pending.append(el('small','',foundCount+' / '+(c.clues||[]).length+' CLUES RECOVERED · '+(pr.visited||[]).length+' LOCATIONS VISITED'));body.append(pending);
+   const pending=el('section','case-folder-pending');pending.append(el('strong','','INSUFFICIENT EVIDENCE TO CLOSE'));
+   para(pending,'The investigation does not yet support a formal finding. Continue your enquiries or request department support before submitting a conclusion.');
+   body.append(pending);
   }
   closeSoloCase(body,c,pr);
-  const progress=el('div','case-folder-progress');
-  progress.append(el('strong','','CASE PROGRESS'),el('p','',foundCount+' / '+(c.clues||[]).length+' clues recovered · '+(pr.visited||[]).length+' locations visited · '+(pr.elapsedShifts||0)+' Shifts elapsed · '+(pr.visitLog||[]).length+' location visits recorded'));
-  body.append(progress);
  }
  sheet.append(body);
  const footer=el('div','case-folder-footer');
