@@ -1,4 +1,4 @@
-/* BUILD 0.5.459 — distinguish deliberate terminal decisions from missing investigation links. */
+/* BUILD 0.5.460 — distinguish intentional final locations from single-route bottlenecks. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1',RUNNER_MAP_INDEX_KEY='br-runner-case-map-index-v1';
@@ -905,12 +905,12 @@ function buildInvestigationGraph(c,pr={},runnerMode=false){
  const locations=scenes.filter(scene=>runnerMode||unlocked.has(scene.id));
  locations.forEach(scene=>{
   const wasVisited=visited.has(scene.name),routeCount=routePaths.get(scene.id)?.size||0;
-  const routeLabel=runnerMode?(initial.has(scene.id)?'STARTING LOCATION':routeCount>=2?'MULTIPLE ROUTES':routeCount===1?'SINGLE ROUTE · REVIEW':'NO EXPLICIT ROUTE · REVIEW'):(wasVisited?'VISITED':'AVAILABLE');
+  const routeLabel=runnerMode?(initial.has(scene.id)?'STARTING LOCATION':scene.terminal&&routeCount>=1?'FINAL SCENE · INTENTIONAL':routeCount>=2?'MULTIPLE ROUTES':routeCount===1?'SINGLE ROUTE · REVIEW':'NO EXPLICIT ROUTE · REVIEW'):(wasVisited?'VISITED':'AVAILABLE');
   const status=wasVisited?'VISITED':runnerMode&&!initial.has(scene.id)?'FUTURE / GATED':'AVAILABLE';
   nodes.locations.push({id:scene.id,title:scene.displayName||scene.name||'CASE LOCATION',status,routeCount:runnerMode?routeCount:null,routeLabel,routeNote:c.graph?.routeNotes?.[scene.id]||'',scene});
   addEdge(caseRoot,scene.id,'CASE LOCATION');
   if(runnerMode&&!initial.has(scene.id)&&routeCount===0)nodes.unmappedLocations.push({id:scene.id,title:scene.displayName||scene.name||'CASE LOCATION'});
-  if(runnerMode&&!initial.has(scene.id)&&routeCount===1)nodes.singleRouteLocations.push({id:scene.id,title:scene.displayName||scene.name||'CASE LOCATION'});
+  if(runnerMode&&!initial.has(scene.id)&&routeCount===1&&!scene.terminal)nodes.singleRouteLocations.push({id:scene.id,title:scene.displayName||scene.name||'CASE LOCATION'});
  });
  const requests=Array.isArray(pr.resourceRequests)?pr.resourceRequests:[];
  const requestByResource=new Map();
