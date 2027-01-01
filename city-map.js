@@ -1,4 +1,4 @@
-/* BUILD 0.5.515 — active-case map overlays and case-scoped location panels. */
+/* BUILD 0.5.516 — isolate case detail panels when the active case changes. */
 (() => {
   'use strict';
 
@@ -303,6 +303,7 @@
   cityImage.addEventListener('error', handleImageError);
 
   function activateMap() {
+    caseOverlayDismissed = false;
     clearPointerState();
     cancelTransition();
     closeLocationPanel();
@@ -547,8 +548,13 @@
   }
 
   function refreshCaseMapOverlay() {
+    const previousCaseId = caseMapContext?.caseId || null;
     caseMapContext = readCaseMapContext();
     caseMapGroups = groupCaseMapLocations(caseMapContext);
+    if (previousCaseId && previousCaseId !== (caseMapContext?.caseId || null)) {
+      selectedCaseMapGroupKey = null;
+      if (locationPanel && locationPanelMode === 'case') closeLocationPanel();
+    }
     if (caseContextLabel) {
       const visible = !!(caseMapContext && caseMapGroups.length && !caseOverlayDismissed);
       caseContextLabel.hidden = !visible;
