@@ -9139,3 +9139,8 @@ body.br-dialog-scroll-locked{
 .service-page-shell .service-shop h3{margin:0 0 4px}
 .service-page-shell .service-shop p{font-size:12px;line-height:1.45}
 .service-page-shell .service-shop-table-wrap{max-width:100%}
+
+
+/* BUILD 0.5.554 — keep More destination views hidden until they are active. */
+.view.more-content-page{display:none}
+.view.more-content-page.active{display:grid}
