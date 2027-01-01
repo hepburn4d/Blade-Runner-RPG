@@ -11385,3 +11385,33 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   max-width:100%!important;
   border-left:1px solid var(--folder-sheet-outline,rgba(135,233,243,.35))!important;
 }
+
+
+/* BUILD 0.5.620 — ensure the case sheet truly occupies the freed spine column. */
+.case-detail-overlay-solo .case-folder-shell.case-folder-tabs-away{
+  grid-template-columns:0 minmax(0,1fr)!important;
+  column-gap:0!important;
+  width:100%!important;
+}
+.case-detail-overlay-solo .case-folder-shell.case-folder-tabs-away>.case-folder-tabs{
+  grid-column:1!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:0!important;
+  flex:0 0 0!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  opacity:0!important;
+  overflow:hidden!important;
+  visibility:hidden!important;
+}
+.case-detail-overlay-solo .case-folder-shell.case-folder-tabs-away>.case-folder-sheet{
+  grid-column:2!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  border-left:1px solid var(--folder-sheet-outline,rgba(135,233,243,.35))!important;
+}
