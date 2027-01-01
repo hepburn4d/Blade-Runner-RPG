@@ -1,4 +1,4 @@
-/* BUILD 0.5.526 — label map case launches as Solo Case Files. */
+/* BUILD 0.5.527 — finalise Player Solo Case File map access. */
 (() => {
   'use strict';
 
@@ -803,7 +803,7 @@
   function loadMapLocationData() {
     if (mapLocationData) return Promise.resolve(mapLocationData);
     if (mapLocationRequest) return mapLocationRequest;
-    mapLocationRequest = fetch('./data/map-locations.json?build=05541')
+    mapLocationRequest = fetch('./data/map-locations.json?build=05545')
       .then(response => {
         if (!response.ok) throw new Error('Location index unavailable');
         return response.json();
