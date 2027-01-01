@@ -1,4 +1,4 @@
-/* BUILD 0.5.569 — open new report entries without focusing a form field. */
+/* BUILD 0.5.570 — add an in-dialog cancel action to new report entries. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -1921,7 +1921,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
   }
   function openStoryEntry(){if(!storyDialog)return;const count=Array.isArray(characterDraft.shiftHistory)?characterDraft.shiftHistory.length:0;if(storyDay)storyDay.value=String(Math.floor(count/4)+1);if(storyShift)storyShift.value=String(count%4+1);refreshStoryDayOptions();storyDialog.showModal();}
   document.getElementById('newStoryEntry')?.addEventListener('click',openStoryEntry);
-  document.getElementById('closeStoryEntry')?.addEventListener('click',()=>storyDialog?.close());
+  document.getElementById('cancelStoryEntry')?.addEventListener('click',()=>storyDialog?.close());
   storyDialog?.addEventListener('click',event=>{if(event.target===storyDialog)storyDialog.close();});
   document.getElementById('saveStoryEntry')?.addEventListener('click',()=>{const caseName=storyCaseName?.value.trim(),body=storyBody?.value.trim();if(!caseName||!body){(!caseName?storyCaseName:storyBody)?.focus();return;}BRStorage.setItem(storyCaseNameKey,caseName);const entryDay=Math.max(1,Number(storyDay?.value)||1),entryShift=Math.min(4,Math.max(1,Number(storyShift?.value)||1));storyEntries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),caseName,day:entryDay,shift:entryShift,body,createdAt:new Date().toISOString()});recordCampaignEvent('JOURNAL ENTRY',caseName+': '+body.slice(0,160),activeCharacterFileId);BRStorage.setItem(storyKey,JSON.stringify(storyEntries));storyBody.value='';renderStoryEntries();storyDialog?.close();});
   renderStoryEntries();
