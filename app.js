@@ -1,4 +1,4 @@
-/* BUILD 0.5.556 — rename Game Runner Cases navigation. */
+/* BUILD 0.5.557 — simplify the Game Runner Citizens workspace. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
