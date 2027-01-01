@@ -7767,3 +7767,20 @@ body.br-dialog-scroll-locked{
     padding-top:12px!important;
   }
 }
+
+
+/* BUILD 0.5.509 — compact Data Backup after removing its introductory and footer copy. */
+.app-backup-frame{
+  gap:9px!important;
+  padding:12px!important;
+}
+.app-backup-frame .lapd-dialog-title{
+  margin-bottom:4px!important;
+}
+.app-backup-section{
+  gap:7px!important;
+  padding:10px!important;
+}
+.app-backup-section p{
+  line-height:1.4;
+}
