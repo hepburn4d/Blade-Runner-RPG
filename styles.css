@@ -8408,7 +8408,7 @@ body.br-dialog-scroll-locked{
 }
 
 
-/* BUILD 0.5.532 — amber case overlays on the Player city map. */
+/* BUILD 0.5.533 — amber case overlays on the Player city map. */
 #view-player-city-map .city-map-case-layer{
   position:absolute;
   z-index:4;
