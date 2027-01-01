@@ -1,14 +1,14 @@
-/* BUILD 0.5.444 — migrate legacy globally merged Solo locations to case-scoped records. */
+/* BUILD 0.5.445 — Rulebook resource requests and Game Runner case map index. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
-const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1';
+const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1',RUNNER_MAP_INDEX_KEY='br-runner-case-map-index-v1';
 let state={active:null,mapCaseId:null,mode:'runner',progress:{},generated:[],unlocked:['silent-witness','ghosts-machine','price-of-freedom'],completed:[],chiefBriefing:false,chiefCaseIntroAcknowledged:false,lastVisit:null};
 try{state={...state,...JSON.parse(BRStorage.getItem(K)||'{}')}}catch(_){}
 if(!Array.isArray(state.unlocked))state.unlocked=['silent-witness','ghosts-machine','price-of-freedom'];
 if(!Array.isArray(state.completed))state.completed=[];
 if(!Array.isArray(state.runnerClosed))state.runnerClosed=[];
 if(!Array.isArray(state.coldCases))state.coldCases=[];
-let cases=[],generator={},cards={},papers=[],campaign={},photoEvidence=[];
+let cases=[],generator={},cards={},papers=[],campaign={},photoEvidence=[],resourceCatalog=[];
 const save=()=>BRStorage.setJSON(K,state);
 const el=(t,c,s)=>{const n=document.createElement(t);if(c)n.className=c;if(s!==undefined)n.textContent=s;return n},get=id=>cases.find(x=>x.id===id);
 const read=k=>{const x=BRStorage.getJSON(k,[]);return Array.isArray(x)?x:[]},write=(k,v)=>BRStorage.setJSON(k,v);
@@ -22,6 +22,19 @@ function addUniqueValue(target,key,value){
  if(!Array.isArray(values)){values=[];target[key]=values;changed=true;}
  if(!values.includes(value)){values.push(value);changed=true;}
  return changed;
+}
+function publishRunnerCaseMapIndex(sourceCases=cases){
+ const locations=(sourceCases||[]).flatMap(c=>(c.scenes||[]).filter(scene=>scene.mapPoint&&Number.isFinite(Number(scene.mapPoint.x))&&Number.isFinite(Number(scene.mapPoint.y))).map(scene=>({
+  id:scene.id,caseId:c.id,caseTitle:c.title,
+  displayName:scene.displayName||scene.name||'CASE LOCATION',
+  mapLabel:scene.mapLabel||scene.displayName||scene.name||'CASE LOCATION',
+  short:scene.short||'Investigation location',
+  overview:scene.overview||scene.short||'Investigation location.',
+  sectorName:scene.mapPoint.sectorName||'Los Angeles',
+  mapPoint:scene.mapPoint,visited:false,active:false
+ })));
+ BRStorage.setJSON(RUNNER_MAP_INDEX_KEY,{version:1,title:'ALL CASE FILE LOCATIONS',updatedAt:new Date().toISOString(),locations});
+ window.dispatchEvent(new Event('citymap:case-index-changed'));
 }
 function clearCaseMapContext(){
  BRStorage.removeItem(MAP_CONTEXT_KEY);
@@ -709,6 +722,113 @@ function renderContactReputation(panel,scene){
  entries.forEach(({name,npc})=>{const favourable=npc.attitude==='FAVOURABLE',line=el('p','');line.append(el('strong','',name+' · '+npc.attitude),document.createTextNode(favourable?' · If they actively help, an appropriate cooperative check may receive Advantage.':' · If they actively oppose you, an appropriate cooperative check may suffer Disadvantage. Their hostility may still open a rival route.'));box.append(line)});
  panel.append(box);
 }
+function resourcePPBalance(){
+ let draft={};try{draft=BRStorage.getJSON('br-player-character-draft',{})||{}}catch(_){}
+ return Math.max(0,Number(draft['promotion points']||0));
+}
+function approveResourceRequest(req,c,pr){
+ if(Number(req.ppCost||0)>0){
+  const balance=resourcePPBalance();
+  if(balance<Number(req.ppCost)){req.status='awaiting-payment';req.paymentShortfall=Number(req.ppCost)-balance;state.progress[c.id]=pr;save();return false;}
+  const payload={promotion:-Number(req.ppCost),humanity:0,caseId:c.id,caseTitle:c.title,reason:'resource-request',resourceTitle:req.title};
+  BREvents.emit(BREvents.types.SOLO_AWARD_POINTS,payload);
+  if(Number(payload.applied?.promotion||0)!==-Number(req.ppCost)){req.status='awaiting-payment';state.progress[c.id]=pr;save();return false;}
+  req.promotionPointsApplied=Number(req.ppCost);
+ }
+ req.status=Number(req.turnaroundShifts||0)>0?'pending':'complete';
+ req.remainingShifts=Math.max(0,Number(req.turnaroundShifts||0));
+ req.approvedAt=new Date().toISOString();
+ if(req.status==='complete')req.completedAt={at:req.approvedAt};
+ state.progress[c.id]=pr;save();return true;
+}
+function recordResourceRequestRoll(c,pr,req,outcome){
+ req.rollResult=outcome;req.rollRecordedAt=new Date().toISOString();
+ if(outcome==='failure'){req.status='failed';req.failureNote='The request was not approved. No Promotion Points were deducted.';state.progress[c.id]=pr;save();render();return;}
+ approveResourceRequest(req,c,pr);render();
+}
+function renderCaseResources(parent,c,pr){
+ const catalogue=Array.isArray(resourceCatalog)?resourceCatalog:[];
+ const allowed=Array.isArray(c.resourceOptions)&&c.resourceOptions.length?c.resourceOptions:catalogue.filter(x=>x.category!=='equipment').slice(0,7).map(x=>x.id);
+ const choices=allowed.map(id=>catalogue.find(x=>x.id===id)).filter(Boolean);
+ if(!choices.length)return;
+ const box=el('section','case-resource-panel');
+ box.append(el('span','data-label','LAPD / EXTERNAL RESOURCE ACCESS'),el('h3','','REQUEST INVESTIGATION SUPPORT'));
+ para(box,'Use official channels, specialist teams and remote records to widen the investigation. Some requests cost a Shift or Promotion Points. Resolve any listed skill check before recording approval.');
+ const picker=el('select','case-resource-picker');picker.setAttribute('aria-label','Select investigation resource');
+ choices.forEach(resource=>{const option=el('option','',resource.title);option.value=resource.id;picker.append(option)});
+ picker.value=choices.some(x=>x.id===pr.selectedResourceId)?pr.selectedResourceId:choices[0].id;
+ pr.selectedResourceId=picker.value;
+ const detail=el('article','case-resource-detail');
+ const requests=el('div','case-resource-request-log');
+ const refreshRequests=()=>{
+  requests.replaceChildren();
+  const entries=(pr.resourceRequests||[]).filter(x=>choices.some(r=>r.id===x.resourceId));
+  if(!entries.length){para(requests,'No resource requests recorded for this case.');return;}
+  entries.slice().reverse().forEach(req=>{
+   const item=el('article','case-resource-request'),heading=el('div','case-resource-request-heading');
+   heading.append(el('strong','',req.title));
+   const statusText={'awaiting-roll':'AWAITING SKILL CHECK','awaiting-payment':'PROMOTION POINTS REQUIRED','pending':'IN PROGRESS','complete':'RESULT AVAILABLE','failed':'REQUEST DENIED'}[req.status]||String(req.status||'RECORDED').toUpperCase();
+   heading.append(el('span','case-resource-status case-resource-status-'+req.status,statusText));item.append(heading);
+   para(item,[req.accessMethod,req.turnaround,req.ppCost?req.ppCost+' PP':null].filter(Boolean).join(' · '));
+   if(req.status==='awaiting-roll'){
+    para(item,'Resolve '+(req.skills||[]).join(' + ')+' using the circumstances and difficulty set by the Game Runner.');
+    const actions=el('div','case-resource-actions');
+    [['success','REQUEST APPROVED · SUCCESS'],['failure','REQUEST DENIED · FAILURE']].forEach(([outcome,title])=>{const b=el('button','text-button',title);b.type='button';b.addEventListener('click',()=>recordResourceRequestRoll(c,pr,req,outcome));actions.append(b)});
+    item.append(actions);
+   }else if(req.status==='awaiting-payment'){
+    para(item,'The check succeeded, but the active character does not currently have enough Promotion Points. The request remains unapproved; no points were deducted.');
+    const retry=el('button','outline-button','RETRY PAYMENT · '+req.ppCost+' PP');retry.type='button';retry.addEventListener('click',()=>{approveResourceRequest(req,c,pr);render()});item.append(retry);
+   }else if(req.status==='pending'){
+    para(item,'Awaiting turnaround. '+Number(req.remainingShifts||0)+' Shift(s) remaining. Record these through the normal Player shift tracker.');
+   }else if(req.status==='complete'){
+    para(item,'The requested support or records are now available. Record what the investigators learn below; findings are not automatically treated as clues.');
+    const notes=el('textarea','case-resource-findings');notes.rows=3;notes.placeholder='Record the report, result or information received…';notes.value=req.findings||'';
+    const saveNotes=el('button','text-button','SAVE RESOURCE FINDINGS');saveNotes.type='button';saveNotes.addEventListener('click',()=>{req.findings=notes.value.trim();req.findingsUpdatedAt=new Date().toISOString();state.progress[c.id]=pr;save();saveNotes.textContent='FINDINGS SAVED'});item.append(notes,saveNotes);
+   }else if(req.status==='failed'&&req.failureNote)para(item,req.failureNote);
+   requests.append(item);
+  });
+ };
+ const renderDetail=()=>{
+  const resource=choices.find(x=>x.id===picker.value)||choices[0];pr.selectedResourceId=resource.id;detail.replaceChildren();
+  detail.append(el('h4','',resource.title),el('p','case-resource-location',resource.location),el('p','',resource.description));
+  const modeSelect=el('select','case-resource-mode');modeSelect.setAttribute('aria-label','Resource access method');
+  if(resource.modes?.length)resource.modes.forEach(mode=>{const option=el('option','',mode.title);option.value=mode.id;modeSelect.append(option)});
+  else{const option=el('option','',resource.location);option.value='default';modeSelect.append(option);modeSelect.disabled=true;}
+  if(resource.modes?.length){detail.append(el('label','case-resource-field-label','ACCESS METHOD'),modeSelect);}
+  const variable=!!resource.variablePP;let ppInput=null;
+  if(variable){const labelNode=el('label','case-resource-field-label','PROMOTION POINTS · MINIMUM '+resource.ppMin);ppInput=el('input','case-resource-pp-input');ppInput.type='number';ppInput.min=String(resource.ppMin||1);ppInput.max='99';ppInput.step='1';ppInput.value=String(resource.ppMin||1);ppInput.setAttribute('aria-label','Promotion Point cost');labelNode.append(ppInput);detail.append(labelNode);}
+  const terms=el('div','case-resource-terms');
+  const renderTerms=()=>{
+   const mode=(resource.modes||[]).find(x=>x.id===modeSelect.value)||resource;
+   const line=el('p','');line.append(el('strong','','TURNAROUND · '),document.createTextNode(mode.turnaround||resource.turnaround||'Instant'));terms.replaceChildren(line);
+   const cost=el('p','');cost.append(el('strong','','PROMOTION POINTS · '),document.createTextNode(variable?String(Math.max(Number(resource.ppMin||1),Number(ppInput?.value||resource.ppMin||1)))+' OR MORE':(mode.ppLabel??resource.ppLabel??'—')));terms.append(cost);
+   const skills=mode.skills||resource.skills||[];
+   const skill=el('p','');skill.append(el('strong','','CHECKS · '),document.createTextNode(skills.length?skills.join(' + ')+(mode.advantage?' · ADVANTAGE':''):'No skill check listed'));terms.append(skill);
+   para(terms,mode.benefit||resource.casework||'');
+  };
+  modeSelect.addEventListener('change',renderTerms);ppInput?.addEventListener('input',renderTerms);renderTerms();detail.append(terms);
+  if(resource.existingFeature==='armory'){
+   const armory=el('button','outline-button case-resource-start','OPEN RDU ARMORY');armory.type='button';armory.addEventListener('click',()=>document.getElementById('openRequisition')?.click());detail.append(armory);
+  }else{
+   const start=el('button','outline-button case-resource-start','START RESOURCE REQUEST');start.type='button';
+   start.addEventListener('click',()=>{
+    const mode=(resource.modes||[]).find(x=>x.id===modeSelect.value)||resource;
+    const cost=variable?Math.max(Number(resource.ppMin||1),Math.floor(Number(ppInput?.value||resource.ppMin||1))):Number(mode.ppMin??resource.ppMin??0);
+    const turnaround=Number(mode.turnaroundShifts??resource.turnaroundShifts??0);
+    const skills=Array.isArray(mode.skills||resource.skills)?(mode.skills||resource.skills):[];
+    const req={id:'request-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),resourceId:resource.id,title:resource.title,accessMethod:mode.title||resource.location,turnaround:mode.turnaround||resource.turnaround,turnaroundShifts:turnaround,remainingShifts:turnaround,ppCost:cost,skills,advantage:!!mode.advantage,status:skills.length?'awaiting-roll':'pending',createdAt:new Date().toISOString(),findings:''};
+    pr.resourceRequests=Array.isArray(pr.resourceRequests)?pr.resourceRequests:[];pr.resourceRequests.push(req);state.progress[c.id]=pr;
+    if(!skills.length)approveResourceRequest(req,c,pr);
+    save();render();
+   });detail.append(start);
+  }
+ };
+ picker.addEventListener('change',renderDetail);
+ box.append(picker,detail);
+ const log=el('div','case-resource-log');log.append(el('span','data-label','REQUEST HISTORY'),requests);box.append(log);
+ box.append(el('small','case-resource-source','CORE RULEBOOK · LAPD RESOURCE REQUESTS · P. 163 · KIA REMOTE ACCESS P. 216'));
+ parent.append(box);renderDetail();refreshRequests();
+}
 function renderInvestigation(p,c,pr){
  if(pr.coldReopenMessage&&!pr.coldReopenShown){const notice=el('section','case-campaign-status');notice.append(el('span','data-label','COLD CASE REOPENED'));para(notice,pr.coldReopenMessage);p.append(notice);pr.coldReopenShown=true;state.progress[c.id]=pr;save()}
  const scenes=Array.isArray(c.scenes)&&c.scenes.length?c.scenes:c.locations.map((name,i)=>({id:'scene-'+i,name,overview:'Investigate this location and follow the leads available here.',actions:c.clues.map((cl,j)=>({id:'clue-'+j,title:cl[0],prompt:'Choose an approach that fits the evidence and the investigator’s method.',success:{text:cl[1],clueIndex:j},failure:{text:'The primary evidence remains out of reach. Another person or record may provide a different route.',alternateText:'A secondary detail points to another lead.'}})).filter(x=>c.clues[x.success.clueIndex]?.[2]===name)}));
@@ -733,7 +853,7 @@ function renderInvestigation(p,c,pr){
  const locationHeading=el('div','case-location-heading');locationHeading.append(el('span','data-label','WHERE WOULD YOU LIKE TO GO?'),el('span','case-location-count',discoveredScenes.length+'/'+scenes.length+' LOCATIONS DISCOVERED'));
  const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'runner'}}))});locationHeading.append(mapButton);p.append(locationHeading);
  const nav=el('div','case-scene-choices');
- discoveredScenes.forEach(scene=>{const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i))),riskClass=aware?' risk-known-high':'',b=el('button','case-scene-choice'+(scene.id===pr.activeScene?' active':'')+riskClass);b.type='button';b.append(el('strong','',scene.displayName||scene.name),el('small','',scene.short||scene.overview||'Investigation location'));if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));b.addEventListener('click',()=>{if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){pr.pendingEntry=scene.id;pr.pendingComplication=null;pr.selectedApproach=null;state.progress[c.id]=pr;save();render();return}pr.pendingEntry=null;pr.pendingComplication=null;if(pr.selectedApproach?.sceneId!==scene.id)pr.selectedApproach=null;state.progress[c.id]=pr;recordVisit(pr,scene.name)});nav.append(b)});p.append(nav);
+ discoveredScenes.forEach(scene=>{const aware=(scene.riskLevel==='high'&&(scene.riskAwarenessClues||[]).some(i=>(pr.found||[]).includes(i))),riskClass=aware?' risk-known-high':'',b=el('button','case-scene-choice'+(scene.id===pr.activeScene?' active':'')+riskClass);b.type='button';b.append(el('strong','',scene.displayName||scene.name),el('small','',scene.short||scene.overview||'Investigation location'));if(aware)b.append(el('em','case-risk-tag','KNOWN HIGH RISK'));else if(scene.riskLevel==='high')b.append(el('em','case-risk-tag case-risk-unknown','RISK NOT YET CONFIRMED'));b.addEventListener('click',()=>{if(scene.entryCheck&&!pr.entryChecks?.[scene.id]){pr.pendingEntry=scene.id;pr.pendingComplication=null;pr.selectedApproach=null;state.progress[c.id]=pr;save();render();return}pr.pendingEntry=null;pr.pendingComplication=null;if(pr.selectedApproach?.sceneId!==scene.id)pr.selectedApproach=null;state.progress[c.id]=pr;recordVisit(pr,scene.name)});nav.append(b)});p.append(nav);renderCaseResources(p,c,pr);
  if(pr.pendingEntry){const target=scenes.find(x=>x.id===pr.pendingEntry);if(target){
   const gate=el('section','case-entry-gate');gate.append(el('span','data-label','LOCATION APPROACH'),el('h3','',target.displayName||target.name));
   para(gate,target.riskReason||'Choose how the team will reach and enter this location.');
@@ -992,7 +1112,7 @@ function normalizeImportedCase(raw){const c=raw.case||raw;if(!c.id||!c.title||!c
 const locations=c.locations.map(x=>typeof x==='string'?x:x.name);const locationCosts={...(c.pacing?.locationCosts||{})};c.locations.forEach(x=>{if(typeof x==='object'&&x.name&&x.shiftCost)locationCosts[x.name]=Number(x.shiftCost)});
 const clues=c.clues.map(x=>Array.isArray(x)?x:[x.title||'Evidence',x.playerText||x.description||'',x.location||locations[0]||'Unknown',x.discoveryMethod||'physical']);
 const planned=locations.reduce((sum,name)=>sum+Number(locationCosts[name]||1),0);if(planned>28)throw Error('The planned location route is '+planned+' shifts. A Solo case must fit within 28 shifts (seven days at four shifts per day). Reduce mandatory visits or provide alternative clue routes.');return {...c,id:String(c.id),title:String(c.title),npcs:c.npcs.map(x=>typeof x==='string'?x:x.name).filter(Boolean),locations,clues,leads:c.leads.map(x=>typeof x==='string'?x:x.text).filter(Boolean),pacing:{maxDays:7,shiftsPerDay:4,locationCosts},outcomes:Array.isArray(c.outcomes)?c.outcomes:[],tags:[...new Set([...(c.tags||[]),'SOLO CASES'])]}}
-function importCase(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const c=normalizeImportedCase(JSON.parse(String(reader.result)));if(cases.some(x=>x.id===c.id)){alert('A case with this ID already exists. Change the ID in the JSON before importing.');return}state.generated=[...(state.generated||[]),c];cases.push(c);sync(c);state.active=c.id;state.mapCaseId=c.id;save();render()}catch(e){alert('Case import failed: '+e.message)}};reader.onerror=()=>alert('Could not read the selected file.');reader.readAsText(file)}
+function importCase(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const c=normalizeImportedCase(JSON.parse(String(reader.result)));if(cases.some(x=>x.id===c.id)){alert('A case with this ID already exists. Change the ID in the JSON before importing.');return}state.generated=[...(state.generated||[]),c];cases.push(c);sync(c);state.active=c.id;state.mapCaseId=c.id;publishRunnerCaseMapIndex(cases);save();render()}catch(e){alert('Case import failed: '+e.message)}};reader.onerror=()=>alert('Could not read the selected file.');reader.readAsText(file)}
 const CHIEF_CASE_SEEDS=[
  {title:"THE EMPTY ROOM",theme:"Missing persons · housing exploitation",brief:"DEPUTY CHIEF HOLDEN — A tenant has vanished from a sealed residential unit. The landlord claims the tenant left voluntarily, but the utility record shows the apartment remained occupied. Find the person before the building is cleared. Keep this quiet until we know whether there is a crime.",truth:"The landlord concealed a fatal structural collapse in a storage conversion and used a false eviction record to avoid compensation. The tenant's neighbour helped move personal effects after the landlord threatened their family. No Replicant or wider conspiracy is involved.",npc:["Merrily","Gaff"],locations:["Apartment","Office","Warehouse"],clues:[["A fresh seal on an empty room","The unit was sealed after its occupant disappeared, but the dust pattern shows the door was opened again.","Apartment","physical"],["A neighbour's delivery ticket","A delivery was signed for after the tenant's last known sighting.","Apartment","witness"],["A rent ledger with a false eviction date","The official eviction date is later than the building's maintenance shutdown.","Office","document"],["A storage transfer manifest","The tenant's possessions were moved to a commercial storage unit.","Warehouse","document"]],final:"Confront the landlord at the storage unit. Arrest, negotiate for the location of the remains, or protect the neighbour from retaliation.",answers:[["WHAT HAPPENED TO THE TENANT?","They died in a concealed structural collapse.","They left for an off-world colony.","They were retired by the RDU.","They staged a disappearance to avoid debt."],["WHY WAS THE ROOM SEALED?","The landlord wanted to hide an illegal conversion and avoid compensation.","The neighbour was hiding a Replicant.","The tenant was under witness protection.","A city inspector ordered a routine closure."],["WHO HELPED MOVE THE EFFECTS?","The neighbour, under threat from the landlord.","A Wallace security team.","The RDU evidence clerk.","An unknown Underground cell."],["WHAT IS THE BEST OUTCOME?","Find the remains, preserve the neighbour's safety and prosecute the landlord.","Publicly accuse the neighbour.","Destroy the storage manifest.","Let the landlord choose the witness's future."]]},
  {title:"THE SECOND SHIFT",theme:"Workplace identity · labour exploitation",brief:"DEPUTY CHIEF HOLDEN — A factory's shift records show the same worker clocking in at two sites at once. One worker has disappeared, and the supervisor insists the duplicate entry is clerical error. I need an answer before the next shift starts. Do not assume a Replicant is responsible simply because the records look synthetic.",truth:"A supervisor used a borrowed identity token to put a Replicant worker on two shifts and conceal an industrial injury. The missing worker is alive but kept in an unregistered clinic until the injury can be hidden. The foreman is protecting their job, not a larger operation.",npc:["Misha","Szal"],locations:["Factory","Clinic","Office"],clues:[["Two timecards with the same biometric seal","The same identity token was used at two sites within the same hour.","Factory","document"],["A worker's damaged glove","The glove carries residue from a process absent from the shift log.","Factory","physical"],["An unregistered clinic receipt","A patient was admitted under the missing worker's identity.","Clinic","document"],["A rewritten overtime ledger","The supervisor altered the shift total after the injury report.","Office","document"]],final:"Reach the clinic before the missing worker is moved. Arrest the supervisor, persuade them to testify, or let them flee in exchange for the worker's location.",answers:[["WHY DO THE TIME RECORDS OVERLAP?","A supervisor reused one identity token to conceal an illegal double shift.","A second copy of the worker was manufactured.","A clerk entered the wrong date.","The worker travelled between sites in a Spinner."],["WHERE IS THE MISSING WORKER?","At an unregistered clinic.","In a Wallace memory vault.","At the Sea Wall.","In the LAPD Tower."],["WHY WAS THE RECORD ALTERED?","To conceal an industrial injury and illegal working conditions.","To hide an Underground weapons shipment.","To protect a senior LAPD officer.","To frame a rival supervisor."],["WHO IS MOST RESPONSIBLE?","The supervisor who ordered the double shift and concealed the injury.","The injured worker.","The clinic receptionist.","A random street informant."]]},
@@ -1033,7 +1153,7 @@ window.addEventListener('br:case-map-open-scene',event=>{
  pr.pendingEntry=null;pr.pendingComplication=null;
  state.progress[c.id]=pr;recordVisit(pr,scene.name,false);save();render();
 });
-function generate(){const pick=a=>a[Math.floor(Math.random()*a.length)],c={id:'generated-'+Date.now(),title:'UNFILED CASE '+String((state.generated||[]).length+1).padStart(2,'0'),subtitle:'Procedural case prompt · expand before play',theme:pick(generator.themes),brief:pick(generator.assignments),truth:'Game Runner: develop a coherent explanation linking motive, means and opportunity.',countdown:'Set a credible deadline within seven days; essential clues must have alternative routes.',npcs:['Create 3–5 NPCs using the official generator and personnel files.'],locations:[pick(generator.locations)],clues:[['Physical evidence','Add evidence supporting or challenging the theory.',pick(generator.locations),'physical'],['Witness account','Add an independent account with a reason to be incomplete.',pick(generator.locations),'witness']],leads:['Connect each clue to another person, location or record.'],final:'Choose a confrontation that follows from the evidence and opposition goal.',outcomes:[pick(generator.endings)],pacing:{maxDays:7,shiftsPerDay:4,locationCosts:{}},tags:['SOLO CASES']};state.generated=[...(state.generated||[]),c];cases.push(c);state.active=c.id;state.mapCaseId=c.id;save();render()}
+function generate(){const pick=a=>a[Math.floor(Math.random()*a.length)],c={id:'generated-'+Date.now(),title:'UNFILED CASE '+String((state.generated||[]).length+1).padStart(2,'0'),subtitle:'Procedural case prompt · expand before play',theme:pick(generator.themes),brief:pick(generator.assignments),truth:'Game Runner: develop a coherent explanation linking motive, means and opportunity.',countdown:'Set a credible deadline within seven days; essential clues must have alternative routes.',npcs:['Create 3–5 NPCs using the official generator and personnel files.'],locations:[pick(generator.locations)],clues:[['Physical evidence','Add evidence supporting or challenging the theory.',pick(generator.locations),'physical'],['Witness account','Add an independent account with a reason to be incomplete.',pick(generator.locations),'witness']],leads:['Connect each clue to another person, location or record.'],final:'Choose a confrontation that follows from the evidence and opposition goal.',outcomes:[pick(generator.endings)],pacing:{maxDays:7,shiftsPerDay:4,locationCosts:{}},tags:['SOLO CASES']};state.generated=[...(state.generated||[]),c];cases.push(c);state.active=c.id;state.mapCaseId=c.id;publishRunnerCaseMapIndex(cases);save();render()}
 BREvents.on(BREvents.types.SHIFT_RECORDED,event=>{
  if(state.mode!=='solo')return;const detail=event.detail||{},running=Array.isArray(detail.countdownCaseIds)?new Set(detail.countdownCaseIds):null;let changed=false;
  Object.entries(state.progress||{}).forEach(([caseId,pr])=>{
@@ -1054,5 +1174,5 @@ BREvents.on(BREvents.types.SHIFT_REMOVED,event=>{
  });
  if(changed)save();if(state.active)render();
 });
-Promise.all([fetch('./data/solo-cases.json?build=05533').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05417').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncStartupRecords(cases.filter(x=>!x.id.startsWith('generated-')));rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
+Promise.all([fetch('./data/solo-cases.json?build=05534').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05417').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/investigation-resources.json?build=05534').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p,r])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];resourceCatalog=r?.resources||[];publishRunnerCaseMapIndex(cases);attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncStartupRecords(cases.filter(x=>!x.id.startsWith('generated-')));rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
 })();
