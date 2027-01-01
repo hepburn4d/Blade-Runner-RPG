@@ -10066,3 +10066,75 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 .baseline-test-footnote{margin:0;color:rgba(143,169,163,.65);font:500 7px/1.3 'Barlow Condensed',sans-serif;letter-spacing:1.15px;text-align:center}
 @media(max-width:420px){.baseline-test-shell{gap:10px;padding:12px}.baseline-test-crt{border-width:5px}.baseline-test-eye{min-height:105px}.baseline-test-answers button{align-items:flex-start;flex-direction:column;gap:4px}.baseline-test-answers button span{text-align:left}}
 @media(prefers-reduced-motion:reduce){.baseline-test-crt::after,.baseline-eye-pupil,.baseline-eye-scanline{animation:none!important}}
+
+
+/* BUILD 0.5.588 — replace retinal illustration with a live polygraph-style CRT readout. */
+.baseline-test-polygraph{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:168px;
+  margin:4px 10px 0;
+  border:1px solid rgba(86,173,163,.28);
+  background:
+    linear-gradient(rgba(78,162,153,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(78,162,153,.10) 1px,transparent 1px),
+    radial-gradient(ellipse at 50% 48%,rgba(35,120,107,.18),transparent 74%),
+    #041012;
+  background-size:100% 23px,32px 100%,100% 100%,100% 100%;
+  box-shadow:inset 0 0 24px rgba(0,0,0,.88),inset 0 0 24px rgba(58,187,169,.07);
+}
+.baseline-polygraph-labels,.baseline-polygraph-scale{
+  position:absolute;
+  z-index:3;
+  left:9px;
+  right:9px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:rgba(126,201,190,.58);
+  font:600 7px/1 'Barlow Condensed',sans-serif;
+  letter-spacing:1.15px;
+  pointer-events:none;
+}
+.baseline-polygraph-labels{top:8px}
+.baseline-polygraph-labels span:last-child{color:#84e8d6;text-shadow:0 0 7px rgba(92,232,206,.34)}
+.baseline-polygraph-scale{bottom:7px;color:rgba(126,201,190,.4);font-size:6px}
+.baseline-test-polygraph svg{position:absolute;inset:22px 0 19px;width:100%;height:calc(100% - 41px);overflow:hidden}
+.baseline-polygraph-scroll{animation:baselinePolygraphScroll 4.8s linear infinite}
+@keyframes baselinePolygraphScroll{from{transform:translateX(0)}to{transform:translateX(-320px)}}
+.baseline-polygraph-trace{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.baseline-polygraph-trace-primary{stroke:#8df3d9;filter:drop-shadow(0 0 3px rgba(90,255,214,.76))}
+.baseline-polygraph-trace-secondary{stroke:#d2b77a;stroke-width:1.15;opacity:.74;filter:drop-shadow(0 0 3px rgba(224,183,110,.44))}
+.baseline-polygraph-current{stroke:rgba(141,245,219,.6);stroke-width:1;stroke-dasharray:2 4;filter:drop-shadow(0 0 4px rgba(97,255,218,.6));animation:baselinePolygraphCursor 2.4s ease-in-out infinite alternate}
+@keyframes baselinePolygraphCursor{from{transform:translateX(14px);opacity:.38}to{transform:translateX(300px);opacity:.9}}
+.baseline-test-polygraph::before{
+  content:"";
+  position:absolute;
+  z-index:4;
+  inset:0;
+  pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(113,232,214,.055) 0,rgba(113,232,214,.055) 1px,transparent 1px,transparent 4px);
+}
+.baseline-test-polygraph::after{
+  content:"";
+  position:absolute;
+  z-index:5;
+  top:0;
+  bottom:0;
+  left:-20%;
+  width:18%;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(112,255,226,.075),transparent);
+  animation:baselinePolygraphSweep 4.2s linear infinite;
+}
+@keyframes baselinePolygraphSweep{from{transform:translateX(0)}to{transform:translateX(670%)}}
+.baseline-test-dialog[data-phase="scanning"] .baseline-polygraph-scroll{animation-duration:1.15s}
+.baseline-test-dialog[data-phase="scanning"] .baseline-polygraph-trace{stroke-width:1.9}
+.baseline-test-dialog[data-phase="scanning"] .baseline-polygraph-current{animation-duration:.75s}
+.baseline-test-dialog[data-phase="passed"] .baseline-polygraph-trace-primary{stroke:#9af2b6}
+.baseline-test-dialog[data-phase="failed"] .baseline-polygraph-trace-primary{stroke:#ef9186;filter:drop-shadow(0 0 4px rgba(255,90,80,.7))}
+@media(max-width:420px){.baseline-test-polygraph{min-height:148px;margin-inline:5px}}
+@media(prefers-reduced-motion:reduce){
+  .baseline-polygraph-scroll,.baseline-polygraph-current,.baseline-test-polygraph::after{animation:none!important}
+}
