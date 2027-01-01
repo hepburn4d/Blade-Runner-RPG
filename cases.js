@@ -1,4 +1,4 @@
-/* BUILD 0.5.458 — add staged alternative routes to Below the Waterline and Internal Affairs. */
+/* BUILD 0.5.459 — distinguish deliberate terminal decisions from missing investigation links. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1',RUNNER_MAP_INDEX_KEY='br-runner-case-map-index-v1';
@@ -871,7 +871,7 @@ function buildInvestigationGraph(c,pr={},runnerMode=false){
  const unlocked=new Set(runnerMode?scenes.map(x=>x.id):(pr.unlockedScenes||c.initialSceneIds||[]));
  const initial=new Set(c.initialSceneIds||[]);
  const visited=new Set(pr.visited||[]),found=new Set(pr.found||[]);
- const nodes={locations:[],clues:[],people:[],resources:[],events:[],cases:[],redHerrings:[],misdirection:[],unmappedActions:[],unmappedLocations:[],singleRouteLocations:[]};
+ const nodes={locations:[],clues:[],people:[],resources:[],events:[],cases:[],redHerrings:[],misdirection:[],unmappedActions:[],terminalActions:[],unmappedLocations:[],singleRouteLocations:[]};
  const edges=[],edgeKeys=new Set(),clueNodeIds=new Set(),personScenes=new Map();
  const addEdge=(from,to,relation,detail='')=>{
   if(!from||!to)return;
@@ -984,7 +984,8 @@ function buildInvestigationGraph(c,pr={},runnerMode=false){
      const data=action[outcome]||{};
      return graphClueIndices(data).length||((data.unlocks||data.unlock)?1:0)||((data.crossCaseLeads||[]).length);
     });
-    if(!anyConnection)nodes.unmappedActions.push({id:scene.id+'|'+action.id,title:action.title||action.id,sceneTitle:scene.displayName||scene.name,reason:'No explicit clue or location connection is recorded.'});
+    if(action.terminal)nodes.terminalActions.push({id:scene.id+'|'+action.id,title:action.title||action.id,sceneTitle:scene.displayName||scene.name});
+    else if(!anyConnection)nodes.unmappedActions.push({id:scene.id+'|'+action.id,title:action.title||action.id,sceneTitle:scene.displayName||scene.name,reason:'No explicit clue or location connection is recorded.'});
    }
   });
  });
@@ -1129,6 +1130,13 @@ function renderInvestigationGraph(parent,c,pr={},runnerMode=false){
    connections.append(row);
   });
   body.append(connections);
+ }
+ if(runnerMode&&nodes.terminalActions.length){
+  const endings=el('section','case-graph-review case-graph-terminal-actions');
+  endings.append(el('div','case-graph-lane-heading','FINAL DECISIONS / TERMINAL ACTIONS'));
+  para(endings,'These interactions are deliberate resolution choices. They conclude the investigation rather than opening another clue or location.');
+  nodes.terminalActions.forEach(item=>endings.append(el('p','',item.sceneTitle+' · '+item.title)));
+  body.append(endings);
  }
  if(runnerMode&&nodes.unmappedActions.length){
   const review=el('section','case-graph-review');
