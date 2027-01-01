@@ -1,4 +1,4 @@
-/* BUILD 0.5.520 — stabilise amber case markers and prevent stale target circles. */
+/* BUILD 0.5.521 — keep marker count labels screen-sized at every zoom. */
 (() => {
   'use strict';
 
@@ -655,6 +655,7 @@
           class: 'city-map-case-marker-count'
         });
         count.textContent = String(group.scenes.length);
+        count.style.fontSize = countFont + 'px';
         marker.append(count);
       }
       marker.addEventListener('click', event => {
