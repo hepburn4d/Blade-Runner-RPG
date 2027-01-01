@@ -508,27 +508,18 @@
   function selectBaselineResponse(){
     if(baselineRollInProgress)return;
     baselineRollInProgress=true;
-    baselineDialog.dataset.phase='scanning';
     if(baselineAnswerPanel)baselineAnswerPanel.hidden=true;
-    if(baselineQuestionLabel)baselineQuestionLabel.textContent='RESPONSE RECORDED · BIOMETRIC CAPTURE';
-    if(baselineQuestion)baselineQuestion.textContent='Hold position. Do not attempt to influence the reading.';
-    if(baselineInstruction)baselineInstruction.textContent='CAPTURING BIOMETRIC RESPONSE · PLEASE REMAIN STILL.';
-    if(baselineStatus)baselineStatus.textContent='RETINAL SCAN IN PROGRESS';
-    if(baselineCloseButton)baselineCloseButton.hidden=true;
-    baselineScanTimer=setTimeout(()=>{
-      const result=resolveBaselineTest();
-      if(baselineScanTimer){clearTimeout(baselineScanTimer);baselineScanTimer=null;}
-      if(baselineQuestionLabel)baselineQuestionLabel.textContent='ASSESSMENT COMPLETE · RESULT LOGGED';
-      if(baselineQuestion)baselineQuestion.textContent=result?.passed?'Your response pattern is within the established baseline.':'The measured response has deviated from the established baseline.';
-      if(baselineInstruction)baselineInstruction.textContent='ASSESSMENT COMPLETE · REPORT GENERATED.';
-      if(baselineOutcomeTitle)baselineOutcomeTitle.textContent=result?.passed?'BASELINE ACCEPTED':'BASELINE FAILED';
-      if(baselineOutcomeDetail)baselineOutcomeDetail.textContent=result?.text||'The test could not be completed. Return to the profile and try again.';
-      if(baselineStatus)baselineStatus.textContent=result?.passed?'STABILITY WITHIN PARAMETERS':'DEVIATION DETECTED';
-      if(baselineDialog)baselineDialog.dataset.phase=result?.passed?'passed':'failed';
-      if(baselineOutcome)baselineOutcome.hidden=false;
-      baselineRollInProgress=false;
-      baselineReturnButton?.focus();
-    },1450);
+    const result=resolveBaselineTest();
+    if(baselineQuestionLabel)baselineQuestionLabel.textContent='ASSESSMENT COMPLETE · RESULT LOGGED';
+    if(baselineQuestion)baselineQuestion.textContent=result?.passed?'Your response pattern is within the established baseline.':'The measured response has deviated from the established baseline.';
+    if(baselineInstruction)baselineInstruction.textContent='ASSESSMENT COMPLETE · REPORT GENERATED.';
+    if(baselineOutcomeTitle)baselineOutcomeTitle.textContent=result?.passed?'BASELINE ACCEPTED':'BASELINE FAILED';
+    if(baselineOutcomeDetail)baselineOutcomeDetail.textContent=result?.text||'The test could not be completed. Return to the profile and try again.';
+    if(baselineStatus)baselineStatus.textContent=result?.passed?'STABILITY WITHIN PARAMETERS':'DEVIATION DETECTED';
+    if(baselineDialog)baselineDialog.dataset.phase=result?.passed?'passed':'failed';
+    if(baselineOutcome)baselineOutcome.hidden=false;
+    baselineRollInProgress=false;
+    baselineReturnButton?.focus();
   }
 
   baselineButton?.addEventListener('click',openBaselineDialog);
