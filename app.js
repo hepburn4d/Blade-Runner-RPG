@@ -1397,10 +1397,6 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
     rollResult.replaceChildren();
     if(!activeRoll){
       const terminal=document.createElement('section');terminal.className='roll-crt-terminal is-idle';terminal.setAttribute('aria-label','LAPD skill roll terminal, awaiting roll');
-      const header=document.createElement('div');header.className='roll-crt-header';
-      const brand=document.createElement('strong');brand.className='roll-crt-brand';brand.textContent='LAPD';
-      const name=document.createElement('span');name.className='roll-crt-name';name.textContent='SKILL ROLL TERMINAL';
-      const unit=document.createElement('span');unit.className='roll-crt-unit';unit.textContent='FIELD SYSTEM / 01';header.append(brand,name,unit);
       const screen=document.createElement('div');screen.className='roll-crt-screen';
       const status=document.createElement('span');status.className='roll-crt-status';status.textContent='> SYSTEM READY';
       const readout=document.createElement('div');readout.className='roll-crt-readout roll-crt-idle-readout';
@@ -1413,7 +1409,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
       const footer=document.createElement('div');footer.className='roll-crt-footer';
       const hint=document.createElement('span');hint.textContent='AWAITING SKILL CHECK';
       const signal=document.createElement('span');signal.className='roll-crt-signal';signal.textContent='SYSTEM ONLINE';
-      footer.append(hint,signal);screen.append(status,readout,footer);terminal.append(header,screen);rollResult.append(terminal);
+      footer.append(hint,signal);screen.append(status,readout,footer);terminal.append(screen);rollResult.append(terminal);
       return;
     }
     const totalSuccesses=successes(activeRoll.dice),generalCritical=isGeneralCriticalRewardEligible()&&totalSuccesses>=2;
@@ -1457,11 +1453,6 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
       dice.append(chip);
     });
     const terminal=document.createElement('section');terminal.className='roll-crt-terminal';terminal.setAttribute('aria-label','LAPD skill roll terminal');
-    const terminalHeader=document.createElement('div');terminalHeader.className='roll-crt-header';
-    const terminalBrand=document.createElement('strong');terminalBrand.className='roll-crt-brand';terminalBrand.textContent='LAPD';
-    const terminalName=document.createElement('span');terminalName.className='roll-crt-name';terminalName.textContent='SKILL ROLL TERMINAL';
-    const terminalUnit=document.createElement('span');terminalUnit.className='roll-crt-unit';terminalUnit.textContent='FIELD SYSTEM / 01';
-    terminalHeader.append(terminalBrand,terminalName,terminalUnit);
     const screen=document.createElement('div');screen.className='roll-crt-screen';
     const status=document.createElement('span');status.className='roll-crt-status';status.textContent=animate?'> DECODING FIELD DATA':'> RESULT VERIFIED';
     const readout=document.createElement('div');readout.className='roll-crt-readout';readout.append(dice,title);
@@ -1471,7 +1462,7 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
     const footerHint=document.createElement('span');footerHint.textContent=canSelectRollDice?'SELECT A RESULT TO PUSH':'READOUT LOCKED';
     const footerSignal=document.createElement('span');footerSignal.className='roll-crt-signal';footerSignal.textContent='SIGNAL STABLE';
     terminalFooter.append(footerHint,footerSignal);
-    screen.append(status,readout,scramble,terminalFooter);terminal.append(terminalHeader,screen);rollResult.append(terminal);
+    screen.append(status,readout,scramble,terminalFooter);terminal.append(screen);rollResult.append(terminal);
     const reduceMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if(animate&&!reduceMotion){
       const animationRoll=activeRoll;
