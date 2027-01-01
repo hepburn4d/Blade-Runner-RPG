@@ -190,7 +190,7 @@
     const success=injury.deathSaveDice.some(d=>d.value>=6),diceText=injury.deathSaveDice.map(d=>'D'+d.sides+' '+d.value).join(' / ');
     injury.deathSaveFailed=!success;
     if(!success&&injury.deathSavePushes>=maxPushes)injury.status='dead';
-    injury.deathSaveResult=(injury.status==='dead'?'DIED':'SURVIVED')+(push?'\\n'+diceText:'');
+    injury.deathSaveResult=(injury.status==='dead'?'DIED':'SURVIVED')+(push?'\n'+diceText:'');
     saveInjuries();
     const h=document.getElementById('injuryResult');if(h){h.textContent=injury.deathSaveResult;h.style.whiteSpace='pre-line';}
   }
