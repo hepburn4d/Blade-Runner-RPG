@@ -1,4 +1,4 @@
-/* BUILD 0.5.443 — show descriptive case location names throughout Solo and Runner views. */
+/* BUILD 0.5.444 — migrate legacy globally merged Solo locations to case-scoped records. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 const K='br-case-workspace-v1',NK='br-runner-npc-files',LK='br-runner-locations',MAP_CONTEXT_KEY='br-player-case-map-context-v1';
@@ -159,6 +159,11 @@ function syncStartupRecords(initialCases){
   npcsChanged=changed.npcsChanged||npcsChanged;
   locationsChanged=changed.locationsChanged||locationsChanged;
  });
+ const beforeLegacyCount=collections.locations.length;
+ collections.locations=collections.locations.filter(location=>
+  !(location?.caseGenerated&&String(location.id||'').startsWith('solo-location-'))
+ );
+ if(collections.locations.length!==beforeLegacyCount)locationsChanged=true;
  if(npcsChanged)write(NK,collections.npcs);
  if(locationsChanged)write(LK,collections.locations);
 }
