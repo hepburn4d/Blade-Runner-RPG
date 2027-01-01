@@ -7864,11 +7864,18 @@ body.br-dialog-scroll-locked{
   background:rgba(0,0,0,.20);
   color:var(--accent);
   font:400 25px/1 Arial,sans-serif;
-  transition:transform .2s ease,border-color .2s ease,color .2s ease;
+  transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+#playerReferenceDialog .reference-controls-toggle-icon{
+  display:block;
+  transform:rotate(0deg);
+  transition:transform .2s ease;
 }
 #playerReferenceDialog .reference-controls-toggle[aria-expanded="true"]{
-  transform:rotate(45deg);
   border-color:var(--accent);
+}
+#playerReferenceDialog .reference-controls-toggle[aria-expanded="true"] .reference-controls-toggle-icon{
+  transform:rotate(45deg);
 }
 #playerReferenceDialog .lapd-dialog-title{
   padding-right:98px!important;
@@ -7881,5 +7888,8 @@ body.br-dialog-scroll-locked{
   display:none!important;
 }
 @media(prefers-reduced-motion:reduce){
-  #playerReferenceDialog .reference-controls-toggle{transition:none}
+  #playerReferenceDialog .reference-controls-toggle,
+  #playerReferenceDialog .reference-controls-toggle-icon{transition:none}
 }
+
+/* BUILD 0.5.512 — rotate only the Rules Reference plus glyph, not its button. */
