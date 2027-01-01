@@ -1,4 +1,4 @@
-/* BUILD 0.5.525 — return Player map case markers to Solo Case Files. */
+/* BUILD 0.5.526 — label map case launches as Solo Case Files. */
 (() => {
   'use strict';
 
@@ -756,7 +756,7 @@
       open.type = 'button';
       open.className = 'outline-button city-map-case-open';
       if (document.documentElement.dataset.mode === 'player') {
-        open.textContent = 'OPEN IN CASE FILE';
+        open.textContent = 'OPEN SOLO CASE';
         open.addEventListener('click', () => {
           window.dispatchEvent(new CustomEvent('br:open-case-scene', {
             detail: { caseId: caseMapContext.caseId, sceneId: scene.id, returnMode:'player', mapMode:'player' }
