@@ -1,4 +1,4 @@
-/* BUILD 0.5.523 — keep amber case markers constant through zoom transitions. */
+/* BUILD 0.5.524 — finalise map filters, marker scaling and scene targeting. */
 (() => {
   'use strict';
 
@@ -803,7 +803,7 @@
   function loadMapLocationData() {
     if (mapLocationData) return Promise.resolve(mapLocationData);
     if (mapLocationRequest) return mapLocationRequest;
-    mapLocationRequest = fetch('./data/map-locations.json?build=05540')
+    mapLocationRequest = fetch('./data/map-locations.json?build=05541')
       .then(response => {
         if (!response.ok) throw new Error('Location index unavailable');
         return response.json();
