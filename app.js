@@ -1,4 +1,4 @@
-/* BUILD 0.5.535 — record official LAPD resource requests in campaign history. */
+/* BUILD 0.5.536 — finalise Player location finder and resource facility routing. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
