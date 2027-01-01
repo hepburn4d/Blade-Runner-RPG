@@ -715,7 +715,21 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  }
  sheet.append(body);
  shell.append(tabs,sheet);p.append(shell);
- if('IntersectionObserver' in window){const overlay=p.closest('.case-detail-overlay');const tabObserver=new IntersectionObserver(entries=>{const visible=!!entries[0]?.isIntersecting;shell.classList.toggle('case-folder-tabs-away',!visible)},{root:overlay||null,threshold:0.01,rootMargin:'-1px 0px 0px 0px'});tabObserver.observe(tabs)}
+ const overlay=p.closest('.case-detail-overlay')||p;
+ let folderRailFrame=0;
+ const updateFolderRailVisibility=()=>{
+  folderRailFrame=0;
+  const overlayRect=overlay.getBoundingClientRect(),tabsRect=tabs.getBoundingClientRect();
+  const tabsHavePassedTop=tabsRect.bottom<=overlayRect.top+4;
+  shell.classList.toggle('case-folder-tabs-away',tabsHavePassedTop);
+ };
+ const scheduleFolderRailUpdate=()=>{
+  if(folderRailFrame)return;
+  folderRailFrame=requestAnimationFrame(updateFolderRailVisibility);
+ };
+ overlay.addEventListener('scroll',scheduleFolderRailUpdate,{passive:true});
+ window.addEventListener('resize',scheduleFolderRailUpdate,{passive:true});
+ requestAnimationFrame(updateFolderRailVisibility);
 }
 function render(){const playerExperience=document.documentElement.dataset.mode==='player';state.mode=playerExperience?'solo':'runner';host.hidden=!playerExperience;const runnerHost=document.getElementById('runnerCaseWorkspace');if(runnerHost)runnerHost.hidden=playerExperience;if(!playerExperience){document.body.classList.remove('case-file-open');host.replaceChildren();return;}document.body.classList.remove('case-file-open');if(state.mode==='solo'&&state.active)state.mapCaseId=state.active;refreshCaseMapContext();if(state.mode==='solo'&&!state.active)maybeIssueChiefBriefing();const preservedScrollY=window.scrollY,preservedOverlayScroll=host.querySelector('.case-detail-overlay')?.scrollTop||0;host.replaceChildren();
 const caseCountTotal=state.mode==='solo'&&campaign.finalCaseId&&campaignProgress().stage===0?Math.max(0,cases.length-1):cases.length;
