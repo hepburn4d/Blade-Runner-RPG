@@ -1,4 +1,4 @@
-/* BUILD 0.5.514 — report real city-map image download progress. */
+/* BUILD 0.5.515 — active-case map overlays and case-scoped location panels. */
 (() => {
   'use strict';
 
@@ -18,6 +18,11 @@
   const loadingFill = document.getElementById('cityMapLoadingFill');
   const retryButton = document.getElementById('cityMapRetry');
   const markerLayer = document.getElementById('cityMapMarkerLayer');
+  const caseMarkerLayer = document.getElementById('cityMapCaseLayer');
+  const caseContextLabel = document.getElementById('cityMapCaseContext');
+  const caseContextTitle = document.getElementById('cityMapCaseContextTitle');
+  const caseContextCount = document.getElementById('cityMapCaseContextCount');
+  const caseContextClear = document.getElementById('cityMapCaseContextClear');
   const vectorUnderlay = document.getElementById('cityMapVectorUnderlay');
   const locationButton = document.getElementById('cityMapLocationButton');
   const routeButton = document.getElementById('cityMapRouteButton');
@@ -26,6 +31,7 @@
   const locationPanelBack = document.getElementById('cityMapLocationBack');
   const locationPanelClose = document.getElementById('cityMapLocationClose');
   const locationPanelList = document.getElementById('cityMapLocationList');
+  const CASE_CONTEXT_KEY = 'br-player-case-map-context-v1';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const MIN_ZOOM = 1.6;
@@ -128,6 +134,12 @@
       vectorUnderlay.style.transform = cityImage.style.transform;
     }
 
+    if (caseMarkerLayer) {
+      caseMarkerLayer.style.width = (dimensions.width * scale) + 'px';
+      caseMarkerLayer.style.height = (dimensions.height * scale) + 'px';
+      caseMarkerLayer.style.transform = cityImage.style.transform;
+    }
+
     if (markerLayer) {
       markerLayer.style.width = (dimensions.width * scale) + 'px';
       markerLayer.style.height = (dimensions.height * scale) + 'px';
@@ -176,7 +188,8 @@
     if (mapIsActive()) {
       requestAnimationFrame(() => {
         paint();
-        if (typeof cityImage.decode === 'function') cityImage.decode().then(paint).catch(paint);
+        drawCaseMapPoints();
+        if (typeof cityImage.decode === 'function') cityImage.decode().then(()=>{paint();drawCaseMapPoints()}).catch(()=>{paint();drawCaseMapPoints()});
         if (pendingMapLocation) {
           const pending = pendingMapLocation;
           pendingMapLocation = null;
@@ -295,6 +308,7 @@
     closeLocationPanel();
     requestImage();
     loadMapLocationData().catch(() => {});
+    refreshCaseMapOverlay();
     if (imageReady) requestAnimationFrame(() => {
       paint();
       if (pendingMapLocation) {
@@ -306,6 +320,7 @@
   }
 
   window.addEventListener('citymap:activate', activateMap);
+  window.addEventListener('citymap:case-context-changed', refreshCaseMapOverlay);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       cancelTransition();
@@ -330,6 +345,10 @@
   let selectedMapLocation = null;
   let routeToHeadquarters = false;
   let pendingMapLocation = null;
+  let caseMapContext = null;
+  let caseMapGroups = [];
+  let selectedCaseMapGroupKey = null;
+  let caseOverlayDismissed = false;
 
   function svgNode(name, attributes = {}) {
     const node = document.createElementNS(SVG_NS, name);
@@ -487,6 +506,7 @@
     if (locationPanel) locationPanel.hidden = true;
     locationButton?.setAttribute('aria-expanded', 'false');
     activeLocationSector = null;
+    locationPanelMode = 'sectors';
   }
 
   function showLocationPanelMessage(message) {
@@ -498,10 +518,188 @@
     locationPanelList.append(note);
   }
 
+  let locationPanelMode = 'sectors';
+
+  function readCaseMapContext() {
+    try {
+      const value = BRStorage.getJSON(CASE_CONTEXT_KEY, null);
+      if (!value || value.version !== 1 || !Array.isArray(value.locations)) return null;
+      return value;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function groupCaseMapLocations(context) {
+    const groups = new Map();
+    (context?.locations || []).forEach(scene => {
+      const point = scene.mapPoint || {};
+      const x = Number(point.x), y = Number(point.y);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+      const key = String(point.anchorId || (x.toFixed(5) + ':' + y.toFixed(5)));
+      if (!groups.has(key)) groups.set(key, {
+        key, x, y, anchorName: point.anchorName || point.sectorName || 'CASE LOCATION',
+        precision: point.precision || 'area', scenes: []
+      });
+      groups.get(key).scenes.push(scene);
+    });
+    return [...groups.values()];
+  }
+
+  function refreshCaseMapOverlay() {
+    caseMapContext = readCaseMapContext();
+    caseMapGroups = groupCaseMapLocations(caseMapContext);
+    if (caseContextLabel) {
+      const visible = !!(caseMapContext && caseMapGroups.length && !caseOverlayDismissed);
+      caseContextLabel.hidden = !visible;
+      if (caseContextTitle) caseContextTitle.textContent = caseMapContext?.title || 'NO ACTIVE CASE';
+      if (caseContextCount) caseContextCount.textContent = caseMapGroups.length + ' MAP ' + (caseMapGroups.length === 1 ? 'POINT' : 'POINTS');
+    }
+    if (caseMarkerLayer && imageReady && !caseOverlayDismissed) drawCaseMapPoints();
+    else caseMarkerLayer?.replaceChildren();
+    if (!caseMapContext || !caseMapGroups.length) {
+      if (locationPanel && locationPanelMode === 'case') closeLocationPanel();
+      selectedCaseMapGroupKey = null;
+    }
+  }
+
+  function drawCaseMapPoints() {
+    if (!caseMarkerLayer || !imageReady || !caseMapContext || caseOverlayDismissed) return;
+    const width = cityImage.naturalWidth;
+    const height = cityImage.naturalHeight;
+    if (!width || !height) return;
+    caseMarkerLayer.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    caseMarkerLayer.setAttribute('preserveAspectRatio', 'none');
+    caseMarkerLayer.replaceChildren();
+    caseMapGroups.forEach(group => {
+      const cx = group.x * width, cy = group.y * height;
+      const active = group.key === selectedCaseMapGroupKey || group.scenes.some(scene => scene.active);
+      const visited = group.scenes.every(scene => scene.visited);
+      const marker = svgNode('g', {
+        class: 'city-map-case-marker' + (active ? ' is-active' : '') + (visited ? ' is-visited' : ''),
+        role: 'button',
+        tabindex: '0',
+        'aria-label': group.scenes.map(scene => scene.displayName).join(', ')
+      });
+      marker.append(
+        svgNode('circle', { cx, cy, r: Math.max(11, width * 0.003), class: 'city-map-case-marker-halo' }),
+        svgNode('circle', { cx, cy, r: Math.max(5, width * 0.00155), class: 'city-map-case-marker-dot' })
+      );
+      if (group.scenes.length > 1) {
+        const count = svgNode('text', {
+          x: cx + Math.max(11, width * 0.003),
+          y: cy - Math.max(9, width * 0.0024),
+          class: 'city-map-case-marker-count'
+        });
+        count.textContent = String(group.scenes.length);
+        marker.append(count);
+      }
+      marker.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        focusCaseMapGroup(group);
+      });
+      marker.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          event.stopPropagation();
+          focusCaseMapGroup(group);
+        }
+      });
+      caseMarkerLayer.append(marker);
+    });
+  }
+
+  function showCaseMapPanel(group) {
+    if (!locationPanel || !locationPanelList || !caseMapContext) return;
+    locationPanelMode = 'case';
+    locationPanel.hidden = false;
+    locationButton?.setAttribute('aria-expanded', 'false');
+    locationPanelTitle.textContent = group.scenes.length > 1
+      ? group.anchorName + ' · ' + group.scenes.length + ' CASE LOCATIONS'
+      : group.scenes[0].mapLabel || group.scenes[0].displayName;
+    locationPanelBack.hidden = true;
+    locationPanelList.replaceChildren();
+    group.scenes.forEach(scene => {
+      const card = document.createElement('article');
+      card.className = 'city-map-case-location';
+      const heading = document.createElement('div');
+      heading.className = 'city-map-case-location-heading';
+      const name = document.createElement('strong');
+      name.textContent = scene.displayName || scene.mapLabel || 'CASE LOCATION';
+      const status = document.createElement('span');
+      status.className = 'city-map-case-location-status' + (scene.visited ? ' is-visited' : '');
+      status.textContent = scene.visited ? 'VISITED' : 'AVAILABLE';
+      heading.append(name, status);
+      card.append(heading);
+      const sector = document.createElement('p');
+      sector.className = 'city-map-case-location-sector';
+      sector.textContent = scene.sectorName || 'LOS ANGELES';
+      card.append(sector);
+      if (scene.short) {
+        const short = document.createElement('p');
+        short.className = 'city-map-case-location-short';
+        short.textContent = scene.short;
+        card.append(short);
+      }
+      if (scene.overview) {
+        const overview = document.createElement('p');
+        overview.className = 'city-map-case-location-overview';
+        overview.textContent = scene.overview;
+        card.append(overview);
+      }
+      if (scene.mapPoint?.precision && scene.mapPoint.precision !== 'named-site') {
+        const precision = document.createElement('small');
+        precision.className = 'city-map-case-location-precision';
+        precision.textContent = scene.mapPoint.precision === 'parent-building'
+          ? 'MAP ANCHOR · PARENT BUILDING'
+          : 'MAP ANCHOR · AREA APPROXIMATION';
+        card.append(precision);
+      }
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'outline-button city-map-case-open';
+      open.textContent = 'OPEN IN CASE FILE';
+      open.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('br:open-case-scene', {
+          detail: { caseId: caseMapContext.caseId, sceneId: scene.id }
+        }));
+      });
+      card.append(open);
+      locationPanelList.append(card);
+    });
+  }
+
+  function focusCaseMapGroup(group) {
+    if (!group) return;
+    selectedCaseMapGroupKey = group.key;
+    drawCaseMapPoints();
+    showCaseMapPanel(group);
+    if (!imageReady) {
+      setStatus('LOADING CITY MAP DATA…');
+      requestImage();
+      return;
+    }
+    const dimensions = geometry();
+    if (!dimensions) return;
+    const targetScale = Math.max(scale, 4.0);
+    const nextX = -(group.x - 0.5) * dimensions.width * targetScale;
+    const nextY = -(group.y - 0.5) * dimensions.height * targetScale;
+    transition(targetScale, nextX, nextY, dimensions.rect.width / 2, dimensions.rect.height / 2);
+  }
+
+  caseContextClear?.addEventListener('click', () => {
+    caseOverlayDismissed = true;
+    selectedCaseMapGroupKey = null;
+    if (caseContextLabel) caseContextLabel.hidden = true;
+    caseMarkerLayer?.replaceChildren();
+    if (locationPanel && locationPanelMode === 'case') closeLocationPanel();
+  });
+
   function loadMapLocationData() {
     if (mapLocationData) return Promise.resolve(mapLocationData);
     if (mapLocationRequest) return mapLocationRequest;
-    mapLocationRequest = fetch('./data/map-locations.json?build=05505')
+    mapLocationRequest = fetch('./data/map-locations.json?build=05532')
       .then(response => {
         if (!response.ok) throw new Error('Location index unavailable');
         return response.json();
@@ -523,6 +721,7 @@
   function renderMapSectors() {
     if (!locationPanelList || !mapLocationData) return;
     activeLocationSector = null;
+    locationPanelMode = 'sectors';
     locationPanelTitle.textContent = 'SELECT SECTOR';
     locationPanelBack.hidden = true;
     locationPanelList.replaceChildren();
@@ -647,6 +846,11 @@
     markerLayer.style.width = '0px';
     markerLayer.style.height = '0px';
   }
+  if (caseMarkerLayer) {
+    caseMarkerLayer.style.width = '0px';
+    caseMarkerLayer.style.height = '0px';
+  }
+  refreshCaseMapOverlay();
 
 
   window.addEventListener('resize', paint);
