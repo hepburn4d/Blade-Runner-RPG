@@ -981,7 +981,7 @@ function renderCaseResources(parent,c,pr){
  box.append(picker,resourceWrap,detail);
  const log=el('div','case-resource-log');log.append(el('span','data-label','REQUEST HISTORY'),requests);box.append(log);
  box.append(el('small','case-resource-source','CORE RULEBOOK · LAPD RESOURCE REQUESTS · P. 163 · KIA REMOTE ACCESS P. 216'));
- parent.append(box);renderDetail();refreshRequests();
+ parent.append(box);renderDetail();refreshRequests();requestAnimationFrame(updateResourceArrows);
 }
 function graphClueIndices(outcome){
  if(!outcome)return [];
