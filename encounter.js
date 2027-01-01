@@ -42,7 +42,7 @@
   dialog.innerHTML = [
     '<div class="dialog-frame encounter-frame lapd-standard-shell">',
       '<div class="lapd-dialog-header lapd-dialog-header-compact"><button type="button" class="outline-button reference-close lapd-dialog-close" id="closeEncounterDialog" aria-label="Close encounter tracker">×</button></div>',
-      '<div class="encounter-title-row"><h2 id="encounterTitle">ENCOUNTER TRACKER</h2><button type="button" class="info-link encounter-info-button" id="encounterRulesInfo" aria-label="Combat setup and rules reference" title="Combat rules">i</button></div>',
+      '<div class="encounter-title-row"><h2 id="encounterTitle">ENCOUNTER TRACKER</h2></div>',
       '<p class="encounter-intro">Build the scene, add the Blade Runners and opposition, then record the initiative cards drawn at the table.</p>',
       '<label class="encounter-name-label">ENCOUNTER / SCENE<input id="encounterName" type="text" maxlength="90" placeholder="e.g. LAPD Tower · Records Floor"></label>',
       '<div class="encounter-status-strip">',
@@ -637,9 +637,6 @@
     save();
   });
   dialog.addEventListener('click',event => { if (event.target === dialog) dialog.close(); });
-  $('#encounterRulesInfo').addEventListener('click',() => {
-    document.dispatchEvent(new CustomEvent('br:open-reference',{detail:{category:'Combat'}}));
-  });
   $('#encounterCharacterPicker').addEventListener('change',() => {
     const files = BRStorage.getJSON('br-player-character-files',[]);
     $('#importEncounterCharacter').disabled = !(Array.isArray(files) && files.some(file => file && file.id === $('#encounterCharacterPicker').value));
