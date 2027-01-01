@@ -1,4 +1,4 @@
-/* BUILD 0.5.557 — simplify the Game Runner Citizens workspace. */
+/* BUILD 0.5.558 — restore hidden case-location overlays on the City Map. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
