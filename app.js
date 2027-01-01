@@ -1,4 +1,4 @@
-/* BUILD 0.5.546 — persist shared Events Heat per character across Player and Game Runner modes. */
+/* BUILD 0.5.547 — keep More named More and standardise Events labels. */
 (() => {
   const views = [...document.querySelectorAll('.view')];
   let imageDecodeFrame=0;
@@ -93,13 +93,13 @@
       'player-city-map':'CITY MAP',
       'runner-citizens':'CITIZEN DATABASE',
       'runner-locations':'LOCATION DATABASE',
-      'runner-more':'LORE & EVENTS',
+      'runner-more':'MORE',
       'player-story':'TIME REPORT',
       'player-dice':'IMPACT ASSESSMENT',
-      'player-more':'ARCHIVES'
+      'player-more':'MORE'
     };
     if(name==='cases')brandTitles.cases=activeMode==='player'?'SOLO CASE FILES':'CASE FILE';
-    if(name==='campaign')brandTitles.campaign='LORE & EVENTS';
+    if(name==='campaign')brandTitles.campaign='EVENTS';
     if(brandSubtitle)brandSubtitle.textContent=brandTitles[name]||(activeMode==='runner'?'CASE FILE':'PROFILE DATABASE');
     document.querySelectorAll('[data-character-tab]').forEach(item => {
       const active = item.dataset.characterTab === name;
