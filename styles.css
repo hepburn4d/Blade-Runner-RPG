@@ -10385,7 +10385,7 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 }
 .case-detail-overlay-solo .case-folder-footer button{padding:5px 2px;font-size:8px}
 @media(max-width:390px){
- .case-detail-overlay-solo{padding:10px 8px calc(18px + env(safe-area-inset-bottom))!important}
+ .case-detail-overlay-solo{padding:12px 8px calc(18px + env(safe-area-inset-bottom))!important}
  .case-detail-overlay-solo .case-folder-shell{grid-template-columns:52px minmax(0,1fr)}
  .case-detail-overlay-solo .case-folder-tab{width:49px!important;min-width:49px!important;height:60px!important;min-height:60px!important;flex-basis:60px!important}
  .case-detail-overlay-solo .case-folder-tab.is-active{width:52px!important;min-width:52px!important}
