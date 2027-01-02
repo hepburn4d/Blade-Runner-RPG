@@ -11707,3 +11707,37 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   border-color:color-mix(in srgb,var(--folder-tab) 66%,transparent)!important;
   color:var(--folder-tab)!important;
 }
+
+/* BUILD 0.5.647 — give the Solo case title bar more height, anchored directly to the upper divider. */
+.case-detail-overlay-solo .case-folder-heading{
+  min-height:104px!important;
+  height:104px!important;
+  margin-top:0!important;
+  margin-bottom:7px!important;
+  padding:14px 62px 14px 18px!important;
+  align-items:center!important;
+}
+.case-detail-overlay-solo .case-folder-heading-copy{
+  align-items:baseline!important;
+}
+.case-detail-overlay-solo .case-folder-heading-title{
+  font-size:clamp(19px,5.2vw,25px)!important;
+  line-height:1.08!important;
+}
+.case-detail-overlay-solo .case-folder-number{
+  font-size:clamp(9px,2.4vw,11px)!important;
+}
+.case-detail-overlay-solo .case-folder-close{
+  right:9px!important;
+  width:42px!important;
+  height:42px!important;
+  min-width:42px!important;
+  min-height:42px!important;
+}
+@media(max-width:390px){
+  .case-detail-overlay-solo .case-folder-heading{
+    min-height:98px!important;
+    height:98px!important;
+    padding:12px 56px 12px 12px!important;
+  }
+}
