@@ -1,4 +1,4 @@
-/* BUILD 0.5.629 — compact, discovery-led Solo location workspaces and contextual incidents. */
+/* BUILD 0.5.644 — floating Solo location lead badges and dashboard-only city map access. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 let activeFolderRailUpdate=null;
@@ -1704,7 +1704,9 @@ function renderInvestigation(p,c,pr){
   if(focusId){const focused=[...nav.querySelectorAll('.case-scene-choice')].find(button=>button.dataset.sceneId===focusId);if(focused)(()=>{const railRect=nav.getBoundingClientRect(),tabRect=focused.getBoundingClientRect();nav.scrollTo({left:Math.max(0,nav.scrollLeft+tabRect.left-railRect.left-6),behavior:'auto'})})();pr.locationTabsFocusScene=null;state.progress[c.id]=pr;save()}
   updateLocationHint();
  });
- const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'player',mapMode:'player'}}))});p.append(mapButton);
+ if(!pr.pendingEntry&&(pr.locationScreen||'dashboard')==='dashboard'){
+  const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'player',mapMode:'player'}}))});p.append(mapButton);
+ }
  if(pr.pendingEntry){const target=scenes.find(x=>x.id===pr.pendingEntry);if(target){
   const gate=el('section','case-entry-gate');gate.append(el('span','data-label','LOCATION APPROACH'),el('h3','',target.displayName||target.name));
   para(gate,target.riskReason||'Choose how the team will reach and enter this location.');
