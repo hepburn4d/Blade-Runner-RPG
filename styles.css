@@ -11673,3 +11673,37 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 .case-encounter-embedded .encounter-section-heading{margin-top:9px}
 .case-chase-embedded .br-chase-note{display:none}
 .case-chase-embedded .br-chase-console{padding:0;border:0;background:transparent}
+
+/* BUILD 0.5.644 — float Solo case counts over the tab corner instead of taking title space. */
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-location-tab-count,
+.case-detail-overlay-solo .case-folder-tab-count{
+  position:absolute!important;
+  top:5px!important;
+  right:6px!important;
+  z-index:6!important;
+  display:grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  width:19px!important;
+  min-width:19px!important;
+  height:19px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid rgba(135,233,243,.62)!important;
+  border-radius:50%!important;
+  background:rgba(5,19,23,.96)!important;
+  color:#c6f4f5!important;
+  font:600 9px/1 'Barlow',Arial,sans-serif!important;
+  letter-spacing:0!important;
+  box-shadow:0 1px 4px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.1)!important;
+  pointer-events:none!important;
+}
+.case-detail-overlay-solo .case-folder-tab-count{
+  top:4px!important;
+  right:4px!important;
+  width:17px!important;
+  min-width:17px!important;
+  height:17px!important;
+  border-color:color-mix(in srgb,var(--folder-tab) 66%,transparent)!important;
+  color:var(--folder-tab)!important;
+}
