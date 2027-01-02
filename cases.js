@@ -1799,6 +1799,7 @@ function renderInvestigation(p,c,pr){
     window.BREncounter.mount(trackerHost,{
      storageKey,
      encounterName:(c.title||'CASE')+' · '+(scene.displayName||scene.name)+' · '+(piece.type||'COMBAT'),
+     caseMode:true,
      onEnd:()=>finishIncident(piece,key,piece.after||'Combat has ended. Record final Health, Resolve and injuries on the character sheets.')
     });
    }else para(tracker,'COMBAT TRACKER UNAVAILABLE.');
