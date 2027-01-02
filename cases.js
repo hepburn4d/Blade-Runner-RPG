@@ -602,7 +602,7 @@ function renderCaseEvidenceNetwork(parent,c,pr,scenes,unlocked){
   const empty=el('div','case-network-empty');empty.append(el('span','case-network-empty-mark','◇'),el('strong','','NO CONNECTIONS RECORDED'));parent.append(empty);return;
  }
  const mobileLayout=window.matchMedia?window.matchMedia('(max-width: 700px)').matches:(window.innerWidth||900)<=700;
- const mobileCanvasWidth=Math.max(280,Math.min(390,(window.innerWidth||393)-58));
+ const mobileCanvasWidth=Math.max(200,Math.min(390,(window.innerWidth||393)-118));
  const svgWidth=mobileLayout?mobileCanvasWidth:718;
  const padding=mobileLayout?12:24;
  const leftX=padding,middleX=mobileLayout?0:270,rightX=mobileLayout?0:516;
