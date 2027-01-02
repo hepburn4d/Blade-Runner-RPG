@@ -781,15 +781,17 @@ persistCharacterDraft();renderShiftTimeline(true);BREvents.emit(BREvents.types.S
   }
   // Case-file actions never advance the Player shift clock; shifts are recorded manually.
   BREvents.on(BREvents.types.SOLO_AWARD_POINTS,event=>{
-    const detail=event.detail||{},requestedPromotion=Number(detail.promotion||0),requestedHumanity=Number(detail.humanity||0);
-    const beforePromotion=Number(characterDraft['promotion points']||0),beforeHumanity=Number(characterDraft['humanity points']||0);
-    const afterPromotion=Math.max(0,beforePromotion+requestedPromotion),afterHumanity=Math.max(0,beforeHumanity+requestedHumanity);
-    characterDraft['promotion points']=String(afterPromotion);characterDraft['humanity points']=String(afterHumanity);
+    const detail=event.detail||{},requestedPromotion=Number(detail.promotion||0),requestedHumanity=Number(detail.humanity||0),requestedChinyen=Number(detail.chinyen||0);
+    const beforePromotion=Number(characterDraft['promotion points']||0),beforeHumanity=Number(characterDraft['humanity points']||0),beforeChinyen=Number(characterDraft['chinyen points']||0);
+    const afterPromotion=Math.max(0,beforePromotion+requestedPromotion),afterHumanity=Math.max(0,beforeHumanity+requestedHumanity),afterChinyen=Math.max(0,beforeChinyen+requestedChinyen);
+    characterDraft['promotion points']=String(afterPromotion);characterDraft['humanity points']=String(afterHumanity);characterDraft['chinyen points']=String(afterChinyen);
     persistCharacterDraft();refreshCurrencyValues();refreshLifecycleUI();refreshCharacterCalculations();
-    const applied={promotion:afterPromotion-beforePromotion,humanity:afterHumanity-beforeHumanity};detail.applied=applied;
-    recordCampaignEvent(detail.reason==='resource-request'?'LAPD RESOURCE REQUEST':'CASE MILESTONE REWARD',(detail.reason==='resource-request'?(detail.resourceTitle||'RESOURCE REQUEST'):(detail.caseTitle||'CASE'))+' · '+(applied.promotion>=0?'+':'')+applied.promotion+' Promotion Points · '+(applied.humanity>=0?'+':'')+applied.humanity+' Humanity Points.',activeCharacterFileId);
+    const applied={promotion:afterPromotion-beforePromotion,humanity:afterHumanity-beforeHumanity,chinyen:afterChinyen-beforeChinyen};detail.applied=applied;
+    const title=detail.reason==='resource-request'?'LAPD RESOURCE REQUEST':'CASE MILESTONE REWARD';
+    const summary=(detail.reason==='resource-request'?(detail.resourceTitle||'RESOURCE REQUEST'):(detail.caseTitle||'CASE'))+' · '+(applied.promotion>=0?'+':'')+applied.promotion+' Promotion Points · '+(applied.humanity>=0?'+':'')+applied.humanity+' Humanity Points'+(applied.chinyen?' · '+(applied.chinyen>=0?'+':'')+applied.chinyen+' Chinyen Points':'');
+    recordCampaignEvent(title,summary,activeCharacterFileId);
   });
-  document.getElementById('nextShift')?.addEventListener('click',()=>addShiftRecord('normal'));renderShiftTimeline(true);
+    document.getElementById('nextShift')?.addEventListener('click',()=>addShiftRecord('normal'));renderShiftTimeline(true);
 
   const characterPortraits=window.BRCharacterPortraits.mount({character:characterDraft,persist:persistCharacterDraft,showDialog:showDialogWithoutControlFocus});
 
