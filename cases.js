@@ -1,4 +1,4 @@
-/* BUILD 0.5.645 — show open-lead badges only on location-name tabs. */
+/* BUILD 0.5.646 — return Solo case shortcut panels to the top of the folder. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 let activeFolderRailUpdate=null;
@@ -1969,14 +1969,22 @@ function renderInvestigation(p,c,pr){
  if(!(scene.actions||[]).length)actionGroup.append(el('p','case-location-empty','No open investigative approaches.'));
  panel.append(actionGroup);
  const localControls=el('div','case-location-shortcuts');
+ const openLocationPanel=(screen)=>{
+  pr.locationScreen=screen;state.progress[c.id]=pr;save();render();
+  requestAnimationFrame(()=>{
+   const overlay=host.querySelector('.case-detail-overlay');
+   if(overlay)overlay.scrollTo({top:0,behavior:'smooth'});
+   else window.scrollTo({top:0,behavior:'smooth'});
+  });
+ };
  const people=el('button','case-location-shortcut','PEOPLE · '+((scene.npcs||[]).length));people.type='button';
- people.addEventListener('click',()=>{pr.locationScreen='people';state.progress[c.id]=pr;save();render()});localControls.append(people);
+ people.addEventListener('click',()=>openLocationPanel('people'));localControls.append(people);
  const evidenceCount=(pr.found||[]).filter(i=>{const clue=c.clues?.[i];if(!clue)return false;const source=normalizeLocationName(clue[2]||'');return [scene.name,scene.mapLocation,scene.displayName].map(normalizeLocationName).includes(source)}).length;
  const evidence=el('button','case-location-shortcut','EVIDENCE · '+evidenceCount);evidence.type='button';
- evidence.addEventListener('click',()=>{pr.locationScreen='evidence';state.progress[c.id]=pr;save();render()});localControls.append(evidence);
- if(activeMap){const map=el('button','case-location-shortcut','PHYSICAL MAP');map.type='button';map.addEventListener('click',()=>{pr.locationScreen='map';state.progress[c.id]=pr;save();render()});localControls.append(map)}
+ evidence.addEventListener('click',()=>openLocationPanel('evidence'));localControls.append(evidence);
+ if(activeMap){const map=el('button','case-location-shortcut','PHYSICAL MAP');map.type='button';map.addEventListener('click',()=>openLocationPanel('map'));localControls.append(map)}
  const tools=el('button','case-location-shortcut','FIELD TOOLS');tools.type='button';
- tools.addEventListener('click',()=>{pr.locationScreen='tools';state.progress[c.id]=pr;save();render()});localControls.append(tools);panel.append(localControls);
+ tools.addEventListener('click',()=>openLocationPanel('tools'));localControls.append(tools);panel.append(localControls);
  if(scenePieces.length){
   const incidentGroup=el('section','case-location-incidents'),incidentHead=el('div','case-location-group-heading');
   incidentHead.append(el('strong','','INCIDENTS'),el('span','',String(scenePieces.length)));incidentGroup.append(incidentHead);
