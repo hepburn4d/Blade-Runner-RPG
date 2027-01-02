@@ -750,6 +750,17 @@
       "mapLabelPresent": false
     },
     {
+      "id": "sector-5-lapd-headquarters-tower",
+      "name": "LAPD Headquarters",
+      "sectorId": "sector-5",
+      "sector": "Sector 5 — Central District",
+      "areaId": "sector-5-lapd-headquarters",
+      "area": "LAPD Headquarters",
+      "x": 0.4973,
+      "y": 0.566,
+      "mapLabelPresent": false
+    },
+    {
       "id": "sector-5-lapd-headquarters-rep-detect-unit",
       "name": "Rep Detect Unit",
       "sectorId": "sector-5",
