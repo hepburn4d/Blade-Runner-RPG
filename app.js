@@ -481,13 +481,10 @@
     // purchases are reflected without maintaining a second currency value.
     const balance=document.createElement('section');
     balance.className='shop-balance shop-directory-balance';
-    const balanceLabel=document.createElement('span');
-    balanceLabel.className='shop-directory-balance-label';
-    balanceLabel.textContent='AVAILABLE CHINYEN';
     const balanceValue=document.createElement('strong');
     const current=Math.max(0,Number(characterDraft['chinyen points']||0));
-    balanceValue.textContent=current+' CHINYEN POINT'+(current===1?'':'S');
-    balance.append(balanceLabel,balanceValue);
+    balanceValue.textContent=current+' CHINYEN POINT'+(current===1?'':'S')+' AVAILABLE';
+    balance.append(balanceValue);
     host.append(balance);
 
     runnerLocations.filter(x=>x.shop&&x.id!=='shop-lapd-armory').sort((a,b)=>a.name.localeCompare(b.name)).forEach(shop=>{
