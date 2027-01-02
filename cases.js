@@ -1,4 +1,4 @@
-/* BUILD 0.5.566 — keep Player Solo Case data separate from Game Runner map data. */
+/* BUILD 0.5.621 — align Solo Case location-arrow navigation to tab boundaries. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 let activeFolderRailUpdate=null;
@@ -1504,7 +1504,19 @@ function renderInvestigation(p,c,pr){
  navWrap.append(leftArrow,nav,rightArrow);locationHeading.classList.add('case-location-scroll-anchor');p.append(locationHeading,navWrap);
  const countHiddenLocationTabs=direction=>{const railRect=nav.getBoundingClientRect();return [...nav.children].filter(tab=>{const rect=tab.getBoundingClientRect();return direction==='left'?rect.right<=railRect.left+2:rect.left>=railRect.right-2}).length};
  const updateLocationHint=()=>{const left=countHiddenLocationTabs('left'),right=countHiddenLocationTabs('right');leftArrow.textContent=left?String(left):'';rightArrow.textContent=right?String(right):'';leftArrow.hidden=!left;rightArrow.hidden=!right;leftArrow.setAttribute('aria-label',left+' earlier locations');rightArrow.setAttribute('aria-label',right+' more locations');nav.classList.toggle('has-more-left',!!left);nav.classList.toggle('has-more-right',!!right)};
- leftArrow.addEventListener('click',()=>nav.scrollBy({left:-Math.max(150,nav.clientWidth*.7),behavior:'smooth'}));rightArrow.addEventListener('click',()=>nav.scrollBy({left:Math.max(150,nav.clientWidth*.7),behavior:'smooth'}));
+ const scrollLocationTabs=direction=>{
+   const railRect=nav.getBoundingClientRect();
+   const starts=[...nav.querySelectorAll('.case-scene-choice')].map(tab=>
+    Math.max(0,nav.scrollLeft+tab.getBoundingClientRect().left-railRect.left-6)
+   );
+   const maxScroll=Math.max(0,nav.scrollWidth-nav.clientWidth);
+   const target=direction<0
+    ?[...starts].reverse().find(position=>position<nav.scrollLeft-2)??0
+    :starts.find(position=>position>nav.scrollLeft+2)??maxScroll;
+   nav.scrollTo({left:Math.max(0,Math.min(maxScroll,target)),behavior:'smooth'});
+  };
+  leftArrow.addEventListener('click',()=>scrollLocationTabs(-1));
+  rightArrow.addEventListener('click',()=>scrollLocationTabs(1));
  nav.addEventListener('scroll',()=>{pr.locationTabsScrollLeft=nav.scrollLeft;updateLocationHint()},{passive:true});
  requestAnimationFrame(()=>{
   if(Number.isFinite(Number(pr.locationTabsScrollLeft)))nav.scrollLeft=Number(pr.locationTabsScrollLeft);
