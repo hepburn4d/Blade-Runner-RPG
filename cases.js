@@ -1872,7 +1872,14 @@ function renderInvestigation(p,c,pr){
       const b=el('button','case-approach-option case-location-approach'+(chosen?' selected':''));b.type='button';
       b.append(el('strong','',option.title),el('small','',option.detail||option.skill||''));
       b.setAttribute('aria-pressed',String(chosen));
-      b.addEventListener('click',()=>{pr.actionApproaches=pr.actionApproaches||{};pr.actionApproaches[action.id]=option.id;state.progress[c.id]=pr;save();render();requestAnimationFrame(()=>{const overlay=host.querySelector('.case-detail-overlay');if(overlay)overlay.scrollTo({top:0,behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})})});
+      b.addEventListener('click',()=>{
+       pr.actionApproaches=pr.actionApproaches||{};pr.actionApproaches[action.id]=option.id;state.progress[c.id]=pr;save();render();
+       requestAnimationFrame(()=>{
+        const overlay=document.querySelector('.case-detail-overlay-solo');
+        if(overlay){overlay.scrollTop=0;overlay.scrollTo({top:0,behavior:'smooth'})}
+        else window.scrollTo({top:0,behavior:'smooth'});
+       });
+      });
       approaches.append(b);
      });
      panel.append(approaches);
@@ -1881,14 +1888,17 @@ function renderInvestigation(p,c,pr){
      suggestions.forEach(([skill,reason])=>hint.append(el('p','',skill+' · '+reason)));
      panel.append(hint);
     }
-    if(action.checkGuidance)para(panel,action.checkGuidance,'case-location-check-guidance');
-    const outcomes=el('section','case-location-outcomes');outcomes.append(el('strong','','RECORD RESULT'));
-    [['strong','STRONG SUCCESS'],['success','SUCCESS'],['failure','FAILURE']].forEach(([result,title])=>{
-     const b=el('button','case-result-choice case-result-'+result,title);b.type='button';
-     b.addEventListener('click',()=>resolveChallenge(c,pr,scene,action,result));
-     outcomes.append(b);
-    });
-    panel.append(outcomes);
+    const selectedApproach=pr.actionApproaches?.[action.id];
+    if(action.checkGuidance&&(!approachOptions.length||selectedApproach))para(panel,action.checkGuidance,'case-location-check-guidance');
+    if(!approachOptions.length||selectedApproach){
+     const outcomes=el('section','case-location-outcomes');outcomes.append(el('strong','','RECORD RESULT'));
+     [['strong','STRONG SUCCESS'],['success','SUCCESS'],['failure','FAILURE']].forEach(([result,title])=>{
+      const b=el('button','case-result-choice case-result-'+result,title);b.type='button';
+      b.addEventListener('click',()=>resolveChallenge(c,pr,scene,action,result));
+      outcomes.append(b);
+     });
+     panel.append(outcomes);
+    }
     makeBack(panel,'CANCEL');
    }
    p.append(panel);return;
