@@ -106,6 +106,15 @@
     '</div>'
   ].join('');
 
+  if (options.caseMode) {
+    mount.classList.add('case-encounter-embedded');
+    const kicker = mount.querySelector('.encounter-header .data-label');
+    const title = mount.querySelector('#encounterTitle');
+    const intro = mount.querySelector('.encounter-intro');
+    if (kicker) kicker.textContent = 'LAPD CASE FILE · ACTIVE INCIDENT';
+    if (title) title.textContent = 'TACTICAL ENCOUNTER';
+    if (intro) intro.hidden = true;
+  }
 
   const $ = selector => mount.querySelector(selector);
   const clamp = (value, min, max) => Math.max(min, Math.min(max, Math.floor(Number(value) || 0)));
