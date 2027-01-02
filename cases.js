@@ -1295,9 +1295,9 @@ function renderCaseResources(parent,c,pr){
     const noClue=el('option','','NO EVIDENCE LINK');noClue.value='';clueSelect.append(noClue);
     (c.clues||[]).forEach((clue,index)=>{if(!(pr.found||[]).includes(index))return;const title=Array.isArray(clue)?clue[0]:(clue.title||'EVIDENCE '+(index+1)),opt=el('option','',title);opt.value=String(index);clueSelect.append(opt)});
     clueSelect.value=req.relatedClueIndex===null||req.relatedClueIndex===undefined?'':String(req.relatedClueIndex);clueLabel.append(clueSelect);
-    const save=el('button','text-button case-resource-save-findings','SAVE SUPPORT FINDING');save.type='button';
-    save.addEventListener('click',()=>{req.findings=notes.value.trim();req.relatedSceneId=sceneSelect.value||'';req.relatedClueIndex=clueSelect.value===''?null:Number(clueSelect.value);req.findingsUpdatedAt=new Date().toISOString();state.progress[c.id]=pr;save();render()});
-    item.append(notes,sceneLabel,clueLabel,save);
+    const saveButton=el('button','text-button case-resource-save-findings','SAVE SUPPORT FINDING');saveButton.type='button';
+    saveButton.addEventListener('click',()=>{req.findings=notes.value.trim();req.relatedSceneId=sceneSelect.value||'';req.relatedClueIndex=clueSelect.value===''?null:Number(clueSelect.value);req.findingsUpdatedAt=new Date().toISOString();state.progress[c.id]=pr;save();render()});
+    item.append(notes,sceneLabel,clueLabel,saveButton);
    }else if(req.status==='failed'){
     para(item,req.failureNote||'The request was denied.');
     if(req.reprimand)item.append(el('span','case-resource-reprimand','REPRIMAND RECORDED · FAILED CONNECTIONS CHECK USING CHINYEN'));
