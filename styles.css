@@ -11482,3 +11482,12 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 html[data-mode="player"] #view-cases .case-detail-overlay{
   top:calc(env(safe-area-inset-top) + 64px)!important;
 }
+
+
+/* BUILD 0.5.638 — connections graph gestures are intentional; orthogonal routes stay in column gutters. */
+.case-detail-overlay-solo .case-network-viewport{touch-action:pan-y;cursor:default;overscroll-behavior:contain}
+.case-detail-overlay-solo .case-network-canvas{touch-action:pan-y}
+.case-detail-overlay-solo .case-network-node{cursor:grab;touch-action:none}
+.case-detail-overlay-solo .case-network-node:active{cursor:grabbing}
+.case-detail-overlay-solo .case-network-edges{pointer-events:none}
+@media(hover:hover) and (pointer:fine){.case-detail-overlay-solo .case-network-viewport{cursor:default}.case-detail-overlay-solo .case-network-node{cursor:grab}}
