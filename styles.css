@@ -11478,9 +11478,12 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   }
 }
 
-/* BUILD 0.5.632 — align Solo Case File overlay directly beneath the app header divider. */
+/* BUILD 0.5.640 — keep the Solo Case File below the app header divider and echo its cyan rule along the top edge. */
 html[data-mode="player"] #view-cases .case-detail-overlay{
-  top:calc(env(safe-area-inset-top) + 64px)!important;
+  top:calc(env(safe-area-inset-top) + 76px)!important;
+}
+.case-detail-overlay-solo{
+  border-top:1px solid rgba(135,233,243,.24)!important;
 }
 
 
