@@ -920,7 +920,7 @@ visibleCases.forEach(c=>{
      }
     }
    }
-   save();
+   try{save()}catch(error){console.error('Case progress could not be saved for '+c.id,error)}
    try{
     render();
    }catch(error){
