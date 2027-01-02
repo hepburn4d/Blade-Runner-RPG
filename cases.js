@@ -19,7 +19,7 @@ state.mode=document.documentElement.dataset.mode==='player'?'solo':'runner';
 let cases=[],generator={},cards={},papers=[],campaign={},photoEvidence=[],resourceCatalog=[];
 const save=()=>BRStorage.setJSON(K,state);
 const el=(t,c,s)=>{const n=document.createElement(t);if(c)n.className=c;if(s!==undefined)n.textContent=s;return n},get=id=>cases.find(x=>x.id===id);
-const read=k=>{const x=BRStorage.getJSON(k,[]);return Array.isArray(x)?x:[]},write=(k,v)=>BRStorage.setJSON(k,v);
+const read=k=>{const x=BRStorage.getJSON(k,[]);return Array.isArray(x)?x.filter(item=>item&&typeof item==='object'&&!Array.isArray(item)):[]},write=(k,v)=>BRStorage.setJSON(k,v);
 function setIfChanged(target,key,value){
  if(target[key]===value)return false;
  target[key]=value;
@@ -86,7 +86,7 @@ function syncCharacterCards(ns=read(NK),persist=true){
  (cards.descriptions||[]).forEach(card=>{
   const name=String(card.name||'');
   if(!name)return;
-  let n=ns.find(x=>(x.name||'').trim().toLowerCase()===name.toLowerCase());
+  let n=ns.find(x=>String(x?.name||'').trim().toLowerCase()===name.toLowerCase());
   if(!n){n={id:'card-'+String(card.sourceImage||name).replace(/[^a-z0-9]/gi,'-').toLowerCase(),name};ns.push(n);changed=true;}
   if(!n.sourceCard){
    const updates=[
@@ -151,7 +151,7 @@ function sync(c,collections=null){
   const sceneKey=String(scene.id||normalizeLocationName(scene.name)).replace(/[^a-z0-9_-]+/gi,'-').toLowerCase();
   const id='case-location-'+c.id+'-'+sceneKey;
   const name=scene.displayName||scene.name||'CASE LOCATION';
-  let l=ls.find(x=>x.id===id);
+  let l=ls.find(x=>x?.id===id);
   if(!l){l={id,name,place:scene.mapLabel||scene.mapPoint?.anchorName||'',environment:'CASE LOCATION',sector:scene.mapPoint?.sectorName||caseDistrict(c,name),description:'',caseGenerated:true,caseId:c.id,sceneId:scene.id};ls.push(l);lc=true;}
   lc=setIfChanged(l,'name',name)||lc;
   lc=setIfChanged(l,'place',scene.mapLabel||scene.mapPoint?.anchorName||l.place||'')||lc;
@@ -164,7 +164,7 @@ function sync(c,collections=null){
   lc=addUniqueValue(l,'caseIds',c.id)||lc;
   if(!Array.isArray(l.caseEntries)){l.caseEntries=[];lc=true;}
   const entry={caseId:c.id,caseTitle:c.title,sceneId:scene.id,whyVisited:'Location listed in case file',description:scene.short||scene.overview||'Case location associated with '+c.title+'.',key:c.id+'|'+sceneKey};
-  if(!l.caseEntries.some(x=>x.key===entry.key)){l.caseEntries.push(entry);lc=true;}
+  if(!l.caseEntries.some(x=>x?.key===entry.key)){l.caseEntries.push(entry);lc=true;}
   const description=l.caseEntries.map(x=>'['+x.caseTitle+'] '+x.whyVisited+' — '+x.description).join('\\n\\n');
   lc=setIfChanged(l,'description',description)||lc;
  });
@@ -1929,5 +1929,5 @@ BREvents.on(BREvents.types.SHIFT_REMOVED,event=>{
  });
  if(changed)save();if(state.active)render();
 });
-Promise.all([fetch('./data/solo-cases.json?build=05561').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/character-cards.json?build=05417').then(r=>r.json()),fetch('./data/case-photo-evidence.json?build=05417').then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('./data/investigation-resources.json?build=05561').then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([d,c,p,r])=>{cases=[...(d.cases||[]),...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];resourceCatalog=r?.resources||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncStartupRecords(cases.filter(x=>!x.id.startsWith('generated-')));rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(()=>{host.textContent='CASE FILE DATA UNAVAILABLE. Reload the application to retry.'});
+const loadCaseJson=async(url,required=false)=>{let failure=null;for(let attempt=0;attempt<2;attempt++){try{const response=await fetch(url,{cache:attempt?'reload':'default'});if(!response.ok)throw Error(url+' · HTTP '+response.status);return await response.json()}catch(error){failure=error}}if(required)throw failure;return {}};Promise.all([loadCaseJson('./data/solo-cases.json?build=05625',true),loadCaseJson('./data/character-cards.json?build=05625'),loadCaseJson('./data/case-photo-evidence.json?build=05625'),loadCaseJson('./data/investigation-resources.json?build=05625')]).then(([d,c,p,r])=>{if(!Array.isArray(d.cases))throw Error('Solo case data has no cases array');cases=[...d.cases,...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];resourceCatalog=r?.resources||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncStartupRecords(cases.filter(x=>!String(x.id||'').startsWith('generated-')));rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(error=>{host.replaceChildren();const message=el('p','muted','CASE FILE DATA UNAVAILABLE. The core case library could not be loaded. Check your connection and try again.');const retry=el('button','outline-button','RETRY CASE FILE LOAD');retry.type='button';retry.addEventListener('click',()=>{host.replaceChildren(el('p','muted','RELOADING CASE FILES…'));location.reload()});host.append(message,retry);console.error('Blade Runner case data load failed:',error)});
 })();
