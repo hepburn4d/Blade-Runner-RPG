@@ -10406,7 +10406,7 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   max-width:100vw!important;
   overflow-x:hidden!important;
   overscroll-behavior-x:none!important;
-  padding:10px 7px calc(18px + env(safe-area-inset-bottom))!important;
+  padding:0 7px calc(18px + env(safe-area-inset-bottom))!important;
   background:linear-gradient(155deg,rgba(20,32,38,.99),rgba(10,18,23,.99) 58%,rgba(17,28,34,.99))!important;
   border:0!important;
   box-shadow:none!important;
