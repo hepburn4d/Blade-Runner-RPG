@@ -751,7 +751,7 @@ function renderCaseEvidenceNetwork(parent,c,pr,scenes,unlocked){
  const applyZoom=(next,anchorX,anchorY)=>{const old=zoom,newZoom=Math.max(minZoom,Math.min(maxZoom,next)),x=anchorX===undefined?viewport.clientWidth/2:anchorX,y=anchorY===undefined?viewport.clientHeight/2:anchorY,contentX=(viewport.scrollLeft+x)/old,contentY=(viewport.scrollTop+y)/old;zoom=newZoom;canvas.style.width=(baseWidth*zoom)+'px';canvas.style.height=(baseHeight*zoom)+'px';zoomReadout.textContent=Math.round(zoom*100)+'%';viewport.scrollLeft=Math.max(0,contentX*zoom-x);viewport.scrollTop=Math.max(0,contentY*zoom-y)};
  canvas.style.width=(baseWidth*zoom)+'px';canvas.style.height=(baseHeight*zoom)+'px';zoomReadout.textContent=Math.round(zoom*100)+'%';
  zoomIn.addEventListener('click',()=>applyZoom(zoom+.12));zoomOut.addEventListener('click',()=>applyZoom(zoom-.12));reset.addEventListener('click',()=>{applyZoom(initialZoom,0,0);viewport.scrollTo({left:0,top:0,behavior:'smooth'})});
- viewport.addEventListener('wheel',event=>{if(event.ctrlKey||event.metaKey){event.preventDefault();const rect=viewport.getBoundingClientRect();applyZoom(zoom*(event.deltaY<0?1.08:.92),event.clientX-rect.left,event.clientY-rect.top)}},{passive:false});
+ viewport.addEventListener('wheel',event=>{event.preventDefault();const rect=viewport.getBoundingClientRect();const delta=Math.abs(event.deltaY)>Math.abs(event.deltaX)?event.deltaY:event.deltaX;applyZoom(zoom*(delta<0?1.08:.92),event.clientX-rect.left,event.clientY-rect.top)},{passive:false});
  viewport.addEventListener('pointerdown',event=>{
   if(event.target.closest('button'))return;
   const isTouch=event.pointerType==='touch';
