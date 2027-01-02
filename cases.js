@@ -105,7 +105,7 @@ function syncCharacterCards(ns=read(NK),persist=true){
  });
  (cards.descriptions||[]).forEach(card=>{
   const name=String(card.name||'');
-  const n=ns.find(x=>(x.name||'').trim().toLowerCase()===name.toLowerCase());
+  const n=ns.find(x=>String(x?.name||'').trim().toLowerCase()===name.toLowerCase());
   if(n&&!n.attitude)changed=setIfChanged(n,'attitude',card.startingAttitude||'INDIFFERENT')||changed;
  });
  if(changed&&persist)write(NK,ns);
@@ -137,7 +137,7 @@ function sync(c,collections=null){
  let nc=false,lc=false;
  (c.npcs||[]).forEach(name=>{
   if(!name||/^Create /i.test(name))return;
-  let n=ns.find(x=>(x.name||'').trim().toLowerCase()===name.toLowerCase());
+  let n=ns.find(x=>String(x?.name||'').trim().toLowerCase()===name.toLowerCase());
   if(!n){n={id:'solo-'+c.id+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,role:'SOLO CASE CONTACT',appearance:'',goal:'',connection:'',source:'solo-case'};ns.push(n);nc=true;}
   const cardRef=(c.cardRefs||[]).find(r=>r.name.toLowerCase()===name.toLowerCase());
   if(cardRef){
@@ -192,7 +192,7 @@ function syncStartupRecords(initialCases){
 }
 function syncCaseLocation(c,scene,foundText=''){
  const ls=read(LK),sceneKey=String(scene.id||normalizeLocationName(scene.name||scene.location||'unknown')).replace(/[^a-z0-9_-]+/gi,'-').toLowerCase(),id='case-location-'+c.id+'-'+sceneKey,name=scene.displayName||scene.name||scene.location||'Unknown location';
- let l=ls.find(x=>x.id===id);
+ let l=ls.find(x=>x?.id===id);
  if(!l){l={id,name,place:scene.mapLabel||scene.mapPoint?.anchorName||'',environment:'CASE LOCATION',sector:scene.mapPoint?.sectorName||caseDistrict(c,name),description:'',caseGenerated:true,caseId:c.id,sceneId:scene.id};ls.push(l)}
  l.name=name;l.place=scene.mapLabel||scene.mapPoint?.anchorName||l.place||'';l.sector=scene.mapPoint?.sectorName||l.sector||caseDistrict(c,name);l.caseGenerated=true;l.caseId=c.id;l.sceneId=scene.id||'';
  if(scene.mapPoint)l.mapPoint=scene.mapPoint;
@@ -283,7 +283,7 @@ function renderSceneAssets(panel,c,scene,pr){
  const names=new Set(scene.npcs||[]),isSentinel=String(scene.name||'').toLowerCase().includes('sentinel')||scene.id===c.finalScene,news=isSentinel?(c.newspaperRefs||[]).map(id=>papers.find(x=>x.id===id)).filter(Boolean):[],tasks=el('details','case-field-tasks');
  tasks.append(el('summary','','SETUP CHECKS'));
  const people=el('article','case-task-card case-task-npc');people.append(el('strong','','NPCs / PEOPLE'));
- if(names.size){const records=read(NK);[...names].forEach(name=>{const npc=records.find(x=>(x.name||'').trim().toLowerCase()===name.trim().toLowerCase()),attitude=['FAVOURABLE','INDIFFERENT','HOSTILE'].includes(npc?.attitude)?npc.attitude:'INDIFFERENT',line=el('p','',name+' · '+attitude);people.append(line);if(attitude!=='INDIFFERENT')people.append(el('small','case-contact-effect',attitude==='FAVOURABLE'?'FAVOURABLE CONTACT · Apply Advantage to an appropriate check when this person actively helps. Their support may come with expectations.':'HOSTILE CONTACT · Apply Disadvantage to an appropriate cooperative check when their opposition matters. Their hostility may still create leverage or open a rival route.'))});people.append(el('small','','Use the contact’s attitude only when their help or opposition genuinely affects the action.'))}else people.append(el('p','','No named NPC is assigned to this scene.'));tasks.append(people);
+ if(names.size){const records=read(NK);[...names].forEach(name=>{const npc=records.find(x=>String(x?.name||'').trim().toLowerCase()===name.trim().toLowerCase()),attitude=['FAVOURABLE','INDIFFERENT','HOSTILE'].includes(npc?.attitude)?npc.attitude:'INDIFFERENT',line=el('p','',name+' · '+attitude);people.append(line);if(attitude!=='INDIFFERENT')people.append(el('small','case-contact-effect',attitude==='FAVOURABLE'?'FAVOURABLE CONTACT · Apply Advantage to an appropriate check when this person actively helps. Their support may come with expectations.':'HOSTILE CONTACT · Apply Disadvantage to an appropriate cooperative check when their opposition matters. Their hostility may still create leverage or open a rival route.'))});people.append(el('small','','Use the contact’s attitude only when their help or opposition genuinely affects the action.'))}else people.append(el('p','','No named NPC is assigned to this scene.'));tasks.append(people);
  const map=(c.mapScenes||[]).find(m=>normalizeLocationName(m.location)===normalizeLocationName(scene.mapLocation||scene.name)),mapCard=el('article','case-task-card case-task-map');mapCard.append(el('strong','','MAP SETUP'));
  if(map){mapCard.append(el('p','',map.location+' · '+map.size+' MAP REQUIRED'),el('small','',map.setup||map.purpose||'Prepare the relevant map for this scene.'))}else mapCard.append(el('p','','No physical map setup required'),el('small','','This scene can be run using its description and investigation actions.'));tasks.append(mapCard);
  if(scene.photoEvidence&&state.mode==='runner'){const photoNotes=el('article','case-task-card case-task-photo-notes');photoNotes.append(el('strong','','PHOTOGRAPH ANALYSIS · GAME RUNNER ONLY'));(scene.photoEvidence.gameRunnerNotes||[]).forEach(note=>photoNotes.append(el('p','',note)));photoNotes.append(el('small','', 'Visible observations and proposed interpretations are separated in the evidence index. Do not treat uncertain details as established facts.'));tasks.append(photoNotes)}
@@ -352,7 +352,7 @@ function applyRelationshipChoice(c,pr){
  const ns=read(NK),order=['HOSTILE','INDIFFERENT','FAVOURABLE'],changes=[];
  (choice.effects||[]).forEach(effect=>{
   if(!effect.npc)return;
-  let npc=ns.find(x=>(x.name||'').trim().toLowerCase()===effect.npc.trim().toLowerCase());
+  let npc=ns.find(x=>String(x?.name||'').trim().toLowerCase()===effect.npc.trim().toLowerCase());
   if(!npc){npc={id:'case-contact-'+effect.npc.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name:effect.npc,role:'CASE CONTACT',source:'solo-case'};ns.push(npc)}
   const previous=order.includes(npc.attitude)?npc.attitude:'INDIFFERENT';
   const delta=Math.max(-1,Math.min(1,Number(effect.delta)||0)),current=order[Math.max(0,Math.min(2,order.indexOf(previous)+delta))];
@@ -1042,7 +1042,7 @@ function renderActiveCheckModifiers(panel,scene,pr){
  panel.append(box);
 }
 function renderContactReputation(panel,scene){
- const records=read(NK),entries=(scene.npcs||[]).map(name=>({name,npc:records.find(x=>(x.name||'').trim().toLowerCase()===name.trim().toLowerCase())})).filter(x=>['FAVOURABLE','HOSTILE'].includes(x.npc?.attitude));
+ const records=read(NK),entries=(scene.npcs||[]).map(name=>({name,npc:records.find(x=>String(x?.name||'').trim().toLowerCase()===name.trim().toLowerCase())})).filter(x=>['FAVOURABLE','HOSTILE'].includes(x.npc?.attitude));
  if(!entries.length)return;const box=el('div','case-contact-reputation');box.append(el('span','data-label','RELATIONSHIP / REPUTATION'));
  entries.forEach(({name,npc})=>{const favourable=npc.attitude==='FAVOURABLE',line=el('p','');line.append(el('strong','',name+' · '+npc.attitude),document.createTextNode(favourable?' · If they actively help, an appropriate cooperative check may receive Advantage.':' · If they actively oppose you, an appropriate cooperative check may suffer Disadvantage. Their hostility may still open a rival route.'));box.append(line)});
  panel.append(box);
