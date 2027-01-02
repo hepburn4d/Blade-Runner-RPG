@@ -476,9 +476,8 @@
   function renderShopsDirectory(){
     const host=document.getElementById('shopsDirectory');if(!host)return;host.replaceChildren();
 
-    // Keep the active character's spendable balance visible at the top of the
-    // Player shop directory. Read it at render time so character switches and
-    // purchases are reflected without maintaining a second currency value.
+    // Show one selected retailer at a time while keeping the active character's
+    // spendable Chinyen balance visible above the shop selector.
     const balance=document.createElement('section');
     balance.className='shop-balance shop-directory-balance';
     const balanceValue=document.createElement('strong');
@@ -487,7 +486,31 @@
     balance.append(balanceValue);
     host.append(balance);
 
-    runnerLocations.filter(x=>x.shop&&x.id!=='shop-lapd-armory').sort((a,b)=>a.name.localeCompare(b.name)).forEach(shop=>{
+    const shops=runnerLocations.filter(x=>x.shop&&x.id!=='shop-lapd-armory').sort((a,b)=>a.name.localeCompare(b.name));
+    if(!shops.length)return;
+    const chooser=document.createElement('label');
+    chooser.className='shop-directory-chooser';
+    chooser.textContent='SELECT SHOP';
+    const select=document.createElement('select');
+    select.className='shop-directory-select';
+    select.setAttribute('aria-label','Select a shop');
+    shops.forEach(shop=>{
+      const option=document.createElement('option');
+      option.value=shop.id;
+      option.textContent=shop.name;
+      select.append(option);
+    });
+    chooser.append(select);
+    host.append(chooser);
+
+    const shopMount=document.createElement('div');
+    shopMount.className='shop-directory-current';
+    host.append(shopMount);
+
+    function renderSelectedShop(){
+      shopMount.replaceChildren();
+      const shop=shops.find(item=>item.id===select.value)||shops[0];
+      if(!shop)return;
       const section=document.createElement('section');section.className='service-shop';
       const heading=document.createElement('h3');heading.textContent=shop.name;
       const location=document.createElement('span');location.className='service-shop-location';location.textContent=(shop.place||'')+' · '+(shop.sector||'');
@@ -514,8 +537,10 @@
         row.append(item,benefit,stats,cost);tbody.append(row);
       });
       table.append(thead,tbody);tableWrap.append(table);
-      section.append(heading,location,description,tableWrap);host.append(section);
-    });
+      section.append(heading,location,description,tableWrap);shopMount.append(section);
+    }
+    select.addEventListener('change',renderSelectedShop);
+    renderSelectedShop();
   }
   document.getElementById('openRequisition')?.addEventListener('click',()=>showView('player-requisition'));
   window.addEventListener('br:view-shown',event=>{
