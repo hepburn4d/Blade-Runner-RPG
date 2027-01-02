@@ -1,4 +1,4 @@
-/* BUILD 0.5.656 — integrated Case Support workspace and contextual recommendations. */
+/* BUILD 0.5.657 — complete Department-to-Support state migration and contextual recommendations. */
 /* BUILD 0.5.655 — audited and expanded Solo and Game Runner story narratives. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
@@ -985,7 +985,7 @@ visibleCases.forEach(c=>{
    if(!currentProgress.sceneChecks||typeof currentProgress.sceneChecks!=='object'||Array.isArray(currentProgress.sceneChecks))currentProgress.sceneChecks={};
    if(!Array.isArray(currentProgress.visitLog))currentProgress.visitLog=[];
    if(!currentProgress.activeFolderTab)currentProgress.activeFolderTab='brief';
-   if(currentProgress.activePanel==='support'){currentProgress.activePanel='location';currentProgress.activeFolderTab='department'}
+   if(currentProgress.activePanel==='support'){currentProgress.activePanel='location';currentProgress.activeFolderTab='support'}
    state.progress[c.id]=currentProgress;
 
    // A malformed legacy NPC/location record must not prevent the case itself opening.
