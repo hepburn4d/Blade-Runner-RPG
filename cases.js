@@ -698,7 +698,7 @@ function renderCaseEvidenceNetwork(parent,c,pr,scenes,unlocked){
  svg.setAttribute('viewBox','0 0 '+svgWidth+' '+svgHeight);svg.setAttribute('preserveAspectRatio','xMinYMin meet');
  const background=document.createElementNS(ns,'rect');background.setAttribute('width',svgWidth);background.setAttribute('height',svgHeight);background.setAttribute('fill','url(#case-network-grid)');svg.append(defs,background);
  const edgeLayer=document.createElementNS(ns,'g');edgeLayer.setAttribute('class','case-network-edges');
- edges.forEach(edge=>{
+ edges.forEach((edge,edgeIndex)=>{
   let sx,sy,tx,ty,d;
   if(mobileLayout){
    const sourceAbove=edge.from.y<edge.to.y;
@@ -709,10 +709,12 @@ function renderCaseEvidenceNetwork(parent,c,pr,scenes,unlocked){
    const c1=sourceAbove?sy+curve:sy-curve,c2=sourceAbove?ty-curve:ty+curve;
    d='M '+sx+' '+sy+' C '+sx+' '+c1+', '+tx+' '+c2+', '+tx+' '+ty;
   }else{
-   sx=edge.from.x+edge.from.width;sy=edge.from.y+edge.from.height/2;
-   tx=edge.to.x;ty=edge.to.y+edge.to.height/2;
-   const curve=Math.max(36,Math.abs(tx-sx)*.48);
-   d='M '+sx+' '+sy+' C '+(sx+curve)+' '+sy+', '+(tx-curve)+' '+ty+', '+tx+' '+ty;
+   const fromIsEvidence=edge.from.type==='evidence';
+   if(fromIsEvidence){sx=edge.from.x+edge.from.width;sy=edge.from.y+edge.from.height/2;tx=edge.to.x;ty=edge.to.y+edge.to.height/2}
+   else{sx=edge.from.x+edge.from.width;sy=edge.from.y+edge.from.height/2;tx=edge.to.x;ty=edge.to.y+edge.to.height/2}
+   // Orthogonal, railway-style routing keeps every connection in the column gutter.
+   const gutter=(sx+tx)/2+((edgeIndex%5)-2)*7;
+   d='M '+sx+' '+sy+' H '+gutter+' V '+ty+' H '+tx;
   }
   const path=document.createElementNS(ns,'path');path.setAttribute('d',d);path.setAttribute('fill','none');
   path.setAttribute('stroke',edge.type==='evidence'?palettes.evidence.stroke:palettes.litigant.stroke);
@@ -750,9 +752,38 @@ function renderCaseEvidenceNetwork(parent,c,pr,scenes,unlocked){
  canvas.style.width=(baseWidth*zoom)+'px';canvas.style.height=(baseHeight*zoom)+'px';zoomReadout.textContent=Math.round(zoom*100)+'%';
  zoomIn.addEventListener('click',()=>applyZoom(zoom+.12));zoomOut.addEventListener('click',()=>applyZoom(zoom-.12));reset.addEventListener('click',()=>{applyZoom(initialZoom,0,0);viewport.scrollTo({left:0,top:0,behavior:'smooth'})});
  viewport.addEventListener('wheel',event=>{if(event.ctrlKey||event.metaKey){event.preventDefault();const rect=viewport.getBoundingClientRect();applyZoom(zoom*(event.deltaY<0?1.08:.92),event.clientX-rect.left,event.clientY-rect.top)}},{passive:false});
- viewport.addEventListener('pointerdown',event=>{if(event.target.closest('button'))return;viewport.setPointerCapture?.(event.pointerId);pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});if(pointers.size===1)drag={x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};if(pointers.size===2){const pts=[...pointers.values()],dx=pts[0].x-pts[1].x,dy=pts[0].y-pts[1].y;pinch={distance:Math.hypot(dx,dy),zoom,centerX:(pts[0].x+pts[1].x)/2,centerY:(pts[0].y+pts[1].y)/2}}});
- viewport.addEventListener('pointermove',event=>{if(!pointers.has(event.pointerId))return;pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});if(pointers.size===2&&pinch){const pts=[...pointers.values()],dx=pts[0].x-pts[1].x,dy=pts[0].y-pts[1].y,distance=Math.hypot(dx,dy),rect=viewport.getBoundingClientRect();applyZoom(pinch.zoom*(distance/Math.max(1,pinch.distance)),pinch.centerX-rect.left,pinch.centerY-rect.top)}else if(pointers.size===1&&drag){viewport.scrollLeft=drag.left-(event.clientX-drag.x);viewport.scrollTop=drag.top-(event.clientY-drag.y)}});
- const release=event=>{pointers.delete(event.pointerId);if(!pointers.size){drag=null;pinch=null}else if(pointers.size===1){const pt=[...pointers.values()][0];drag={x:pt.x,y:pt.y,left:viewport.scrollLeft,top:viewport.scrollTop};pinch=null}};
+ viewport.addEventListener('pointerdown',event=>{
+  if(event.target.closest('button'))return;
+  const isTouch=event.pointerType==='touch';
+  const isNode=!!event.target.closest('.case-network-node');
+  // A mouse drag is a deliberate graph move only when it starts on a node.
+  // Touch retains one-finger panning and two-finger pinch inside the graph.
+  if(!isTouch&&!isNode)return;
+  if(isTouch||isNode)viewport.setPointerCapture?.(event.pointerId);
+  pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,pointerType:event.pointerType});
+  if(pointers.size===1&&isTouch)drag={x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
+  if(pointers.size===1&&!isTouch&&isNode)drag={x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
+  if(pointers.size===2){
+   const pts=[...pointers.values()],dx=pts[0].x-pts[1].x,dy=pts[0].y-pts[1].y;
+   pinch={distance:Math.hypot(dx,dy),zoom,centerX:(pts[0].x+pts[1].x)/2,centerY:(pts[0].y+pts[1].y)/2};
+   drag=null;
+  }
+ });
+ viewport.addEventListener('pointermove',event=>{
+  if(!pointers.has(event.pointerId))return;
+  pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,pointerType:event.pointerType});
+  if(pointers.size===2&&pinch){
+   const pts=[...pointers.values()],dx=pts[0].x-pts[1].x,dy=pts[0].y-pts[1].y,distance=Math.hypot(dx,dy),rect=viewport.getBoundingClientRect();
+   applyZoom(pinch.zoom*(distance/Math.max(1,pinch.distance)),pinch.centerX-rect.left,pinch.centerY-rect.top);
+  }else if(pointers.size===1&&drag){
+   viewport.scrollLeft=drag.left-(event.clientX-drag.x);viewport.scrollTop=drag.top-(event.clientY-drag.y);
+  }
+ });
+ const release=event=>{
+  pointers.delete(event.pointerId);
+  if(!pointers.size){drag=null;pinch=null}
+  else if(pointers.size===1){const pt=[...pointers.values()][0];drag=pt.pointerType==='touch'?{x:pt.x,y:pt.y,left:viewport.scrollLeft,top:viewport.scrollTop}:null;pinch=null}
+ };
  viewport.addEventListener('pointerup',release);viewport.addEventListener('pointercancel',release);viewport.addEventListener('lostpointercapture',release);
 }
 function renderSoloFolder(p,c,pr,scenes,unlocked){
