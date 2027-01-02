@@ -11547,3 +11547,27 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   width:100%;
   text-align:center!important;
 }
+
+
+/* BUILD 0.5.645 — prominent active-character Chinyen balance in the Player shop directory. */
+.shop-directory-balance{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  margin:0 0 16px;
+  padding:15px 12px;
+  border-color:rgba(194,170,117,.62);
+  background:linear-gradient(110deg,rgba(194,170,117,.09),rgba(7,9,10,.72));
+}
+.shop-directory-balance-label{
+  color:var(--muted);
+  font:600 9px/1.2 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.8px;
+}
+.shop-directory-balance strong{
+  color:var(--accent);
+  font:600 21px/1.1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:1.4px;
+}
