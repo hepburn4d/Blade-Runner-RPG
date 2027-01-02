@@ -1,4 +1,4 @@
-/* BUILD 0.5.628 — compact, discovery-led Solo location workspaces and contextual incidents. */
+/* BUILD 0.5.629 — compact, discovery-led Solo location workspaces and contextual incidents. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 let activeFolderRailUpdate=null;
@@ -1654,6 +1654,8 @@ function renderInvestigation(p,c,pr){
   b.dataset.sceneId=scene.id;
   b.setAttribute('aria-pressed',String(isActive));
   b.append(el('strong','case-folder-top-tab-label',scene.displayName||scene.name));
+  const openLeadCount=(scene.actions||[]).filter(action=>!pr.sceneResults?.[action.id]).length;
+  if(openLeadCount){const count=el('span','case-location-tab-count',String(openLeadCount));count.setAttribute('aria-label',openLeadCount+' open leads');b.append(count)}
   b.addEventListener('click',()=>{
    pr.locationTabsScrollLeft=nav.scrollLeft;
    pr.locationTabsFocusScene=scene.id;
@@ -1754,19 +1756,20 @@ function renderInvestigation(p,c,pr){
   if(piece.trigger)para(host,piece.trigger,'case-incident-trigger');
   if(piece.objective){label(host,'OBJECTIVE');para(host,piece.objective,'case-incident-objective')}
   if(piece.cards){label(host,'PHYSICAL EQUIPMENT');para(host,piece.cards,'case-incident-cards')}
-  if(activeMap&&kind.kind!=='chase'){
+  if(activeMap){
    const mapBox=el('section','case-incident-map');
-   mapBox.append(el('strong','','PHYSICAL MAP'));
+   mapBox.append(el('strong','',kind.kind==='chase'?'SCENE MAP':'PHYSICAL MAP'));
    para(mapBox,activeMap.location+' · '+activeMap.size+' MAP');
    if(activeMap.setup)para(mapBox,activeMap.setup);
    if(activeMap.objectives)para(mapBox,activeMap.objectives);
+   if(kind.kind==='chase')para(mapBox,'Use the map to stage the scene and starting positions. Resolve the chase using range categories, not combat zones.');
    host.append(mapBox);
   }
   if(kind.kind==='combat'){
    const prep=el('section','case-incident-prep');
    prep.append(el('strong','','TABLE SETUP'));
-   const tasks=[['map','MAP ON THE TABLE'],['models','MODELS / TOKENS PLACED'],['zones','ZONES & EXITS ESTABLISHED'],['cover','COVER & STARTING POSITIONS'],['opposition','OPPOSITION READY']];
-   if(!activeMap)tasks.shift();
+   const tasks=[['map','MAP / SKETCH READY'],['models','MODELS / TOKENS PLACED'],['zones','ZONES & EXITS ESTABLISHED'],['cover','COVER & STARTING POSITIONS'],['opposition','OPPOSITION READY']];
+   if(!activeMap)para(prep,'Choose a suitable Solo Set map or sketch the immediate area.');
    tasks.forEach(([id,title])=>{
     const done=!!record.prep[id];
     const b=el('button','case-prep-button'+(done?' is-complete':''),(done?'✓  ':'＋  ')+title);b.type='button';
