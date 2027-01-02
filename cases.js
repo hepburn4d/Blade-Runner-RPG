@@ -603,6 +603,11 @@ function renderCaseEvidenceNetwork(parent,c,pr,scenes,unlocked){
  }
  const mobileLayout=window.matchMedia?window.matchMedia('(max-width: 700px)').matches:(window.innerWidth||900)<=700;
  const svg=document.createElementNS(ns,'svg');
+ const defs=document.createElementNS(ns,'defs');
+ const gridPattern=document.createElementNS(ns,'pattern');
+ gridPattern.setAttribute('id','case-network-grid');gridPattern.setAttribute('width','24');gridPattern.setAttribute('height','24');gridPattern.setAttribute('patternUnits','userSpaceOnUse');
+ const gridPath=document.createElementNS(ns,'path');gridPath.setAttribute('d','M 24 0 L 0 0 0 24');gridPath.setAttribute('fill','none');gridPath.setAttribute('stroke','#87e9f3');gridPath.setAttribute('stroke-opacity','.055');gridPath.setAttribute('stroke-width','.7');
+ gridPattern.append(gridPath);defs.append(gridPattern);
  svg.setAttribute('class','case-evidence-network-svg');
  svg.setAttribute('role','img');
  svg.setAttribute('aria-label','Evidence, locations and known citizens connection map');
