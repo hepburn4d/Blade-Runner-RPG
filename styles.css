@@ -11477,3 +11477,8 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
     min-height:25px!important;
   }
 }
+
+/* BUILD 0.5.632 — align Solo Case File overlay directly beneath the app header divider. */
+html[data-mode="player"] #view-cases .case-detail-overlay{
+  top:calc(env(safe-area-inset-top) + 64px)!important;
+}
