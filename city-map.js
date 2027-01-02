@@ -1,4 +1,4 @@
-/* BUILD 0.5.624 — isolate map markers by mode and default Player finder to All. */
+/* BUILD 0.5.628 — scale case location markers with the city map zoom. */
 (() => {
   'use strict';
 
@@ -647,7 +647,10 @@
     const height = cityImage.naturalHeight;
     if (!width || !height) return;
     const mapGeometry=geometry();
-    const displayFactor=mapGeometry?(mapGeometry.width/width)*scale:scale;
+    // Marker geometry is sized against maximum zoom, then scales with the map.
+    // This preserves the current maximum-zoom appearance instead of keeping dots
+    // artificially screen-fixed while the map zooms out.
+    const displayFactor=mapGeometry?(mapGeometry.width/width)*MAX_ZOOM:MAX_ZOOM;
     const markerRadius=14/Math.max(displayFactor,0.001);
     const dotRadius=5.2/Math.max(displayFactor,0.001);
     const countOffset=markerRadius+6/Math.max(displayFactor,0.001);
@@ -700,7 +703,8 @@
     if (!caseMarkerLayer || !imageReady) return;
     const dimensions=geometry(),width=cityImage.naturalWidth;
     if(!dimensions||!width)return;
-    const displayFactor=(dimensions.width/width)*scale;
+    // Keep the same map-space marker dimensions established at maximum zoom.
+    const displayFactor=(dimensions.width/width)*MAX_ZOOM;
     const haloRadius=14/Math.max(displayFactor,0.001);
     const dotRadius=5.2/Math.max(displayFactor,0.001);
     const offset=haloRadius+6/Math.max(displayFactor,0.001);
