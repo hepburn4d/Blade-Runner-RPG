@@ -1,8 +1,13 @@
-/* BUILD 0.5.553 — render the encounter tracker as a standard More view. */
+/* BUILD 0.5.628 — reusable, case-scoped encounter tracker for Solo Case Files. */
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'br-runner-encounter-state';
+  const DEFAULT_STORAGE_KEY = 'br-runner-encounter-state';
+
+  function initialise(view, options = {}) {
+  const mount = options.mount || view?.querySelector?.('#runnerEncounterMount') || view;
+  if (!mount) return null;
+  const STORAGE_KEY = options.storageKey || DEFAULT_STORAGE_KEY;
   const ARMOR_RATINGS = {
     'Police Heavy Duty Street Gear': 'B',
     'Police Undershirt Armor': 'C',
@@ -34,10 +39,7 @@
     high: ['Corporate Killer', 'Blade Runner', 'Uniformed LAPD Officer', 'Street Thug']
   };
 
-  const view = document.getElementById('view-runner-encounter');
-  const mount = document.getElementById('runnerEncounterMount');
-  if (!view || !mount) return;
-  mount.innerHTML = [
+    mount.innerHTML = [
     '<div class="encounter-frame encounter-page-frame">',
       '<div class="encounter-header"><div><span class="data-label">GAME RUNNER · COMBAT SUPPORT</span><h2 id="encounterTitle">ENCOUNTER TRACKER</h2></div></div>',
       '<p class="encounter-intro">Build the scene, add the Blade Runners and opposition, then record the initiative cards drawn at the table.</p>',
@@ -105,7 +107,7 @@
   ].join('');
 
 
-  const $ = selector => view.querySelector(selector);
+  const $ = selector => mount.querySelector(selector);
   const clamp = (value, min, max) => Math.max(min, Math.min(max, Math.floor(Number(value) || 0)));
   const safeText = value => String(value === undefined || value === null ? '' : value);
   const uid = () => 'enc-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
@@ -150,6 +152,7 @@
   }
 
   let state = loadState();
+  if (!state.name && options.encounterName) state.name = String(options.encounterName);
 
   function save() {
     BRStorage.setJSON(STORAGE_KEY, state);
@@ -509,7 +512,7 @@
     if (!state.combatants.length) return;
     if (state.combatants.some(item => !item.initiativeAssigned)) {
       $('#encounterPlayReadout').textContent = 'Assign an initiative card (1–10) to every combatant before starting or resuming.';
-      const firstMissing = view.querySelector('[data-field="initiative"]');
+      const firstMissing = mount.querySelector('[data-field="initiative"]');
       firstMissing?.focus();
       return;
     }
@@ -530,7 +533,7 @@
     if (state.status !== 'active' || !ordered.length) return;
     if (state.combatants.some(item => !item.initiativeAssigned)) {
       $('#encounterPlayReadout').textContent = 'Assign initiative to every new combatant before advancing the turn.';
-      view.querySelector('[data-field="initiative"]')?.focus();
+      mount.querySelector('[data-field="initiative"]')?.focus();
       return;
     }
     const current = ordered.find(item => item.id === state.activeTurnId) || ordered[0];
@@ -621,13 +624,15 @@
     $('.encounter-frame').scrollTop = scrollTop;
   }
 
-  window.addEventListener('br:view-shown',event=>{
-    if(event.detail?.view==='runner-encounter'){
-      renderCharacterPicker();
-      populateNpcPicker();
-      render();
-    }
-  });
+  if (options.listenViewEvents) {
+    window.addEventListener('br:view-shown',event=>{
+      if(event.detail?.view==='runner-encounter'){
+        renderCharacterPicker();
+        populateNpcPicker();
+        render();
+      }
+    });
+  }
 
   $('#encounterName').addEventListener('change',event => {
     state.name = event.target.value.trim();
@@ -646,6 +651,7 @@
     state.status = 'ended';
     save();
     render();
+    if (typeof options.onEnd === 'function') options.onEnd({status:state.status,name:state.name,round:state.round,combatants:state.combatants.length});
   });
   $('#resetEncounter').addEventListener('click',() => {
     if (state.combatants.length && !window.confirm('Clear this encounter and all its combatant records?')) return;
@@ -674,4 +680,13 @@
   populateNpcPicker();
   renderCharacterPicker();
   render();
+  return {getState:()=>JSON.parse(JSON.stringify(state)),refresh:()=>{renderCharacterPicker();populateNpcPicker();render();}};
+  }
+
+  const defaultView = document.getElementById('view-runner-encounter');
+  const defaultMount = document.getElementById('runnerEncounterMount');
+  if (defaultView && defaultMount) initialise(defaultView,{mount:defaultMount,listenViewEvents:true});
+  window.BREncounter = {
+    mount:(host,options={})=>initialise(host,{...options,mount:host})
+  };
 })();
