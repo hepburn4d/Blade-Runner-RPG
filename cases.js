@@ -1,3 +1,4 @@
+/* BUILD 0.5.656 — integrated Case Support workspace and contextual recommendations. */
 /* BUILD 0.5.655 — audited and expanded Solo and Game Runner story narratives. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
@@ -533,7 +534,7 @@ const SOLO_FOLDER_TABS=[
  {id:'locations',label:'LOCATIONS',icon:'L',colour:'teal',description:'Known places and active scenes'},
  {id:'evidence',label:'EVIDENCE',icon:'E',colour:'amber',description:'Recovered clues and connections'},
  {id:'citizens',label:'LITIGANTS',icon:'L',colour:'violet',description:'Known people and contacts'},
- {id:'department',label:'DEPARTMENT',icon:'D',colour:'blue',description:'LAPD and external support'},
+ {id:'support',label:'SUPPORT',icon:'S',colour:'blue',description:'Services, records and operational assistance'},
  {id:'connections',label:'CONNECTIONS',icon:'N',colour:'green',description:'Investigation connections'},
  {id:'finding',label:'FINDING',icon:'F',colour:'red',description:'Submit the investigation'}
 ];
@@ -552,21 +553,30 @@ function soloKnownCitizens(c,pr){
 }
 function renderSoloEvidence(parent,c,pr){
  const found=new Set(pr.found||[]),recovered=(c.clues||[]).map((clue,index)=>({clue,index})).filter(item=>found.has(item.index));
-
- if(!recovered.length){
-  const empty=el('section','case-folder-empty');empty.append(el('strong','','NO EVIDENCE ENTERED'),el('p','','Recovered clues will be filed here as the investigation progresses. Visit a known location and examine its available leads.'));parent.append(empty);
- }else recovered.forEach(({clue,index},position)=>{
-  const title=Array.isArray(clue)?clue[0]:(clue.title||'UNTITLED EVIDENCE');
-  const detail=Array.isArray(clue)?clue[1]:(clue.playerText||clue.description||clue.detail||'');
-  const source=Array.isArray(clue)?clue[2]:(clue.location||clue.source||'SOURCE NOT RECORDED');
-  const kind=Array.isArray(clue)?clue[3]:(clue.type||'evidence');
-  const card=el('article','case-folder-record case-folder-evidence-record');
-  card.append(el('span','case-folder-record-ref','EVIDENCE '+String(position+1).padStart(2,'0')+' · '+String(kind||'EVIDENCE').toUpperCase()));
-  card.append(el('h4','',title));if(detail)para(card,detail);
-  card.append(el('small','case-folder-record-source','ORIGIN · '+source));parent.append(card);
- });
-
+ const supportFindings=(Array.isArray(pr.resourceRequests)?pr.resourceRequests:[]).filter(req=>req.status==='complete'&&String(req.findings||'').trim());
+ if(!recovered.length&&!supportFindings.length){const empty=el('section','case-folder-empty');empty.append(el('strong','','NO EVIDENCE ENTERED'),el('p','','Recovered clues and filed support findings will appear here as the investigation progresses.'));parent.append(empty);return}
+ if(recovered.length){
+  const heading=el('div','case-evidence-subheading');heading.append(el('span','data-label','RECOVERED CLUES'));parent.append(heading);
+  recovered.forEach(({clue,index},position)=>{
+   const title=Array.isArray(clue)?clue[0]:(clue.title||'UNTITLED EVIDENCE'),detail=Array.isArray(clue)?clue[1]:(clue.playerText||clue.description||clue.detail||''),source=Array.isArray(clue)?clue[2]:(clue.location||clue.source||'SOURCE NOT RECORDED'),kind=Array.isArray(clue)?clue[3]:(clue.type||'evidence');
+   const card=el('article','case-folder-record case-folder-record-evidence');card.append(el('span','case-folder-record-ref','EVIDENCE '+String(position+1).padStart(2,'0')+' · '+String(kind||'EVIDENCE').toUpperCase()));
+   card.append(el('h4','',title));if(detail)para(card,detail);card.append(el('small','case-folder-record-source','ORIGIN · '+source));parent.append(card);
+  });
+ }
+ if(supportFindings.length){
+  const heading=el('div','case-evidence-subheading case-evidence-support-heading');heading.append(el('span','data-label','FILED SUPPORT FINDINGS'));parent.append(heading);
+  supportFindings.slice().reverse().forEach(req=>{
+   const resource=(resourceCatalog||[]).find(x=>x.id===req.resourceId),scene=(c.scenes||[]).find(x=>x.id===req.relatedSceneId);
+   const clue=req.relatedClueIndex!==null&&req.relatedClueIndex!==undefined?c.clues?.[Number(req.relatedClueIndex)]:null;
+   const card=el('article','case-folder-record case-folder-record-support');
+   card.append(el('span','case-folder-record-ref','SUPPORT RECORD · '+(req.outputLabel||resource?.outputLabel||'SERVICE RESPONSE')));card.append(el('h4','',req.title||resource?.title||'SUPPORT FINDING'));para(card,req.findings);
+   if(scene)card.append(el('small','case-folder-record-source','LINKED LOCATION · '+(scene.displayName||scene.name)));
+   if(clue)card.append(el('small','case-folder-record-source','CORRELATED EVIDENCE · '+(Array.isArray(clue)?clue[0]:clue.title||'RECOVERED CLUE')));
+   parent.append(card);
+  });
+ }
 }
+
 function renderSoloCitizens(parent,c,pr){
  const known=soloKnownCitizens(c,pr),records=read(NK);
 
@@ -811,7 +821,8 @@ function renderCaseEvidenceNetwork(parent,c,pr,scenes,unlocked){
 function renderSoloFolder(p,c,pr,scenes,unlocked){
  const known=soloKnownCitizens(c,pr),requests=Array.isArray(pr.resourceRequests)?pr.resourceRequests:[];
  const foundCount=(pr.found||[]).length,ready=!!(pr.conclusionResult||conclusionReady(c,pr,scenes,unlocked));
- if(pr.activePanel==='support'){pr.activePanel='location';pr.activeFolderTab='department'}
+ if(pr.activeFolderTab==='department')pr.activeFolderTab='support';
+ if(pr.activePanel==='support'){pr.activePanel='location';pr.activeFolderTab='support'}
  const validTabs=SOLO_FOLDER_TABS.map(tab=>tab.id);
  if(!validTabs.includes(pr.activeFolderTab))pr.activeFolderTab='brief';
  const shell=el('section','case-folder-shell');
@@ -837,7 +848,7 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  });
  const selected=SOLO_FOLDER_TABS.find(tab=>tab.id===pr.activeFolderTab)||SOLO_FOLDER_TABS[0];
  const sheet=el('div','case-folder-sheet case-folder-sheet-'+selected.colour);sheet.id='case-folder-sheet';sheet.setAttribute('role','tabpanel');
- if(!['locations','department'].includes(selected.id))sheet.append(el('div','case-folder-sheet-header',selected.label+' / '+selected.description.toUpperCase()));
+ if(selected.id!=='locations')sheet.append(el('div','case-folder-sheet-header',selected.label+' / '+selected.description.toUpperCase()));
  const body=el('div','case-folder-sheet-body');
  if(selected.id==='brief'){
   body.append(el('span','data-label',c.briefingSource||'INITIAL BRIEFING'));
@@ -854,7 +865,7 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
   renderSoloEvidence(body,c,pr);
  }else if(selected.id==='citizens'){
   renderSoloCitizens(body,c,pr);
- }else if(selected.id==='department'){
+ }else if(selected.id==='support'){
   renderCaseResources(body,c,pr);
  }else if(selected.id==='connections'){
   renderCaseEvidenceNetwork(body,c,pr,scenes,unlocked);
@@ -1164,143 +1175,193 @@ function renderContactReputation(panel,scene){
  entries.forEach(({name,npc})=>{const favourable=npc.attitude==='FAVOURABLE',line=el('p','');line.append(el('strong','',name+' · '+npc.attitude),document.createTextNode(favourable?' · If they actively help, an appropriate cooperative check may receive Advantage.':' · If they actively oppose you, an appropriate cooperative check may suffer Disadvantage. Their hostility may still open a rival route.'));box.append(line)});
  panel.append(box);
 }
-function resourcePPBalance(){
- let draft={};try{draft=BRStorage.getJSON('br-player-character-draft',{})||{}}catch(_){}
- return Math.max(0,Number(draft['promotion points']||0));
-}
-function approveResourceRequest(req,c,pr){
- if(Number(req.ppCost||0)>0){
-  const balance=resourcePPBalance();
-  if(balance<Number(req.ppCost)){req.status='awaiting-payment';req.paymentShortfall=Number(req.ppCost)-balance;state.progress[c.id]=pr;save();return false;}
-  const payload={promotion:-Number(req.ppCost),humanity:0,caseId:c.id,caseTitle:c.title,reason:'resource-request',resourceTitle:req.title};
-  BREvents.emit(BREvents.types.SOLO_AWARD_POINTS,payload);
-  if(Number(payload.applied?.promotion||0)!==-Number(req.ppCost)){req.status='awaiting-payment';state.progress[c.id]=pr;save();return false;}
-  req.promotionPointsApplied=Number(req.ppCost);
- }
- req.status=Number(req.turnaroundShifts||0)>0?'pending':'complete';
- req.remainingShifts=Math.max(0,Number(req.turnaroundShifts||0));
- req.approvedAt=new Date().toISOString();
- if(req.status==='complete')req.completedAt={at:req.approvedAt};
+function resourcePPBalance(){let d={};try{d=BRStorage.getJSON('br-player-character-draft',{})||{}}catch(_){}return Math.max(0,Number(d['promotion points']||0))}
+function resourceChinyenBalance(){let d={};try{d=BRStorage.getJSON('br-player-character-draft',{})||{}}catch(_){}return Math.max(0,Number(d['chinyen points']||0))}
+function caseSupportGuidance(c,id){return (Array.isArray(c.resourceGuidance)?c.resourceGuidance:[]).find(x=>x.resourceId===id)||null}
+function resourceCategoryName(r){return r.categoryLabel||({dispatch:'Dispatch & response',facility:'Facilities & custody',authority:'Legal authority',digital:'Records & intelligence',corporate:'Corporate records',forensics:'Forensics & surveillance',specialist:'Specialist & operational support',equipment:'Equipment & requisitions'}[r.category]||'LAPD resources')}
+function applyResourceRequestPayment(req,c,pr){
+ const cost=Math.max(0,Number(req.paymentCost??req.ppCost??0)),currency=req.paymentCurrency||'promotion';
+ if(cost===0){req.paymentApplied=true;return true}
+ if(req.paymentApplied||currency==='promotion'&&Number(req.promotionPointsApplied||0)>0||currency==='chinyen'&&Number(req.chinyenPointsApplied||0)>0){req.paymentApplied=true;return true}
+ const balance=currency==='chinyen'?resourceChinyenBalance():resourcePPBalance();
+ if(balance<cost){req.status='awaiting-payment';req.paymentShortfall=cost-balance;state.progress[c.id]=pr;save();return false}
+ const payload={promotion:currency==='promotion'?-cost:0,chinyen:currency==='chinyen'?-cost:0,humanity:0,caseId:c.id,caseTitle:c.title,reason:'resource-request',resourceTitle:req.title,paymentCurrency:currency};
+ BREvents.emit(BREvents.types.SOLO_AWARD_POINTS,payload);
+ if(Number(payload.applied?.[currency]||0)!==-cost){req.status='awaiting-payment';req.paymentShortfall=Math.max(0,cost+Number(payload.applied?.[currency]||0));state.progress[c.id]=pr;save();return false}
+ req.paymentApplied=true;req.paymentAppliedAt=new Date().toISOString();req.paymentShortfall=0;
+ if(currency==='chinyen')req.chinyenPointsApplied=cost;else req.promotionPointsApplied=cost;
  state.progress[c.id]=pr;save();return true;
 }
+function approveResourceRequest(req,c,pr){
+ if(Number(req.paymentCost??req.ppCost??0)>0&&!req.paymentApplied){req.status='awaiting-payment';state.progress[c.id]=pr;save();return false}
+ req.status=Number(req.turnaroundShifts||0)>0?'pending':'complete';req.remainingShifts=Math.max(0,Number(req.turnaroundShifts||0));req.approvedAt=new Date().toISOString();
+ if(req.status==='complete')req.completedAt={at:new Date().toISOString()};
+ state.progress[c.id]=pr;save();return true;
+}
+function beginResourceRequest(req,c,pr){
+ if(!applyResourceRequestPayment(req,c,pr))return false;
+ req.requestedAt=req.requestedAt||new Date().toISOString();
+ // Migrate older successful requests that were waiting only for payment.
+ if(req.rollResult==='success'||!(Array.isArray(req.skills)&&req.skills.length))return approveResourceRequest(req,c,pr);
+ req.status='awaiting-roll';state.progress[c.id]=pr;save();return true;
+}
 function recordResourceRequestRoll(c,pr,req,outcome){
+ if(!applyResourceRequestPayment(req,c,pr)){render();return}
  req.rollResult=outcome;req.rollRecordedAt=new Date().toISOString();
- if(outcome==='failure'){req.status='failed';req.failureNote='The request was not approved. No Promotion Points were deducted.';state.progress[c.id]=pr;save();render();return;}
+ if(outcome==='failure'){
+  req.status='failed';req.reprimand=req.paymentCurrency==='chinyen'&&(req.skills||[]).includes('CONNECTIONS');
+  req.failureNote=req.reprimand?'The CONNECTIONS check failed. The Chinyen Points remain spent and the investigator is reprimanded.':Number(req.paymentCost??req.ppCost??0)>0?'The request was not approved. The Promotion Points remain spent, as required for a failed resource request.':'The request was not approved. No payment was required.';
+  state.progress[c.id]=pr;save();render();return;
+ }
  approveResourceRequest(req,c,pr);render();
 }
-/* BUILD 0.5.618 — preserve Department and Location tab positions across case-file rerenders. */
+function openCaseSupport(c,pr,id){
+ pr.activeFolderTab='support';pr.activePanel='location';if(id)pr.selectedResourceId=id;
+ state.active=c.id;state.progress[c.id]=pr;save();render();
+ requestAnimationFrame(()=>{const o=host.querySelector('.case-detail-overlay');if(o)o.scrollTo({top:0,behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})});
+}
+function renderContextualCaseSupport(parent,c,pr,scene){
+ const found=new Set(pr.found||[]);
+ const options=(c.resourceGuidance||[]).filter(x=>(x.contextScenes||[]).includes(scene.id)&&(x.afterClueIndices||[]).every(i=>found.has(Number(i)))&&(c.resourceOptions||[]).includes(x.resourceId));
+ if(!options.length)return;
+ const cat=new Map((resourceCatalog||[]).map(x=>[x.id,x])),panel=el('section','case-contextual-support'),head=el('div','case-location-group-heading');
+ head.append(el('strong','','RELATED CASE SUPPORT'),el('span','',options.length+' OPTIONS'));panel.append(head);
+ para(panel,'Optional services that may help answer a question raised at this location. You do not need to request every service.');
+ const rank={recommended:0,situational:1,later:2};
+ options.slice().sort((a,b)=>(rank[a.relevance]??3)-(rank[b.relevance]??3)).slice(0,3).forEach(g=>{
+  const r=cat.get(g.resourceId);if(!r)return;
+  const card=el('article','case-contextual-support-item'),top=el('div','case-contextual-support-top');
+  top.append(el('strong','',r.title),el('span','case-resource-relevance case-resource-relevance-'+(g.relevance||'situational'),({recommended:'RECOMMENDED',situational:'SITUATIONAL',later:'LATER'}[g.relevance]||'OPTIONAL')));
+  card.append(top);para(card,g.question);
+  const b=el('button','text-button case-contextual-support-open','REVIEW IN SUPPORT');b.type='button';b.addEventListener('click',()=>openCaseSupport(c,pr,r.id));card.append(b);panel.append(card);
+ });
+ parent.append(panel);
+}
 function renderCaseResources(parent,c,pr){
- const catalogue=Array.isArray(resourceCatalog)?resourceCatalog:[];
- const allowed=Array.isArray(c.resourceOptions)&&c.resourceOptions.length?c.resourceOptions:catalogue.filter(x=>x.category!=='equipment').slice(0,7).map(x=>x.id);
- const choices=allowed.map(id=>catalogue.find(x=>x.id===id)).filter(Boolean);
- if(!choices.length)return;
- const box=el('section','case-resource-panel');
- const picker=el('select','case-resource-picker');picker.setAttribute('aria-label','Select investigation resource');picker.hidden=true;
- choices.forEach(resource=>{const option=el('option','',resource.title);option.value=resource.id;picker.append(option)});
- picker.value=choices.some(x=>x.id===pr.selectedResourceId)?pr.selectedResourceId:choices[0].id;
- pr.selectedResourceId=picker.value;
- const resourceTabs=el('nav','case-resource-tabs case-folder-top-tabs');resourceTabs.setAttribute('aria-label','Department resources');
- const savedResourceTabsScrollLeft=Math.max(0,Number(pr.resourceTabsScrollLeft)||0);
- choices.forEach(resource=>{const tab=el('button','case-resource-tab case-folder-top-tab'+(resource.id===picker.value?' is-active':''));tab.type='button';tab.dataset.resourceId=resource.id;tab.append(el('span','case-folder-top-tab-label',resource.title));tab.setAttribute('aria-pressed',String(resource.id===picker.value));tab.addEventListener('click',()=>{picker.value=resource.id;renderDetail();requestAnimationFrame(()=>{const selected=resourceTabs.querySelector('[data-resource-id="'+resource.id+'"]');if(selected)(()=>{const railRect=resourceTabs.getBoundingClientRect(),tabRect=selected.getBoundingClientRect();resourceTabs.scrollTo({left:Math.max(0,resourceTabs.scrollLeft+tabRect.left-railRect.left-6),behavior:'smooth'})})();updateResourceArrows()})});resourceTabs.append(tab)});
- const resourceWrap=el('div','case-resource-tabs-wrap case-folder-top-tabs-wrap');const resourceLeft=el('button','case-resource-arrow case-resource-arrow-left case-folder-top-arrow',''),resourceRight=el('button','case-resource-arrow case-resource-arrow-right case-folder-top-arrow','');resourceLeft.type='button';resourceRight.type='button';resourceLeft.setAttribute('aria-label','Earlier department resources');resourceRight.setAttribute('aria-label','Later department resources');resourceWrap.append(resourceLeft,resourceTabs,resourceRight);
- const countHiddenTabs=(rail,direction)=>{const railRect=rail.getBoundingClientRect();return [...rail.children].filter(tab=>{const rect=tab.getBoundingClientRect();return direction==='left'?rect.right<=railRect.left+2:rect.left>=railRect.right-2}).length};
- const updateResourceArrows=()=>{const left=countHiddenTabs(resourceTabs,'left'),right=countHiddenTabs(resourceTabs,'right');resourceLeft.textContent=left?String(left):'';resourceRight.textContent=right?String(right):'';resourceLeft.hidden=!left;resourceRight.hidden=!right;resourceLeft.setAttribute('aria-label',left+' earlier department resources');resourceRight.setAttribute('aria-label',right+' more department resources')};
- resourceLeft.addEventListener('click',()=>resourceTabs.scrollBy({left:-Math.max(150,resourceTabs.clientWidth*.7),behavior:'smooth'}));resourceRight.addEventListener('click',()=>resourceTabs.scrollBy({left:Math.max(150,resourceTabs.clientWidth*.7),behavior:'smooth'}));resourceTabs.addEventListener('scroll',()=>{pr.resourceTabsScrollLeft=resourceTabs.scrollLeft;updateResourceArrows()},{passive:true});
- const detail=el('article','case-resource-detail');
- const requests=el('div','case-resource-request-log');
- const refreshRequests=()=>{
-  requests.replaceChildren();
-  const entries=(pr.resourceRequests||[]).filter(x=>choices.some(r=>r.id===x.resourceId));
-  if(!entries.length){para(requests,'No resource requests recorded for this case.');return;}
+ const cat=Array.isArray(resourceCatalog)?resourceCatalog:[],allowed=Array.isArray(c.resourceOptions)&&c.resourceOptions.length?c.resourceOptions:cat.filter(x=>x.category!=='equipment').slice(0,7).map(x=>x.id);
+ const original=allowed.map(id=>cat.find(x=>x.id===id)).filter(Boolean),rank={recommended:0,situational:1,later:2};
+ const choices=original.slice().sort((a,b)=>(rank[caseSupportGuidance(c,a.id)?.relevance]??3)-(rank[caseSupportGuidance(c,b.id)?.relevance]??3)||original.indexOf(a)-original.indexOf(b));
+ if(!choices.length){const empty=el('section','case-folder-empty');empty.append(el('strong','','NO CASE SUPPORT OPTIONS'),el('p','','No support services have been attached to this case.'));parent.append(empty);return}
+ const box=el('section','case-resource-panel case-support-workspace'),intro=el('div','case-support-intro');
+ intro.append(el('span','data-label','LAPD RESOURCE ACCESS'),el('h3','','CASE SUPPORT'));
+ para(intro,'Requests are optional. Choose a service when it helps answer a specific investigative question; you do not need to use everything listed.');
+ para(intro,'Official-channel requests are recorded in the case and personnel files. Costs, checks and turnaround are shown before submission.');box.append(intro);
+ const pickLabel=el('label','case-resource-field-label case-resource-picker-label','SELECT A SERVICE'),picker=el('select','case-resource-picker');
+ picker.setAttribute('aria-label','Select a case support service');
+ const groups=new Map();
+ choices.forEach(r=>{
+  const category=resourceCategoryName(r);
+  if(!groups.has(category)){const group=el('optgroup');group.label=category;groups.set(category,group);picker.append(group)}
+  const g=caseSupportGuidance(c,r.id),suffix=g?.relevance==='recommended'?' · RECOMMENDED':g?.relevance==='later'?' · LATER':'';
+  const option=el('option','',r.title+suffix);option.value=r.id;groups.get(category).append(option);
+ });
+ const initial=choices.find(x=>x.id===pr.selectedResourceId)||choices.find(x=>caseSupportGuidance(c,x.id)?.relevance==='recommended')||choices[0];
+ picker.value=initial.id;pr.selectedResourceId=initial.id;pickLabel.append(picker);box.append(pickLabel);
+ const detail=el('article','case-resource-detail case-support-detail'),historyBox=el('div','case-resource-log case-support-request-history');
+ const renderRequests=()=>{
+  historyBox.replaceChildren();const entries=(Array.isArray(pr.resourceRequests)?pr.resourceRequests:[]).filter(req=>choices.some(x=>x.id===req.resourceId));
+  const h=el('div','case-support-history-heading');h.append(el('span','data-label','REQUEST HISTORY'),el('span','case-support-history-count',String(entries.length).padStart(2,'0')));historyBox.append(h);
+  if(!entries.length){para(historyBox,'No support requests have been made for this case.');return}
   entries.slice().reverse().forEach(req=>{
-   const item=el('article','case-resource-request'),heading=el('div','case-resource-request-heading');
-   heading.append(el('strong','',req.title));
-   const statusText={'awaiting-roll':'AWAITING SKILL CHECK','awaiting-payment':'PROMOTION POINTS REQUIRED','pending':'IN PROGRESS','complete':'RESULT AVAILABLE','failed':'REQUEST DENIED'}[req.status]||String(req.status||'RECORDED').toUpperCase();
-   heading.append(el('span','case-resource-status case-resource-status-'+req.status,statusText));item.append(heading);
-   para(item,[req.accessMethod,req.turnaround,req.ppCost?req.ppCost+' PP':null].filter(Boolean).join(' · '));
+   const r=choices.find(x=>x.id===req.resourceId)||{},item=el('article','case-resource-request'),top=el('div','case-resource-request-heading');
+   top.append(el('strong','',req.title||r.title||'RESOURCE REQUEST'));
+   const status={'awaiting-roll':'AWAITING SKILL CHECK','awaiting-payment':'PAYMENT REQUIRED',pending:'IN PROGRESS',complete:'RESULT AVAILABLE',failed:'REQUEST DENIED'}[req.status]||String(req.status||'RECORDED').toUpperCase();
+   top.append(el('span','case-resource-status case-resource-status-'+req.status,status));item.append(top);
+   const cost=Number(req.paymentCost??req.ppCost??0),payment=cost>0?String(cost)+(req.paymentCurrency==='chinyen'?' CHINYEN':' PP')+(req.advantage?' · ADVANTAGE':''):'NO POINT COST';
+   para(item,[req.accessMethod,req.turnaround,payment].filter(Boolean).join(' · '));
    if(req.status==='awaiting-roll'){
-    para(item,'Resolve '+(req.skills||[]).join(' + ')+' using the circumstances and difficulty set by the Game Runner.');
+    para(item,'Resolve '+(req.skills||[]).join(' + ')+' using the situation and difficulty set by the Game Runner. The payment has already been made and remains spent if the check fails.');
     const actions=el('div','case-resource-actions');
-    [['success','REQUEST APPROVED · SUCCESS'],['failure','REQUEST DENIED · FAILURE']].forEach(([outcome,title])=>{const b=el('button','text-button',title);b.type='button';b.addEventListener('click',()=>recordResourceRequestRoll(c,pr,req,outcome));actions.append(b)});
+    [['success','REQUEST APPROVED · SUCCESS'],['failure','REQUEST DENIED · FAILURE']].forEach(([result,label])=>{const b=el('button','text-button',label);b.type='button';b.addEventListener('click',()=>recordResourceRequestRoll(c,pr,req,result));actions.append(b)});
     item.append(actions);
    }else if(req.status==='awaiting-payment'){
-    para(item,'The check succeeded, but the active character does not currently have enough Promotion Points. The request remains unapproved; no points were deducted.');
-    const retry=el('button','outline-button','RETRY PAYMENT · '+req.ppCost+' PP');retry.type='button';retry.addEventListener('click',()=>{approveResourceRequest(req,c,pr);render()});item.append(retry);
+    const currency=req.paymentCurrency==='chinyen'?'Chinyen Points':'Promotion Points';
+    para(item,'This request has not been submitted yet. It needs '+Number(req.paymentCost??req.ppCost??0)+' '+currency+'.');
+    const retry=el('button','outline-button case-resource-start','RETRY PAYMENT · '+Number(req.paymentCost??req.ppCost??0)+' '+(req.paymentCurrency==='chinyen'?'CHINYEN':'PP'));
+    retry.type='button';retry.addEventListener('click',()=>{beginResourceRequest(req,c,pr);render()});item.append(retry);
    }else if(req.status==='pending'){
-    para(item,'Awaiting turnaround. '+Number(req.remainingShifts||0)+' Shift(s) remaining. Record these through the normal Player shift tracker.');
+    para(item,'The service is processing the request. '+Number(req.remainingShifts||0)+' Shift(s) remain before a response is available. Record these through the normal Shift tracker.');
    }else if(req.status==='complete'){
-    para(item,'The requested support or records are now available. Record what the investigators learn below; findings are not automatically treated as clues.');
-    const notes=el('textarea','case-resource-findings');notes.rows=3;notes.placeholder='Record the report, result or information received…';notes.value=req.findings||'';
-    const relatedLabel=el('label','case-resource-field-label','LINK FINDING TO A CASE LOCATION');
-    const related=el('select','case-resource-related-scene');
-    const none=el('option','','NO LOCATION LINK');none.value='';related.append(none);
-    const unlockedIds=new Set(pr.unlockedScenes||c.initialSceneIds||[]);
-    (c.scenes||[]).filter(scene=>unlockedIds.has(scene.id)).forEach(scene=>{
-      const option=el('option','',scene.displayName||scene.name);option.value=scene.id;related.append(option);
-    });
-    related.value=req.relatedSceneId||'';
-    relatedLabel.append(related);
-    const saveNotes=el('button','text-button','SAVE RESOURCE FINDINGS');saveNotes.type='button';saveNotes.addEventListener('click',()=>{
-      req.findings=notes.value.trim();req.relatedSceneId=related.value||'';req.findingsUpdatedAt=new Date().toISOString();
-      state.progress[c.id]=pr;save();saveNotes.textContent='FINDINGS SAVED';renderInvestigationGraph(p,c,pr,state.mode==='runner');
-    });
-    item.append(notes,relatedLabel,saveNotes);
-   }else if(req.status==='failed'&&req.failureNote)para(item,req.failureNote);
-   requests.append(item);
+    const output=el('section','case-resource-output');output.append(el('span','data-label',req.outputLabel||r.outputLabel||'SERVICE OUTPUT'));
+    para(output,req.expectedOutput||r.deliverable||r.casework||'Record the response returned by the service.');item.append(output);
+    if(!req.findings)para(item,'The request is complete, but the returned information has not yet been filed in the case record.');
+    const notes=el('textarea','case-resource-findings');notes.rows=4;notes.placeholder='Record the actual report, answer or assistance received. Keep observations separate from conclusions…';notes.value=req.findings||'';
+    const sceneLabel=el('label','case-resource-field-label','LINK THIS FINDING TO A LOCATION'),sceneSelect=el('select','case-resource-related-scene');
+    const noScene=el('option','','NO LOCATION LINK');noScene.value='';sceneSelect.append(noScene);
+    const unlocked=new Set(pr.unlockedScenes||c.initialSceneIds||[]);
+    (c.scenes||[]).filter(sc=>unlocked.has(sc.id)).forEach(sc=>{const opt=el('option','',sc.displayName||sc.name);opt.value=sc.id;sceneSelect.append(opt)});
+    sceneSelect.value=req.relatedSceneId||'';sceneLabel.append(sceneSelect);
+    const clueLabel=el('label','case-resource-field-label','CORRELATE WITH RECOVERED EVIDENCE · OPTIONAL'),clueSelect=el('select','case-resource-related-clue');
+    const noClue=el('option','','NO EVIDENCE LINK');noClue.value='';clueSelect.append(noClue);
+    (c.clues||[]).forEach((clue,index)=>{if(!(pr.found||[]).includes(index))return;const title=Array.isArray(clue)?clue[0]:(clue.title||'EVIDENCE '+(index+1)),opt=el('option','',title);opt.value=String(index);clueSelect.append(opt)});
+    clueSelect.value=req.relatedClueIndex===null||req.relatedClueIndex===undefined?'':String(req.relatedClueIndex);clueLabel.append(clueSelect);
+    const save=el('button','text-button case-resource-save-findings','SAVE SUPPORT FINDING');save.type='button';
+    save.addEventListener('click',()=>{req.findings=notes.value.trim();req.relatedSceneId=sceneSelect.value||'';req.relatedClueIndex=clueSelect.value===''?null:Number(clueSelect.value);req.findingsUpdatedAt=new Date().toISOString();state.progress[c.id]=pr;save();render()});
+    item.append(notes,sceneLabel,clueLabel,save);
+   }else if(req.status==='failed'){
+    para(item,req.failureNote||'The request was denied.');
+    if(req.reprimand)item.append(el('span','case-resource-reprimand','REPRIMAND RECORDED · FAILED CONNECTIONS CHECK USING CHINYEN'));
+   }
+   historyBox.append(item);
   });
  };
  const renderDetail=()=>{
-  const resource=choices.find(x=>x.id===picker.value)||choices[0];pr.selectedResourceId=resource.id;resourceTabs.querySelectorAll('.case-resource-tab').forEach((tab,index)=>{const active=choices[index].id===resource.id;tab.classList.toggle('is-active',active);tab.setAttribute('aria-pressed',String(active))});detail.replaceChildren();
-  detail.append(el('h4','',resource.title),el('p','case-resource-location',resource.location),el('p','',resource.description));
-  const modeSelect=el('select','case-resource-mode');modeSelect.setAttribute('aria-label','Resource access method');
-  if(resource.modes?.length)resource.modes.forEach(mode=>{const option=el('option','',mode.title);option.value=mode.id;modeSelect.append(option)});
-  else{const option=el('option','',resource.location);option.value='default';modeSelect.append(option);modeSelect.disabled=true;}
-  if(resource.modes?.length){detail.append(el('label','case-resource-field-label','ACCESS METHOD'),modeSelect);}
-  const variable=!!resource.variablePP;let ppInput=null;
-  if(variable){const labelNode=el('label','case-resource-field-label','PROMOTION POINTS · MINIMUM '+resource.ppMin);ppInput=el('input','case-resource-pp-input');ppInput.type='number';ppInput.min=String(resource.ppMin||1);ppInput.max='99';ppInput.step='1';ppInput.value=String(resource.ppMin||1);ppInput.setAttribute('aria-label','Promotion Point cost');labelNode.append(ppInput);detail.append(labelNode);}
-  const terms=el('div','case-resource-terms');
-  const renderTerms=()=>{
-   const mode=(resource.modes||[]).find(x=>x.id===modeSelect.value)||resource;
-   const line=el('p','');line.append(el('strong','','TURNAROUND · '),document.createTextNode(mode.turnaround||resource.turnaround||'Instant'));terms.replaceChildren(line);
-   const cost=el('p','');cost.append(el('strong','','PROMOTION POINTS · '),document.createTextNode(variable?String(Math.max(Number(resource.ppMin||1),Number(ppInput?.value||resource.ppMin||1)))+' OR MORE':(mode.ppLabel??resource.ppLabel??'—')));terms.append(cost);
-   const skills=mode.skills||resource.skills||[];
-   const skill=el('p','');skill.append(el('strong','','CHECKS · '),document.createTextNode(skills.length?skills.join(' + ')+(mode.advantage?' · ADVANTAGE':''):'No skill check listed'));terms.append(skill);
-   para(terms,mode.benefit||resource.casework||'');
-  };
-  modeSelect.addEventListener('change',renderTerms);ppInput?.addEventListener('input',renderTerms);renderTerms();detail.append(terms);
-  let locate=null;
-  if(resource.mapAnchor){
-   locate=el('button','text-button case-resource-map-link','VIEW FACILITY ON CITY MAP');locate.type='button';
-   locate.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('br:locate-resource-anchor',{detail:{anchorId:resource.mapAnchor,title:resource.title,returnView:'cases',returnMode:'player',mapMode:'player'}})));
-   detail.append(locate);
-  }
-  const updateLocateVisibility=()=>{
-   if(!locate)return;
-   const currentMode=(resource.modes||[]).find(x=>x.id===modeSelect.value)||resource;
-   locate.hidden=resource.id==='mainframe-nonclassified'&&currentMode.id==='remote';
-  };
-  modeSelect.addEventListener('change',updateLocateVisibility);updateLocateVisibility();
-  if(resource.existingFeature==='armory'){
-   const armory=el('button','outline-button case-resource-start','OPEN RDU ARMORY');armory.type='button';armory.addEventListener('click',()=>document.getElementById('openRequisition')?.click());detail.append(armory);
+  const r=choices.find(x=>x.id===picker.value)||choices[0],guidance=caseSupportGuidance(c,r.id);pr.selectedResourceId=r.id;detail.replaceChildren();
+  const head=el('div','case-support-detail-heading');head.append(el('span','data-label',resourceCategoryName(r).toUpperCase()),el('h4','',r.title));
+  const relevance=guidance?.relevance||'available';head.append(el('span','case-resource-relevance case-resource-relevance-'+relevance,({recommended:'RECOMMENDED FOR THIS CASE',situational:'SITUATIONAL SUPPORT',later:'POSSIBLE LATER STEP',available:'AVAILABLE SERVICE'}[relevance]||'AVAILABLE SERVICE')));
+  detail.append(head,el('p','case-resource-location',r.location),el('p','case-support-service-description',r.description||''));
+  if(guidance){
+   const q=el('section','case-support-guidance-block');q.append(el('span','data-label','INVESTIGATIVE QUESTION'),el('p','',guidance.question));
+   const ask=el('section','case-support-guidance-block');ask.append(el('span','data-label','WHAT YOU ARE REQUESTING'),el('p','',guidance.request));
+   const out=el('section','case-support-guidance-block case-support-expected');out.append(el('span','data-label',r.outputLabel||'EXPECTED OUTPUT'),el('p','',guidance.expectedOutput||r.deliverable||'A response from the selected service.'));
+   detail.append(q,ask,out);
   }else{
-   const start=el('button','outline-button case-resource-start','START RESOURCE REQUEST');start.type='button';
-   start.addEventListener('click',()=>{
-    const mode=(resource.modes||[]).find(x=>x.id===modeSelect.value)||resource;
-    const cost=variable?Math.max(Number(resource.ppMin||1),Math.floor(Number(ppInput?.value||resource.ppMin||1))):Number(mode.ppMin??resource.ppMin??0);
-    const turnaround=Number(mode.turnaroundShifts??resource.turnaroundShifts??0);
-    const skills=Array.isArray(mode.skills||resource.skills)?(mode.skills||resource.skills):[];
-    const req={id:'request-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),resourceId:resource.id,title:resource.title,accessMethod:mode.title||resource.location,turnaround:mode.turnaround||resource.turnaround,turnaroundShifts:turnaround,remainingShifts:turnaround,ppCost:cost,skills,advantage:!!mode.advantage,status:skills.length?'awaiting-roll':'pending',createdAt:new Date().toISOString(),findings:''};
-    pr.resourceRequests=Array.isArray(pr.resourceRequests)?pr.resourceRequests:[];pr.resourceRequests.push(req);state.progress[c.id]=pr;
-    if(!skills.length)approveResourceRequest(req,c,pr);
-    save();render();
-   });detail.append(start);
+   const generic=el('section','case-support-guidance-block');generic.append(el('span','data-label','HOW THIS MAY HELP'),el('p','',r.casework||r.description||'Use this service only when it addresses a defined investigative need.'),el('span','data-label','WHAT COMES BACK'),el('p','',r.deliverable||'A response from the selected service.'));detail.append(generic);
   }
+  if(r.limitation)detail.append(el('p','case-support-limitation','LIMITS · '+r.limitation));
+  let mode=null;
+  if(r.modes?.length){
+   const label=el('label','case-resource-field-label','ACCESS METHOD');mode=el('select','case-resource-mode');mode.setAttribute('aria-label','Access method');
+   r.modes.forEach(m=>{const o=el('option','',m.title);o.value=m.id;mode.append(o)});label.append(mode);detail.append(label);
+  }
+  let ppInput=null;
+  if(r.variablePP){
+   const label=el('label','case-resource-field-label','PROMOTION POINTS · MINIMUM '+Number(r.ppMin||1));
+   ppInput=el('input','case-resource-pp-input');ppInput.type='number';ppInput.min=String(r.ppMin||1);ppInput.max='99';ppInput.step='1';ppInput.value=String(r.ppMin||1);label.append(ppInput);detail.append(label);
+  }
+  const payment=el('select','case-resource-payment'),doubleLabel=el('label','case-resource-double-label'),doubleCheck=el('input','case-resource-double-check');doubleCheck.type='checkbox';
+  doubleLabel.append(doubleCheck,document.createTextNode('SPEND TWICE THE REQUIRED PROMOTION POINTS FOR ADVANTAGE'));
+  const terms=el('div','case-resource-terms'),balances=el('div','case-resource-balances'),start=el('button','outline-button case-resource-start','SUBMIT RESOURCE REQUEST');start.type='button';
+  const renderTerms=()=>{
+   const m=(r.modes||[]).find(x=>x.id===mode?.value)||r,skills=Array.isArray(m.skills||r.skills)?(m.skills||r.skills):[];
+   const base=r.variablePP?Math.max(Number(r.ppMin||1),Math.floor(Number(ppInput?.value||r.ppMin||1))):Math.max(0,Number(m.ppMin??r.ppMin??0));
+   const chinyenEligible=base>0&&skills.length===1&&skills[0]==='CONNECTIONS',previousCurrency=payment.value||'promotion';
+   payment.replaceChildren();const pp=el('option','','PROMOTION POINTS');pp.value='promotion';payment.append(pp);
+   if(chinyenEligible){const cy=el('option','','CHINYEN POINTS');cy.value='chinyen';payment.append(cy)}
+   payment.value=chinyenEligible&&previousCurrency==='chinyen'?'chinyen':'promotion';payment.hidden=!chinyenEligible;
+   const doubleEligible=base>0&&skills.length>0&&!m.advantage&&payment.value!=='chinyen';doubleLabel.hidden=!doubleEligible;if(!doubleEligible)doubleCheck.checked=false;
+   const useDouble=doubleEligible&&doubleCheck.checked,cost=base*(useDouble?2:1),currency=payment.value||'promotion',advantage=!!m.advantage||useDouble;
+   const rows=[['TURNAROUND',m.turnaround||r.turnaround||'Instant'],['POINT COST',base===0?'None':cost+' '+(currency==='chinyen'?'CHINYEN POINTS':'PROMOTION POINTS')],['SKILL CHECK',skills.length?skills.join(' + ')+(advantage?' · ADVANTAGE':''):'None listed'],['SERVICE',m.benefit||r.casework||'Official service request']];
+   terms.replaceChildren();rows.forEach(([k,v])=>{const p=el('p','case-resource-term-line');p.append(el('strong','',k+' · '),document.createTextNode(v));terms.append(p)});
+   terms.append(el('p','case-resource-official-note','OFFICIAL-CHANNEL REQUEST · RECORDED IN THE PERSONNEL AND CASE FILES'));
+   balances.replaceChildren(el('span','','AVAILABLE · '+resourcePPBalance()+' PP'),el('span','','AVAILABLE · '+resourceChinyenBalance()+' CHINYEN'));
+   start.disabled=false;start.textContent=r.existingFeature==='armory'?'USE THE RDU ARMORY':'SUBMIT RESOURCE REQUEST';
+   start.dataset.cost=String(cost);start.dataset.currency=currency;start.dataset.skills=JSON.stringify(skills);start.dataset.advantage=String(advantage);
+   start.dataset.turnaround=String(Number(m.turnaroundShifts??r.turnaroundShifts??0));start.dataset.method=m.title||r.location;start.dataset.turnaroundText=m.turnaround||r.turnaround||'Instant';
+  };
+  mode?.addEventListener('change',renderTerms);ppInput?.addEventListener('input',renderTerms);payment.addEventListener('change',renderTerms);doubleCheck.addEventListener('change',renderTerms);
+  detail.append(payment,doubleLabel,terms,balances);
+  if(r.mapAnchor){const locate=el('button','text-button case-resource-map-link','VIEW SERVICE LOCATION ON CITY MAP');locate.type='button';locate.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('br:locate-resource-anchor',{detail:{anchorId:r.mapAnchor,title:r.title,returnView:'cases',returnMode:'player',mapMode:'player'}})));detail.append(locate)}
+  start.addEventListener('click',()=>{
+   if(r.existingFeature==='armory'){document.getElementById('openRequisition')?.click();return}
+   const skills=JSON.parse(start.dataset.skills||'[]'),cost=Number(start.dataset.cost||0),currency=start.dataset.currency||'promotion',turns=Number(start.dataset.turnaround||0);
+   const req={id:'request-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),resourceId:r.id,title:r.title,category:resourceCategoryName(r),accessMethod:start.dataset.method||r.location,turnaround:start.dataset.turnaroundText||r.turnaround,turnaroundShifts:turns,remainingShifts:turns,ppCost:currency==='promotion'?cost:0,paymentCost:cost,paymentCurrency:currency,skills,advantage:start.dataset.advantage==='true',status:'awaiting-payment',paymentApplied:false,createdAt:new Date().toISOString(),findings:'',question:guidance?.question||r.description||'',requestPurpose:guidance?.request||r.casework||'',expectedOutput:guidance?.expectedOutput||r.deliverable||'',outputLabel:r.outputLabel||'SERVICE RESPONSE',limitation:r.limitation||'',relatedSceneId:guidance?.contextScenes?.[0]||pr.activeScene||null};
+   pr.resourceRequests=Array.isArray(pr.resourceRequests)?pr.resourceRequests:[];pr.resourceRequests.push(req);state.progress[c.id]=pr;beginResourceRequest(req,c,pr);save();render();
+  });
+  detail.append(start);renderTerms();
  };
- picker.addEventListener('change',renderDetail);
- box.append(picker,resourceWrap,detail);
- const log=el('div','case-resource-log');log.append(el('span','data-label','REQUEST HISTORY'),requests);box.append(log);
- box.append(el('small','case-resource-source','CORE RULEBOOK · LAPD RESOURCE REQUESTS · P. 163 · KIA REMOTE ACCESS P. 216'));
- parent.append(box);renderDetail();refreshRequests();requestAnimationFrame(()=>{const maxScroll=Math.max(0,resourceTabs.scrollWidth-resourceTabs.clientWidth);resourceTabs.scrollLeft=Math.min(savedResourceTabsScrollLeft,maxScroll);pr.resourceTabsScrollLeft=resourceTabs.scrollLeft;updateResourceArrows()});
+ picker.addEventListener('change',()=>{pr.selectedResourceId=picker.value;state.progress[c.id]=pr;save();renderDetail();renderRequests()});
+ box.append(detail,historyBox);parent.append(box);renderDetail();renderRequests();
 }
 function graphClueIndices(outcome){
  if(!outcome)return [];
@@ -1470,6 +1531,7 @@ function buildInvestigationGraph(c,pr={},runnerMode=false){
    nodes.clues.push({id:findingId,title:resource.title+' · REQUEST FINDING',description:req.findings,kind:'resource finding',source:req.accessMethod||resource.location,linkedSceneIds:req.relatedSceneId?[req.relatedSceneId]:[],redHerring:false});
    addEdge('resource:'+id,findingId,'RESULT / REPORT');
    if(req.relatedSceneId&&(runnerMode||unlocked.has(req.relatedSceneId)))addEdge(findingId,req.relatedSceneId,'INFORMS LOCATION');
+   if(req.relatedClueIndex!==null&&req.relatedClueIndex!==undefined&&Number.isInteger(Number(req.relatedClueIndex))&&(runnerMode||found.has(Number(req.relatedClueIndex))))addEdge(findingId,'clue:'+Number(req.relatedClueIndex),'CORROBORATES RECOVERED EVIDENCE');
   });
  });
  const eventStates=pr.countdownEventStatus||{};
@@ -1666,7 +1728,8 @@ function renderInvestigation(p,c,pr){
  if(!pr.activeScene||!unlocked.includes(pr.activeScene))pr.activeScene=unlocked[0]||scenes[0]?.id;
  if(pr.pendingEntry&&!unlocked.includes(pr.pendingEntry)){pr.pendingEntry=null;pr.pendingComplication=null;pr.selectedApproach=null;}
  const discoveredScenes=scenes.filter(scene=>unlocked.includes(scene.id));
- if(pr.activePanel==='support'){pr.activePanel='location';pr.activeFolderTab='department';state.progress[c.id]=pr;save()}
+ if(pr.activeFolderTab==='department'){pr.activeFolderTab='support';state.progress[c.id]=pr;save()}
+ if(pr.activePanel==='support'){pr.activePanel='location';pr.activeFolderTab='support';state.progress[c.id]=pr;save()}
   const locationHeading=el('div','case-location-heading');
  const nav=el('div','case-scene-choices case-location-tabs case-folder-top-tabs');
  discoveredScenes.forEach(scene=>{
@@ -1994,6 +2057,7 @@ function renderInvestigation(p,c,pr){
  });
  if(!(scene.actions||[]).length)actionGroup.append(el('p','case-location-empty','No open investigative approaches.'));
  panel.append(actionGroup);
+ renderContextualCaseSupport(panel,c,pr,scene);
  const localControls=el('div','case-location-shortcuts');
  const openLocationPanel=(screen)=>{
   pr.locationScreen=screen;state.progress[c.id]=pr;save();render();
@@ -2300,5 +2364,5 @@ BREvents.on(BREvents.types.SHIFT_REMOVED,event=>{
  });
  if(changed)save();if(state.active)render();
 });
-const loadCaseJson=async(url,required=false)=>{let failure=null;for(let attempt=0;attempt<2;attempt++){try{const response=await fetch(url,{cache:attempt?'reload':'default'});if(!response.ok)throw Error(url+' · HTTP '+response.status);return await response.json()}catch(error){failure=error}}if(required)throw failure;return {}};Promise.all([loadCaseJson('./data/solo-cases.json?build=05627',true),loadCaseJson('./data/character-cards.json?build=05625'),loadCaseJson('./data/case-photo-evidence.json?build=05625'),loadCaseJson('./data/investigation-resources.json?build=05625')]).then(([d,c,p,r])=>{if(!Array.isArray(d.cases))throw Error('Solo case data has no cases array');cases=[...d.cases,...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];resourceCatalog=r?.resources||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncStartupRecords(cases.filter(x=>!String(x.id||'').startsWith('generated-')));rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(error=>{host.replaceChildren();const message=el('p','muted','CASE FILE DATA UNAVAILABLE. The core case library could not be loaded. Check your connection and try again.');const retry=el('button','outline-button','RETRY CASE FILE LOAD');retry.type='button';retry.addEventListener('click',()=>{host.replaceChildren(el('p','muted','RELOADING CASE FILES…'));location.reload()});host.append(message,retry);console.error('Blade Runner case data load failed:',error)});
+const loadCaseJson=async(url,required=false)=>{let failure=null;for(let attempt=0;attempt<2;attempt++){try{const response=await fetch(url,{cache:attempt?'reload':'default'});if(!response.ok)throw Error(url+' · HTTP '+response.status);return await response.json()}catch(error){failure=error}}if(required)throw failure;return {}};Promise.all([loadCaseJson('./data/solo-cases.json?build=05628',true),loadCaseJson('./data/character-cards.json?build=05625'),loadCaseJson('./data/case-photo-evidence.json?build=05625'),loadCaseJson('./data/investigation-resources.json?build=05626')]).then(([d,c,p,r])=>{if(!Array.isArray(d.cases))throw Error('Solo case data has no cases array');cases=[...d.cases,...(state.generated||[])];generator=d.generator||{};papers=d.newspapers||[];cards=c||{};campaign=d.campaign||{};photoEvidence=p?.photos||[];resourceCatalog=r?.resources||[];attachCasePhotoEvidence();if(state.chiefBriefing===true&&!state.chiefBriefingCaseId){state.legacyChiefBriefingUnlocks=true;state.chiefBriefing=false;}syncStartupRecords(cases.filter(x=>!String(x.id||'').startsWith('generated-')));rebuildSoloUnlocks();if(!get(state.active))state.active=null;render()}).catch(error=>{host.replaceChildren();const message=el('p','muted','CASE FILE DATA UNAVAILABLE. The core case library could not be loaded. Check your connection and try again.');const retry=el('button','outline-button','RETRY CASE FILE LOAD');retry.type='button';retry.addEventListener('click',()=>{host.replaceChildren(el('p','muted','RELOADING CASE FILES…'));location.reload()});host.append(message,retry);console.error('Blade Runner case data load failed:',error)});
 })();
