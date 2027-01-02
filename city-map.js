@@ -339,14 +339,18 @@
         ||(readRunnerCaseMapIndex()?.locations||[]).find(item=>item.caseId===detail.caseId&&item.id===detail.sceneId);
       const target=scene||indexScene;
       if(target){
-        const context=caseMapContext;
-        if(!scene&&indexScene){
-          caseMapContext=readRunnerCaseMapIndex();
-          caseMapGroups=groupCaseMapLocations(caseMapContext);
+        if(document.documentElement.dataset.mode==='player'&&target.mapPoint&&Number.isFinite(Number(target.mapPoint.x))&&Number.isFinite(Number(target.mapPoint.y))){
+          focusMapLocation({...target.mapPoint,name:target.mapLabel||target.displayName||target.name||'CASE LOCATION'});
+        }else{
+          const context=caseMapContext;
+          if(!scene&&indexScene){
+            caseMapContext=readRunnerCaseMapIndex();
+            caseMapGroups=groupCaseMapLocations(caseMapContext);
+          }
+          const group=caseMapGroups.find(item=>item.key===String(target.mapPoint?.anchorId||''));
+          if(group)focusCaseMapGroup(group);
+          if(!scene)caseMapContext=context;
         }
-        const group=caseMapGroups.find(item=>item.key===String(target.mapPoint?.anchorId||''));
-        if(group)focusCaseMapGroup(group);
-        if(!scene)caseMapContext=context;
       }
     }catch(_){}
   });
