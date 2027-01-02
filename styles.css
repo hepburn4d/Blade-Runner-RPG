@@ -11785,3 +11785,29 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   filter:brightness(1.18)!important;
   transform:translateY(1px);
 }
+
+/* BUILD 0.5.652 — align physical scene map size in the upper-right header row. */
+.case-detail-overlay-solo .case-location-map-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  margin:0 0 4px;
+}
+.case-detail-overlay-solo .case-location-map-heading [data-label]{
+  margin:0!important;
+}
+.case-detail-overlay-solo .case-location-map-heading .case-location-map-size{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  margin:0!important;
+  padding:5px 8px;
+  border:1px solid rgba(135,233,243,.38);
+  color:#87e9f3;
+  font-size:10px;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
