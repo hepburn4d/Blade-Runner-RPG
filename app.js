@@ -505,7 +505,10 @@
       section.append(heading,location,description,tableWrap);host.append(section);
     });
   }
-  document.getElementById('openRequisition')?.addEventListener('click',()=>{renderRequisition();showView('player-requisition');});
+  document.getElementById('openRequisition')?.addEventListener('click',()=>showView('player-requisition'));
+  window.addEventListener('br:view-shown',event=>{
+    if(event.detail?.view==='player-requisition')renderRequisition();
+  });
   document.getElementById('openShops')?.addEventListener('click',()=>{renderShopsDirectory();showView('player-shops');});
 
 
