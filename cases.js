@@ -1,4 +1,4 @@
-/* BUILD 0.5.646 — return Solo case shortcut panels to the top of the folder. */
+/* BUILD 0.5.649 — scroll Solo investigation choices to top and remove chevrons. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 let activeFolderRailUpdate=null;
@@ -1872,7 +1872,7 @@ function renderInvestigation(p,c,pr){
       const b=el('button','case-approach-option case-location-approach'+(chosen?' selected':''));b.type='button';
       b.append(el('strong','',option.title),el('small','',option.detail||option.skill||''));
       b.setAttribute('aria-pressed',String(chosen));
-      b.addEventListener('click',()=>{pr.actionApproaches=pr.actionApproaches||{};pr.actionApproaches[action.id]=option.id;state.progress[c.id]=pr;save();render()});
+      b.addEventListener('click',()=>{pr.actionApproaches=pr.actionApproaches||{};pr.actionApproaches[action.id]=option.id;state.progress[c.id]=pr;save();render();requestAnimationFrame(()=>{const overlay=host.querySelector('.case-detail-overlay');if(overlay)overlay.scrollTo({top:0,behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})})});
       approaches.append(b);
      });
      panel.append(approaches);
@@ -1962,7 +1962,7 @@ function renderInvestigation(p,c,pr){
   const b=el('button','case-location-action-button'+(result?' is-resolved':''));b.type='button';
   const copy=el('span','case-location-action-copy');copy.append(el('strong','',action.title||'INVESTIGATE'));
   const meta=el('small','',result?(result.result==='strong'?'STRONG SUCCESS':result.result==='success'?'SUCCESS':'FAILURE'):(suggestions.map(x=>x[0]).join(' · ')||'AVAILABLE'));
-  copy.append(meta);b.append(copy,el('span','case-location-action-arrow',result?'FILED':'›'));
+  copy.append(meta);if(result)b.append(copy,el('span','case-location-action-arrow','FILED'));else b.append(copy);
   b.addEventListener('click',()=>{pr.locationScreen='action';pr.selectedActionId=action.id;pr.locationReveal=null;state.progress[c.id]=pr;save();render()});
   actionGroup.append(b);
  });
@@ -2169,6 +2169,7 @@ function resolveChallenge(c,pr,scene,action,result){
  syncCaseLocation(c,scene,(indices.map(i=>c.clues?.[i]?.[0]+': '+c.clues?.[i]?.[1]).filter(Boolean).join(' ')||text)+(bonus?' Additional discovery: '+bonus:''));
  (c.scenes||[]).filter(x=>newlyUnlocked.includes(x.id)).forEach(x=>{const map=(c.mapScenes||[]).find(m=>m.location===(x.mapLocation||x.name));syncCaseLocation(c,{...x,purpose:x.unlockLead||map?.purpose||x.short||'Unlocked investigation location'})});
  state.progress[c.id]=pr;rebuildSoloUnlocks();save();render();
+ requestAnimationFrame(()=>{const overlay=document.querySelector('.case-detail-overlay-solo');if(overlay)overlay.scrollTo({top:0,behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})});
 }
 function rebuildSoloUnlocks(){
  const allowed=new Set(['silent-witness','ghosts-machine','price-of-freedom']),generatedIds=new Set((state.generated||[]).map(x=>x.id));
