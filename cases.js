@@ -729,6 +729,18 @@ function renderCaseEvidenceNetwork(parent,c,pr,scenes,unlocked){
   nodeLines(node).forEach((line,index)=>{const t=document.createElementNS(ns,'text');t.setAttribute('x',node.x+10);t.setAttribute('y',node.y+35+index*16);t.setAttribute('fill',palette.text);t.setAttribute('font-size','12');t.setAttribute('font-family','Barlow Condensed, sans-serif');t.setAttribute('font-weight','600');t.textContent=line;g.append(t)});
   svg.append(g);
  });
+ const box=el('section','case-network-box');
+ const toolbar=el('div','case-network-toolbar');
+ const toolbarTitle=el('div','case-network-toolbar-title');
+ toolbarTitle.append(document.createTextNode('INVESTIGATION CONNECTIONS'),el('small','','EVIDENCE · LOCATIONS · KNOWN CITIZENS'));
+ const zoomControls=el('div','case-network-zoom-controls');
+ const zoomOut=el('button','case-network-zoom-button','−');zoomOut.type='button';zoomOut.setAttribute('aria-label','Zoom out');
+ const zoomReadout=el('span','case-network-zoom-readout','100%');
+ const zoomIn=el('button','case-network-zoom-button','+');zoomIn.type='button';zoomIn.setAttribute('aria-label','Zoom in');
+ const reset=el('button','case-network-reset-view','↺');reset.type='button';reset.setAttribute('aria-label','Reset connection map view');
+ zoomControls.append(zoomOut,zoomReadout,zoomIn,reset);toolbar.append(toolbarTitle,zoomControls);
+ const viewport=el('div','case-network-viewport');viewport.setAttribute('role','region');viewport.setAttribute('aria-label','Scrollable investigation connections map');
+ const canvas=el('div','case-network-canvas');
  canvas.append(svg);viewport.append(canvas);
  const legend=el('div','case-network-legend');
  [['location','LOCATIONS'],['evidence','EVIDENCE'],['litigant','LITIGANTS']].forEach(([type,labelText])=>{const item=el('span','case-network-legend-item case-network-legend-'+type);item.append(el('i',''),document.createTextNode(labelText));legend.append(item)});
