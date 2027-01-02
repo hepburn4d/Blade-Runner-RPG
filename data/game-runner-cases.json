@@ -2076,7 +2076,11 @@
         "Extract the engineer and preserve the diagnostic independently of Wallace. The engineer can speak in their own words, and Wallace does not control the only surviving copy.",
         "Hand the engineer and evidence to Wallace. The immediate risk is contained, but the corporation controls the next inquiry. The handover offers corporate support, but it also gives Wallace first control of the witness's future.",
         "Isolate the proxy without securing the engineer's testimony. The system is interrupted, but the human cost remains uncertain. The proxy is interrupted; the engineer's fate and the colleague's decision still need answers."
-      ]
+      ],
+      "hiddenKnowledge": "Quell is a physical Nexus-9 Replicant and Wallace Corporation's Vice President of Public Relations. She is the corporate liaison, not the digital proxy. The proxy uses a stolen or retained service profile; the engineer's colleague kept the credentials active to buy time. Quell can influence the response through Wallace access and public messaging, but the proxy is a separate system.",
+      "caseAudit": {
+        "motiveWeb": "Quell is a physical Nexus-9 Replicant and Wallace Corporation's Vice President of Public Relations. She is the corporate liaison, not the digital proxy. The proxy uses a stolen or retained service profile; the engineer's colleague kept the credentials active to buy time. Quell can influence the response through Wallace access and public messaging, but the proxy is a separate system."
+      }
     },
     {
       "id": "price-of-freedom",
@@ -7623,7 +7627,11 @@
         "Rescue the guest and preserve the cache under controlled evidence handling. The cache is preserved as evidence, not treated as property the RDU can freely publish.",
         "Get the guest out but lose the only intact cache. The testimony survives; the wider client list does not. The guest is safe, but the people who paid for silence may never be identified.",
         "Secure the cache before reaching the guest. The operation is exposed, but a person remains in danger. The records survive; the missing guest is still waiting for help."
-      ]
+      ],
+      "hiddenKnowledge": "Quell is a corporeal Nexus-9 Wallace executive, not a DiJi emanation. The technician's illicit operation concerns private session recordings, service metadata and unauthorised access to one Replicant's core-memory implant using a fabricated recall cue. This is a campaign-specific crime, not a standard DiJi function or general setting capability.",
+      "caseAudit": {
+        "motiveWeb": "Quell is a corporeal Nexus-9 Wallace executive, not a DiJi emanation. The technician's illicit operation concerns private session recordings, service metadata and unauthorised access to one Replicant's core-memory implant using a fabricated recall cue. This is a campaign-specific crime, not a standard DiJi function or general setting capability."
+      }
     },
     {
       "id": "below-waterline",
@@ -11669,7 +11677,11 @@
         "Prove the confession unreliable and protect the Replicant as a witness. The witness is protected from punishment for a memory that was deliberately manipulated.",
         "Disclose the manipulation publicly. The evidence is preserved, but the witness loses control of a deeply personal record. The procedure is exposed, but public attention may become another form of intrusion.",
         "Act on the confession before the contradictions are resolved. An innocent person may be retired while the real killer remains free. The confession is not enough to close the case, and the RDU must answer for acting before the contradiction was resolved."
-      ]
+      ],
+      "hiddenKnowledge": "The confession is sincere but false. A fabricated recall cue was introduced into the Replicant's core-memory implant and paired with staged sensory material. Quell is a physical Wallace Nexus-9 executive who can explain the archive format; she is not a digital projection. Treat her interest in controlling the access trail as a motive to investigate, not proof by itself.",
+      "caseAudit": {
+        "motiveWeb": "The confession is sincere but false. A fabricated recall cue was introduced into the Replicant's core-memory implant and paired with staged sensory material. Quell is a physical Wallace Nexus-9 executive who can explain the archive format; she is not a digital projection. Treat her interest in controlling the access trail as a motive to investigate, not proof by itself."
+      }
     },
     {
       "id": "internal-affairs",
@@ -15874,7 +15886,11 @@
         "Seek an official retirement order only if the evidence establishes a lawful basis and Deputy Chief Holden issues the order. Preserve the archive where possible. A retirement order is irreversible; it cannot be used as a shortcut around incomplete evidence.",
         "Negotiate an escape in exchange for protecting the people whose records are in the archive. The system survives, but the immediate transfer is halted. The agreement stops the immediate transfer but makes continuing oversight essential.",
         "Fail to stop the launch. The archive leaves Los Angeles and the case remains unresolved. The operation leaves Los Angeles, and the unresolved evidence becomes tomorrow's problem."
-      ]
+      ],
+      "hiddenKnowledge": "Quell is the hidden strategist in this original campaign storyline. She is the same physical Nexus-9 Replicant and Wallace Corporation Vice President of Public Relations introduced in GHOSTS IN THE MACHINE (Core Rulebook p.141); she is not a DiJi or the proxy. Dr. Soren Vale is the human intermediary. The continuity archive is a synthetic construct assembled from illegally accessed implant data, recorded DiJi/KIA sessions, behavioural profiles and fabricated recall cues. It does not contain downloaded lived memories or restore a whole person. Quell exploited some earlier crimes and institutional failures; she did not orchestrate every case.",
+      "caseAudit": {
+        "motiveWeb": "Quell is the hidden strategist in this original campaign storyline. She is the same physical Nexus-9 Replicant and Wallace Corporation Vice President of Public Relations introduced in GHOSTS IN THE MACHINE (Core Rulebook p.141); she is not a DiJi or the proxy. Dr. Soren Vale is the human intermediary. The continuity archive is a synthetic construct assembled from illegally accessed implant data, recorded DiJi/KIA sessions, behavioural profiles and fabricated recall cues. It does not contain downloaded lived memories or restore a whole person. Quell exploited some earlier crimes and institutional failures; she did not orchestrate every case."
+      }
     },
     {
       "id": "familiar-signature",
@@ -16776,5 +16792,12 @@
     "date": "2027-01-02",
     "scope": "Synchronized the revised Holden briefings, countdowns, case conclusions, location narratives, investigation prompts and action results from the matching Solo Case Files. Case, scene and action IDs and mechanics are retained.",
     "canon": "Quell is a Nexus-9 Replicant and Wallace Corporation Vice President of Public Relations (Blade Runner RPG Core Rulebook p.141), not a DiJi. The continuity archive and Quell's role in it are original campaign material."
+  },
+  "campaign": {
+    "hiddenTruth": {
+      "summary": "Quell is the hidden strategist: a Nexus-9 Replicant and Wallace Corporation Vice President of Public Relations, not a DiJi. Dr. Soren Vale is her human intermediary.",
+      "motive": "Quell is the hidden strategist in this original campaign storyline. She is the same physical Nexus-9 Replicant and Wallace Corporation Vice President of Public Relations introduced in GHOSTS IN THE MACHINE (Core Rulebook p.141); she is not a DiJi or the proxy. Dr. Soren Vale is the human intermediary. The continuity archive is a synthetic construct assembled from illegally accessed implant data, recorded DiJi/KIA sessions, behavioural profiles and fabricated recall cues. It does not contain downloaded lived memories or restore a whole person. Quell exploited some earlier crimes and institutional failures; she did not orchestrate every case.",
+      "canonNote": "Quell's status as a Nexus-9 Wallace executive is from the Core Rulebook p.141. The continuity archive and her role in this campaign are original story material, not official setting procedures."
+    }
   }
 }
