@@ -804,7 +804,7 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
   button.type='button';button.setAttribute('role','tab');button.setAttribute('aria-selected',String(active));button.setAttribute('aria-controls','case-folder-sheet');
   button.append(el('span','case-folder-tab-label',tab.label));
   if(tab.id==='locations'){
-   const currentScene=(c.scenes||[]).find(item=>item.id===pr.activeScene);
+   const currentScene=(c.scenes||[]).find(item=>item.id===pr.activeScene)||(c.scenes||[])[0];
    const openCount=(currentScene?.actions||[]).filter(action=>!pr.sceneResults?.[action.id]).length;
    if(openCount){const count=el('span','case-folder-tab-count',String(openCount));count.setAttribute('aria-label',openCount+' open leads at current location');button.append(count)}
   }
