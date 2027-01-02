@@ -11534,3 +11534,16 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 .case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-folder-top-tab.is-selected .case-folder-top-tab-label{
   color:#07130f!important;
 }
+
+
+/* BUILD 0.5.643 — centre the four briefing metrics and their labels. */
+.case-detail-overlay-solo .case-folder-cover-metric{
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+.case-detail-overlay-solo .case-folder-cover-metric strong,
+.case-detail-overlay-solo .case-folder-cover-metric small{
+  width:100%;
+  text-align:center!important;
+}
