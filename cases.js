@@ -1,4 +1,4 @@
-/* BUILD 0.5.651 — preserve Solo case scroll on lead and approach selection. */
+/* BUILD 0.5.652 — compact physical map heading and rename Field Tools to Setup. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 let pendingSoloCaseScroll=null;
@@ -1953,19 +1953,18 @@ function renderInvestigation(p,c,pr){
   makeBack(panel);p.append(panel);return;
  }
  if(screen==='map'){
-  panel.append(el('span','data-label','PHYSICAL SCENE'),el('h3','case-location-screen-title',activeMap?.location||scene.displayName||scene.name));
+  const mapHeading=el('div','case-location-map-heading');
+  mapHeading.append(el('span','data-label','PHYSICAL SCENE'));
+  if(activeMap)mapHeading.append(el('span','case-location-map-size',activeMap.size+' MAP'));
+  panel.append(mapHeading,el('h3','case-location-screen-title',activeMap?.location||scene.displayName||scene.name));
   if(activeMap){
-   panel.append(el('span','case-location-map-size',activeMap.size+' MAP'));
    if(activeMap.setup)para(panel,activeMap.setup);
    if(activeMap.objectives)para(panel,activeMap.objectives);
-   const setup=pr.physicalMapSetup||(pr.physicalMapSetup={}),ready=!!setup[scene.id];
-   const b=el('button','outline-button case-prep-button'+(ready?' is-complete':''),(ready?'✓  ':'＋  ')+'MAP READY');b.type='button';b.setAttribute('aria-pressed',String(ready));
-   b.addEventListener('click',()=>{setup[scene.id]=!setup[scene.id];state.progress[c.id]=pr;save();render()});panel.append(b);
   }else panel.append(el('p','case-location-empty','No physical map is assigned to this scene.'));
   makeBack(panel);p.append(panel);return;
  }
  if(screen==='tools'){
-  panel.append(el('span','data-label','SCENE TOOLS'),el('h3','case-location-screen-title','FIELD CHECKS'));
+  panel.append(el('span','data-label','SCENE SETUP'),el('h3','case-location-screen-title','SETUP'));
   renderSceneCheck(panel,c,scene,pr);renderContactReputation(panel,scene);renderActiveCheckModifiers(panel,scene,pr);
   makeBack(panel);p.append(panel);return;
  }
@@ -2010,7 +2009,7 @@ function renderInvestigation(p,c,pr){
  const evidence=el('button','case-location-shortcut','EVIDENCE · '+evidenceCount);evidence.type='button';
  evidence.addEventListener('click',()=>openLocationPanel('evidence'));localControls.append(evidence);
  if(activeMap){const map=el('button','case-location-shortcut','PHYSICAL MAP');map.type='button';map.addEventListener('click',()=>openLocationPanel('map'));localControls.append(map)}
- const tools=el('button','case-location-shortcut','FIELD TOOLS');tools.type='button';
+ const tools=el('button','case-location-shortcut','SETUP');tools.type='button';
  tools.addEventListener('click',()=>openLocationPanel('tools'));localControls.append(tools);panel.append(localControls);
  if(scenePieces.length){
   const incidentGroup=el('section','case-location-incidents'),incidentHead=el('div','case-location-group-heading');
