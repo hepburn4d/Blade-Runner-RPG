@@ -1,5 +1,11 @@
 # Blade Runner RPG Companion
 
+> **IMPORTANT — REQUIRED MATERIALS**
+>
+> This companion app is designed to be used alongside a **physical or digital copy of the Blade Runner RPG Core Rulebook**. You need to own the Core Rulebook to play the game and use the app's rules and character tools.
+>
+> **To play through the Solo Case Files, you will also need the relevant maps and other play assets from the official Blade Runner RPG Solo Set.** The app does not replace or include those Solo Set materials.
+
 An unofficial, mobile-first web companion for the **Blade Runner tabletop roleplaying game**. The app brings character tools, investigations, city locations and session utilities together in a cinematic, LAPD-inspired interface.
 
 The **Blade Runner RPG Core Rulebook remains the authority for game rules**. This project provides companion tools and concise reference material; it is not an official Free League Publishing product.
