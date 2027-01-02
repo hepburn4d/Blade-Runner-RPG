@@ -9694,7 +9694,7 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 .roll-crt-scramble[hidden]{display:none !important}
 .roll-crt-screen.is-processing .roll-crt-readout{opacity:0;filter:blur(2px)}
 .roll-crt-screen.is-processing .roll-crt-scramble{display:flex;animation:rollCrtGlitch .12s steps(2,end) infinite}
-.roll-crt-screen.is-processing::after{height:38%;background:linear-gradient(to bottom,transparent,rgba(100,255,230,.18),transparent);animation-duration:.75s}
+.roll-crt-screen.is-processing::after{height:38%;background:linear-gradient(to bottom,transparent,rgba(100,255,230,.18),transparent);/* keep the normal 5.8s CRT sweep speed while processing */}
 @keyframes rollCrtGlitch{0%{opacity:.72;transform:translateX(-2px)}50%{opacity:1;transform:translateX(2px)}100%{opacity:.84;transform:translateX(0)}}
 @media(max-width:390px){
   .roll-crt-header{gap:7px;padding-inline:8px}
@@ -9937,7 +9937,7 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   animation-duration:.42s;
 }
 .roll-crt-screen.is-processing::after{
-  animation-duration:1.4s;
+  /* retain the standard sweep duration during result generation */
 }
 #view-player-dice .roll-crt-value.is-one .roll-symbol{
   width:36px;
