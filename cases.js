@@ -1,4 +1,4 @@
-/* BUILD 0.5.657 — complete Department-to-Support state migration and contextual recommendations. */
+/* BUILD 0.5.658 — concealed Solo campaign opening and expanded Chief Holden briefing. */
 /* BUILD 0.5.655 — audited and expanded Solo and Game Runner story narratives. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
@@ -902,10 +902,17 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
  requestAnimationFrame(()=>activeFolderRailUpdate&&activeFolderRailUpdate());
 }
 function render(){const playerExperience=document.documentElement.dataset.mode==='player';state.mode=playerExperience?'solo':'runner';host.hidden=!playerExperience;const runnerHost=document.getElementById('runnerCaseWorkspace');if(runnerHost)runnerHost.hidden=playerExperience;if(!playerExperience){document.body.classList.remove('case-file-open');host.replaceChildren();return;}document.body.classList.remove('case-file-open');if(state.mode==='solo'&&state.active)state.mapCaseId=state.active;refreshCaseMapContext();if(state.mode==='solo'&&!state.active)maybeIssueChiefBriefing();const preservedScrollY=window.scrollY,preservedOverlayScroll=host.querySelector('.case-detail-overlay')?.scrollTop||0;host.replaceChildren();
+const hasPriorSoloProgress=Object.values(state.progress||{}).some(pr=>(pr.visited||[]).length||(pr.found||[]).length);
+const awaitingChiefBriefing=state.mode==='solo'&&!state.chiefCaseIntroAcknowledged&&!hasPriorSoloProgress;
 const caseCountTotal=state.mode==='solo'&&campaign.finalCaseId&&campaignProgress().stage===0?Math.max(0,cases.length-1):cases.length;
-const top=el('div','case-workspace-top');top.append(el('span','data-label',state.mode==='runner'?'CASE MANAGEMENT':'SOLO INVESTIGATION'),el('span','case-count',state.mode==='runner'?cases.length+' CASE FILES':availableIds().length+' / '+caseCountTotal+' FILES AVAILABLE'));host.append(top);
+const top=el('div','case-workspace-top');
+top.append(
+ el('span','data-label',awaitingChiefBriefing?'SOLO CAMPAIGN BRIEFING':state.mode==='runner'?'CASE MANAGEMENT':'SOLO INVESTIGATION'),
+ el('span','case-count',awaitingChiefBriefing?'INCOMING ASSIGNMENT · LOS ANGELES 2037':state.mode==='runner'?cases.length+' CASE FILES':availableIds().length+' / '+caseCountTotal+' FILES AVAILABLE')
+);
+host.append(top);
 
- if(state.mode==='solo'&&!state.chiefCaseIntroAcknowledged&&!Object.values(state.progress||{}).some(pr=>(pr.visited||[]).length||(pr.found||[]).length)){
+if(awaitingChiefBriefing){
  const intro=el('section','case-chief-intro');
  const activeId=BRStorage.getItem('br-player-active-file')||'';
  let selectedType=document.querySelector('[data-character="type"]')?.value||'';
@@ -915,13 +922,21 @@ const top=el('div','case-workspace-top');top.append(el('span','data-label',state
   selectedType=active?.data?.type||selectedType;
  }catch(_){}
  const human=selectedType==='Human',replicant=selectedType==='Replicant';
- intro.append(el('span','data-label','RDU · DEPUTY CHIEF HOLDEN'),el('h3','','THREE CASES REQUIRE ATTENTION'));
- const humanOpening='I know what these files mean for the people caught up in them. I’m not asking you to go looking for excuses to retire someone. Find out what happened, keep innocent people out of the firing line and bring me evidence I can stand behind. We have too many lives depending on this department getting it right.';
- const replicantOpening='I haven’t got time to hold your hand through three routine assignments. You were built to work cases like these. Follow the evidence, identify the problem and deal with it. If a Replicant is a genuine threat, establish it and bring me a result. Don’t make me chase you for reports.';
- const unknownOpening='I have three files sitting on my desk and a dozen other problems waiting behind them. I need you to take these, establish what actually happened and get me something I can act on. Don’t send me assumptions dressed up as evidence, and don’t let these sit while the situation gets worse.';
- para(intro,human?humanOpening:replicant?replicantOpening:unknownOpening);
- para(intro,human?'And one more thing: these are people, whatever the paperwork says. If someone needs retiring, I expect the evidence and the proper authority to be there. I’m not signing off on another avoidable mistake.':replicant?'I expect the same standard of output I’d expect from any piece of LAPD equipment: reliable, fast and without excuses. Get the files moving.':'I need these moving now. Keep me informed when something material changes, and make sure any decision about a Replicant is backed by evidence and the proper authority.');
- const acknowledge=el('button','outline-button case-chief-acknowledge','ACKNOWLEDGE ASSIGNMENT');acknowledge.type='button';acknowledge.addEventListener('click',()=>{state.chiefCaseIntroAcknowledged=true;save();render()});intro.append(acknowledge);host.append(intro);
+ intro.append(el('span','data-label','RDU · DEPUTY CHIEF HOLDEN'),el('h3','','THREE FILES. NO EASY ANSWERS.'));
+ intro.append(el('span','data-label','CITY INTELLIGENCE · LOS ANGELES 2037'));
+ para(intro,'Five years after the Blackout, Los Angeles is still rebuilding. The old datalink was erased in a single night; people learned to distrust clean digital records and keep paper copies close. Wallace Corporation helped restart the food supply with synthetic protein, restored confidence in off-world commerce and brought jobs back to Earth. Now its new headquarters is climbing over the skyline. The lights are returning. That does not mean the city has healed.');
+ para(intro,'Replicants are back on Earth. Nexus-9s work beside humans, serve in uniform and appear in shop windows and apartment lobbies. The law has changed faster than the people living under it. The Empathy Movement still feeds public fear; the Replicant Rights Movement is demanding more than second-class status. Wallace calls this reintegration. On the street, it can look like a job lost, a door slammed, a threat scrawled on a wall or a neighbour who suddenly will not meet your eyes.');
+ para(intro,'The RDU is expanding, and the new LAPD Tower looks impressive from the outside. Inside, the old guard is being asked to work beside a new generation while every decision is watched for proof that the Reintegration Program is failing. One bad call can become a headline. One careless report can put a witness in danger.');
+ intro.append(el('span','data-label','DEPUTY CHIEF HOLDEN · DIRECTIVE'));
+ para(intro,'Holden sets the three folders squarely on the desk. He has the measured voice of a man who has spent too many years explaining decisions to people who were not there. His patience is thin, but his attention is exact. “I have been in this department long enough to know the first version of a story is usually the version somebody needs you to believe. Do not come back with a neat answer. Come back with one we can prove.”');
+ para(intro,human?'“You know what the old RDU instincts cost us. Some officers still see every Replicant as a threat; some citizens see every badge as a threat. You will be expected to show this new order can work. Do not mistake that expectation for trust. Do the job properly, and make the evidence speak.”':replicant?'“You will be watched more closely than your human colleagues. Wallace will hold you up as proof its designs can be trusted; critics will wait for one mistake to condemn the whole programme. Do not let either side turn you into a demonstration. Do the job, and make the evidence speak.”':'“Whatever your background, somebody will decide what your badge means before they hear what you have to say. Do not make the same mistake with the people in these files. Find out what happened before you decide who deserves the blame.”');
+ para(intro,'“These are three separate investigations. Do not force a connection because a name or a corporate mark appears twice. Follow what you can prove, protect the people who cannot protect themselves, and record what you cannot establish as clearly as what you can. If the evidence points to a Replicant, prove it. If it points to a human, do not look away. And if the truth makes this department uncomfortable, all the better that we found it first.”');
+ const acknowledge=el('button','outline-button case-chief-acknowledge','ACKNOWLEDGE & VIEW CASE FILES');
+ acknowledge.type='button';
+ acknowledge.addEventListener('click',()=>{state.chiefCaseIntroAcknowledged=true;save();render()});
+ intro.append(acknowledge);
+ host.append(intro);
+ return;
 }
 const list=el('div','case-list');
 const dossierProgress=state.mode==='solo'?campaignProgress():{stage:3,count:3,traces:[]};
