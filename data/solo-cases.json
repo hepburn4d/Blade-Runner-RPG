@@ -840,7 +840,71 @@
           "lapd-tower": "The Tower can be reached through the supplier ledger, or—on a stronger neighbour interview—through a municipal service-call reference. The reference identifies an archive access request, not the person who carried out the staging."
         }
       },
-      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING",
+      "resourceGuidance": [
+        {
+          "resourceId": "victim-autopsy",
+          "relevance": "recommended",
+          "question": "What physically happened to the clerk?",
+          "request": "Ask Coco and the RDU Crime Lab to examine the clerk and report medical findings relevant to the reported death.",
+          "expectedOutput": "A post-mortem report describing documented injuries and medical observations. It may test the apparent circumstances of death, but it should not name a killer.",
+          "contextScenes": [
+            "apartment"
+          ],
+          "afterClueIndices": []
+        },
+        {
+          "resourceId": "mainframe-nonclassified",
+          "relevance": "recommended",
+          "question": "What does the municipal service-call reference point to?",
+          "request": "Search non-classified LAPD records for the partial service-call reference, related archive requests and accessible history around the retired credential.",
+          "expectedOutput": "A targeted record extract showing matching call, location or account references. A credential identifies an account, not necessarily the person at the terminal.",
+          "contextScenes": [
+            "lapd-tower"
+          ],
+          "afterClueIndices": [
+            5
+          ]
+        },
+        {
+          "resourceId": "esper-wall",
+          "relevance": "situational",
+          "question": "Can imagery corroborate the apartment timeline?",
+          "request": "Search available street-level Esper footage around Venderton Gardens and review usable views of the building approach or replacement-panel delivery.",
+          "expectedOutput": "Any matching retained footage or enhanced stills, or a note that no usable coverage survives.",
+          "contextScenes": [
+            "apartment"
+          ],
+          "afterClueIndices": []
+        },
+        {
+          "resourceId": "wallace-records",
+          "relevance": "situational",
+          "question": "What corporate identity records are relevant to the neighbour or clerk?",
+          "request": "Once the identity question is properly supported, request the specific Wallace Replicant record needed to check a recorded corporate identifier.",
+          "expectedOutput": "An authorised Wallace record extract. It can confirm recorded details, not prove who was physically present or what they did.",
+          "contextScenes": [
+            "lapd-tower"
+          ],
+          "afterClueIndices": [
+            1
+          ]
+        },
+        {
+          "resourceId": "arrest-warrant",
+          "relevance": "later",
+          "question": "Is there an identifiable suspect and a defensible basis for arrest?",
+          "request": "Once the evidence identifies a suspect and supports the grounds, request arrest authority through the Deputy Chief.",
+          "expectedOutput": "A warrant decision and, if granted, a defined arrest authority. This is a legal step, not an investigative shortcut.",
+          "contextScenes": [
+            "records-transfer"
+          ],
+          "afterClueIndices": [
+            0,
+            3
+          ]
+        }
+      ]
     },
     {
       "id": "ghosts-machine",
@@ -1703,7 +1767,76 @@
           "nightclub": "This is the planned case resolution: isolate the duplicate-identity relay, preserve the local cache and decide what to do with the engineer's contact. It intentionally closes the investigation rather than opening another location."
         }
       },
-      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING",
+      "resourceGuidance": [
+        {
+          "resourceId": "mainframe-nonclassified",
+          "relevance": "recommended",
+          "question": "Which public or non-classified records match the engineer's access trail?",
+          "request": "Compare the engineer's public personnel record, badge-history references and the known service-terminal identifiers against non-classified Mainframe records.",
+          "expectedOutput": "A record extract that helps distinguish the engineer's identity from the credentials used in their name.",
+          "contextScenes": [
+            "wallace-hq"
+          ],
+          "afterClueIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "resourceId": "mainframe-classified",
+          "relevance": "recommended",
+          "question": "Who authorised the restricted access and what did the audit actually record?",
+          "request": "Request the specific classified audit or personnel records needed to examine the second active identity profile and its authorised access path.",
+          "expectedOutput": "An approval decision and, if granted, the requested classified audit extract. It may identify system access without identifying the human operator.",
+          "contextScenes": [
+            "workshop"
+          ],
+          "afterClueIndices": [
+            2
+          ]
+        },
+        {
+          "resourceId": "esper-wall",
+          "relevance": "situational",
+          "question": "Did the street-level network capture the suspected movements?",
+          "request": "Search retained Esper footage around the relevant Wallace, workshop or service-terminal approach during the known window.",
+          "expectedOutput": "Any usable camera angles or enhanced stills from available coverage; no footage is not proof that no one was present.",
+          "contextScenes": [
+            "nightclub"
+          ],
+          "afterClueIndices": [
+            1
+          ]
+        },
+        {
+          "resourceId": "wallace-records",
+          "relevance": "situational",
+          "question": "What does Wallace record about the engineer and the credentials attached to them?",
+          "request": "Request the relevant corporate Replicant or personnel record needed to verify the identity attached to the access profile.",
+          "expectedOutput": "An authorised record extract that can corroborate corporate identity details without equating a profile with its user.",
+          "contextScenes": [
+            "wallace-hq"
+          ],
+          "afterClueIndices": [
+            0,
+            2
+          ]
+        },
+        {
+          "resourceId": "drone-surveillance",
+          "relevance": "later",
+          "question": "Can RIT observe the external relay or a moving subject without alerting them?",
+          "request": "Ask RIT to observe the identified external terminal or route once its location and surveillance window are known.",
+          "expectedOutput": "A surveillance report describing what the drone could actually observe, including gaps or loss of contact.",
+          "contextScenes": [
+            "nightclub"
+          ],
+          "afterClueIndices": [
+            2
+          ]
+        }
+      ]
     },
     {
       "id": "price-of-freedom",
@@ -2581,7 +2714,74 @@
           "warehouse": "This is the case's final rescue or interception decision. The manifest and payment trail remain valid evidence if the transport escapes; the action resolves the immediate objective rather than opening another location."
         }
       },
-      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING",
+      "resourceGuidance": [
+        {
+          "resourceId": "apb",
+          "relevance": "recommended",
+          "question": "Has the missing Replicant been reported or seen elsewhere?",
+          "request": "Ask Dispatch to circulate the missing person's identifying details and check for relevant reports or sightings without treating the owner's property claim as proof of theft.",
+          "expectedOutput": "A dispatch response with any matching reports or sightings, or confirmation that no useful report is currently recorded.",
+          "contextScenes": [
+            "apartment"
+          ],
+          "afterClueIndices": []
+        },
+        {
+          "resourceId": "mainframe-nonclassified",
+          "relevance": "situational",
+          "question": "What public records connect the owner, broker and transport route?",
+          "request": "Search non-classified records for relevant business, vehicle, registered-location or case references found in the payment and manifest.",
+          "expectedOutput": "A targeted record extract that helps corroborate names, addresses or registered entities; it cannot establish consent or current location by itself.",
+          "contextScenes": [
+            "warehouse"
+          ],
+          "afterClueIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "resourceId": "interrogation-room",
+          "relevance": "situational",
+          "question": "Can a witness or intermediary be questioned in a secure setting?",
+          "request": "Secure a Criminal Investigations room for a controlled interview once the intermediary is willing or a person is lawfully in custody.",
+          "expectedOutput": "A secure interview facility. The statement itself must still be obtained and assessed separately.",
+          "contextScenes": [
+            "bar"
+          ],
+          "afterClueIndices": [
+            3
+          ]
+        },
+        {
+          "resourceId": "animoid-support",
+          "relevance": "later",
+          "question": "Would specialist Animoid assistance help with the identified field task?",
+          "request": "Describe the specific operational need to Special Ops & Security and request appropriate Animoid support if the case develops a suitable task.",
+          "expectedOutput": "A response on whether specialist support can be assigned and what assistance is available; do not assume a particular tracking capability.",
+          "contextScenes": [
+            "warehouse"
+          ],
+          "afterClueIndices": [
+            2
+          ]
+        },
+        {
+          "resourceId": "wiretap-search-warrant",
+          "relevance": "later",
+          "question": "Is there a specific communication or location that warrants lawful surveillance or search?",
+          "request": "Once the broker's communications or a relevant premises are identified, request the appropriate wiretap or search-and-seizure authority.",
+          "expectedOutput": "A decision and, if granted, the authorised scope. It does not guarantee that the target communicates or that evidence will be found.",
+          "contextScenes": [
+            "bar"
+          ],
+          "afterClueIndices": [
+            1,
+            3
+          ]
+        }
+      ]
     },
     {
       "id": "dead-air",
@@ -3376,7 +3576,75 @@
           "power-plant": "This is the intended resolution scene. The control bay is reached from either the component analysis or the altered maintenance record; the confrontation concludes the case."
         }
       },
-      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING",
+      "resourceGuidance": [
+        {
+          "resourceId": "mainframe-nonclassified",
+          "relevance": "recommended",
+          "question": "What did the official maintenance and service records say before the outage?",
+          "request": "Search non-classified Mainframe records for the contractor, plant, maintenance warnings and work-order references connected to the failure.",
+          "expectedOutput": "A record extract showing matching work orders, service references or registered entities that can be compared with the altered ledger.",
+          "contextScenes": [
+            "office"
+          ],
+          "afterClueIndices": [
+            1
+          ]
+        },
+        {
+          "resourceId": "esper-wall",
+          "relevance": "situational",
+          "question": "Can the network corroborate movements around the plant or maintenance office?",
+          "request": "Search available street-level footage around the relevant access points during the period before the failure.",
+          "expectedOutput": "Any retained footage or enhanced stills showing observable movement; coverage and retention may leave gaps.",
+          "contextScenes": [
+            "factory"
+          ],
+          "afterClueIndices": [
+            0
+          ]
+        },
+        {
+          "resourceId": "victim-autopsy",
+          "relevance": "situational",
+          "question": "What did the medical examination establish about the deceased workers?",
+          "request": "Request a post-mortem examination for a specific victim where the cause or nature of injury is material to the investigation.",
+          "expectedOutput": "A Crime Lab report of medical findings for the named victim. It can document injuries, not establish who caused the incident.",
+          "contextScenes": [
+            "power-plant"
+          ],
+          "afterClueIndices": [
+            0
+          ]
+        },
+        {
+          "resourceId": "drone-surveillance",
+          "relevance": "situational",
+          "question": "Can RIT safely observe the unstable plant or access routes?",
+          "request": "Request an aerial observation of the plant perimeter, service road or relevant external equipment where a live view would answer a defined question.",
+          "expectedOutput": "A report of the visible conditions and movements during the tasked observation; it may not reveal concealed internal faults.",
+          "contextScenes": [
+            "power-plant"
+          ],
+          "afterClueIndices": [
+            1
+          ]
+        },
+        {
+          "resourceId": "wiretap-search-warrant",
+          "relevance": "later",
+          "question": "Is there a named communications channel or premises linked to the suppression of the warning?",
+          "request": "Once a specific target and evidential basis are established, request lawful wiretap or search-and-seizure authority.",
+          "expectedOutput": "A decision and any authorised scope. This is an escalation, not a way to discover an unknown suspect.",
+          "contextScenes": [
+            "office"
+          ],
+          "afterClueIndices": [
+            1,
+            2
+          ]
+        }
+      ]
     },
     {
       "id": "perfect-replacement",
@@ -4575,7 +4843,76 @@
           "executive-residence-annex": "This is the case's final confrontation. The full set of routine, treatment and transfer evidence is deliberately required before the private auction is challenged."
         }
       },
-      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING",
+      "resourceGuidance": [
+        {
+          "resourceId": "mainframe-nonclassified",
+          "relevance": "recommended",
+          "question": "What public records corroborate the executive's timeline and corporate entities?",
+          "request": "Search non-classified records for public company, address, case and registration references that can be checked against the family's account.",
+          "expectedOutput": "A record extract with matching public or non-classified references; it does not establish identity replacement.",
+          "contextScenes": [
+            "mansion"
+          ],
+          "afterClueIndices": [
+            0
+          ]
+        },
+        {
+          "resourceId": "mainframe-classified",
+          "relevance": "situational",
+          "question": "What restricted access or approval records relate to the asset transfer?",
+          "request": "Request the specific classified personnel or case records needed to trace the dormant approval credential and the asset-transfer authorisation.",
+          "expectedOutput": "An access decision and, if approved, the restricted audit or personnel extract. Treat account attribution separately from physical presence.",
+          "contextScenes": [
+            "courthouse"
+          ],
+          "afterClueIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "resourceId": "wallace-records",
+          "relevance": "situational",
+          "question": "Is there a specific Wallace Replicant record that needs verification?",
+          "request": "Only if independent evidence raises a legitimate registration question, request the relevant Wallace Replicant record. Do not infer Replicant status from changed behaviour.",
+          "expectedOutput": "An authorised corporate record extract that confirms recorded registration details, if any; it cannot settle the medical or financial questions.",
+          "contextScenes": [
+            "office"
+          ],
+          "afterClueIndices": [
+            1
+          ]
+        },
+        {
+          "resourceId": "esper-wall",
+          "relevance": "situational",
+          "question": "Can imagery corroborate who accessed the office or transfer records?",
+          "request": "Search available Esper footage for the relevant street-level approach or public access point during a known window.",
+          "expectedOutput": "Any usable retained footage or enhanced stills, or an explanation that no suitable camera record exists.",
+          "contextScenes": [
+            "office"
+          ],
+          "afterClueIndices": [
+            2
+          ]
+        },
+        {
+          "resourceId": "arrest-warrant",
+          "relevance": "later",
+          "question": "Is there sufficient evidence to seek authority against the adviser?",
+          "request": "After the asset-transfer record and authority trail are corroborated, request an arrest warrant through the Deputy Chief if the evidence supports it.",
+          "expectedOutput": "A warrant decision and, if granted, the stated arrest authority. A family allegation alone is not enough.",
+          "contextScenes": [
+            "courthouse"
+          ],
+          "afterClueIndices": [
+            2,
+            3
+          ]
+        }
+      ]
     },
     {
       "id": "last-edition",
@@ -5436,7 +5773,62 @@
           "courthouse": "This is the final location for the case. The court record establishes the genuine procurement offence; the journalist encounter resolves the false wider allegation and protects the source."
         }
       },
-      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING",
+      "resourceGuidance": [
+        {
+          "resourceId": "apb",
+          "relevance": "situational",
+          "question": "Has the missing journalist or a named source been reported or seen?",
+          "request": "Ask Dispatch to circulate the relevant missing-person details only if the journalist or source is genuinely missing and there is a proper basis to do so.",
+          "expectedOutput": "A dispatch response listing any relevant recorded reports or sightings. This does not locate someone who has avoided official channels.",
+          "contextScenes": [
+            "independent-sentinel"
+          ],
+          "afterClueIndices": [
+            3
+          ]
+        },
+        {
+          "resourceId": "mainframe-nonclassified",
+          "relevance": "recommended",
+          "question": "What public records corroborate the meeting, procurement and publication timeline?",
+          "request": "Search non-classified Mainframe records for the procurement entity, meeting venue, filing references and other identifiers already found in the case.",
+          "expectedOutput": "A targeted search extract that can corroborate official dates, entities or case references.",
+          "contextScenes": [
+            "courthouse"
+          ],
+          "afterClueIndices": [
+            2
+          ]
+        },
+        {
+          "resourceId": "esper-wall",
+          "relevance": "situational",
+          "question": "Can the public-space footage help verify who attended or delivered the material?",
+          "request": "Search retained street-level Esper footage around the Sentinel print-room approach or the meeting location during the known window.",
+          "expectedOutput": "Any usable images or enhanced stills. It may not cover private rooms or corporate-controlled premises.",
+          "contextScenes": [
+            "independent-sentinel"
+          ],
+          "afterClueIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "resourceId": "departmental-help",
+          "relevance": "later",
+          "question": "Would another department or agency hold a relevant specialist record?",
+          "request": "Ask the Deputy Chief for a named specialist or outside-agency contribution tied to the procurement or publication question.",
+          "expectedOutput": "A decision on the request and the specialist help actually made available; a broad request may yield little.",
+          "contextScenes": [
+            "courthouse"
+          ],
+          "afterClueIndices": [
+            2
+          ]
+        }
+      ]
     },
     {
       "id": "beautiful-little-lies",
@@ -6397,7 +6789,63 @@
           "nightclub-service-area": "This is the case's resolution scene: reach the concealed room, protect the guest and preserve the cache. The two actions are alternative final approaches, not missing clue links."
         }
       },
-      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING",
+      "resourceGuidance": [
+        {
+          "resourceId": "mainframe-nonclassified",
+          "relevance": "recommended",
+          "question": "Which public records connect the guest, service business and copied token?",
+          "request": "Search non-classified Mainframe records for relevant business registrations, public case references and the service-token issuer already identified.",
+          "expectedOutput": "A targeted record extract that can corroborate the issuer or business history; it does not reveal private memory content.",
+          "contextScenes": [
+            "workshop"
+          ],
+          "afterClueIndices": [
+            1
+          ]
+        },
+        {
+          "resourceId": "esper-wall",
+          "relevance": "situational",
+          "question": "Can street-level footage corroborate a guest's arrival or departure?",
+          "request": "Search retained Esper footage around the nightclub's public entrances and nearby streets during the known window.",
+          "expectedOutput": "Any usable external camera angles or enhanced stills. Private rooms and corporate-controlled areas may not be covered.",
+          "contextScenes": [
+            "nightclub"
+          ],
+          "afterClueIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "resourceId": "drone-surveillance",
+          "relevance": "situational",
+          "question": "Can RIT observe the service entrance or an identified exit route?",
+          "request": "Request a defined observation of the service-area exterior or a route once the location and time window are known.",
+          "expectedOutput": "A surveillance report of what was visible during the operation, including any lost contact or blind spots.",
+          "contextScenes": [
+            "nightclub-service-area"
+          ],
+          "afterClueIndices": [
+            3
+          ]
+        },
+        {
+          "resourceId": "wiretap-search-warrant",
+          "relevance": "later",
+          "question": "Is there a named terminal, communications channel or premises to secure lawfully?",
+          "request": "After the communications terminal and responsible operator are identified, request the relevant search-and-seizure or wiretap authority.",
+          "expectedOutput": "A legal decision and, if granted, a defined scope for access or monitoring. It does not guarantee a recoverable record.",
+          "contextScenes": [
+            "nightclub-service-area"
+          ],
+          "afterClueIndices": [
+            1,
+            2
+          ]
+        }
+      ]
     },
     {
       "id": "below-waterline",
@@ -8150,7 +8598,77 @@
           "sea-wall-floodgate-return": "This is the planned rescue and case-resolution scene. It intentionally follows the worker's response pulse from the pressure chamber rather than offering another independent entry route."
         }
       },
-      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING",
+      "resourceGuidance": [
+        {
+          "resourceId": "apb",
+          "relevance": "recommended",
+          "question": "Has a missing worker or witness been reported elsewhere?",
+          "request": "Ask Dispatch to circulate the details of a named missing worker or person at risk and check for relevant calls or sightings.",
+          "expectedOutput": "Any matching recorded reports or sightings, or confirmation that no useful report exists yet.",
+          "contextScenes": [
+            "sea-wall"
+          ],
+          "afterClueIndices": [
+            3
+          ]
+        },
+        {
+          "resourceId": "mainframe-nonclassified",
+          "relevance": "recommended",
+          "question": "What do official contractor, permit and maintenance records show?",
+          "request": "Search public and non-classified Mainframe records for the contractor, shift references, work orders and registered service entities connected to the Sea Wall.",
+          "expectedOutput": "A record extract that can be compared against the revised shift sheet and delivery records.",
+          "contextScenes": [
+            "office"
+          ],
+          "afterClueIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "resourceId": "drone-surveillance",
+          "relevance": "situational",
+          "question": "Can RIT observe the exposed worksite, barge or transfer route?",
+          "request": "Request surveillance of a defined external section of the Sea Wall or transfer route while the conditions are safe enough to observe.",
+          "expectedOutput": "Aerial observations, imagery or a movement report for the tasked window. It cannot see through submerged structures.",
+          "contextScenes": [
+            "sea-wall"
+          ],
+          "afterClueIndices": [
+            0,
+            3
+          ]
+        },
+        {
+          "resourceId": "backup",
+          "relevance": "urgent",
+          "question": "Is a crime in progress or immediate danger requiring officers now?",
+          "request": "Call Dispatch for immediate backup only when there is an active incident, threatened person or urgent need to suppress a crime.",
+          "expectedOutput": "An immediate dispatch response and available officers. This is not a routine way to progress a lead.",
+          "contextScenes": [
+            "maintenance-barge"
+          ],
+          "afterClueIndices": [
+            3
+          ]
+        },
+        {
+          "resourceId": "specops-assault-team",
+          "relevance": "later",
+          "question": "Does the final intervention require a specialist tactical team?",
+          "request": "Once the threat and location are established, request a Special Ops assault team for a defined high-risk intervention.",
+          "expectedOutput": "A deployment decision and the operational team made available, if approved. The request escalates the situation and uses significant resources.",
+          "contextScenes": [
+            "sea-wall-floodgate-return"
+          ],
+          "afterClueIndices": [
+            8,
+            11
+          ]
+        }
+      ]
     },
     {
       "id": "memory-of-someone-else",
@@ -9365,7 +9883,62 @@
           "safehouse": "This is the protected-witness resolution scene. The corrected recollection records the witness's account; the final action secures the witness and resolves the confession without treating implanted material as lived memory."
         }
       },
-      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING",
+      "resourceGuidance": [
+        {
+          "resourceId": "mainframe-nonclassified",
+          "relevance": "recommended",
+          "question": "What recorded appointment, clinic or case references can be corroborated?",
+          "request": "Search non-classified Mainframe records for the clinic appointment, registered location and related case references already identified.",
+          "expectedOutput": "A record extract with matching appointment or entity references. It should corroborate dates and records, not validate the memory itself.",
+          "contextScenes": [
+            "clinic"
+          ],
+          "afterClueIndices": [
+            2
+          ]
+        },
+        {
+          "resourceId": "wallace-records",
+          "relevance": "situational",
+          "question": "Is there a relevant Wallace Replicant registration or service record?",
+          "request": "If the subject's recorded status is material, request the specific Wallace record that could clarify registration or corporate handling.",
+          "expectedOutput": "An authorised record extract; it cannot prove that an implanted recollection is genuine.",
+          "contextScenes": [
+            "clinic"
+          ],
+          "afterClueIndices": [
+            1,
+            2
+          ]
+        },
+        {
+          "resourceId": "esper-wall",
+          "relevance": "situational",
+          "question": "Can imagery establish who attended the clinic or moved the evidence?",
+          "request": "Search available street-level footage around the clinic approach or the route to the safehouse during the relevant period.",
+          "expectedOutput": "Any retained external imagery or enhanced stills, with the network's coverage and retention limits clearly noted.",
+          "contextScenes": [
+            "clinic"
+          ],
+          "afterClueIndices": [
+            2
+          ]
+        },
+        {
+          "resourceId": "victim-autopsy",
+          "relevance": "situational",
+          "question": "Does a post-mortem report clarify the physical mismatch?",
+          "request": "Request a Crime Lab post-mortem only for the identified deceased victim whose physical findings are relevant to the mismatch.",
+          "expectedOutput": "A medical examiner's report of observed injuries and forensic findings; it cannot validate or disprove an entire memory on its own.",
+          "contextScenes": [
+            "forensic-lab"
+          ],
+          "afterClueIndices": [
+            0
+          ]
+        }
+      ]
     },
     {
       "id": "internal-affairs",
@@ -11501,7 +12074,78 @@
           "lapd-tower-archive-return": "This is the final resolution scene for the case. The three actions are alternative ways to access the archive, recover the source record and conclude the internal review; they intentionally do not unlock another location."
         }
       },
-      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING",
+      "resourceGuidance": [
+        {
+          "resourceId": "mainframe-classified",
+          "relevance": "recommended",
+          "question": "Who created or authorised the false order and what did the source audit record?",
+          "request": "Request the specific classified LAPD order history, credential audit and access records needed to compare the original and amended files.",
+          "expectedOutput": "A decision on access and, if approved, a restricted audit extract with its source and access history.",
+          "contextScenes": [
+            "lapd-tower"
+          ],
+          "afterClueIndices": [
+            0
+          ]
+        },
+        {
+          "resourceId": "interrogation-room",
+          "relevance": "situational",
+          "question": "Can the protected witness be interviewed in a secure facility?",
+          "request": "Reserve the Criminal Investigations interview room for a controlled interview that protects the witness's identity and safety.",
+          "expectedOutput": "A secure interview facility. The investigators must obtain and assess the statement themselves.",
+          "contextScenes": [
+            "secure-interview-room"
+          ],
+          "afterClueIndices": [
+            2
+          ]
+        },
+        {
+          "resourceId": "formal-complaint",
+          "relevance": "recommended",
+          "question": "Should the evidence be placed into a formal misconduct process?",
+          "request": "File a formal complaint about the fellow officer or administrator only when the case has a specific allegation and supporting material.",
+          "expectedOutput": "A registered complaint and the next administrative review step. Filing it does not prove the allegation.",
+          "contextScenes": [
+            "internal-review-suite"
+          ],
+          "afterClueIndices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "resourceId": "departmental-help",
+          "relevance": "situational",
+          "question": "Can another department or agency provide independent oversight or specialist help?",
+          "request": "Request a named specialist or outside-agency contribution if the internal chain of command may be implicated.",
+          "expectedOutput": "A decision on the requested assistance and the person or agency assigned, if approved.",
+          "contextScenes": [
+            "commissioner-s-office"
+          ],
+          "afterClueIndices": [
+            0,
+            2
+          ]
+        },
+        {
+          "resourceId": "arrest-warrant",
+          "relevance": "later",
+          "question": "Is there evidence and lawful grounds to seek arrest authority?",
+          "request": "Only after the author, source record and alleged offence are sufficiently supported, request arrest authority through the Deputy Chief.",
+          "expectedOutput": "A warrant decision and, if granted, the defined authority. A false order alone does not establish who filed it.",
+          "contextScenes": [
+            "lapd-tower-archive-return"
+          ],
+          "afterClueIndices": [
+            0,
+            2
+          ]
+        }
+      ]
     },
     {
       "id": "the-last-light",
@@ -12626,7 +13270,78 @@
           "sea-wall": "This is the campaign finale and the final transfer site. Its single full-evidence route is intentional; the preceding workshop and warehouse stages provide the alternative approaches."
         }
       },
-      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING",
+      "resourceGuidance": [
+        {
+          "resourceId": "mainframe-classified",
+          "relevance": "recommended",
+          "question": "Which restricted archives share the same identity signature?",
+          "request": "Request access to the exact classified archive and personnel audit records that can compare the common identity signature across the earlier files.",
+          "expectedOutput": "A restricted record extract that confirms or disproves the common system pattern; it does not prove the same person directed every case.",
+          "contextScenes": [
+            "lapd-tower"
+          ],
+          "afterClueIndices": [
+            0
+          ]
+        },
+        {
+          "resourceId": "esper-wall",
+          "relevance": "recommended",
+          "question": "Can the Esper Network help trace the final transfer route?",
+          "request": "Search relevant retained footage around the Independent Sentinel transmission route, warehouse or Sea Wall approaches within a precise time window.",
+          "expectedOutput": "Usable street-level footage or enhanced stills, where coverage exists and recordings have not been overwritten.",
+          "contextScenes": [
+            "sea-wall"
+          ],
+          "afterClueIndices": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "resourceId": "wallace-records",
+          "relevance": "situational",
+          "question": "What authorised corporate record clarifies the identity behind the access key?",
+          "request": "Request only the Wallace Replicant record needed to verify the specific corporate identifier or person named by the access-key evidence.",
+          "expectedOutput": "An authorised corporate record extract. It can corroborate recorded identity details, not establish who operated the live system.",
+          "contextScenes": [
+            "workshop"
+          ],
+          "afterClueIndices": [
+            2
+          ]
+        },
+        {
+          "resourceId": "wiretap-search-warrant",
+          "relevance": "later",
+          "question": "Is there a defined emitter, communications channel or location that warrants lawful access?",
+          "request": "Once the emitter and responsible channel are identified, request the appropriate wiretap or search-and-seizure warrant.",
+          "expectedOutput": "A decision and, if granted, a limited legal scope for the specified operation.",
+          "contextScenes": [
+            "sea-wall"
+          ],
+          "afterClueIndices": [
+            2,
+            4
+          ]
+        },
+        {
+          "resourceId": "specops-assault-team",
+          "relevance": "later",
+          "question": "Does the final transfer require a specialist tactical intervention?",
+          "request": "If the live transfer site is defended or people are in immediate danger, request a Special Ops assault team for a defined objective.",
+          "expectedOutput": "A deployment decision and the operational team made available, if approved. This is a significant escalation, not a required story beat.",
+          "contextScenes": [
+            "sea-wall"
+          ],
+          "afterClueIndices": [
+            3,
+            4
+          ]
+        }
+      ]
     },
     {
       "id": "familiar-signature",
@@ -13324,7 +14039,62 @@
           "property-office-final": "This is the final confrontation with Kessler's runner. The earlier apartment, property-office and bar evidence deliberately converge here."
         }
       },
-      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING",
+      "resourceGuidance": [
+        {
+          "resourceId": "mainframe-nonclassified",
+          "relevance": "recommended",
+          "question": "Who issued the building-services token and what do the official records say about the tenant's account?",
+          "request": "Search non-classified Mainframe records for the contractor token issuer, public property records and any registered case reference associated with the tenant.",
+          "expectedOutput": "A targeted extract that can verify the contractor or public record trail; a reused token alone does not identify a common conspirator.",
+          "contextScenes": [
+            "property-office"
+          ],
+          "afterClueIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "resourceId": "esper-wall",
+          "relevance": "situational",
+          "question": "Can street-level footage verify the tenant's movements or the vehicle-change route?",
+          "request": "Search retained footage around the apartment entrance, Bibi's Bar or the garage during the specific period supported by the witness account.",
+          "expectedOutput": "Any relevant external imagery or enhanced stills; private rooms and poorly covered streets may provide no useful footage.",
+          "contextScenes": [
+            "property-office-final"
+          ],
+          "afterClueIndices": [
+            2
+          ]
+        },
+        {
+          "resourceId": "apb",
+          "relevance": "situational",
+          "question": "Is the tenant genuinely missing and is an official sighting report useful?",
+          "request": "If the tenant's whereabouts remain unknown and an official circulation is appropriate, ask Dispatch to check or circulate the identifying details.",
+          "expectedOutput": "A dispatch response with recorded sightings or other reports; silence is not proof of a wider conspiracy.",
+          "contextScenes": [
+            "apartment"
+          ],
+          "afterClueIndices": [
+            0
+          ]
+        },
+        {
+          "resourceId": "drone-surveillance",
+          "relevance": "later",
+          "question": "Can RIT observe the vehicle-change garage or follow a defined runner route?",
+          "request": "Request aerial observation of the identified garage or route once the operation and time window are known.",
+          "expectedOutput": "A report of the movement the drone can actually observe, including interruptions and blind spots.",
+          "contextScenes": [
+            "property-office-final"
+          ],
+          "afterClueIndices": [
+            2
+          ]
+        }
+      ]
     }
   ],
   "generator": {
@@ -13641,7 +14411,7 @@
     },
     "playerFacingGuidance": "Treat the files as separate investigations until a specific piece of evidence links them. Recurring names, suppliers and ordinary access tokens are not proof of a shared operator. When a new location opens, its file states which evidence led there and what the investigators can establish next."
   },
-  "contentRevision": "0.5.419",
+  "contentRevision": "0.5.420",
   "mapIntegration": {
     "schemaVersion": "1.0",
     "coordinateSystem": "Normalized source-map coordinates (0–1); x increases rightward and y increases downward.",
@@ -13650,7 +14420,7 @@
     "markerIntent": "Case locations use the amber/orange case overlay; standard city locations remain in the existing city-map layer.",
     "precisionRule": "named-site points reuse mapped named places; area and parent-building points are approximate anchors, not invented building-level coordinates."
   },
-  "resourceCatalogueVersion": "1.0.0",
+  "resourceCatalogueVersion": "1.1.0",
   "graphSchema": {
     "version": 1,
     "description": "Investigation relationships are derived from the existing scene actions and clue references. This schema records annotations without duplicating story text.",
@@ -13677,5 +14447,11 @@
     "date": "2027-01-02",
     "scope": "All 12 Solo Case Files: briefings, countdowns, conclusions, scene atmosphere, action prompts/results, resolution choices and campaign truth. Existing clue indices, action IDs, approaches, unlocks, rewards, set-piece triggers and mechanics remain unchanged.",
     "canon": "Quell is a Nexus-9 Replicant and Wallace Corporation Vice President of Public Relations, Core Rulebook p.141. The continuity archive and Quell's role in it are original campaign material; DiJi systems are separate tools and projections."
+  },
+  "supportReview": {
+    "version": "1.0",
+    "date": "2027-01-02",
+    "scope": "All 12 Solo case files have case-specific guidance for every listed support option, including the investigative question, requested action, expected output, contextual scene and any evidence gate. These are player-facing suggestions, not mandatory steps or automatic clue unlocks.",
+    "rules": "Core Rulebook resource requests remain governed by pp.162–163. Service deliverables describe likely output; they do not guarantee findings. Official resource results are recorded separately from recovered clue indices."
   }
 }
