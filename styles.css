@@ -11417,7 +11417,7 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 }
 
 
-/* BUILD 0.5.622 — taller portrait network canvas and compact mobile evidence cards. */
+/* BUILD 0.5.623 — taller portrait network canvas and compact mobile evidence cards. */
 .case-detail-overlay-solo .case-network-viewport{
   height:66vh!important;
   min-height:390px!important;
