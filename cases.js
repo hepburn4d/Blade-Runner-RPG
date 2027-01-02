@@ -1,4 +1,4 @@
-/* BUILD 0.5.644 — floating Solo location lead badges and dashboard-only city map access. */
+/* BUILD 0.5.645 — show open-lead badges only on location-name tabs. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 let activeFolderRailUpdate=null;
@@ -803,11 +803,6 @@ function renderSoloFolder(p,c,pr,scenes,unlocked){
   const active=pr.activeFolderTab===tab.id,button=el('button','case-folder-tab case-folder-tab-'+tab.colour+(active?' is-active':''));
   button.type='button';button.setAttribute('role','tab');button.setAttribute('aria-selected',String(active));button.setAttribute('aria-controls','case-folder-sheet');
   button.append(el('span','case-folder-tab-label',tab.label));
-  if(tab.id==='locations'){
-   const currentScene=(c.scenes||[]).find(item=>item.id===pr.activeScene)||(c.scenes||[])[0];
-   const openCount=(currentScene?.actions||[]).filter(action=>!pr.sceneResults?.[action.id]).length;
-   if(openCount){const count=el('span','case-folder-tab-count',String(openCount));count.setAttribute('aria-label',openCount+' open leads at current location');button.append(count)}
-  }
   button.addEventListener('click',()=>{
    pr.activeFolderTab=tab.id;pr.activePanel='location';state.progress[c.id]=pr;save();render();
    requestAnimationFrame(()=>{
