@@ -11660,3 +11660,7 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
  .case-location-outcomes{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.case-location-action-button{transition:none}}
+
+/* BUILD 0.5.629 — subtle numeric lead markers in Solo Case navigation. */
+.case-location-tab-count,.case-folder-tab-count{display:inline-flex;min-width:17px;height:17px;align-items:center;justify-content:center;margin-left:5px;padding:0 4px;border:1px solid rgba(135,233,243,.35);border-radius:2px;color:#87e9f3;font:600 9px/1 'Barlow',Arial,sans-serif;vertical-align:middle}
+.case-folder-tab-count{height:15px;min-width:15px;margin-left:4px}
