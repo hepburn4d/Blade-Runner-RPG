@@ -11491,3 +11491,7 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 .case-detail-overlay-solo .case-network-node:active{cursor:grabbing}
 .case-detail-overlay-solo .case-network-edges{pointer-events:none}
 @media(hover:hover) and (pointer:fine){.case-detail-overlay-solo .case-network-viewport{cursor:default}.case-detail-overlay-solo .case-network-node{cursor:grab}}
+
+
+/* BUILD 0.5.639 — Connections is gesture-only; remove the toolbar and zoom controls. */
+.case-detail-overlay-solo .case-network-toolbar{display:none!important}
