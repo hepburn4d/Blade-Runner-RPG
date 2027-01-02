@@ -1,10 +1,14 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "Blade Runner RPG Core Rulebook, printed page 163; remote Mainframe and KIA procedures, page 216.",
   "notes": [
     "Turnaround is the official minimum stated in the resource table. A Day is represented as four Shifts for countdown tracking.",
     "Variable Promotion Point costs are entered by the Game Runner or player at the point of request; minimums follow the printed table.",
-    "A listed skill is the requested procedure, not a fixed difficulty. The Game Runner sets difficulty and opposition."
+    "A listed skill is the requested procedure, not a fixed difficulty. The Game Runner sets difficulty and opposition.",
+    "Player-facing output and limitation descriptions explain the type of deliverable without guaranteeing a finding or creating new mechanics.",
+    "Promotion Points are spent when the request is made and remain spent if a required check fails. Spending twice the required amount grants Advantage. Chinyen may substitute for Promotion Points under the Core Rulebook procedure; a failed CONNECTIONS check using Chinyen results in a reprimand.",
+    "Player-facing output and limitation descriptions explain the type of deliverable without guaranteeing a finding or creating new mechanics.",
+    "Promotion Points are spent when the request is made and remain spent if a required check fails. Spending twice the required amount grants Advantage. Chinyen may substitute for Promotion Points under the Core Rulebook procedure; a failed CONNECTIONS check using Chinyen results in a reprimand."
   ],
   "resources": [
     {
@@ -19,7 +23,11 @@
       "skills": [],
       "description": "Request an All Points Bulletin for a fugitive or missing person.",
       "casework": "Dispatch circulates the identifying information through the appropriate channels.",
-      "mapAnchor": null
+      "mapAnchor": null,
+      "categoryLabel": "Dispatch & response",
+      "outputLabel": "DISPATCH RESPONSE",
+      "deliverable": "Dispatch circulates the identifying details through the appropriate channels. The response may include a verified sighting, a relevant lead or confirmation that no useful report has been received.",
+      "limitation": "An APB is not a live location tracker. No sighting does not prove the person has left the area."
     },
     {
       "id": "backup",
@@ -33,7 +41,11 @@
       "skills": [],
       "description": "Request immediate backup to suppress a crime in progress.",
       "casework": "Emergency support is coordinated by Dispatch.",
-      "mapAnchor": null
+      "mapAnchor": null,
+      "categoryLabel": "Dispatch & response",
+      "outputLabel": "RESPONSE STATUS",
+      "deliverable": "An immediate dispatch response and the arrival of available officers to help suppress a crime in progress.",
+      "limitation": "Backup is an operational response, not an investigative report. Availability and arrival should reflect the scene."
     },
     {
       "id": "interrogation-room",
@@ -47,7 +59,11 @@
       "skills": [],
       "description": "Secure an interrogation room through Criminal Investigations.",
       "casework": "The resource table lists instant access with no Promotion Point cost or skill requirement.",
-      "mapAnchor": "sector-5-lapd-headquarters"
+      "mapAnchor": "sector-5-lapd-headquarters",
+      "categoryLabel": "Facilities & custody",
+      "outputLabel": "SECURE INTERVIEW FACILITY",
+      "deliverable": "A secure Criminal Investigations interview room for a controlled interview or formal questioning.",
+      "limitation": "The room provides a facility, not a witness statement or a successful interrogation."
     },
     {
       "id": "arrest-warrant",
@@ -63,7 +79,11 @@
       ],
       "description": "Request an arrest warrant through the Deputy Chief.",
       "casework": "Requires a CONNECTIONS check and one Promotion Point.",
-      "mapAnchor": "sector-5-lapd-headquarters"
+      "mapAnchor": "sector-5-lapd-headquarters",
+      "categoryLabel": "Legal authority",
+      "outputLabel": "ARREST AUTHORITY",
+      "deliverable": "A formal warrant decision and, if granted, the authority to make the specified arrest.",
+      "limitation": "A warrant does not establish guilt. The investigators still need evidence and must act within its scope."
     },
     {
       "id": "retirement-order",
@@ -79,7 +99,11 @@
       ],
       "description": "Request a formal Replicant retirement order through the Deputy Chief.",
       "casework": "Requires a CONNECTIONS check, two Promotion Points and one Shift.",
-      "mapAnchor": "sector-5-lapd-headquarters"
+      "mapAnchor": "sector-5-lapd-headquarters",
+      "categoryLabel": "Legal authority",
+      "outputLabel": "RETIREMENT ORDER",
+      "deliverable": "A formal Replicant retirement order issued through the Deputy Chief when approved.",
+      "limitation": "This is a consequential legal/administrative action, not a substitute for establishing identity or the facts of a case."
     },
     {
       "id": "mainframe-nonclassified",
@@ -118,7 +142,11 @@
           "advantage": true,
           "benefit": "Spend a Shift at the Mainframe. Applicable TECH rolls receive Advantage."
         }
-      ]
+      ],
+      "categoryLabel": "Records & intelligence",
+      "outputLabel": "RECORD SEARCH EXTRACT",
+      "deliverable": "A targeted extract of matching public and non-classified personnel, entity, location or case records, including relevant indexed references and available cross-links.",
+      "limitation": "A record can show what an account or file contains; it does not by itself prove who physically used a terminal."
     },
     {
       "id": "mainframe-classified",
@@ -135,7 +163,11 @@
       ],
       "description": "Request access to classified case or personnel data. The Game Runner sets the cost above the one-point minimum when appropriate.",
       "casework": "Requests are logged through official channels. A Shift and a CONNECTIONS check are required.",
-      "mapAnchor": "sector-5-lapd-headquarters-mainframe"
+      "mapAnchor": "sector-5-lapd-headquarters-mainframe",
+      "categoryLabel": "Records & intelligence",
+      "outputLabel": "CLASSIFIED RECORD ACCESS",
+      "deliverable": "A decision on access to the specified classified LAPD case or personnel files and, if approved, the relevant authorised record extract.",
+      "limitation": "The request is recorded through official channels. Access may be restricted, redacted or refused; a credential trail is not proof of the person behind it."
     },
     {
       "id": "esper-wall",
@@ -152,7 +184,11 @@
       ],
       "description": "Request analysis through the RDU Esper Wall and its linked Esper Network.",
       "casework": "The characters cannot access the Esper Wall remotely. The request requires a Shift, one Promotion Point, CONNECTIONS and TECH.",
-      "mapAnchor": "sector-5-lapd-headquarters-mainframe"
+      "mapAnchor": "sector-5-lapd-headquarters-mainframe",
+      "categoryLabel": "Forensics & surveillance",
+      "outputLabel": "ESPER ANALYSIS",
+      "deliverable": "An Esper analysis of supplied imagery or a search of relevant Esper Network footage, potentially returning enhanced stills, alternate viewpoints or a usable surveillance lead.",
+      "limitation": "The network is not omniscient: coverage is strongest in busy street-level areas, and footage is retained for about 24 hours. No result may mean no camera coverage or that the recording has been overwritten."
     },
     {
       "id": "wallace-records",
@@ -169,7 +205,11 @@
       ],
       "description": "Request access to Wallace Corporation Replicant records.",
       "casework": "Requires a Shift and a CONNECTIONS check. The Game Runner sets the Promotion Point cost at one or more.",
-      "mapAnchor": "sector-4-wallace-hq"
+      "mapAnchor": "sector-4-wallace-hq",
+      "categoryLabel": "Corporate records",
+      "outputLabel": "WALLACE RECORD EXTRACT",
+      "deliverable": "An authorised extract of relevant Wallace Replicant records, registration details and corporate identifiers that can be lawfully released.",
+      "limitation": "Access may require corporate cooperation. A record can establish registration or recorded status, not a person's current actions, memories or whereabouts."
     },
     {
       "id": "standard-equipment",
@@ -186,7 +226,11 @@
       "description": "Requisition standard LAPD equipment.",
       "casework": "Handled by the existing RDU Armory and requisition interface.",
       "mapAnchor": "sector-5-lapd-headquarters-armory",
-      "existingFeature": "armory"
+      "existingFeature": "armory",
+      "categoryLabel": "Equipment & requisitions",
+      "outputLabel": "STANDARD EQUIPMENT REQUISITION",
+      "deliverable": "Access to the existing RDU Armory requisition process for standard-issue equipment.",
+      "limitation": "Use the Armory interface to record the actual item requisitioned; this support entry does not itself add equipment."
     },
     {
       "id": "premium-equipment",
@@ -203,7 +247,11 @@
       "description": "Requisition premium LAPD equipment.",
       "casework": "Handled by the existing RDU Armory and requisition interface.",
       "mapAnchor": "sector-5-lapd-headquarters-armory",
-      "existingFeature": "armory"
+      "existingFeature": "armory",
+      "categoryLabel": "Equipment & requisitions",
+      "outputLabel": "PREMIUM EQUIPMENT REQUISITION",
+      "deliverable": "Access to the existing RDU Armory requisition process for premium equipment.",
+      "limitation": "Use the Armory interface to record the actual item requisitioned; this support entry does not itself add equipment."
     },
     {
       "id": "rare-equipment",
@@ -221,7 +269,11 @@
       "description": "Request rare or exceptional equipment.",
       "casework": "Handled by the existing RDU Armory and requisition interface. Four Shifts represent the minimum one-day turnaround.",
       "mapAnchor": "sector-5-lapd-headquarters-armory",
-      "existingFeature": "armory"
+      "existingFeature": "armory",
+      "categoryLabel": "Equipment & requisitions",
+      "outputLabel": "RARE EQUIPMENT REQUISITION",
+      "deliverable": "A request for rare or exceptional equipment through the existing RDU Armory process.",
+      "limitation": "The longer turnaround and higher Promotion Point cost reflect the exceptional request. The item is not granted until the requisition is resolved."
     },
     {
       "id": "victim-autopsy",
@@ -235,7 +287,11 @@
       "skills": [],
       "description": "Request a victim autopsy through Coco and the RDU Crime Lab.",
       "casework": "The resource table lists a one-Shift turnaround with no Promotion Point cost or skill requirement.",
-      "mapAnchor": "sector-5-lapd-headquarters-crime-lab"
+      "mapAnchor": "sector-5-lapd-headquarters-crime-lab",
+      "categoryLabel": "Forensics & surveillance",
+      "outputLabel": "RDU POST-MORTEM REPORT",
+      "deliverable": "A written Crime Lab autopsy report documenting the medical examiner's findings relevant to the victim and the questions submitted with the request.",
+      "limitation": "The report establishes forensic observations; it does not automatically identify a perpetrator or prove motive."
     },
     {
       "id": "drone-surveillance",
@@ -251,7 +307,11 @@
       ],
       "description": "Request RIT drone surveillance support.",
       "casework": "Requires a Shift, one Promotion Point and a CONNECTIONS check.",
-      "mapAnchor": "sector-5-lapd-headquarters-crime-lab"
+      "mapAnchor": "sector-5-lapd-headquarters-crime-lab",
+      "categoryLabel": "Forensics & surveillance",
+      "outputLabel": "SURVEILLANCE REPORT",
+      "deliverable": "RIT drone-surveillance support and a report of the observations, imagery or movement the operation can actually document.",
+      "limitation": "The result depends on the tasking, conditions and available line of sight. Surveillance may be inconclusive."
     },
     {
       "id": "animoid-support",
@@ -267,7 +327,11 @@
       ],
       "description": "Request specialist Animoid support from Special Ops & Security.",
       "casework": "Requires a Shift, one Promotion Point and a CONNECTIONS check.",
-      "mapAnchor": "sector-5-lapd-headquarters"
+      "mapAnchor": "sector-5-lapd-headquarters",
+      "categoryLabel": "Specialist & operational support",
+      "outputLabel": "SPECIALIST ANIMOID SUPPORT",
+      "deliverable": "A response from Special Ops & Security about the requested specialist Animoid assistance and the support that can be assigned.",
+      "limitation": "The request secures specialist assistance; its exact capability and usefulness depend on the task described."
     },
     {
       "id": "wiretap-search-warrant",
@@ -283,7 +347,11 @@
       ],
       "description": "Request a wiretap or search and seizure warrant.",
       "casework": "Requires a Shift, one Promotion Point and a CONNECTIONS check.",
-      "mapAnchor": "sector-5-lapd-headquarters"
+      "mapAnchor": "sector-5-lapd-headquarters",
+      "categoryLabel": "Legal authority",
+      "outputLabel": "SURVEILLANCE / SEARCH AUTHORISATION",
+      "deliverable": "A decision on the requested wiretap or search-and-seizure warrant and, if granted, the authorised scope of the operation.",
+      "limitation": "The warrant is authority to act, not proof that useful evidence exists. Respect its stated scope."
     },
     {
       "id": "departmental-help",
@@ -300,7 +368,11 @@
       ],
       "description": "Request assistance from another LAPD department or outside agency.",
       "casework": "Requires a Shift, a CONNECTIONS check and at least two Promotion Points.",
-      "mapAnchor": "sector-5-lapd-headquarters"
+      "mapAnchor": "sector-5-lapd-headquarters",
+      "categoryLabel": "Specialist & operational support",
+      "outputLabel": "INTER-DEPARTMENTAL RESPONSE",
+      "deliverable": "A response from the Deputy Chief on which other LAPD department or outside-agency specialist can assist, and what support is made available.",
+      "limitation": "A request does not guarantee the specific specialist or outcome hoped for."
     },
     {
       "id": "formal-complaint",
@@ -316,7 +388,11 @@
       ],
       "description": "File a formal complaint about a fellow officer.",
       "casework": "Requires a Shift, one Promotion Point and a CONNECTIONS check.",
-      "mapAnchor": "sector-5-lapd-headquarters"
+      "mapAnchor": "sector-5-lapd-headquarters",
+      "categoryLabel": "Legal authority",
+      "outputLabel": "FORMAL COMPLAINT RECORD",
+      "deliverable": "A registered formal complaint and an administrative record of the next review or investigative step.",
+      "limitation": "A complaint initiates a process; it does not establish that the allegation is proven."
     },
     {
       "id": "specops-assault-team",
@@ -332,7 +408,11 @@
       ],
       "description": "Request a Special Ops assault team.",
       "casework": "Requires a Shift, three Promotion Points and a CONNECTIONS check.",
-      "mapAnchor": "sector-5-lapd-headquarters"
+      "mapAnchor": "sector-5-lapd-headquarters",
+      "categoryLabel": "Specialist & operational support",
+      "outputLabel": "SPECIAL OPS DEPLOYMENT",
+      "deliverable": "A decision and deployment status for the requested Special Ops assault team, with the approved operational support.",
+      "limitation": "This is a serious escalation. It may increase visibility and consequences; it is not a routine investigative tool."
     },
     {
       "id": "governor-meeting",
@@ -349,7 +429,11 @@
       ],
       "description": "Request a meeting with UN delegates or the Governor.",
       "casework": "Requires at least a day, a CONNECTIONS check and three or more Promotion Points.",
-      "mapAnchor": "sector-5-lapd-headquarters"
+      "mapAnchor": "sector-5-lapd-headquarters",
+      "categoryLabel": "Legal authority",
+      "outputLabel": "FORMAL MEETING REQUEST",
+      "deliverable": "A decision on the request for a meeting with UN delegates or the Governor and, if approved, the arranged meeting details.",
+      "limitation": "This is a high-level political request with a long turnaround; it should be used only when the case genuinely warrants it."
     }
   ]
 }
