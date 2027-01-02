@@ -388,7 +388,7 @@
     if(loaded||loading)return;
     loading=true;
     host.replaceChildren(make('p','muted','Loading Game Runner case dossiers…'));
-    fetch('./data/game-runner-cases.json?build=05566')
+    fetch('./data/game-runner-cases.json?build=05567')
       .then(response=>{if(!response.ok)throw new Error('Unable to load the independent Game Runner case library.');return response.json();})
       .then(data=>{
         dossierCases=data.cases||[];
