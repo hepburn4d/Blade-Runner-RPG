@@ -1,4 +1,4 @@
-/* BUILD 0.5.527 — finalise Player Solo Case File map access. */
+/* BUILD 0.5.624 — isolate map markers by mode and default Player finder to All. */
 (() => {
   'use strict';
 
@@ -34,6 +34,7 @@
   const locationPanelFilters = document.getElementById('cityMapLocationFilters');
   const CASE_CONTEXT_KEY = 'br-player-case-map-context-v1';
   const RUNNER_MAP_INDEX_KEY = 'br-runner-case-map-index-v1';
+  const PLAYER_MAP_FILTER_KEY = 'br-player-city-map-filter-v1';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const MIN_ZOOM = 1.6;
@@ -387,6 +388,7 @@
   let caseMapGroups = [];
   let finderFilter = 'all';
   let selectedCaseMapGroupKey = null;
+  let lastOverlayMode = null;
   let caseOverlayDismissed = false;
 
   function svgNode(name, attributes = {}) {
@@ -592,6 +594,22 @@
 
   function refreshCaseMapOverlay() {
     const runnerMode = document.documentElement.dataset.mode !== 'player';
+    const currentMode = runnerMode ? 'runner' : 'player';
+    const modeChanged = lastOverlayMode !== null && lastOverlayMode !== currentMode;
+    if (modeChanged) {
+      // A map can stay mounted while the app changes mode. Clear both SVG
+      // layers and every transient selection before reading the new mode's index.
+      selectedCaseMapGroupKey = null;
+      selectedMapLocation = null;
+      routeToHeadquarters = false;
+      caseOverlayDismissed = false;
+      markerLayer?.replaceChildren();
+      caseMarkerLayer?.replaceChildren();
+      if(routeButton){routeButton.hidden=true;routeButton.textContent='PLAN ROUTE';routeButton.setAttribute('aria-pressed','false');}
+      if(locationPanel)closeLocationPanel();
+      if(caseContextToggle)caseContextToggle.hidden=true;
+    }
+    lastOverlayMode = currentMode;
     const previousScope = caseMapContext?.scope || caseMapContext?.caseId || null;
     caseMapContext = runnerMode ? readRunnerCaseMapIndex() : readCaseMapContext();
     caseMapGroups = groupCaseMapLocations(caseMapContext);
@@ -612,8 +630,11 @@
       if (caseContextTitle) caseContextTitle.textContent = runnerMode ? 'ALL CASE FILE LOCATIONS' : (caseMapContext?.title || 'NO ACTIVE CASE');
       if (caseContextCount) caseContextCount.textContent = caseMapGroups.length + ' MAP ' + (caseMapGroups.length === 1 ? 'POINT' : 'POINTS');
     }
-    if (caseMarkerLayer && imageReady && !caseOverlayDismissed) drawCaseMapPoints();
-    else caseMarkerLayer?.replaceChildren();
+    // Clear before attempting a redraw. drawCaseMapPoints intentionally returns
+    // early when there is no valid context, so it must never be responsible
+    // for removing markers left by the previous mode.
+    caseMarkerLayer?.replaceChildren();
+    if (caseMarkerLayer && imageReady && !caseOverlayDismissed && caseMapContext && caseMapGroups.length) drawCaseMapPoints();
     if (!caseMapContext || !caseMapGroups.length) {
       if (locationPanel && locationPanelMode === 'case') closeLocationPanel();
       selectedCaseMapGroupKey = null;
@@ -821,7 +842,7 @@
   function loadMapLocationData() {
     if (mapLocationData) return Promise.resolve(mapLocationData);
     if (mapLocationRequest) return mapLocationRequest;
-    mapLocationRequest = fetch('./data/map-locations.json?build=05546')
+    mapLocationRequest = fetch('./data/map-locations.json?build=05624')
       .then(response => {
         if (!response.ok) throw new Error('Location index unavailable');
         return response.json();
@@ -846,7 +867,7 @@
     locationPanelFilters.hidden = false;
     const playerMode=document.documentElement.dataset.mode==='player';
     const tabs=playerMode
-      ? [['core','CORE'],['known','KNOWN']]
+      ? [['all','ALL'],['case','CASE LOCATIONS']]
       : [['all','ALL'],['core','CORE'],['case','CASE']];
     tabs.forEach(([id,title])=>{
       const button=document.createElement('button');button.type='button';
@@ -854,7 +875,8 @@
       button.textContent=title;button.setAttribute('aria-pressed',String(active===id));
       button.addEventListener('click',()=>{
         if(playerMode){
-          if(id==='core')renderMapSectors();
+          BRStorage.setItem(PLAYER_MAP_FILTER_KEY,id);
+          if(id==='all')renderMapSectors();
           else renderKnownCaseLocations();
         }else renderRunnerLocationFinder(id);
       });
@@ -907,11 +929,11 @@
   function renderKnownCaseLocations() {
     if(!locationPanelList)return;
     locationPanelMode='known';activeLocationSector=null;
-    renderFinderTabs('known');
-    locationPanelTitle.textContent='KNOWN CASE LOCATIONS';
+    renderFinderTabs('case');
+    locationPanelTitle.textContent='CASE LOCATIONS';
     locationPanelBack.hidden=true;locationPanelList.replaceChildren();
     const locations=[...(caseMapContext?.locations||[])].sort((a,b)=>(a.displayName||'').localeCompare(b.displayName||''));
-    if(!locations.length){showLocationPanelMessage('NO KNOWN CASE LOCATIONS · OPEN AN INVESTIGATION AND DISCOVER A LEAD');return;}
+    if(!locations.length){showLocationPanelMessage('NO CASE LOCATIONS AVAILABLE · OPEN AN INVESTIGATION AND DISCOVER A LEAD');return;}
     const note=document.createElement('p');note.className='city-map-location-message';note.textContent='ONLY LOCATIONS REVEALED IN THE ACTIVE CASE ARE SHOWN';locationPanelList.append(note);
     locations.forEach(scene=>{
       const group=caseMapGroups.find(item=>item.key===String(scene.mapPoint?.anchorId||''));
@@ -927,7 +949,7 @@
     if (!locationPanelList || !mapLocationData) return;
     activeLocationSector = null;
     locationPanelMode = 'sectors';
-    renderFinderTabs('core');
+    renderFinderTabs(document.documentElement.dataset.mode==='player'?'all':'core');
     locationPanelTitle.textContent = 'SELECT SECTOR';
     locationPanelBack.hidden = true;
     locationPanelList.replaceChildren();
@@ -946,7 +968,7 @@
     const sector = mapLocationData.sectors.find(item => item.id === sectorId);
     if (!sector) return;
     activeLocationSector = sectorId;
-    renderFinderTabs('core');
+    renderFinderTabs(document.documentElement.dataset.mode==='player'?'all':'core');
     locationPanelTitle.textContent = sector.name.toUpperCase();
     locationPanelBack.hidden = false;
     locationPanelList.replaceChildren();
@@ -972,8 +994,11 @@
     try {
       await loadMapLocationData();
       if (locationPanel.hidden) return;
-      if(document.documentElement.dataset.mode==='player')renderKnownCaseLocations();
-      else renderRunnerLocationFinder('all');
+      if(document.documentElement.dataset.mode==='player'){
+        const savedFilter=BRStorage.getItem(PLAYER_MAP_FILTER_KEY);
+        if(savedFilter==='case')renderKnownCaseLocations();
+        else renderMapSectors(); // All is the first-open default.
+      }else renderRunnerLocationFinder('all');
     } catch (_) {
       showLocationPanelMessage('LOCATION INDEX UNAVAILABLE · TRY AGAIN');
     }
