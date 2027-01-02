@@ -1,4 +1,4 @@
-/* BUILD 0.5.628 — case-scoped chase sessions with return-to-case support. Core Rulebook pp. 82–87. */
+/* BUILD 0.5.629 — case-scoped chase sessions with return-to-case support. Core Rulebook pp. 82–87. */
 (()=>{'use strict';
 const decks={
  foot:['Dead End','Red Pedestrian Crossing','Storefront Glass','MetroKab','Neon Umbrellas','Chanting Monks','LAPD Street Cops','Old Man Grabs Pursuer','Slippery Debris','Open Space','Street Thugs','Human Supremacist Protest'],
