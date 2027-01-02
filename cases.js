@@ -1,4 +1,26 @@
-/* BUILD 0.5.649 — scroll Solo investigation choices to top and remove chevrons. */
+/* BUILD 0.5.651 — preserve Solo case scroll on lead and approach selection. */
+let pendingSoloCaseScroll=null;
+function readSoloCaseScroll(){
+ const overlay=host.querySelector('.case-detail-overlay-solo');
+ return {pageX:window.scrollX||0,pageY:window.scrollY||0,overlayTop:overlay?.scrollTop||0};
+}
+host.addEventListener('pointerdown',event=>{
+ if(event.target.closest('.case-location-action-button:not(.case-location-incident-button),.case-location-approach')){
+  pendingSoloCaseScroll=readSoloCaseScroll();
+ }
+},true);
+function renderPreservingSoloCaseScroll(){
+ const saved=pendingSoloCaseScroll||readSoloCaseScroll();
+ pendingSoloCaseScroll=null;
+ const active=document.activeElement;
+ if(active&&host.contains(active)&&typeof active.blur==='function')active.blur();
+ render();
+ requestAnimationFrame(()=>{
+  window.scrollTo(saved.pageX,saved.pageY);
+  const overlay=host.querySelector('.case-detail-overlay-solo');
+  if(overlay)overlay.scrollTop=saved.overlayTop;
+ });
+}
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 let activeFolderRailUpdate=null;
@@ -1873,12 +1895,7 @@ function renderInvestigation(p,c,pr){
       b.append(el('strong','',option.title),el('small','',option.detail||option.skill||''));
       b.setAttribute('aria-pressed',String(chosen));
       b.addEventListener('click',()=>{
-       pr.actionApproaches=pr.actionApproaches||{};pr.actionApproaches[action.id]=option.id;state.progress[c.id]=pr;save();render();
-       requestAnimationFrame(()=>{
-        const overlay=document.querySelector('.case-detail-overlay-solo');
-        if(overlay){overlay.scrollTop=0;overlay.scrollTo({top:0,behavior:'smooth'})}
-        else window.scrollTo({top:0,behavior:'smooth'});
-       });
+       pr.actionApproaches=pr.actionApproaches||{};pr.actionApproaches[action.id]=option.id;state.progress[c.id]=pr;save();renderPreservingSoloCaseScroll();
       });
       approaches.append(b);
      });
@@ -1973,7 +1990,7 @@ function renderInvestigation(p,c,pr){
   const copy=el('span','case-location-action-copy');copy.append(el('strong','',action.title||'INVESTIGATE'));
   const meta=el('small','',result?(result.result==='strong'?'STRONG SUCCESS':result.result==='success'?'SUCCESS':'FAILURE'):(suggestions.map(x=>x[0]).join(' · ')||'AVAILABLE'));
   copy.append(meta);if(result)b.append(copy,el('span','case-location-action-arrow','FILED'));else b.append(copy);
-  b.addEventListener('click',()=>{pr.locationScreen='action';pr.selectedActionId=action.id;pr.locationReveal=null;state.progress[c.id]=pr;save();render()});
+  b.addEventListener('click',()=>{pr.locationScreen='action';pr.selectedActionId=action.id;pr.locationReveal=null;state.progress[c.id]=pr;save();renderPreservingSoloCaseScroll()});
   actionGroup.append(b);
  });
  if(!(scene.actions||[]).length)actionGroup.append(el('p','case-location-empty','No open investigative approaches.'));
