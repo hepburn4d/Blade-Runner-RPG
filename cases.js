@@ -1,4 +1,6 @@
 /* BUILD 0.5.651 — preserve Solo case scroll on lead and approach selection. */
+(()=>{'use strict';
+const host=document.getElementById('caseWorkspace');if(!host)return;
 let pendingSoloCaseScroll=null;
 function readSoloCaseScroll(){
  const overlay=host.querySelector('.case-detail-overlay-solo');
@@ -21,8 +23,6 @@ function renderPreservingSoloCaseScroll(){
   if(overlay)overlay.scrollTop=saved.overlayTop;
  });
 }
-(()=>{'use strict';
-const host=document.getElementById('caseWorkspace');if(!host)return;
 let activeFolderRailUpdate=null;
 const notifyFolderRailScroll=()=>{if(activeFolderRailUpdate)activeFolderRailUpdate()};
 window.addEventListener('scroll',notifyFolderRailScroll,{passive:true,capture:true});
