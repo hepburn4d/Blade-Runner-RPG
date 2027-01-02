@@ -11415,3 +11415,65 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   margin-right:0!important;
   border-left:1px solid var(--folder-sheet-outline,rgba(135,233,243,.35))!important;
 }
+
+
+/* BUILD 0.5.622 — taller portrait network canvas and compact mobile evidence cards. */
+.case-detail-overlay-solo .case-network-viewport{
+  height:66vh!important;
+  min-height:390px!important;
+  max-height:70vh!important;
+}
+.case-detail-overlay-solo .case-network-canvas{
+  max-width:none!important;
+}
+.case-detail-overlay-solo .case-network-node{
+  shape-rendering:geometricPrecision;
+}
+@media(max-width:700px){
+  .case-detail-overlay-solo .case-network-viewport{
+    height:68vh!important;
+    min-height:390px!important;
+    max-height:72vh!important;
+    overflow:auto!important;
+  }
+  .case-detail-overlay-solo .case-network-toolbar{
+    min-height:54px!important;
+    padding:7px 9px!important;
+    gap:7px!important;
+  }
+  .case-detail-overlay-solo .case-network-toolbar-title{
+    font-size:10px!important;
+    line-height:1.15!important;
+  }
+  .case-detail-overlay-solo .case-network-toolbar-title small{
+    font-size:9px!important;
+  }
+  .case-detail-overlay-solo .case-network-legend{
+    min-height:34px!important;
+    padding:8px 8px!important;
+    gap:8px 13px!important;
+  }
+}
+@media(max-width:390px){
+  .case-detail-overlay-solo .case-network-viewport{
+    height:66vh!important;
+    min-height:370px!important;
+    max-height:70vh!important;
+  }
+  .case-detail-overlay-solo .case-network-toolbar{
+    padding-left:6px!important;
+    padding-right:6px!important;
+  }
+  .case-detail-overlay-solo .case-network-toolbar-title{
+    font-size:9px!important;
+  }
+  .case-detail-overlay-solo .case-network-zoom-controls{
+    gap:3px!important;
+  }
+  .case-detail-overlay-solo .case-network-zoom-button{
+    width:25px!important;
+    min-width:25px!important;
+    height:25px!important;
+    min-height:25px!important;
+  }
+}
