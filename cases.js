@@ -1,4 +1,4 @@
-/* BUILD 0.5.622 — mobile-first vertical Solo Case evidence network with content-fit nodes. */
+/* BUILD 0.5.623 — mobile-first vertical Solo Case evidence network with content-fit nodes. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 let activeFolderRailUpdate=null;
