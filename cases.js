@@ -1,4 +1,4 @@
-/* BUILD 0.5.623 — mobile-first vertical Solo Case evidence network with content-fit nodes. */
+/* BUILD 0.5.627 — mobile-first vertical Solo Case evidence network with content-fit nodes. */
 (()=>{'use strict';
 const host=document.getElementById('caseWorkspace');if(!host)return;
 let activeFolderRailUpdate=null;
@@ -881,17 +881,60 @@ visibleCases.forEach(c=>{
   b.append(el('strong','',c.title),...(state.mode==='solo'?[]:[el('small','',c.subtitle)]),
    el('span','case-card-theme',state.mode==='solo'?(cold?'COLD CASE · ':closed?'CASE CLOSED · '+(outcome==='success'?'SUCCESS':'FAILED')+' · ':'')+(soloCaseFileNumbers[c.id]||'LAPD CASE FILE'):(cold?'COLD CASE · ':closed?'CASE CLOSED · ':'')+(c.theme||'CASE FILE').toUpperCase()));
   b.addEventListener('click',()=>{
-   state.active=c.id;state.mapCaseId=c.id;sync(c);
-   if(state.mode==='solo'){
-    const currentProgress=state.progress[c.id]||(state.progress[c.id]={found:[],visited:[],sceneResults:{}});
-    if(!currentProgress.activeFolderTab)currentProgress.activeFolderTab='brief';
-    if(currentProgress.activePanel==='support'){currentProgress.activePanel='location';currentProgress.activeFolderTab='department'}
-
-    const pr=state.progress[c.id]||(state.progress[c.id]={found:[],visited:[],sceneResults:{}}),scenes=c.scenes||[];
-    const first=scenes.find(x=>x.id===pr.activeScene)||scenes.find(x=>(c.initialSceneIds||[]).includes(x.id))||scenes[0];
-    if(first){if(first.entryCheck&&!pr.entryChecks?.[first.id]){pr.pendingEntry=first.id}else{recordVisit(pr,first.name,false)}}
+   // Opening the file must not depend on optional record synchronisation succeeding.
+   state.active=c.id;
+   state.mapCaseId=c.id;
+   if(!state.progress||typeof state.progress!=='object'||Array.isArray(state.progress))state.progress={};
+   let currentProgress=state.progress[c.id];
+   if(!currentProgress||typeof currentProgress!=='object'||Array.isArray(currentProgress))currentProgress={};
+   if(!Array.isArray(currentProgress.found))currentProgress.found=[];
+   if(!Array.isArray(currentProgress.visited))currentProgress.visited=[];
+   if(!Array.isArray(currentProgress.unlockedScenes)){
+    const scenes=Array.isArray(c.scenes)?c.scenes:[];
+    currentProgress.unlockedScenes=Array.isArray(c.initialSceneIds)&&c.initialSceneIds.length
+     ?[...c.initialSceneIds]
+     :scenes.slice(0,Math.min(2,scenes.length)).map(scene=>scene.id);
    }
-   save();render();
+   if(!currentProgress.sceneResults||typeof currentProgress.sceneResults!=='object'||Array.isArray(currentProgress.sceneResults))currentProgress.sceneResults={};
+   if(!currentProgress.visitCounts||typeof currentProgress.visitCounts!=='object'||Array.isArray(currentProgress.visitCounts))currentProgress.visitCounts={};
+   if(!currentProgress.sceneChecks||typeof currentProgress.sceneChecks!=='object'||Array.isArray(currentProgress.sceneChecks))currentProgress.sceneChecks={};
+   if(!Array.isArray(currentProgress.visitLog))currentProgress.visitLog=[];
+   if(!currentProgress.activeFolderTab)currentProgress.activeFolderTab='brief';
+   if(currentProgress.activePanel==='support'){currentProgress.activePanel='location';currentProgress.activeFolderTab='department'}
+   state.progress[c.id]=currentProgress;
+
+   // A malformed legacy NPC/location record must not prevent the case itself opening.
+   try{sync(c)}catch(error){console.error('Case record synchronisation failed for '+c.id,error)}
+
+   if(state.mode==='solo'){
+    const scenes=Array.isArray(c.scenes)?c.scenes:[];
+    const first=scenes.find(scene=>scene.id===currentProgress.activeScene)
+     ||scenes.find(scene=>(c.initialSceneIds||[]).includes(scene.id))
+     ||scenes[0];
+    if(first){
+     if(first.entryCheck&&!currentProgress.entryChecks?.[first.id]){
+      currentProgress.pendingEntry=first.id;
+     }else{
+      try{recordVisit(currentProgress,first.name,false)}
+      catch(error){console.error('Initial location recording failed for '+c.id,error)}
+     }
+    }
+   }
+   save();
+   try{
+    render();
+   }catch(error){
+    console.error('Case file rendering failed for '+c.id,error);
+    host.replaceChildren();
+    const fallback=el('section','case-detail-panel case-detail-overlay case-detail-overlay-solo');
+    const close=el('button','case-overlay-close','×');
+    close.type='button';close.setAttribute('aria-label','Close case file');
+    close.addEventListener('click',()=>{state.active=null;state.lastVisit=null;save();render()});
+    fallback.append(close,el('span','data-label','LAPD CASE FILE'),el('h2','',c.title));
+    para(fallback,c.brief||'The case briefing is not available.');
+    para(fallback,'The case is open, but one section could not be rendered. Check the browser console for the recorded error.');
+    host.append(fallback);
+   }
   });
  }
  list.append(b);
