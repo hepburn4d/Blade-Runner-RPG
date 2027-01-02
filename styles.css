@@ -11519,3 +11519,18 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   letter-spacing:1px!important;
   color:inherit!important;
 }
+
+
+/* BUILD 0.5.642 — use the Locations folder-tab outline colour as the selected top-tab fill. */
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-folder-top-tab.active,
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-folder-top-tab.is-selected{
+  background:#55a88c!important;
+  border-color:#55a88c!important;
+  border-bottom-color:#55a88c!important;
+  color:#07130f!important;
+  box-shadow:3px 4px 10px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.2)!important;
+}
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-folder-top-tab.active .case-folder-top-tab-label,
+.case-detail-overlay-solo .case-folder-sheet:has(.case-location-tabs-wrap) .case-folder-top-tab.is-selected .case-folder-top-tab-label{
+  color:#07130f!important;
+}
