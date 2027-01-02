@@ -475,6 +475,21 @@
   }
   function renderShopsDirectory(){
     const host=document.getElementById('shopsDirectory');if(!host)return;host.replaceChildren();
+
+    // Keep the active character's spendable balance visible at the top of the
+    // Player shop directory. Read it at render time so character switches and
+    // purchases are reflected without maintaining a second currency value.
+    const balance=document.createElement('section');
+    balance.className='shop-balance shop-directory-balance';
+    const balanceLabel=document.createElement('span');
+    balanceLabel.className='shop-directory-balance-label';
+    balanceLabel.textContent='AVAILABLE CHINYEN';
+    const balanceValue=document.createElement('strong');
+    const current=Math.max(0,Number(characterDraft['chinyen points']||0));
+    balanceValue.textContent=current+' CHINYEN POINT'+(current===1?'':'S');
+    balance.append(balanceLabel,balanceValue);
+    host.append(balance);
+
     runnerLocations.filter(x=>x.shop&&x.id!=='shop-lapd-armory').sort((a,b)=>a.name.localeCompare(b.name)).forEach(shop=>{
       const section=document.createElement('section');section.className='service-shop';
       const heading=document.createElement('h3');heading.textContent=shop.name;
@@ -508,6 +523,7 @@
   document.getElementById('openRequisition')?.addEventListener('click',()=>showView('player-requisition'));
   window.addEventListener('br:view-shown',event=>{
     if(event.detail?.view==='player-requisition')renderRequisition();
+    if(event.detail?.view==='player-shops')renderShopsDirectory();
   });
   document.getElementById('openShops')?.addEventListener('click',()=>{renderShopsDirectory();showView('player-shops');});
 
