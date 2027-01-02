@@ -11664,3 +11664,12 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
 /* BUILD 0.5.629 — subtle numeric lead markers in Solo Case navigation. */
 .case-location-tab-count,.case-folder-tab-count{display:inline-flex;min-width:17px;height:17px;align-items:center;justify-content:center;margin-left:5px;padding:0 4px;border:1px solid rgba(135,233,243,.35);border-radius:2px;color:#87e9f3;font:600 9px/1 'Barlow',Arial,sans-serif;vertical-align:middle}
 .case-folder-tab-count{height:15px;min-width:15px;margin-left:4px}
+
+/* BUILD 0.5.629 — compact embedded tactical tools inside Solo incidents. */
+.case-encounter-embedded .encounter-intro{display:none}
+.case-encounter-embedded .encounter-header .data-label{color:#87e9f3}
+.case-encounter-embedded .encounter-page-frame{max-height:none;overflow:visible;padding:0;border:0;background:transparent}
+.case-encounter-embedded .encounter-footer-actions .source-note{display:none}
+.case-encounter-embedded .encounter-section-heading{margin-top:9px}
+.case-chase-embedded .br-chase-note{display:none}
+.case-chase-embedded .br-chase-console{padding:0;border:0;background:transparent}
