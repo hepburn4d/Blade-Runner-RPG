@@ -1722,7 +1722,7 @@ function renderInvestigation(p,c,pr){
   updateLocationHint();
  });
  if(!pr.pendingEntry&&(pr.locationScreen||'dashboard')==='dashboard'){
-  const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:open-player-city-map',{detail:{returnView:'cases',returnMode:'player',mapMode:'player',caseId:c.id,sceneId:pr.activeScene||scene?.id||null}}))});p.append(mapButton);
+  const mapButton=el('button','outline-button case-view-map-button','VIEW ON CITY MAP');mapButton.type='button';mapButton.addEventListener('click',()=>{state.mapCaseId=c.id;writeCaseMapContext(c,pr,scenes,unlocked);window.dispatchEvent(new CustomEvent('br:locate-case-scene',{detail:{returnView:'cases',returnMode:'player',mapMode:'player',caseId:c.id,sceneId:pr.activeScene}}))});p.append(mapButton);
  }
  if(pr.pendingEntry){const target=scenes.find(x=>x.id===pr.pendingEntry);if(target){
   const gate=el('section','case-entry-gate');gate.append(el('span','data-label','LOCATION APPROACH'),el('h3','',target.displayName||target.name));
