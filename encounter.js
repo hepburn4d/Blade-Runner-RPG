@@ -1,4 +1,4 @@
-/* BUILD 0.5.628 — reusable, case-scoped encounter tracker for Solo Case Files. */
+/* BUILD 0.5.629 — reusable, case-scoped encounter tracker for Solo Case Files. */
 (() => {
   'use strict';
 
