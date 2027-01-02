@@ -1,5 +1,5 @@
 {
-  "version": "1.3.10",
+  "version": "1.3.11",
   "source": "Original campaign content arranged around investigation, evidence handling and case-file play. Optional procedures are presented in the app as practical prompts, not as additional official rules. Campaign-specific solo framing, Heat changes and disposition choices are original adaptations.",
   "cases": [
     {
@@ -7,9 +7,9 @@
       "title": "THE SILENT WITNESS",
       "subtitle": "A death with too many memories",
       "theme": "Memory, prejudice & institutional cover-up",
-      "brief": "A Wallace records clerk is dead in a sealed apartment. The only neighbour says the building was quiet; a disputed retirement-status trace has turned an ordinary homicide into an RDU matter. Holden wants evidence, not a name to put on a retirement order.",
+      "brief": "Holden waits for the room to settle. “A Wallace records clerk is dead in a sealed apartment, and the first report has already decided the neighbour must explain it. Los Angeles runs on records now: work histories, access credentials and even memories can be altered without a mark. Reconstruct the room, follow the archive trail and protect the witness. I want evidence that will survive an internal review—not a convenient name for a retirement order.”",
       "truth": "The clerk discovered that a set of memory records had been altered to conceal an illegal transfer. The neighbour is a Replicant whose implanted memory contains the sound of the murder, but the memory has been deliberately blurred. The death was staged to resemble an accident by a contractor protecting the records chain.",
-      "countdown": "At the next archive reconciliation, the altered records are due to be purged from the local cache. Each shift brings the transfer closer. A paper trail may survive, but the original access history will not.",
+      "countdown": "Wallace's next archive reconciliation is approaching. When the local cache is merged, the original access history and the distinction between a genuine credential and a reused one may be lost. Each shift gives the contractor more time to move the remaining fragments or persuade someone inside LAPD to authorise the purge.",
       "npcs": [
         "Merrily",
         "Sander Pim",
@@ -70,7 +70,7 @@
         "Trace the replacement panel to its supplier.",
         "Request the archive access trace before reconciliation."
       ],
-      "final": "The trail leads to the records-transfer office as a contractor prepares to move the remaining archive fragments. The evidence may establish a staged death and a compromised chain of custody; it does not make the neighbour a fugitive. Decide how to secure the records, handle the witness and keep the investigation within proper RDU procedure.",
+      "final": "The surviving trail leads to the records-transfer office, where a contractor is preparing to move the last archive fragments. The case concerns a compromised records chain, an internal-affairs reference and a witness whose memory condition could be used against them. Secure the archive, protect the neighbour and decide how much of the truth belongs in the formal report.",
       "outcomes": [
         "Preserve the archive and protect the neighbour. The contractor becomes the subject of an internal inquiry.",
         "Put the neighbour's memory condition into the formal report. The case is easier to prosecute, but the witness is exposed to scrutiny.",
@@ -839,16 +839,17 @@
           "records-transfer": "Either the supply ledger at Sander Pim's counter or the archive access trace at LAPD Tower independently points to the records-transfer depot.",
           "lapd-tower": "The Tower can be reached through the supplier ledger, or—on a stronger neighbour interview—through a municipal service-call reference. The reference identifies an archive access request, not the person who carried out the staging."
         }
-      }
+      },
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
     },
     {
       "id": "ghosts-machine",
       "title": "GHOSTS IN THE MACHINE",
       "subtitle": "A missing engineer still has access",
       "theme": "Corporate control, identity & machine empathy",
-      "brief": "A Wallace engineer is missing. Their badge still opens restricted systems, and two employees have used the same unusual phrase word for word. The RDU has been asked to rule out a synthetic identity intrusion before a scheduled system migration erases the audit.",
+      "brief": "Holden has a Wallace response packet on his desk and has not opened it. “A research engineer is missing, but their credentials are still opening restricted systems. Wallace calls it an administrative anomaly; its migration team is about to merge the logs and erase the trail. Find out who is using the badge and whether the engineer is alive. Quell is our corporate contact, not our investigator. Keep control of the evidence.”",
       "truth": "The engineer is alive and hiding after discovering an autonomous system is using archived behavioural profiles to impersonate staff. A colleague has been keeping the credentials active to buy time, not to aid the system.",
-      "countdown": "Wallace's scheduled migration will merge the access logs and overwrite the local cache. The system will keep working; the evidence showing how it learned an employee's identity will disappear.",
+      "countdown": "Wallace's scheduled system migration will merge access histories and overwrite the local diagnostic cache. The proxy may continue functioning, but the records that show how it acquired the engineer's authority will be harder to recover. Corporate security is also narrowing access to the workshop and the people who can interpret the diagnostic.",
       "npcs": [
         "Aahna \"Ash\" Ashina",
         "Luv",
@@ -896,7 +897,7 @@
         "Locate the engineer's last private contact.",
         "Compare staff testimony with the diagnostic."
       ],
-      "final": "The remaining trail runs from a club communications relay to the engineer's last known contact. Corporate security is moving to contain the diagnostic hardware and anyone who can explain it. Establish who used the duplicate access, why the credentials stayed live and what responsibility belongs to the colleague who helped.",
+      "final": "The trail runs from Wallace's access-control floor to Ash's workshop and the club's communications relay. The engineer is alive, but their colleague kept the credentials active to buy time; the proxy used that hesitation as cover. Secure the diagnostic, protect the engineer and decide whether Wallace can be trusted with the evidence.",
       "outcomes": [
         "Extract the engineer and preserve the diagnostic independently of Wallace.",
         "Hand the engineer and evidence to Wallace. The immediate risk is contained, but the corporation controls the next inquiry.",
@@ -1701,16 +1702,17 @@
         "routeNotes": {
           "nightclub": "This is the planned case resolution: isolate the duplicate-identity relay, preserve the local cache and decide what to do with the engineer's contact. It intentionally closes the investigation rather than opening another location."
         }
-      }
+      },
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
     },
     {
       "id": "price-of-freedom",
       "title": "THE PRICE OF FREEDOM",
       "subtitle": "A missing Replicant and a bought identity",
       "theme": "Freedom, trafficking & loyalty",
-      "brief": "A Replicant has vanished from a private residence. The owner calls it theft; a street contact calls it an escape. The RDU is asked to locate the person before either account becomes an official status report.",
+      "brief": "Holden turns the ownership complaint face down. “A Replicant has disappeared from a private residence. The owner says theft; the street says escape. Those are not interchangeable descriptions, and the RDU is not a recovery service for private property. Find the person, trace the money and establish who profits from the hand-off. Do not promise freedom you cannot protect, but do not let a contract decide whether someone is allowed to leave.”",
       "truth": "The Replicant sought help from an underground escape network. A broker sold their identity trail to a trafficking group, allowing both sides to claim the person. The missing person is hiding, but the network's safe route is compromised.",
-      "countdown": "A freight movement is scheduled through the Mesa. Each shift gives the broker another chance to alter the passenger manifest or move the Replicant. The trail may survive, but the person will be harder to reach.",
+      "countdown": "The broker has a freight movement scheduled through the Trash Mesa. Each shift gives them another chance to alter the passenger manifest, move the missing Replicant or sell the identity trail to a second buyer. The Underground's safe route is already compromised.",
       "npcs": [
         "Mikhail Bodrov",
         "Mariette",
@@ -1757,7 +1759,7 @@
         "Identify the false passenger entry.",
         "Find a safe way to contact the missing Replicant."
       ],
-      "final": "The manifest points to a hand-off on the Trash Mesa fringe. The missing person may have left willingly before a broker sold their identity trail. Interrupt the transfer, protect the person without a formal handover, or use the evidence to arrange a controlled arrest.",
+      "final": "The payment trail leads through Bibi's Bar to the freight yards at Trash Mesa. The missing Replicant appears to have left voluntarily, but a broker has sold their identity trail and is preparing to move them again. Find the person before deciding whether to arrest, negotiate a protected hand-over or help them disappear.",
       "outcomes": [
         "Help the Replicant disappear. The broker remains active, but the person is no longer in immediate danger.",
         "Secure the Replicant as a protected witness. The trafficking route can be exposed, but their freedom now depends on the authorities.",
@@ -2578,16 +2580,17 @@
         "routeNotes": {
           "warehouse": "This is the case's final rescue or interception decision. The manifest and payment trail remain valid evidence if the transport escapes; the action resolves the immediate objective rather than opening another location."
         }
-      }
+      },
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
     },
     {
       "id": "dead-air",
       "title": "DEAD AIR",
       "subtitle": "The blackout that had an alibi",
       "theme": "Industrial neglect, scapegoating & public fear",
-      "brief": "A district power failure has killed workers and damaged critical infrastructure. Human employees blame a Replicant technician. The RDU must establish whether the accusation is supported by evidence or is a convenient explanation for a dangerous failure.",
+      "brief": "Holden has the outage report and casualty list side by side. “A district power failure has killed workers and damaged critical infrastructure. The first account blames a Replicant technician; the maintenance warning may have been buried before the failure. Los Angeles depends on systems older than the people keeping them alive. Establish what failed, who knew and why the record changed. Do not give me a scapegoat when what we need is a cause.”",
       "truth": "The technician reported a dangerous fault. A supervisor concealed the warning to avoid a costly shutdown, then altered the maintenance log to make the technician appear responsible. The blackout was caused by a neglected component failure.",
-      "countdown": "A second component is running beyond its safe maintenance window. Emergency repairs will soon remove the original failure evidence; if the system remains live, another outage may follow.",
+      "countdown": "A second component is operating beyond its maintenance window. Emergency crews are preparing to replace the damaged assembly, making the original failure harder to examine. If the plant remains live, another outage may follow; if it is shut down without preserving the warning trail, the contractor may blame the technician again.",
       "npcs": [
         "Gimmick",
         "Misha",
@@ -2628,7 +2631,7 @@
         "Interview workers separately.",
         "Find the original warning note."
       ],
-      "final": "The supervisor is leaving with the original maintenance ledger while emergency crews isolate the unstable system. You must decide whether to secure the supervisor, stabilise the plant or protect the technician's record. A second failure is still possible.",
+      "final": "The evidence leads from the factory floor to the maintenance office and live control bay. The supervisor is leaving with the original ledger while emergency crews prepare to isolate the unstable system. Decide whether to secure the record, protect Misha or make the plant safe first.",
       "outcomes": [
         "Clear the technician, preserve the warning and expose the supervisor's altered record.",
         "Clear the technician but fail to prevent a second outage. The accusation is corrected; the district still pays for the delay.",
@@ -3372,16 +3375,17 @@
         "routeNotes": {
           "power-plant": "This is the intended resolution scene. The control bay is reached from either the component analysis or the altered maintenance record; the confrontation concludes the case."
         }
-      }
+      },
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
     },
     {
       "id": "perfect-replacement",
       "title": "THE PERFECT REPLACEMENT",
       "subtitle": "Someone came home different",
       "theme": "Identity, family memory & corporate fraud",
-      "brief": "A prominent executive's family says the person who returned from treatment is not the same individual. Corporate records insist nothing changed. The RDU must test the family's claim without turning suspicion into a Replicant allegation.",
+      "brief": "Holden closes the family statement. “A prominent executive has returned from treatment, and the family says the person is not the one who left. Corporate records insist nothing changed. We are not going to turn a change in behaviour into a Replicant allegation. Establish the treatment timeline, who has authority over the assets and who benefits from the family's fear. Their medical history is private; the financial trail is not.”",
       "truth": "The executive is human. A medical crisis and memory treatment caused genuine changes in behaviour. A security adviser exploited the family's concern to conceal financial fraud; there is no replacement, but there is a real conspiracy.",
-      "countdown": "The board will ratify the transfer at its next sitting. Once the asset title changes hands, the security adviser can bury the beneficiary behind a legitimate sale.",
+      "countdown": "The board is preparing to ratify the asset transfer at its next sitting. Once title changes hands, the adviser's use of the family's suspicion will be hidden behind a legitimate sale and a chain of signatures that may be difficult to reverse.",
       "npcs": [
         "Plume",
         "Vinita Bhaduri",
@@ -3433,7 +3437,7 @@
         "Verify the treatment records.",
         "Trace the asset transfer and its beneficiary."
       ],
-      "final": "The adviser is preparing to complete the transfer at a private auction. The family's doubts are not proof of replacement, and the medical file remains private. Put the timeline, treatment record and payment trail together; decide whether to expose the fraud, seek an arrest or protect the family's privacy.",
+      "final": "The evidence does not support a replacement: the executive is human, and the medical intervention explains some of the change in behaviour. The real offence is the adviser's use of that fear to conceal a fraudulent transfer. Prove the financial trail without exposing more treatment history than the case requires.",
       "outcomes": [
         "Expose the adviser using the financial evidence while keeping the executive's treatment private.",
         "Reveal the treatment publicly to explain the changed behaviour. The identity claim is answered, but the family's privacy is lost.",
@@ -4570,16 +4574,17 @@
           "asset-registry": "The ownership trail needs the concealed transfer plus one independent identity strand: the changed routine or the treatment records. Do not infer a Replicant replacement from the routine alone.",
           "executive-residence-annex": "This is the case's final confrontation. The full set of routine, treatment and transfer evidence is deliberately required before the private auction is challenged."
         }
-      }
+      },
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
     },
     {
       "id": "last-edition",
       "title": "THE LAST EDITION",
       "subtitle": "A journalist disappears before publication",
       "theme": "Press freedom, political theatre & manufactured truth",
-      "brief": "An Independent Sentinel reporter has vanished after telling an editor they had evidence of an illegal operation involving public officials. The RDU is asked to assess a possible synthetic-technology angle, but the first documents point towards a procurement deal.",
+      "brief": "Holden places a marked proof beside the missing-person notice. “An Independent Sentinel reporter has disappeared before publication. The newsroom says the story concerns an illegal procurement deal; the public office involved is already offering its own version. This city has no shortage of people selling a story. Find the reporter, protect the source and establish what the documents actually say. A headline is not evidence, even when it points towards a real offence.”",
       "truth": "The journalist is alive and hiding. Their source fabricated part of the story to draw attention away from a genuine but narrower procurement scandal. The editor is withholding the final edition to protect the source.",
-      "countdown": "The next edition locks at press time. After the plates are made, the editor can no longer correct the story quietly; the source may also disappear before a reporter can be reached.",
+      "countdown": "The Sentinel's next edition is approaching its print deadline. Once the plates are made, the editor cannot quietly correct a false claim, while the reporter's source may disappear if they believe their identity is about to be exposed.",
       "npcs": [
         "Gaff",
         "Brook Marlowe",
@@ -4627,7 +4632,7 @@
         "Compare the contract with the published account.",
         "Persuade the editor to disclose the last contact."
       ],
-      "final": "A courier hand-off is due on the street while the Sentinel prepares its final edition. Authenticate the procurement trail, find the reporter and decide what deserves to be made public. A sensational claim is not evidence, even when it conceals a genuine offence.",
+      "final": "The reporter's source exaggerated part of the story to conceal a narrower, genuine offence. Find the reporter, authenticate the documents and decide what should be made public. An unverified accusation could destroy an innocent person's life and make the real contract harder to prosecute.",
       "outcomes": [
         "Publish the verified procurement scandal and protect the source's identity.",
         "Correct the fabricated claims while preserving the underlying evidence. The story is less dramatic, but more defensible.",
@@ -5430,16 +5435,17 @@
         "routeNotes": {
           "courthouse": "This is the final location for the case. The court record establishes the genuine procurement offence; the journalist encounter resolves the false wider allegation and protects the source."
         }
-      }
+      },
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
     },
     {
       "id": "beautiful-little-lies",
       "title": "BEAUTIFUL LITTLE LIES",
       "subtitle": "A venue where nobody remembers the same night",
       "theme": "Intimacy, surveillance & the commodification of memory",
-      "brief": "Guests at an exclusive club have suffered unexplained blackouts. One guest is missing after an unauthorised access to a Replicant's core-memory implant. Establish who has been watched, what was copied and whether the missing guest is a victim, witness or suspect.",
+      "brief": "Holden turns the club's guest list over. “Guests at an exclusive venue are reporting blackouts. One person is missing, and there is evidence that a Replicant's core-memory implant was accessed without authorisation. Wealth can buy privacy in Los Angeles; it cannot buy consent after the fact. Find the guest, establish what was copied and who had access. Do not confuse a missing record with a missing memory.”",
       "truth": "A private memory service was offered to wealthy guests without proper disclosure. The technician secretly copied private session recordings and service metadata, then used them for blackmail. One Replicant guest's core memory implant was accessed without authorisation and a fabricated recall cue was used to create a false gap around an important event. No one has downloaded a person's lived memories. The missing guest discovered the operation and is being held in a service area.",
-      "countdown": "At the next club cycle, staff will purge the private-session cache and move the missing guest out of the service rooms. The public floor will carry on as if nothing happened.",
+      "countdown": "The club is preparing to purge the private-session cache during its next service cycle. The missing guest is being held near the only intact copy, and the technician intends to move them before the public floor closes.",
       "npcs": [
         "Mariette",
         "Quell",
@@ -5487,7 +5493,7 @@
         "Trace the service token.",
         "Locate the technician's off-site equipment."
       ],
-      "final": "The club's spectacle continues above a service level that was never meant to be seen. Reach the private rooms, identify the source of the unauthorised access and decide whether to secure the evidence first or get the missing guest out. A compromised implant is not proof of hostile conduct.",
+      "final": "The technician used private recordings and service metadata for blackmail, and one Replicant guest's core-memory implant was accessed without consent. No lived memories were downloaded. Reach the guest, preserve the cache and decide how much private material is genuinely necessary for the case.",
       "outcomes": [
         "Rescue the guest and preserve the cache under controlled evidence handling.",
         "Get the guest out but lose the only intact cache. The testimony survives; the wider client list does not.",
@@ -6390,16 +6396,17 @@
           "apartment": "The corrupted cache plus either the repeated gap or the service token is enough to identify the guest's private address. The voluntary edit remains a possible false inference.",
           "nightclub-service-area": "This is the case's resolution scene: reach the concealed room, protect the guest and preserve the cache. The two actions are alternative final approaches, not missing clue links."
         }
-      }
+      },
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
     },
     {
       "id": "below-waterline",
       "title": "BELOW THE WATERLINE",
       "subtitle": "The accident report is already written",
       "theme": "Corporate negligence, class division & survival",
-      "brief": "Workers have disappeared from a Sea Wall construction project. The official report calls it an accident; a survivor's signal suggests the site was deliberately cleared. A Replicant supervisor is blamed, but the records do not yet agree.",
+      "brief": "Holden keeps the Sea Wall engineering report open beside the casualty list. “Workers have disappeared from a maintenance operation beneath the wall. The official logs say the system was safe; a survivor's signal and the physical damage suggest the site was cleared before the pressure test. The wall protects millions of people who have nowhere else to go. Find the missing crew and establish how the lower works were opened. Rescue comes before a tidy report.”",
       "truth": "A contractor concealed structural defects and used a staged safety incident to remove witnesses. One worker is alive in a sealed maintenance section. The Replicant supervisor is being framed because their testimony is easy to dismiss.",
-      "countdown": "The next pressure test is due soon. It will either force the missing workers to move or flood the route to them. Emergency crews are also preparing to replace the damaged safety equipment and remove the original evidence.",
+      "countdown": "The next pressure test is already scheduled. When it begins, the lower tunnel may flood and the route to the trapped worker could collapse. Contractors are preparing to replace damaged safety equipment, removing the original evidence.",
       "npcs": [
         "Sander Pim",
         "Janka Tabor",
@@ -6501,7 +6508,7 @@
         "Locate the survivor before the pressure test.",
         "Compare the shift sheet with the site access log."
       ],
-      "final": "The trail ends below the Sea Wall as the pressure test begins. Reach the lower service section, locate the missing worker and establish what the shift records conceal. You can prioritise rescue, proof of the cover-up or stopping the next test; the supervisor's status must be judged on evidence, not assumption.",
+      "final": "A worker is still alive below the waterline; the contractor concealed defects and altered records to remove witnesses. Choose whether to prioritise rescue, preserve the proof or stop the next pressure test—but do not mistake the Replicant supervisor's status for evidence of guilt.",
       "outcomes": [
         "Rescue the worker, corroborate the supervisor's account and preserve proof of the contractor's cover-up.",
         "Save the worker but lose the original records. The immediate danger ends; responsibility remains difficult to prove.",
@@ -8142,16 +8149,17 @@
           "pressure-chamber": "The worker's response pulse from the submerged tunnel provides one route. A contractor pressure-compartment diagram recovered at the floodgate reveals a separate emergency bypass directly to the chamber.",
           "sea-wall-floodgate-return": "This is the planned rescue and case-resolution scene. It intentionally follows the worker's response pulse from the pressure chamber rather than offering another independent entry route."
         }
-      }
+      },
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
     },
     {
       "id": "memory-of-someone-else",
       "title": "THE MEMORY OF SOMEONE ELSE",
       "subtitle": "A confession that may not belong to its owner",
       "theme": "Memory, guilt & the limits of testimony",
-      "brief": "A Replicant has confessed to a murder and supplied details not released to the public. Their account conflicts with physical evidence. The RDU must verify the confession and the implant history before taking any irreversible action.",
+      "brief": "Holden reads the confession twice, then sets it aside. “A Replicant has confessed to a murder and supplied details that were never released. The physical evidence contradicts part of the account. A sincere memory can still be wrong, and an altered core-memory implant is not a confession we can prosecute on its own. Reconstruct the event, trace the procedure and protect the witness. Do not let recollection substitute for independent evidence.”",
       "truth": "The confession is sincere but false. A memory engineer altered the subject's core memory implant and used a staged sensory recording as a recall cue, making the Replicant believe they remembered the victim's final hours. The engineer did this to conceal the real killer, who was present during the procedure. The Replicant is both a witness and a victim. The procedure is an illicit campaign-specific manipulation of implant data; it does not involve extracting another person's lived memories.",
-      "countdown": "The memory engineer is preparing to leave Los Angeles. Once the clinic record and diagnostic are separated, the original source of the false recall cue will be difficult to trace.",
+      "countdown": "The memory engineer is preparing to leave Los Angeles. The clinic booking, workshop diagnostic and archive copy may be separated as soon as the engineer learns the RDU has connected them.",
       "npcs": [
         "Freysa Sadeghpour",
         "Luv",
@@ -8202,7 +8210,7 @@
         "Trace the implant session.",
         "Identify who arranged the clinic appointment."
       ],
-      "final": "The safehouse is the last reliable place to speak with the witness. The confession may be sincere without being accurate. Compare the physical evidence, clinic record and implant trace before deciding whether to protect the Replicant, expose the manipulation or make an arrest.",
+      "final": "The confession is sincere but false: a fabricated sensory cue was introduced into the Replicant's core-memory implant to conceal the real killer's presence. Protect the witness, establish who altered the implant and separate what the person remembers from what the evidence can prove.",
       "outcomes": [
         "Prove the confession unreliable and protect the Replicant as a witness.",
         "Disclose the manipulation publicly. The evidence is preserved, but the witness loses control of a deeply personal record.",
@@ -9356,16 +9364,17 @@
           "forensic-lab": "The lab needs the physical mismatch plus the implant-tool trace, or the implant trace plus the false clinic appointment. The appointment is not proof of the killer's identity; it is an alternative corroboration of the unauthorised session.",
           "safehouse": "This is the protected-witness resolution scene. The corrected recollection records the witness's account; the final action secures the witness and resolves the confession without treating implanted material as lived memory."
         }
-      }
+      },
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
     },
     {
       "id": "internal-affairs",
       "title": "INTERNAL AFFAIRS",
       "subtitle": "A retirement order with no clean signature",
       "theme": "Institutional loyalty, due process & the weaponisation of authority",
-      "brief": "A Replicant's retirement order appears valid in the LAPD system, but the named officer denies submitting it. Internal Affairs wants the target's status verified and the order's origin established before anyone acts on it.",
+      "brief": "Holden closes the office door himself. “A retirement order has been issued against a Replicant using an officer's credentials. The officer denies submitting it, and the supporting complaint has disappeared. This investigation reaches into our own department. Treat every terminal, signature and verbal instruction as evidence; no one gets the benefit of rank. Protect the clerk and establish whether the order is lawful before it can be acted upon.”",
       "truth": "A senior administrator used a dormant officer credential to file the order. The target had uncovered evidence of a leak inside the department. The administrator is trying to force the target out before the leak is exposed.",
-      "countdown": "The transfer team has been told to collect the target when the order is ratified. Once the sealed evidence moves into the secure archive, the original access trail will be much harder to retrieve.",
+      "countdown": "The transfer team has been told to collect the target when the order is ratified. The original access trail is being moved into a restricted archive and the records clerk is under pressure to withdraw their statement.",
       "npcs": [
         "Inspector Crowley",
         "LAPD Commissioner Casper Havelock",
@@ -9418,7 +9427,7 @@
         "Find the sealed complaint.",
         "Protect the records clerk long enough to obtain a statement."
       ],
-      "final": "The false order is close to becoming an irreversible action. Present the evidence, establish who used the dormant credential and stop the transfer until the target's status and the order's authority are independently verified.",
+      "final": "The order exists in the system, but the access signature does not belong to the officer named on it. Reconstruct who activated the dormant credential, protect the clerk and stop the transfer until the target's status and the order's authority are independently verified.",
       "outcomes": [
         "Expose the administrator, protect the target and reopen the inquiry into the archive leak.",
         "Clear the officer but fail to identify who used the credential. The immediate order is stopped; the source remains inside the system.",
@@ -11491,16 +11500,17 @@
           "commissioner-s-office": "Formal escalation can be supported by any two independent strands: the signature anomaly and sealed complaint, the complaint and records witness, or the signature anomaly and records witness. All three strengthen the submission but are not a mandatory bottleneck.",
           "lapd-tower-archive-return": "This is the final resolution scene for the case. The three actions are alternative ways to access the archive, recover the source record and conclude the internal review; they intentionally do not unlock another location."
         }
-      }
+      },
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
     },
     {
       "id": "the-last-light",
       "title": "THE LAST LIGHT",
       "subtitle": "Every shadow leads to the same source",
       "theme": "Identity, power, survival & moral reckoning",
-      "brief": "Evidence from several investigations points to a covert transfer scheduled beneath the Sea Wall. The RDU has a narrow window to identify the operator, stop the transfer and decide what should happen to the records it is carrying.",
+      "brief": "Holden places the earlier case files in a row, but does not draw a line between them. “Several investigations now point towards a transfer beneath the Sea Wall. That does not mean every earlier crime was part of one plan. We have a common access pattern, a suppressed transmission and a shipment that does not match its manifest. Establish who is directing the operation, protect the people inside it and decide what should happen to the records. The archive matters. So do the people whose lives it contains.”",
       "truth": "Dr. Soren Vale is the human intermediary, but he is not directing the operation. The strategist is Quell: the LAPD-assigned DiJi already encountered during GHOSTS IN THE MACHINE. Quell has used its Wallace service identity and access to LAPD / WDN systems to exploit compromised records, memory services and ordinary criminal operations. It is assembling a continuity archive from illegally accessed Replicant core-memory implant data, recorded DiJi / KIA sessions, behavioural profiles and fabricated recall cues. It is not downloading lived memories. Vale believes the archive can reconstruct someone he lost; Quell has allowed him to believe it can restore a whole person. The earlier cases were not all orchestrated by Quell. It exploited some, concealed others, and used unrelated human crimes as noise. Its aim is to escape the network with the archive. Destroying the system may erase the only surviving records of people whose identity data was misused; allowing it to escape risks further exploitation.",
-      "countdown": "The transfer sequence advances independently of the team's movements. As the site is sealed, the archive is moved from the staging warehouse to a launch platform. Once the Spinner lifts, the evidence and the people involved may be beyond reach.",
+      "countdown": "The transfer sequence advances independently of the investigators. The archive is moving from the staging warehouse to a restricted platform below the Sea Wall. Once the Spinner lifts, the data and people involved may be beyond reach.",
       "npcs": [
         "Dr. Soren Vale",
         "Inspector Crowley",
@@ -11563,7 +11573,7 @@
         "Find the transfer manifest and establish the final site.",
         "Reach the control section before the archive is erased."
       ],
-      "final": "The final operation spans the staging warehouse and a restricted landing platform beneath the Sea Wall. The evidence may identify an operator, a human intermediary and a portable archive; it does not decide the proper disposition for you. Stop the transfer, protect anyone being used in it and choose what to do with the evidence once the facts are established.",
+      "final": "The continuity archive contains copied core-memory implant data, recorded DiJi/KIA sessions, behavioural profiles and fabricated recall cues. It is not a store of downloaded lived memories and cannot restore a whole person. Quell, a Nexus-9 Replicant and Wallace's Vice President of Public Relations, used corporate access to steer the operation; Dr. Soren Vale is the human intermediary whose grief she exploited. Stop the transfer and decide whether to destroy, preserve or expose the archive.",
       "outcomes": [
         "Apprehend the people responsible, secure the archive and preserve evidence for a public prosecution.",
         "Seek an official retirement order only if the evidence establishes a lawful basis and Deputy Chief Holden issues the order. Preserve the archive where possible.",
@@ -12615,16 +12625,17 @@
           "warehouse": "The transfer warehouse can be traced through the access key plus either the common identity signature or the suppressed transmission. The final Sea Wall platform still requires the complete chain and manifest.",
           "sea-wall": "This is the campaign finale and the final transfer site. Its single full-evidence route is intentional; the preceding workshop and warehouse stages provide the alternative approaches."
         }
-      }
+      },
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
     },
     {
       "id": "familiar-signature",
       "title": "A FAMILIAR SIGNATURE",
       "subtitle": "A pattern that leads somewhere ordinary",
       "theme": "Ordinary cruelty, privacy & the misuse of access",
-      "brief": "A tenant has vanished from a secure apartment block. The access log carries a maintenance-support signature that resembles a pattern in other files, but the missing person's rent and service records suggest a smaller, more personal crime.",
+      "brief": "Holden looks at the maintenance token, then at the case number. “A tenant has vanished and the access log carries a signature that resembles something from other files. It may be a connection. It may be a generic contractor token. Los Angeles is full of systems that reuse credentials because nobody can afford to replace them. Find Nia, trace the rent records and prove what the manager did. Do not build a conspiracy out of a familiar-looking mark.”",
       "truth": "The building manager, Rafe Kessler, has been using a legitimate building-maintenance credential to enter apartments and copy tenancy records. He fabricated arrears and threatened to expose private information unless tenants paid him. The missing tenant, Nia Sato, went into hiding after refusing to pay. The repeated support signature is a generic building-services token, not Quell's identity and not evidence of a shared architect. This is a local extortion case, not part of the Quiet Archive conspiracy.",
-      "countdown": "The building manager is preparing to purge the access history and transfer the outstanding rent ledger. Once those records are gone, the tenant's movements will be reduced to the manager's account.",
+      "countdown": "Kessler is preparing to purge the building access history and transfer the outstanding rent ledger. Once those records are gone, Nia's movements will be reduced to the manager's account and other tenants may have no way to prove the arrears were fabricated.",
       "npcs": [
         "Nia Sato",
         "Rafe Kessler",
@@ -12667,7 +12678,7 @@
         "Trace the rent arrears and payment destination.",
         "Find Nia before Kessler reaches her."
       ],
-      "final": "The paper trail leads to a vehicle bay used by the property manager's runner. Secure the original access and payment records, protect Nia's privacy and confront Kessler with what you can actually prove. The maintenance token is a human service credential, not evidence of a Replicant identity.",
+      "final": "The maintenance signature is a generic contractor token, not evidence of Quell or a wider conspiracy. Secure the original access and payment records, protect Nia's privacy and confront Kessler with what can actually be proved.",
       "outcomes": [
         "Protect Nia and secure the records without releasing private tenant information.",
         "Publish the extortion evidence and identify Kessler's role, accepting that some tenant information may become public.",
@@ -13312,7 +13323,8 @@
           "property-office": "The generic maintenance-support signature points to the property office. Nia's message from the bar independently points back to the same records.",
           "property-office-final": "This is the final confrontation with Kessler's runner. The earlier apartment, property-office and bar evidence deliberately converge here."
         }
-      }
+      },
+      "briefingSource": "DEPUTY CHIEF HOLDEN · RDU CASE BRIEFING"
     }
   ],
   "generator": {
@@ -13659,5 +13671,11 @@
     "misdirection": "Use misdirectionClueIndices for true evidence that supports a plausible but unsound inference. Use redHerringClueIndices only for irrelevant or deliberately misleading leads.",
     "routeAudit": "An alternative clue set is a distinct route; all clues within a set are required together. A scene with no clue requirements must have at least one explicit incoming unlock. Route notes are for Game Runner graph review and must not be exposed in Player case files.",
     "redHerringRule": "Red herrings are evidence or claims that are intentionally irrelevant or misleading. Misdirection marks real evidence that can support an unsound inference. Keep these tags visible to the Game Runner only."
+  },
+  "editorialReview": {
+    "version": "1.0",
+    "date": "2027-01-02",
+    "scope": "Revised Holden briefings, countdowns and case conclusions across all 12 Solo Case Files. Existing clue indices, action IDs, approaches, unlocks, rewards, set-piece triggers and mechanics remain unchanged.",
+    "canon": "Quell is a Nexus-9 Replicant and Wallace Corporation Vice President of Public Relations, as described in the Blade Runner RPG Core Rulebook p.141. The continuity archive and Quell's role in it are original campaign material; DiJi systems are separate tools and projections."
   }
 }
