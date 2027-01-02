@@ -192,7 +192,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The apartment is too orderly for a sudden death. Fresh sealant frames one wall panel; the neighbour watches from a doorway opposite. Rain rattles the window, masking the building's night sounds. The building's ventilation rattles behind the walls, and an old KIA cradle sits unplugged beside the terminal. The corridor is shared space: one raised voice will bring every neighbour to their door."
         },
         {
           "id": "office",
@@ -294,7 +295,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "A narrow parts shop in a market arcade. Sander Pim keeps the legitimate delivery ledgers beside a second set of handwritten notes. A new wall panel is stacked behind the counter, its maker's mark partly filed away. Outside, arcade sellers are closing early against the rain. The street's delivery network is small enough that a missing signature can disrupt a whole block."
         },
         {
           "id": "lapd-tower",
@@ -393,7 +395,8 @@
           "routeNote": "The Tower can be reached through the supplier ledger, or—on a stronger neighbour interview—through a municipal service-call reference. The reference identifies an archive access request, not the person who carried out the staging.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The records floor is almost empty. A terminal displays an access warning against the dead clerk's credentials. The file carries an internal-affairs flag that someone has tried to leave out of the printed audit. The terminal's warning is easy to miss beneath ordinary shift traffic. The original audit is still held behind an internal flag."
         },
         {
           "id": "records-transfer",
@@ -482,7 +485,8 @@
           "routeNote": "Either the supply ledger at Sander Pim's counter or the archive access trace at LAPD Tower independently points to the records-transfer depot.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "A freight case waits beside the transfer desk. The contractor is preparing to move the remaining archive fragments while a hired guard watches the service corridor. Crowley has arrived, but has not decided whose side the report will support. The building's ventilation rattles behind the walls, and an old KIA cradle sits unplugged beside the terminal. The corridor is shared space: one raised voice will bring every neighbour to their door."
         }
       ],
       "npcs": [
@@ -1306,7 +1310,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The reception lounge is immaculate: a lit aquarium, silent screens and a desk phone with a red indicator. The badge reader has been opened by hand. Staff insist the missing engineer never returned, yet the reception system records an active visit. Wallace's reception is immaculate: polished surfaces, silent screens and public-facing reassurance that never mentions the missing engineer."
         },
         {
           "id": "workshop",
@@ -1455,7 +1460,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The workshop is crowded with repaired KIAs, stripped access readers and a diagnostic unit still warm from use. Ash has isolated a second identity profile, but its sync history runs through a staff communications terminal outside the lab. Ash's bench is crowded with salvaged KIA parts and old access readers. The diagnostic has been isolated from the network, but it still carries the warmth of a recent session."
         },
         {
           "id": "nightclub",
@@ -1581,7 +1587,8 @@
           "routeNote": "This is the planned case resolution: isolate the duplicate-identity relay, preserve the local cache and decide what to do with the engineer's contact. It intentionally closes the investigation rather than opening another location.",
           "terminal": true,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The club's noise makes private conversation difficult. Two staff members repeat the same uncommon phrase as if reading from one script. A service terminal glows behind the bar; the staff keep glancing towards the rear exit. The club's bass makes the repeated phrase sound almost musical. Behind the bar, the staff terminal is linked to a service network that should not share data with Wallace."
         }
       ],
       "npcs": [
@@ -2227,7 +2234,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The residence has been tidied too carefully. The restraint fitting is damaged from the inside, and the occupant's personal effects are selectively missing. Freysa recognises the signs of a planned departure, but not who arranged it. The building is quiet in the way expensive housing is meant to be quiet: sealed windows, filtered air and a service log for every door."
         },
         {
           "id": "bar",
@@ -2444,7 +2452,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "Bibi's Bar is loud enough to hide a conversation and familiar enough to notice an outsider. Mariette has a coded payment to explain; Plume watches the back entrance, still grieving the last person Freysa asked her to help. Bibi's is one of the few rooms in the district where a person can sit without being asked for an identity file. The regulars notice outsiders before the door has closed."
         },
         {
           "id": "warehouse",
@@ -2569,7 +2578,8 @@
           "routeNote": "This is the case's final rescue or interception decision. The manifest and payment trail remain valid evidence if the transport escapes; the action resolves the immediate objective rather than opening another location.",
           "terminal": true,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "At the edge of Trash Mesa, a corrugated freight shed hides a loading lane between stacked wrecks. The manifest counts one passenger twice under different identities. Mikhail's people are already moving the next shipment. Trash Mesa's freight lanes cut through towers of stripped vehicles and salvage. Floodlights fail in patches, and a manifest can be changed faster than a vehicle can be found."
         }
       ],
       "npcs": [
@@ -3233,7 +3243,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "Emergency lamps wash the factory floor in amber. One fused component has been removed from its housing, but the surrounding metal shows no sign of deliberate overload. Workers are angry, frightened and ready to blame the nearest Replicant. Emergency lamps throw long shadows across the machinery, and the smell of burnt insulation has settled into the workers' clothes. Some fear the plant will close if the fault is made public."
         },
         {
           "id": "office",
@@ -3382,7 +3393,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The office is stacked with carbon copies, work orders and printed shift rosters. A warning was logged, then removed from the official file. The remaining copy carries a Sea Wall project reference. Paper rosters and carbon copies sit beside a terminal that has already been wiped once. The altered shift sheet looks tidy, but the original warning is still impressed on the paper beneath it."
         },
         {
           "id": "power-plant",
@@ -3507,7 +3519,8 @@
           "routeNote": "This is the intended resolution scene. The control bay is reached from either the component analysis or the altered maintenance record; the confrontation concludes the case.",
           "terminal": true,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The plant's exposed service road is crowded with utility trucks and emergency crews. The supervisor carries the original ledger towards a secured control bay; a warning light still flashes over the unstable component. Utility trucks crowd the service road while the control-bay warning light continues to flash. A shutdown team is waiting for someone to say which circuit is safe."
         }
       ],
       "npcs": [
@@ -4095,7 +4108,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The executive's familiar possessions are arranged in unfamiliar ways. The family describe a changed person, but their timeline begins before the medical absence. Plume knows which details are rehearsed and which are grief. The residence is built to make every room look untouched. The family has learned not to comment on the executive's new routines."
         },
         {
           "id": "office",
@@ -4244,7 +4258,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The treatment file confirms an intervention, not an identity replacement. Vinita can authenticate the medical record, but the adviser has asked staff to treat every further question as a breach of privacy. The treatment provider's office is quiet and expensive, with privacy screens between reception and the records desk. The clinician will authenticate the timeline, but will not disclose a patient's history to satisfy a family dispute."
         },
         {
           "id": "courthouse",
@@ -4394,7 +4409,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The sealed court file looks routine until the beneficiary is compared with the executive's original title. Amara can obtain a lawful review; Havelock is worried about the political noise around it. The sealed transfer sits among ordinary property filings. The clerk knows which pages have been withheld, and who is asking questions about the sale."
         },
         {
           "id": "private-security-office",
@@ -4524,7 +4540,8 @@
           "routeNote": "Treatment records or the concealed transfer each provide a separate reason to inspect the adviser's security access. Both together give stronger context, but neither is a mandatory first step.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The security room's edited access log leaves gaps around the adviser's visits. The guards are not all complicit; one is afraid that the family will make them the scapegoat. The residence is built to make every room look untouched. The family has learned not to comment on the executive's new routines."
         },
         {
           "id": "asset-registry",
@@ -4654,7 +4671,8 @@
           "routeNote": "The ownership trail needs the concealed transfer plus one independent identity strand: the changed routine or the treatment records. Do not infer a Replicant replacement from the routine alone.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The registry's chain of ownership is technically valid but unusually compressed. Vinita can identify approvals added after the treatment, while the registrar insists every signature passed its automated checks. The treatment provider's office is quiet and expensive, with privacy screens between reception and the records desk. The clinician will authenticate the timeline, but will not disclose a patient's history to satisfy a family dispute."
         },
         {
           "id": "executive-residence-annex",
@@ -4780,7 +4798,8 @@
           "routeNote": "This is the case's final confrontation. The full set of routine, treatment and transfer evidence is deliberately required before the private auction is challenged.",
           "terminal": true,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "A private auction is already underway. The executive's disputed collection is catalogued for sale under the adviser's authority. The family has arrived, the bidders have been told not to ask questions, and the transfer can be completed with one signature. The sealed transfer sits among ordinary property filings. The clerk knows which pages have been withheld, and who is asking questions about the sale."
         }
       ],
       "npcs": [
@@ -5649,7 +5668,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The layout desk is covered in marked proofs and coffee rings. One column has been pulled at the last minute; the reporter's notes show a gap between the headline and the documents. The editor wants the source protected, not exposed. The proof desk is crowded with corrections, dead coffee and a printer that never stops. One column has been pulled from the layout, but the blank space remains visible."
         },
         {
           "id": "bar",
@@ -5798,7 +5818,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "A messenger is due at the corner with the reporter's last envelope. Traffic, food stalls and late-shift crowds make it easy to tail someone and just as easy to lose them. Brook Marlowe is watching the approach. The courier is due near the corner where traffic noise covers a quiet exchange. Vendors are closing against the rain; Spinners throw light across the faces waiting under the awning."
         },
         {
           "id": "courthouse",
@@ -5923,7 +5944,8 @@
           "routeNote": "This is the final location for the case. The court record establishes the genuine procurement offence; the journalist encounter resolves the false wider allegation and protects the source.",
           "terminal": true,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The procurement record is lodged in a sealed court file. It identifies the subcontractor and the approval chain, but does not validate the most sensational claims in the draft. The sealed procurement file contains a real amendment and a chain of approvals. It does not substantiate the sensational headline, but it may show who benefited."
         }
       ],
       "npcs": [
@@ -6688,7 +6710,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The public floor is all lacquer, smoke and a wall of moving light. Several guests lose the same few minutes of the evening. The staff describe it as exhaustion; the timing suggests someone is using the club's private service network. The public floor is designed to make the night feel endless: lacquer, moving light and a sound system that hides private conversation."
         },
         {
           "id": "workshop",
@@ -6837,7 +6860,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "A specialist bench holds a damaged cache module and a tool that should never have been connected to a guest's core-memory port. Ash can identify the access trace, but not the person who authorised it. Ash has isolated the cache from the network. One connector has been adapted for a core-memory port and should never have been used without the owner's authorisation."
         },
         {
           "id": "apartment",
@@ -6936,7 +6960,8 @@
           "routeNote": "The corrupted cache plus either the repeated gap or the service token is enough to identify the guest's private address. The voluntary edit remains a possible false inference.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The missing guest's apartment is quiet, with the evening meal left untouched. A DiJi session record ends abruptly; the gap is more useful than the fragment that remains. The apartment lights are still set for an arrival that never happened. A DiJi session record cuts off mid-sentence; it is evidence of a missing record, not proof of what the guest remembers."
         },
         {
           "id": "nightclub-service-area",
@@ -7043,7 +7068,8 @@
           "routeNote": "This is the case's resolution scene: reach the concealed room, protect the guest and preserve the cache. The two actions are alternative final approaches, not missing clue links.",
           "terminal": true,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "Behind the club's soundproof service doors, the guest is being held near the only intact cache. A guard has been told to protect the equipment, not the person. The public event continues overhead. The public floor is designed to make the night feel endless: lacquer, moving light and a sound system that hides private conversation."
         }
       ],
       "npcs": [
@@ -7841,7 +7867,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The Sea Wall's service causeway is slick with spray. A safety line has been cut cleanly, not torn by the storm. A flood of emergency vehicles blocks the direct route, while a weak signal pulses from below. Spray blows across the service causeway and emergency lights scatter over the concrete. The storm has already begun to erase footprints and wash loose material towards the drains."
         },
         {
           "id": "warehouse",
@@ -8008,7 +8035,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "Pallets of replacement fittings sit beside a manifest that records the missing workers as transferred. The delivery route is real; the receiving signature is not. A supervisor has marked the crate for immediate dispatch. A replacement fitting sits beside a manifest that marks the missing crew as transferred. The receiving signature is wrong, and the dispatcher is pressing the driver to leave."
         },
         {
           "id": "office",
@@ -8175,7 +8203,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The protein farm's shift office holds the revised roster. It lists the missing crew as reassigned to this site, but the foreman has no record of them arriving. The farm's feeding lines and service lanes provide several ways to approach the terminal. The lower works smell of salt, rust and warm electrical insulation. A pressure warning remains active, even where the official maintenance record says the system is isolated."
         },
         {
           "id": "pump-control-station",
@@ -8330,7 +8359,8 @@
           "routeNote": "Three leads can justify a pressure-control inspection: the cut line and pump delivery together, the revised roster, or the borrowed maintenance credential. The credential is deliberately misleading; it identifies whose access token was used, not who operated it.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The control station's display shows a test sequence that has been advanced without the required inspection sign-off. One console is still live; the override key is missing. Spray blows across the service causeway and emergency lights scatter over the concrete. The storm has already begun to erase footprints and wash loose material towards the drains."
         },
         {
           "id": "maintenance-barge",
@@ -8485,7 +8515,8 @@
           "routeNote": "The contractor pressure-test audit from the control station or the movement chit from the Protein Farm office independently identifies the maintenance barge.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The maintenance barge is tied to a loading platform. Its crew have been moved below deck, and the manifest lists an empty container as machinery. The security team is watching the gangway, not the waterline. A replacement fitting sits beside a manifest that marks the missing crew as transferred. The receiving signature is wrong, and the dispatcher is pressing the driver to leave."
         },
         {
           "id": "floodgate-access",
@@ -8658,7 +8689,8 @@
           "routeNote": "The barge actuator tag identifies the floodgate hardware. The survivor's signal repeater provides a separate route to the same hatch, allowing the investigators to reach it without relying on the barge paperwork.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The access hatch is marked as out of service, but fresh tool marks surround its locking plate. The pressure gauge is rising on the other side. The lower works smell of salt, rust and warm electrical insulation. A pressure warning remains active, even where the official maintenance record says the system is isolated."
         },
         {
           "id": "submerged-service-tunnel",
@@ -8813,7 +8845,8 @@
           "routeNote": "The tunnel can be reached by inspecting the opened floodgate seal, or by tracing the survivor's service-repeater code to the external cable inspection shaft. The latter is a genuine bypass and does not require the barge paperwork.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The tunnel is filling from the lower end. A maintenance ladder reaches a small air pocket, and a cable bundle leads towards the pressure chamber. It can be entered from the floodgate hatch or through an external cable inspection shaft identified by the survivor's repeater code. Spray blows across the service causeway and emergency lights scatter over the concrete. The storm has already begun to erase footprints and wash loose material towards the drains."
         },
         {
           "id": "pressure-chamber",
@@ -8895,7 +8928,8 @@
           "routeNote": "The worker's response pulse from the submerged tunnel provides one route. A contractor pressure-compartment diagram recovered at the floodgate reveals a separate emergency bypass directly to the chamber.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The chamber is buckling under pressure. A worker is audible behind the door, but the release mechanism has been isolated from the main controls. It can be approached through the submerged tunnel or by the contractor's emergency bypass. A replacement fitting sits beside a manifest that marks the missing crew as transferred. The receiving signature is wrong, and the dispatcher is pressing the driver to leave."
         },
         {
           "id": "sea-wall-floodgate-return",
@@ -9038,7 +9072,8 @@
           "routeNote": "This is the planned rescue and case-resolution scene. It intentionally follows the worker's response pulse from the pressure chamber rather than offering another independent entry route.",
           "terminal": true,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The pressure drop has exposed a narrow service panel. A concealed latch opens a maintenance route; beyond it, the worker's signal is now close enough to hear clearly. The lower works smell of salt, rust and warm electrical insulation. A pressure warning remains active, even where the official maintenance record says the system is isolated."
         }
       ],
       "npcs": [
@@ -10308,7 +10343,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The apartment has been treated as a confession scene, but a physical trace contradicts one detail in the statement. Freysa can help separate what the Replicant could have seen from what the implant may have supplied. The confession has made the apartment feel like a solved case, but the physical trace says otherwise. The witness's account should not be led by what the team hopes to hear."
         },
         {
           "id": "workshop",
@@ -10457,7 +10493,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "Ash's diagnostic rig records an implant session that never entered the clinic's official system. The trace identifies a tool path and time window, not whether the intervention was voluntary. Ash's diagnostic rig is isolated from the network. Its session history includes an entry that never appeared in the clinic system."
         },
         {
           "id": "clinic",
@@ -10606,7 +10643,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The appointment was booked under a false identity. Luv can trace who opened the booking system, but the clinic's staff will not discuss a patient without a lawful request. The archive stores copies of core-memory implant data, not another person's lived experience. The provenance chain has been obscured, and the timestamps matter more than the partial image."
         },
         {
           "id": "memory-archive",
@@ -10736,7 +10774,8 @@
           "routeNote": "The forensic mismatch and memory-tool trace form one route. The clinic appointment is a separate, potentially misleading lead that can also take the investigators to the archive.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The archive contains copied core-memory implant data and a fabricated recall cue. Its provenance has been obscured. Quell can compare metadata with Ash's diagnostic, but this is not a copy of anyone's lived experience. The confession has made the apartment feel like a solved case, but the physical trace says otherwise. The witness's account should not be led by what the team hopes to hear."
         },
         {
           "id": "forensic-lab",
@@ -10866,7 +10905,8 @@
           "routeNote": "The lab needs the physical mismatch plus the implant-tool trace, or the implant trace plus the false clinic appointment. The appointment is not proof of the killer's identity; it is an alternative corroboration of the unauthorised session.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The lab can test the detail that contradicts the confession. Ash's earlier diagnostic provides a reference point; the result must distinguish deliberate alteration from ordinary degradation. Ash's diagnostic rig is isolated from the network. Its session history includes an entry that never appeared in the clinic system."
         },
         {
           "id": "safehouse",
@@ -10991,7 +11031,8 @@
           "routeNote": "This is the protected-witness resolution scene. The corrected recollection records the witness's account; the final action secures the witness and resolves the confession without treating implanted material as lived memory.",
           "terminal": true,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The witness has moved to a borrowed room above a closed business. Freysa's people have secured the entrance, but someone has found the location. The next decision may matter more than the next question. The archive stores copies of core-memory implant data, not another person's lived experience. The provenance chain has been obscured, and the timestamps matter more than the partial image."
         }
       ],
       "npcs": [
@@ -11786,7 +11827,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The retirement order is valid in the system, but its access signature does not match the officer named on it. The records floor is busy enough to hide a search and watched closely enough to make every request visible. The retirement order appears valid on every public-facing screen. The discrepancy sits in the access history, visible only to staff with the right clearance."
         },
         {
           "id": "courthouse",
@@ -11935,7 +11977,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The complaint was filed before the disputed order, but its supporting pages were removed from the public copy. A judge's clerk can confirm the filing date without disclosing the protected witness. The sealed complaint predates the disputed order. The clerk can confirm the filing date, but the supporting pages have been removed from the public copy."
         },
         {
           "id": "office",
@@ -12084,7 +12127,8 @@
           "routeNote": "Either the signature anomaly or the sealed complaint gives a lawful reason to seek the records witness. Neither clue alone proves who filed the order.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "A records witness has kept a carbon copy of the original order. They will speak only if the investigators can show the archive has not already been compromised. Two receipts describe the same file: one records it as received, the other as withdrawn. The difference is small enough to miss unless the paper trail is read in sequence."
         },
         {
           "id": "records-annex",
@@ -12214,7 +12258,8 @@
           "routeNote": "The signature anomaly points to the Records Annex; the records witness's recognised sealed-archive reference provides a second route.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The annex contains the source copy and the audit trail. A second signature appears in the margin, written after the order was supposedly sealed. The retirement order appears valid on every public-facing screen. The discrepancy sits in the access history, visible only to staff with the right clearance."
         },
         {
           "id": "evidence-intake",
@@ -12344,7 +12389,8 @@
           "routeNote": "Any two independent sources—the signature anomaly, the sealed complaint or the records witness—justify a chain-of-custody comparison. The third source strengthens the case but is not the only route forward.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "Evidence intake has two versions of the same receipt. One records the file as received; the other records it as withdrawn before it arrived. The sealed complaint predates the disputed order. The clerk can confirm the filing date, but the supporting pages have been removed from the public copy."
         },
         {
           "id": "internal-review-suite",
@@ -12474,7 +12520,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The review room is prepared for a short, closed hearing. Havelock wants the department protected; the officer wants the record corrected; the target wants to know whether the order still stands. Two receipts describe the same file: one records it as received, the other as withdrawn. The difference is small enough to miss unless the paper trail is read in sequence."
         },
         {
           "id": "secure-interview-room",
@@ -12604,7 +12651,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The witness has been brought in under an assumed name. Someone has tried to reach them through the building's internal communications system. The retirement order appears valid on every public-facing screen. The discrepancy sits in the access history, visible only to staff with the right clearance."
         },
         {
           "id": "archive-sublevel",
@@ -12734,7 +12782,8 @@
           "routeNote": "The restricted archive can be reached using the signature anomaly and witness, or the sealed complaint and witness. This keeps both protected-witness routes viable.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The sublevel is kept cold and quiet. The record has not been deleted; it has been moved to a restricted index that only a senior administrator can open. The sealed complaint predates the disputed order. The clerk can confirm the filing date, but the supporting pages have been removed from the public copy."
         },
         {
           "id": "communications-hub",
@@ -12864,7 +12913,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "A dispatch recording captures a request to prepare the transfer team before the order was signed. The voice is clear enough to compare, but not to identify by itself. Two receipts describe the same file: one records it as received, the other as withdrawn. The difference is small enough to miss unless the paper trail is read in sequence."
         },
         {
           "id": "parking-structure",
@@ -12994,7 +13044,8 @@
           "routeNote": "The courier trail can be established from the sealed complaint and witness, or from the signature anomaly and witness. A credential match still does not prove the officer physically moved the file.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "A service garage beneath the parking structure holds the car assigned to the original evidence courier. Its plates have been changed, but the vehicle has not left the city. The retirement order appears valid on every public-facing screen. The discrepancy sits in the access history, visible only to staff with the right clearance."
         },
         {
           "id": "commissioner-s-office",
@@ -13124,7 +13175,8 @@
           "routeNote": "Formal escalation can be supported by any two independent strands: the signature anomaly and sealed complaint, the complaint and records witness, or the signature anomaly and records witness. All three strengthen the submission but are not a mandatory bottleneck.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The Commissioner's office contains the authorisation trail, but the people who signed it are already preparing their public explanation. The sealed complaint predates the disputed order. The clerk can confirm the filing date, but the supporting pages have been removed from the public copy."
         },
         {
           "id": "evidence-transfer-bay",
@@ -13206,7 +13258,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The evidence transfer crate is sealed and ready for collection. The paperwork authorises the move, but the seal number does not match the receipt. Two receipts describe the same file: one records it as received, the other as withdrawn. The difference is small enough to miss unless the paper trail is read in sequence."
         },
         {
           "id": "lapd-tower-archive-return",
@@ -13349,7 +13402,8 @@
           "routeNote": "This is the final resolution scene for the case. The three actions are alternative ways to access the archive, recover the source record and conclude the internal review; they intentionally do not unlock another location.",
           "terminal": true,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The original transfer record is locked behind the archive sublevel door. The team has a narrow window before the false order is used to move the target. The retirement order appears valid on every public-facing screen. The discrepancy sits in the access history, visible only to staff with the right clearance."
         }
       ],
       "npcs": [
@@ -14539,7 +14593,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The Tower's archive contains small traces from earlier files. Each is inconclusive alone; together they show the same support identity passing between systems that should not share access. The sealed files from earlier cases contain small traces that were easy to dismiss in isolation. A common service credential passes between systems that should not share access."
         },
         {
           "id": "independent-sentinel",
@@ -14688,7 +14743,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "A reporter's sealed transmission links the archive trail to a scheduled movement below the Sea Wall. The editor has kept it out of print, but the source data remains on a local terminal. The reporter's transmission identifies a transfer window and a route beneath the Sea Wall. The editor has kept it out of print, but the source data remains on a local terminal."
         },
         {
           "id": "workshop",
@@ -14837,7 +14893,8 @@
           "routeNote": "Either the common identity signature or the suppressed transmission gives a reason to take the trace to Ash's workshop. Both together are stronger, but the first technical check does not require both.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "Ash has isolated an access key that can open the portable emitter. The key identifies the service profile, not the person or process controlling it. The crew is loading a portable emitter into a sealed case. The manifest calls it ordinary equipment; its power needs suggest something more substantial is travelling with it."
         },
         {
           "id": "warehouse",
@@ -14986,7 +15043,8 @@
           "routeNote": "The transfer warehouse can be traced through the access key plus either the common identity signature or the suppressed transmission. The final Sea Wall platform still requires the complete chain and manifest.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "A warehouse crew is loading a portable emitter into a sealed case. The manifest lists ordinary equipment, but the weight and power requirements do not match the description. The sealed files from earlier cases contain small traces that were easy to dismiss in isolation. A common service credential passes between systems that should not share access."
         },
         {
           "id": "sea-wall",
@@ -15119,7 +15177,8 @@
           "routeNote": "This is the campaign finale and the final transfer site. Its single full-evidence route is intentional; the preceding workshop and warehouse stages provide the alternative approaches.",
           "terminal": true,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "A restricted landing platform is built into the Sea Wall's service level. The emitter is already powered, the transfer route is open and a Spinner is warming on the launch pad. The reporter's transmission identifies a transfer window and a route beneath the Sea Wall. The editor has kept it out of print, but the source data remains on a local terminal."
         }
       ],
       "npcs": [
@@ -15959,7 +16018,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The apartment's service log carries a maintenance-support signature seen in other files. The tenant's personal belongings are still here; the missing item is a paper rent receipt with a handwritten change to the account. The service log is printed beside an unpaid rent notice. Most of the tenant's belongings remain, but the paper receipt has been altered."
         },
         {
           "id": "property-office",
@@ -16053,7 +16113,8 @@
           "routeNote": "The generic maintenance-support signature points to the property office. Nia's message from the bar independently points back to the same records.",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The property office holds an immaculate rent ledger and an informal list of tenants who have fallen behind. The names on the two lists do not line up. The formal ledger is clean, the private arrears list is not. A stack of tenant messages sits face down under the manager's desk."
         },
         {
           "id": "bar",
@@ -16148,7 +16209,8 @@
           "routeNote": "",
           "terminal": false,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "Nia is at the back of a small bar, keeping her phone face down. She has a message from the missing tenant but will only share it if her name stays out of the report. Nia sits with her phone face down and an untouched drink in front of her. She has agreed to speak, not to become a public witness."
         },
         {
           "id": "property-office-final",
@@ -16236,7 +16298,8 @@
           "routeNote": "This is the final confrontation with Kessler's runner. The earlier apartment, property-office and bar evidence deliberately converge here.",
           "terminal": true,
           "estimatedShiftCost": 1,
-          "sceneCheck": "d8"
+          "sceneCheck": "d8",
+          "narrativeOverview": "The property manager's runner uses this garage to change vehicles and keep copied building-access cards. Kessler has come to collect the original records before the shift changes. The service log is printed beside an unpaid rent notice. Most of the tenant's belongings remain, but the paper receipt has been altered."
         }
       ],
       "npcs": [
@@ -16711,7 +16774,7 @@
   "editorialReview": {
     "version": "1.0",
     "date": "2027-01-02",
-    "scope": "Synced the revised Holden briefs, countdowns, case conclusions, location narrative, investigation prompts and action result copy from the matching Solo Case Files. Case, scene and action IDs and all mechanics remain unchanged.",
-    "canon": "Quell is a Nexus-9 Replicant and Wallace Corporation Vice President of Public Relations (Blade Runner RPG Core Rulebook p.141), not a DiJi. The continuity archive is original campaign material."
+    "scope": "Synchronized the revised Holden briefings, countdowns, case conclusions, location narratives, investigation prompts and action results from the matching Solo Case Files. Case, scene and action IDs and mechanics are retained.",
+    "canon": "Quell is a Nexus-9 Replicant and Wallace Corporation Vice President of Public Relations (Blade Runner RPG Core Rulebook p.141), not a DiJi. The continuity archive and Quell's role in it are original campaign material."
   }
 }
