@@ -1,4 +1,4 @@
-/* BUILD 0.5.628 — scale case location markers with the city map zoom. */
+/* BUILD 0.5.644 — keep selected case map markers visible above the location panel. */
 (() => {
   'use strict';
 
@@ -822,7 +822,22 @@
     if (!dimensions) return;
     const targetScale = Math.max(scale, 4.0);
     const nextX = -(group.x - 0.5) * dimensions.width * targetScale;
-    const nextY = -(group.y - 0.5) * dimensions.height * targetScale;
+
+    // The case information panel overlays the lower part of the map. Keep the
+    // selected amber marker just above its top edge instead of hiding it behind
+    // the panel when the map zooms to a case location.
+    const panelRect = locationPanel && !locationPanel.hidden
+      ? locationPanel.getBoundingClientRect()
+      : null;
+    const panelOverlapsMap = panelRect &&
+      panelRect.top < dimensions.rect.bottom &&
+      panelRect.bottom > dimensions.rect.top;
+    const markerScreenY = panelOverlapsMap
+      ? clamp(panelRect.top - dimensions.rect.top - 30, 54, dimensions.rect.height * 0.44)
+      : dimensions.rect.height * 0.34;
+    const markerMapOffsetY = (group.y - 0.5) * dimensions.height * targetScale;
+    const nextY = markerScreenY - dimensions.rect.height / 2 - markerMapOffsetY;
+
     transition(targetScale, nextX, nextY, dimensions.rect.width / 2, dimensions.rect.height / 2);
   }
 
