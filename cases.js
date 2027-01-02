@@ -1808,7 +1808,7 @@ function renderInvestigation(p,c,pr){
   if(kind.kind==='chase'){
    const chasePanel=el('section','case-incident-tracker');
    chasePanel.append(el('span','data-label','CHASE SEQUENCE · PHYSICAL CARDS'));
-   const chaseHost=el('div','case-chase-mount');chasePanel.append(chaseHost);host.append(chasePanel);
+   const chaseHost=el('div','case-chase-mount case-chase-embedded');chasePanel.append(chaseHost);host.append(chasePanel);
    const back=el('button','outline-button case-location-back','BACK TO LOCATION');back.type='button';
    back.addEventListener('click',()=>{pr.locationScreen='dashboard';pr.activeIncident=null;state.progress[c.id]=pr;save();render()});
    host.append(back);
