@@ -11739,3 +11739,49 @@ html[data-mode="player"] #view-cases .case-detail-overlay{
   min-width:36px!important;
   min-height:36px!important;
 }
+
+/* BUILD 0.5.649 — tighter result choices with clear outcome colours. */
+.case-detail-overlay-solo .case-location-outcomes{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:8px!important;
+  margin-top:10px!important;
+}
+.case-detail-overlay-solo .case-location-outcomes>strong{
+  margin:0 0 2px!important;
+}
+.case-detail-overlay-solo .case-location-outcomes .case-result-choice{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:48px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:10px 12px!important;
+  border-width:1px!important;
+  border-style:solid!important;
+  border-radius:2px!important;
+  font:500 15px/1.15 'Barlow Condensed',Arial,sans-serif!important;
+  letter-spacing:1px!important;
+  box-shadow:none!important;
+}
+.case-detail-overlay-solo .case-location-outcomes .case-result-strong{
+  border-color:rgba(190,174,91,.72)!important;
+  background:linear-gradient(100deg,rgba(66,83,49,.88),rgba(104,91,43,.55))!important;
+  color:#e8dca0!important;
+}
+.case-detail-overlay-solo .case-location-outcomes .case-result-success{
+  border-color:rgba(91,166,112,.72)!important;
+  background:rgba(31,83,52,.58)!important;
+  color:#b8e4c2!important;
+}
+.case-detail-overlay-solo .case-location-outcomes .case-result-failure{
+  border-color:rgba(179,83,76,.72)!important;
+  background:rgba(91,35,34,.58)!important;
+  color:#efb0a9!important;
+}
+.case-detail-overlay-solo .case-location-outcomes .case-result-choice:active{
+  filter:brightness(1.18)!important;
+  transform:translateY(1px);
+}
