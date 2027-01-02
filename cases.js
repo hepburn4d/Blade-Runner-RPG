@@ -1723,7 +1723,6 @@ function renderInvestigation(p,c,pr){
  const scene=scenes.find(x=>x.id===pr.activeScene)||scenes[0];if(!scene){para(p,'No investigation scenes are available.');return}
  const activeMap=(c.mapScenes||[]).find(x=>normalizeLocationName(x.location)===normalizeLocationName(scene.mapLocation||scene.name));
  syncCaseLocation(c,{...scene,purpose:activeMap?.purpose||scene.short||'Investigation location'});
- const results=pr.sceneResults||(pr.sceneResults={});
  const scenePieces=(c.setPieces||[]).map((piece,index)=>({piece,index,key:piece.id||c.id+'-'+scene.id+'-setpiece-'+index})).filter(x=>x.piece.sceneId===scene.id);
  const getPieceKind=piece=>{
   const chase=piece.chaseType||(/FOOT CHASE/i.test(piece.type||'')?'foot':/GROUND VEHICLE CHASE/i.test(piece.type||'')?'ground':/AERIAL VEHICLE CHASE/i.test(piece.type||'')?'aerial':'');
